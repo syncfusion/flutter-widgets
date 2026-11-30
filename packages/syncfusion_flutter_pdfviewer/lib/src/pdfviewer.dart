@@ -23,6 +23,7 @@ import 'change_tracker/change_tracker.dart';
 import 'common/mobile_helper.dart'
     if (dart.library.js_interop) 'common/web_helper.dart'
     as helper;
+import 'common/pdf_document_loader.dart';
 import 'common/pdf_source.dart';
 import 'common/pdfviewer_helper.dart';
 import 'common/pdfviewer_plugin.dart';
@@ -2285,7 +2286,7 @@ class SfPdfViewerState extends State<SfPdfViewer> with WidgetsBindingObserver {
         }
       }
       final int pageCount = await _plugin.initializePdfRenderer(
-        _renderDigitalSignatures() ?? _pdfBytes,
+        await _renderDigitalSignatures() ?? _pdfBytes,
       );
       _pdfViewerController._pageCount = pageCount;
       if (pageCount > 0) {
@@ -2386,27 +2387,14 @@ class SfPdfViewerState extends State<SfPdfViewer> with WidgetsBindingObserver {
   }
 
   /// Render and flatten digital signatures in the PDF document.
-  Uint8List? _renderDigitalSignatures() {
-    if (_document!.form.fields.count != 0) {
-      final PdfDocument pdfDocument = PdfDocument(inputBytes: _pdfBytes);
-      bool isDigitalSignature = false;
-      Uint8List? digitalSignatureBytes;
-
-      /// Check if the PDF document has a signature field.
-      for (int i = 0; i < pdfDocument.form.fields.count; i++) {
-        final PdfField field = pdfDocument.form.fields[i];
-        if (field is PdfSignatureField && field.signature != null) {
-          field.flatten();
-          isDigitalSignature = true;
-        }
-      }
-      if (isDigitalSignature) {
-        digitalSignatureBytes = Uint8List.fromList(pdfDocument.saveSync());
-      }
-      pdfDocument.dispose();
-      return digitalSignatureBytes;
+  ///
+  /// The already loaded document is checked first, so the PDF is parsed a
+  /// second time only when a signed signature field exists.
+  Future<Uint8List?> _renderDigitalSignatures() async {
+    if (!hasSignedSignatureField(_document!)) {
+      return null;
     }
-    return null;
+    return flattenDigitalSignatures(_pdfBytes);
   }
 
   /// Perform text extraction for mobile, windows and macOS platforms.
@@ -3369,7 +3357,7 @@ class SfPdfViewerState extends State<SfPdfViewer> with WidgetsBindingObserver {
   /// Get the file of the Pdf.
   Future<PdfDocument?> _getPdfFile(Uint8List? value) async {
     if (value != null) {
-      return PdfDocument(inputBytes: value);
+      return parsePdfDocument(value);
     }
     return null;
   }
