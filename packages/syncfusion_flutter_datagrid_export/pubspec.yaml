@@ -4,8 +4,8 @@ version: 36.1.28
 homepage: https://github.com/syncfusion/flutter-widgets/tree/master/packages/syncfusion_flutter_datagrid_export
 
 environment:
-  sdk: ^3.12.0
-  flutter: ">=3.44.0"
+  sdk: ^3.7.0
+  flutter: ">=3.35.1"
 
 dependencies:
   flutter:

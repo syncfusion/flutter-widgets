@@ -13,8 +13,8 @@ screenshots:
     path: screenshots/flutter-calendar-load-more.gif
 
 environment:
-  sdk: ^3.12.0
-  flutter: ">=3.44.0"
+  sdk: ^3.7.0
+  flutter: ">=3.35.1"
 
 flutter:
   assets:
