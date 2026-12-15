@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -207,14 +207,20 @@ class HiloSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -284,14 +290,12 @@ class HiloSegment<T, D> extends ChartSegment {
 
     late Rect segmentBounds;
     if (series.isTransposed) {
-      final Offset start =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[0]
-              : points[1];
-      final Offset end =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[1]
-              : points[0];
+      final Offset start = series.yAxis != null && series.yAxis!.isInversed
+          ? points[0]
+          : points[1];
+      final Offset end = series.yAxis != null && series.yAxis!.isInversed
+          ? points[1]
+          : points[0];
       segmentBounds = Rect.fromLTRB(
         start.dx,
         start.dy - hiloPadding,
@@ -299,14 +303,12 @@ class HiloSegment<T, D> extends ChartSegment {
         end.dy + hiloPadding,
       );
     } else {
-      final Offset start =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[1]
-              : points[0];
-      final Offset end =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[0]
-              : points[1];
+      final Offset start = series.yAxis != null && series.yAxis!.isInversed
+          ? points[1]
+          : points[0];
+      final Offset end = series.yAxis != null && series.yAxis!.isInversed
+          ? points[0]
+          : points[1];
       segmentBounds = Rect.fromLTRB(
         start.dx - hiloPadding,
         start.dy,
@@ -340,8 +342,9 @@ class HiloSegment<T, D> extends ChartSegment {
     final CartesianChartPoint<D> chartPoint = _chartPoint();
     pointIndex ??= currentSegmentIndex;
     final ChartMarker marker = series.markerAt(pointIndex);
-    final double markerHeight =
-        series.markerSettings.isVisible ? marker.height / 2 : 0;
+    final double markerHeight = series.markerSettings.isVisible
+        ? marker.height / 2
+        : 0;
     final Offset preferredPos = points[0];
     return ChartTooltipInfo<T, D>(
       primaryPosition: series.localToGlobal(
@@ -351,10 +354,9 @@ class HiloSegment<T, D> extends ChartSegment {
         preferredPos.translate(0, markerHeight),
       ),
       text: series.tooltipText(chartPoint),
-      header:
-          series.parent!.tooltipBehavior!.shared
-              ? series.tooltipHeaderText(chartPoint)
-              : series.name,
+      header: series.parent!.tooltipBehavior!.shared
+          ? series.tooltipHeaderText(chartPoint)
+          : series.name,
       data: series.dataSource![pointIndex],
       point: chartPoint,
       series: series.widget,
@@ -411,10 +413,16 @@ class HiloSegment<T, D> extends ChartSegment {
 
     final Paint paint = getStrokePaint();
     if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
-      final Offset start =
-          Offset.lerp(_oldPoints[0], points[0], animationFactor)!;
-      final Offset end =
-          Offset.lerp(_oldPoints[1], points[1], animationFactor)!;
+      final Offset start = Offset.lerp(
+        _oldPoints[0],
+        points[0],
+        animationFactor,
+      )!;
+      final Offset end = Offset.lerp(
+        _oldPoints[1],
+        points[1],
+        animationFactor,
+      )!;
       drawDashes(canvas, series.dashArray, paint, start: start, end: end);
     }
   }

@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart' hide DataCell, DataRow;
+import 'package:material_ui/material_ui.dart' hide DataCell, DataRow;
 
 import '../../grid_common/row_column_index.dart';
 import '../../grid_common/scroll_axis.dart';
@@ -25,10 +25,9 @@ int resolveToRowIndex(
     return -1;
   }
 
-  int recordIndex =
-      dataGridConfiguration.source.groupedColumns.isNotEmpty
-          ? dataGridConfiguration.group!.displayElements!.grouped.indexOf(rec)
-          : effectiveRows(dataGridConfiguration.source).indexOf(rec);
+  int recordIndex = dataGridConfiguration.source.groupedColumns.isNotEmpty
+      ? dataGridConfiguration.group!.displayElements!.grouped.indexOf(rec)
+      : effectiveRows(dataGridConfiguration.source).indexOf(rec);
 
   recordIndex += grid_helper.resolveStartIndexBasedOnPosition(
     dataGridConfiguration,
@@ -245,8 +244,10 @@ int getPreviousPageIndex(DataGridConfiguration dataGridConfiguration) {
   final CurrentCellManager currentCell = dataGridConfiguration.currentCell;
   final int rowIndex = currentCell.rowIndex;
   int lastBodyVisibleIndex = -1;
-  final VisibleLinesCollection visibleLines =
-      dataGridConfiguration.container.scrollRows.getVisibleLines();
+  final VisibleLinesCollection visibleLines = dataGridConfiguration
+      .container
+      .scrollRows
+      .getVisibleLines();
   if (visibleLines.lastBodyVisibleIndex < visibleLines.length) {
     lastBodyVisibleIndex =
         visibleLines[visibleLines.lastBodyVisibleIndex - 1].lineIndex;
@@ -270,16 +271,19 @@ int getNextPageIndex(DataGridConfiguration dataGridConfiguration) {
     rowIndex = 0;
   }
 
-  final VisibleLinesCollection visibleLines =
-      dataGridConfiguration.container.scrollRows.getVisibleLines();
+  final VisibleLinesCollection visibleLines = dataGridConfiguration
+      .container
+      .scrollRows
+      .getVisibleLines();
   int firstBodyVisibleIndex = -1;
   if (visibleLines.firstBodyVisibleIndex < visibleLines.length) {
     firstBodyVisibleIndex =
         visibleLines[visibleLines.firstBodyVisibleIndex].lineIndex;
   }
 
-  int index =
-      firstBodyVisibleIndex > rowIndex ? firstBodyVisibleIndex : rowIndex;
+  int index = firstBodyVisibleIndex > rowIndex
+      ? firstBodyVisibleIndex
+      : rowIndex;
   final int lastRowIndex = getLastRowIndex(dataGridConfiguration);
   index = dataGridConfiguration.container.scrollRows.getNextPage(index);
   if (index > getLastNavigatingRowIndex(dataGridConfiguration) &&
@@ -358,17 +362,19 @@ int getPreviousRowIndex(
   if (dataGridConfiguration.source.groupedColumns.isNotEmpty) {
     if (dataGridConfiguration.selectionMode != SelectionMode.multiple) {
       final CurrentCellManager currentCell = dataGridConfiguration.currentCell;
-      final List<int> dataGridRowIndexes =
-          dataGridConfiguration.group!.displayElements!.grouped
-              .whereType<DataGridRow>()
-              .map(
-                (DataGridRow row) => dataGridConfiguration
-                    .group!
-                    .displayElements!
-                    .grouped
-                    .indexOf(row),
-              )
-              .toList();
+      final List<int> dataGridRowIndexes = dataGridConfiguration
+          .group!
+          .displayElements!
+          .grouped
+          .whereType<DataGridRow>()
+          .map(
+            (DataGridRow row) => dataGridConfiguration
+                .group!
+                .displayElements!
+                .grouped
+                .indexOf(row),
+          )
+          .toList();
       if (currentCell.rowIndex ==
           dataGridConfiguration.source.groupedColumns.length + 1) {
         return currentCell.rowIndex;
@@ -426,17 +432,19 @@ int getNextRowIndex(
   if (dataGridConfiguration.source.groupedColumns.isNotEmpty) {
     final CurrentCellManager currentCell = dataGridConfiguration.currentCell;
     if (dataGridConfiguration.selectionMode != SelectionMode.multiple) {
-      final List<int> dataGridRowIndexes =
-          dataGridConfiguration.group!.displayElements!.grouped
-              .whereType<DataGridRow>()
-              .map(
-                (DataGridRow row) => dataGridConfiguration
-                    .group!
-                    .displayElements!
-                    .grouped
-                    .indexOf(row),
-              )
-              .toList();
+      final List<int> dataGridRowIndexes = dataGridConfiguration
+          .group!
+          .displayElements!
+          .grouped
+          .whereType<DataGridRow>()
+          .map(
+            (DataGridRow row) => dataGridConfiguration
+                .group!
+                .displayElements!
+                .grouped
+                .indexOf(row),
+          )
+          .toList();
 
       if (currentCell.rowIndex >= lastRowIndex) {
         return lastRowIndex;
@@ -534,10 +542,9 @@ double getHorizontalCumulativeDistance(
   final int firstVisibleColumnIndex = grid_helper.resolveToStartColumnIndex(
     dataGridConfiguration,
   );
-  columnIndex =
-      columnIndex < firstVisibleColumnIndex
-          ? firstVisibleColumnIndex
-          : columnIndex;
+  columnIndex = columnIndex < firstVisibleColumnIndex
+      ? firstVisibleColumnIndex
+      : columnIndex;
   final PixelScrollAxis scrollColumns =
       dataGridConfiguration.container.scrollColumns as PixelScrollAxis;
   horizontalOffset = scrollColumns.distances!.getCumulatedDistanceAt(
@@ -555,8 +562,10 @@ bool needToScrollDown(
   DataGridConfiguration dataGridConfiguration,
   int nextRowIndex,
 ) {
-  final VisibleLinesCollection visibleLines =
-      dataGridConfiguration.container.scrollRows.getVisibleLines();
+  final VisibleLinesCollection visibleLines = dataGridConfiguration
+      .container
+      .scrollRows
+      .getVisibleLines();
   if (visibleLines.isEmpty) {
     return false;
   }
@@ -575,8 +584,10 @@ bool needToScrollUp(
   DataGridConfiguration dataGridConfiguration,
   int previousRowIndex,
 ) {
-  final VisibleLinesCollection visibleLineCollection =
-      dataGridConfiguration.container.scrollRows.getVisibleLines();
+  final VisibleLinesCollection visibleLineCollection = dataGridConfiguration
+      .container
+      .scrollRows
+      .getVisibleLines();
   if (visibleLineCollection.isEmpty) {
     return false;
   }
@@ -659,14 +670,13 @@ void scrollInViewFromLeft(
             .getVisibleLines(dataGridConfiguration);
         final VisibleLineInfo? nextCellInfo = visibleInfoCollection
             .getVisibleLineAtLineIndex(nextCellIndex);
-        measuredHorizontalOffset =
-            nextCellInfo != null
-                ? dataGridConfiguration.textDirection == TextDirection.rtl
-                    ? nextCellInfo.clippedSize -
+        measuredHorizontalOffset = nextCellInfo != null
+            ? dataGridConfiguration.textDirection == TextDirection.rtl
+                  ? nextCellInfo.clippedSize -
                         (~nextCellInfo.clippedOrigin.toInt())
-                    : nextCellInfo.size -
+                  : nextCellInfo.size -
                         (nextCellInfo.size - nextCellInfo.clippedCornerExtent)
-                : nextCellIndexHeight.first as double;
+            : nextCellIndexHeight.first as double;
         measuredHorizontalOffset =
             horizontalController.offset + measuredHorizontalOffset;
       } else {
@@ -674,11 +684,10 @@ void scrollInViewFromLeft(
             .getVisibleLines(dataGridConfiguration);
         final int firstBodyVisibleLineIndex =
             visibleInfoCollection.firstBodyVisibleIndex <
-                    visibleInfoCollection.length
-                ? visibleInfoCollection[visibleInfoCollection
-                        .firstBodyVisibleIndex]
-                    .lineIndex
-                : 0;
+                visibleInfoCollection.length
+            ? visibleInfoCollection[visibleInfoCollection.firstBodyVisibleIndex]
+                  .lineIndex
+            : 0;
         if (nextCellIndex < firstBodyVisibleLineIndex) {
           scrollInViewFromRight(
             dataGridConfiguration,
@@ -743,12 +752,11 @@ void scrollInViewFromRight(
             .getVisibleLines(dataGridConfiguration);
         final VisibleLineInfo? previousCellInfo = visibleInfoCollection
             .getVisibleLineAtLineIndex(previousCellIndex);
-        measuredHorizontalOffset =
-            previousCellInfo != null
-                ? previousCellInfo.size -
-                    (previousCellInfo.clippedSize -
-                        previousCellInfo.clippedCornerExtent)
-                : previousCellIndexWidth.first as double;
+        measuredHorizontalOffset = previousCellInfo != null
+            ? previousCellInfo.size -
+                  (previousCellInfo.clippedSize -
+                      previousCellInfo.clippedCornerExtent)
+            : previousCellIndexWidth.first as double;
         measuredHorizontalOffset =
             horizontalController.offset - measuredHorizontalOffset;
       } else {
@@ -802,11 +810,10 @@ void scrollInViewFromTop(
             .container
             .scrollRows
             .getVisibleLineAtLineIndex(nextRowIndex);
-        measuredVerticalOffset =
-            nextRowInfo != null
-                ? nextRowInfo.size -
-                    (nextRowInfo.size - nextRowInfo.clippedCornerExtent)
-                : nextRowIndexHeight.first as double;
+        measuredVerticalOffset = nextRowInfo != null
+            ? nextRowInfo.size -
+                  (nextRowInfo.size - nextRowInfo.clippedCornerExtent)
+            : nextRowIndexHeight.first as double;
         measuredVerticalOffset =
             verticalController.offset + measuredVerticalOffset;
       } else {
@@ -814,11 +821,10 @@ void scrollInViewFromTop(
             dataGridConfiguration.container.scrollRows.getVisibleLines();
         final int firstBodyVisibleLineIndex =
             visibleInfoCollection.firstBodyVisibleIndex <
-                    visibleInfoCollection.length
-                ? visibleInfoCollection[visibleInfoCollection
-                        .firstBodyVisibleIndex]
-                    .lineIndex
-                : 0;
+                visibleInfoCollection.length
+            ? visibleInfoCollection[visibleInfoCollection.firstBodyVisibleIndex]
+                  .lineIndex
+            : 0;
         if (nextRowIndex < firstBodyVisibleLineIndex) {
           scrollInViewFromDown(
             dataGridConfiguration,
@@ -870,12 +876,11 @@ void scrollInViewFromDown(
             .container
             .scrollRows
             .getVisibleLineAtLineIndex(previousRowIndex);
-        measuredVerticalOffset =
-            previousRowInfo != null
-                ? previousRowInfo.size -
-                    (previousRowInfo.clippedSize -
-                        previousRowInfo.clippedCornerExtent)
-                : previousRowIndexHeight.first as double;
+        measuredVerticalOffset = previousRowInfo != null
+            ? previousRowInfo.size -
+                  (previousRowInfo.clippedSize -
+                      previousRowInfo.clippedCornerExtent)
+            : previousRowIndexHeight.first as double;
         measuredVerticalOffset =
             verticalController.offset - measuredVerticalOffset;
       } else {

@@ -88,8 +88,8 @@ class PdfDocumentLinkAnnotation extends PdfLinkAnnotation {
   /// ```
   PdfDestination? get destination =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _obtainDestination()
-          : _helper.destination;
+      ? _obtainDestination()
+      : _helper.destination;
   set destination(PdfDestination? value) {
     if (value != null) {
       if (value != _helper.destination) {
@@ -124,10 +124,12 @@ class PdfDocumentLinkAnnotation extends PdfLinkAnnotation {
   // Gets the destination of the document link annotation
   PdfDestination? _obtainDestination() {
     PdfDestination? dest;
-    final PdfDictionary dictionary =
-        PdfAnnotationHelper.getHelper(this).dictionary!;
-    final PdfCrossTable crossTable =
-        PdfAnnotationHelper.getHelper(this).crossTable;
+    final PdfDictionary dictionary = PdfAnnotationHelper.getHelper(
+      this,
+    ).dictionary!;
+    final PdfCrossTable crossTable = PdfAnnotationHelper.getHelper(
+      this,
+    ).crossTable;
     if (dictionary.containsKey(PdfDictionaryProperties.dest)) {
       final IPdfPrimitive? obj = crossTable.getObject(
         dictionary[PdfDictionaryProperties.dest],
@@ -166,10 +168,12 @@ class PdfDocumentLinkAnnotation extends PdfLinkAnnotation {
             if (array[4] is PdfNumber) {
               zoom = array[4]! as PdfNumber;
             }
-            final double topValue =
-                (top == null) ? 0 : page.size.height - (top.value!.toDouble());
-            final double leftValue =
-                (left == null) ? 0 : left.value!.toDouble();
+            final double topValue = (top == null)
+                ? 0
+                : page.size.height - (top.value!.toDouble());
+            final double leftValue = (left == null)
+                ? 0
+                : left.value!.toDouble();
             dest = PdfDestination(page, Offset(leftValue, topValue));
             if (zoom != null) {
               dest.zoom = zoom.value!.toDouble();
@@ -202,8 +206,9 @@ class PdfDocumentLinkAnnotation extends PdfLinkAnnotation {
         }
       }
     } else if (dictionary.containsKey(PdfDictionaryProperties.a)) {
-      IPdfPrimitive obj =
-          crossTable.getObject(dictionary[PdfDictionaryProperties.a])!;
+      IPdfPrimitive obj = crossTable.getObject(
+        dictionary[PdfDictionaryProperties.a],
+      )!;
       final PdfDictionary destDic = obj as PdfDictionary;
       obj = destDic[PdfDictionaryProperties.d]!;
       if (obj is PdfReferenceHolder) {
@@ -237,8 +242,9 @@ class PdfDocumentLinkAnnotation extends PdfLinkAnnotation {
             if (array[2] is PdfNumber) {
               top = array[2]! as PdfNumber;
             }
-            final double topValue =
-                (top == null) ? 0 : page.size.height - (top.value!.toDouble());
+            final double topValue = (top == null)
+                ? 0
+                : page.size.height - (top.value!.toDouble());
             dest = PdfDestination(page, Offset(0, topValue));
             dest.mode = PdfDestinationMode.fitH;
           } else if (mode.name == 'XYZ') {
@@ -254,10 +260,12 @@ class PdfDocumentLinkAnnotation extends PdfLinkAnnotation {
             if (array[4] is PdfNumber) {
               zoom = array[4]! as PdfNumber;
             }
-            final double topValue =
-                (top == null) ? 0 : page.size.height - (top.value!.toDouble());
-            final double leftValue =
-                (left == null) ? 0 : left.value!.toDouble();
+            final double topValue = (top == null)
+                ? 0
+                : page.size.height - (top.value!.toDouble());
+            final double leftValue = (left == null)
+                ? 0
+                : left.value!.toDouble();
             dest = PdfDestination(page, Offset(leftValue, topValue));
             if (zoom != null) {
               dest.zoom = zoom.value!.toDouble();

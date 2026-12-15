@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../settings.dart';
 
@@ -666,14 +666,12 @@ class AssistSuggestionSettings extends SuggestionSettings {
         AssistSuggestionSelectionType.single,
     this.runSpacing = 12.0,
     this.spacing = 16.0,
-  }) : itemOverflow =
-           itemOverflow == AssistSuggestionOverflow.wrap
-               ? SuggestionOverflow.wrap
-               : SuggestionOverflow.scroll,
-       selectionType =
-           selectionType == AssistSuggestionSelectionType.single
-               ? SuggestionSelectionType.single
-               : SuggestionSelectionType.multiple;
+  }) : itemOverflow = itemOverflow == AssistSuggestionOverflow.wrap
+           ? SuggestionOverflow.wrap
+           : SuggestionOverflow.scroll,
+       selectionType = selectionType == AssistSuggestionSelectionType.single
+           ? SuggestionSelectionType.single
+           : SuggestionSelectionType.multiple;
 
   /// The [backgroundColor] property sets the background color for the
   /// suggestion area.

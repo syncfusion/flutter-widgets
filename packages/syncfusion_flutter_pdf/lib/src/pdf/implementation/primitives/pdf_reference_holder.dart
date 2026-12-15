@@ -134,8 +134,9 @@ class PdfReferenceHolder implements IPdfPrimitive {
       if (!PdfDocumentHelper.getHelper(writer.document!).isLoadedDocument) {
         object!.isSaving = true;
       }
-      final PdfCrossTable crossTable =
-          PdfDocumentHelper.getHelper(writer.document!).crossTable;
+      final PdfCrossTable crossTable = PdfDocumentHelper.getHelper(
+        writer.document!,
+      ).crossTable;
       PdfReference? pdfReference;
       if (writer.document!.fileStructure.incrementalUpdate &&
           PdfDocumentHelper.getHelper(writer.document!).isStreamCopied) {

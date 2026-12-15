@@ -159,8 +159,9 @@ class Code39ExtendedRenderer extends Code39Renderer {
     String encodedString = '';
     for (int i = 0; i < value.length; i++) {
       final int asciiValue = value[i].codeUnitAt(0);
-      final String actualValue =
-          _code39ExtendedMap.entries.elementAt(asciiValue).value;
+      final String actualValue = _code39ExtendedMap.entries
+          .elementAt(asciiValue)
+          .value;
       encodedString += actualValue;
     }
     return getEncodedValue(encodedString);

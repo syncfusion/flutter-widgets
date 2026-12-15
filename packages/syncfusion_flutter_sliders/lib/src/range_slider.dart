@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -246,9 +246,8 @@ class SfRangeSlider extends StatefulWidget {
     this.tooltipShape = const SfRectangularTooltipShape(),
     this.startThumbIcon,
     this.endThumbIcon,
-    SliderTooltipPosition tooltipPosition = SliderTooltipPosition.left,
+    SliderTooltipPosition this._tooltipPosition = SliderTooltipPosition.left,
   }) : _sliderType = SliderType.vertical,
-       _tooltipPosition = tooltipPosition,
        assert(tooltipShape is! SfPaddleTooltipShape),
        assert(min != max),
        assert(interval == null || interval > 0),
@@ -2250,7 +2249,7 @@ class _RenderRangeSlider extends RenderBaseRangeSlider {
     required dynamic min,
     required dynamic max,
     required SfRangeValues? values,
-    required ValueChanged<SfRangeValues>? onChanged,
+    required this._onChanged,
     required ValueChanged<SfRangeValues>? onChangeStart,
     required ValueChanged<SfRangeValues>? onChangeEnd,
     required double? interval,
@@ -2274,7 +2273,7 @@ class _RenderRangeSlider extends RenderBaseRangeSlider {
     required LabelFormatterCallback labelFormatterCallback,
     required RangeSliderLabelCreatedCallback onLabelCreated,
     required TooltipTextFormatterCallback tooltipTextFormatterCallback,
-    required RangeSliderSemanticFormatterCallback? semanticFormatterCallback,
+    required this._semanticFormatterCallback,
     required SfTrackShape trackShape,
     required SfDividerShape dividerShape,
     required SfOverlayShape overlayShape,
@@ -2287,13 +2286,9 @@ class _RenderRangeSlider extends RenderBaseRangeSlider {
     required SliderTooltipPosition? tooltipPosition,
     required TextDirection textDirection,
     required MediaQueryData mediaQueryData,
-    required _SfRangeSliderState state,
+    required this._state,
     required DeviceGestureSettings gestureSettings,
-  }) : _state = state,
-       _onChanged = onChanged,
-
-       _semanticFormatterCallback = semanticFormatterCallback,
-       super(
+  }) : super(
          min: min,
          max: max,
          values: values,

@@ -182,13 +182,13 @@ class PdfLayerCollectionHelper extends PdfObjectCollectionHelper {
 
   void _createLayer(PdfLayer layer) {
     final PdfDictionary ocProperties = PdfDictionary();
-    ocProperties[PdfDictionaryProperties
-        .ocg] = _createOptionalContentDictionary(layer);
-    ocProperties[PdfDictionaryProperties
-        .defaultView] = _createOptionalContentViews(layer);
-    PdfDocumentHelper.getHelper(_document!).catalog[PdfDictionaryProperties
-            .ocProperties] =
-        ocProperties;
+    ocProperties[PdfDictionaryProperties.ocg] =
+        _createOptionalContentDictionary(layer);
+    ocProperties[PdfDictionaryProperties.defaultView] =
+        _createOptionalContentViews(layer);
+    PdfDocumentHelper.getHelper(
+      _document!,
+    ).catalog[PdfDictionaryProperties.ocProperties] = ocProperties;
     PdfDocumentHelper.getHelper(
       _document!,
     ).catalog.setProperty(PdfDictionaryProperties.ocProperties, ocProperties);
@@ -236,8 +236,11 @@ class PdfLayerCollectionHelper extends PdfObjectCollectionHelper {
   PdfDictionary _setPrintOption(PdfLayer layer) {
     final PdfDictionary usage = PdfDictionary();
     PdfLayerHelper.getHelper(layer).printOption = PdfDictionary();
-    PdfLayerHelper.getHelper(layer).printOption![PdfDictionaryProperties
-        .subtype] = PdfName('Print');
+    PdfLayerHelper.getHelper(
+      layer,
+    ).printOption![PdfDictionaryProperties.subtype] = PdfName(
+      'Print',
+    );
     usage[PdfDictionaryProperties.print] = PdfReferenceHolder(
       PdfLayerHelper.getHelper(layer).printOption,
     );
@@ -323,11 +326,12 @@ class PdfLayerCollectionHelper extends PdfObjectCollectionHelper {
           ).sublayer.contains(
             PdfLayerHelper.getHelper(_parent!).referenceHolder!,
           )) {
-            int position = PdfLayerHelper.getHelper(
-              PdfLayerHelper.getHelper(_parent!).parent!,
-            ).sublayer.indexOf(
-              PdfLayerHelper.getHelper(_parent!).referenceHolder!,
-            );
+            int position =
+                PdfLayerHelper.getHelper(
+                  PdfLayerHelper.getHelper(_parent!).parent!,
+                ).sublayer.indexOf(
+                  PdfLayerHelper.getHelper(_parent!).referenceHolder!,
+                );
             if (PdfLayerHelper.getHelper(_parent!).sublayer.count == 1) {
               PdfLayerHelper.getHelper(
                 PdfLayerHelper.getHelper(_parent!).parent!,
@@ -924,10 +928,9 @@ class PdfLayerCollectionHelper extends PdfObjectCollectionHelper {
               xObject.remove(key);
             }
           }
-          final PdfArray content =
-              PdfPageHelper.getHelper(
-                PdfLayerHelper.getHelper(layer).pages[i],
-              ).contents;
+          final PdfArray content = PdfPageHelper.getHelper(
+            PdfLayerHelper.getHelper(layer).pages[i],
+          ).contents;
           for (int m = 0; m < content.count; m++) {
             List<int>? stream = <int>[];
             final PdfStream data = PdfStream();

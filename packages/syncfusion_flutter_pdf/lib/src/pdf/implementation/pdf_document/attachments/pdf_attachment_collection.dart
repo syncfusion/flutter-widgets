@@ -177,14 +177,12 @@ class PdfAttachmentCollectionHelper extends PdfObjectCollectionHelper {
         if (kids.count != 0) {
           for (int l = 0; l < kids.count; l++) {
             if (kids[l] is PdfReferenceHolder || kids[l] is PdfDictionary) {
-              embedDictionary =
-                  kids[l] is PdfDictionary
-                      ? kids[l]! as PdfDictionary
-                      : (kids[l]! as PdfReferenceHolder).object != null &&
-                          (kids[l]! as PdfReferenceHolder).object
-                              is PdfDictionary
-                      ? (kids[l]! as PdfReferenceHolder).object
-                      : null;
+              embedDictionary = kids[l] is PdfDictionary
+                  ? kids[l]! as PdfDictionary
+                  : (kids[l]! as PdfReferenceHolder).object != null &&
+                        (kids[l]! as PdfReferenceHolder).object is PdfDictionary
+                  ? (kids[l]! as PdfReferenceHolder).object
+                  : null;
               if (embedDictionary != null && embedDictionary is PdfDictionary) {
                 _array =
                     embedDictionary[PdfDictionaryProperties.names] as PdfArray?;
@@ -365,10 +363,9 @@ class PdfAttachmentCollectionHelper extends PdfObjectCollectionHelper {
   //Adds the attachment.
   int _doAdd(PdfAttachment attachment) {
     final String fileName = attachment.fileName;
-    final String converted =
-        utf8.encode(fileName).length != fileName.length
-            ? 'Attachment ${_count++}'
-            : fileName;
+    final String converted = utf8.encode(fileName).length != fileName.length
+        ? 'Attachment ${_count++}'
+        : fileName;
     if (_dic.isEmpty && _array!.count > 0) {
       for (int i = 0; i < _array!.count; i += 2) {
         if (!_dic.containsKey((_array![i]! as PdfString).value)) {
@@ -415,8 +412,9 @@ class PdfAttachmentCollectionHelper extends PdfObjectCollectionHelper {
   void _removeAttachementObjects(PdfDictionary attachmentDictionary) {
     PdfMainObjectCollection? objectCollection;
     if (crossTable != null && crossTable!.document != null) {
-      objectCollection =
-          PdfDocumentHelper.getHelper(crossTable!.document!).objects;
+      objectCollection = PdfDocumentHelper.getHelper(
+        crossTable!.document!,
+      ).objects;
     }
     if (objectCollection != null) {
       if (attachmentDictionary.containsKey(PdfDictionaryProperties.ef)) {
@@ -455,8 +453,9 @@ class PdfAttachmentCollectionHelper extends PdfObjectCollectionHelper {
   void _doClear() {
     list.clear();
     if (crossTable != null) {
-      final PdfMainObjectCollection coll =
-          PdfDocumentHelper.getHelper(crossTable!.document!).objects;
+      final PdfMainObjectCollection coll = PdfDocumentHelper.getHelper(
+        crossTable!.document!,
+      ).objects;
       if (coll.count > 0) {
         for (int i = 1; i < _array!.count; i = i + 2) {
           if (_array![i] is PdfReferenceHolder) {

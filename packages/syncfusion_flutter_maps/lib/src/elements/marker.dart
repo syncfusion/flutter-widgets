@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart' as core;
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -64,10 +64,9 @@ class _RenderMarkerContainer extends RenderStack {
     return container.children.indexOf(marker);
   }
 
-  Size get containerSize =>
-      controller.layerType == LayerType.tile
-          ? controller.getTileSize(controller.tileCurrentLevelDetails.zoomLevel)
-          : controller.shapeLayerBoxSize;
+  Size get containerSize => controller.layerType == LayerType.tile
+      ? controller.getTileSize(controller.tileCurrentLevelDetails.zoomLevel)
+      : controller.shapeLayerBoxSize;
 
   void _handleZooming(MapZoomDetails details) {
     markNeedsLayout();
@@ -116,10 +115,9 @@ class _RenderMarkerContainer extends RenderStack {
 
   @override
   void performLayout() {
-    size =
-        controller.layerType == LayerType.shape
-            ? controller.shapeLayerBoxSize
-            : controller.tileLayerBoxSize!;
+    size = controller.layerType == LayerType.shape
+        ? controller.shapeLayerBoxSize
+        : controller.tileLayerBoxSize!;
     final double factor = getLayerSizeFactor(controller);
     final Offset translation = getTranslationOffset(controller);
     RenderBox? child = firstChild;
@@ -926,25 +924,17 @@ class MapMarker extends SingleChildRenderObjectWidget {
 class _RenderMapMarker extends RenderProxyBox
     implements MouseTrackerAnnotation {
   _RenderMapMarker({
-    required double longitude,
-    required double latitude,
-    required Size? markerSize,
-    required AlignmentGeometry alignment,
-    required Offset offset,
-    required Color? iconColor,
-    required Color? iconStrokeColor,
-    required double? iconStrokeWidth,
-    required MapIconType iconType,
+    required this._longitude,
+    required this._latitude,
+    required this._markerSize,
+    required this._alignment,
+    required this._offset,
+    required this._iconColor,
+    required this._iconStrokeColor,
+    required this._iconStrokeWidth,
+    required this._iconType,
     required this.marker,
-  }) : _longitude = longitude,
-       _latitude = latitude,
-       _markerSize = markerSize,
-       _alignment = alignment,
-       _offset = offset,
-       _iconColor = iconColor,
-       _iconStrokeColor = iconStrokeColor,
-       _iconStrokeWidth = iconStrokeWidth,
-       _iconType = iconType {
+  }) {
     _tapGestureRecognizer = TapGestureRecognizer()..onTapUp = _handleTapUp;
   }
 
@@ -1194,10 +1184,8 @@ class _RenderMapMarker extends RenderProxyBox
         canvas: context.canvas,
         rect: paintBounds,
         shapeType: _getEffectiveShapeType(),
-        paint:
-            Paint()
-              ..color =
-                  _iconColor ?? markerContainer.themeData.markerIconColor!,
+        paint: Paint()
+          ..color = _iconColor ?? markerContainer.themeData.markerIconColor!,
         borderPaint: _getBorderPaint(),
       );
     } else {

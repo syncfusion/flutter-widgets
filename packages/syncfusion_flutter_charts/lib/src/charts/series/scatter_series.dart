@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -238,10 +238,9 @@ class ScatterSegment<T, D> extends ChartSegment {
         primaryPosition: series.localToGlobal(segmentRect!.topCenter),
         secondaryPosition: series.localToGlobal(segmentRect!.bottomCenter),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

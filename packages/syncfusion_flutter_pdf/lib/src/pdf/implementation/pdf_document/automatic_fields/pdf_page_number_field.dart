@@ -179,12 +179,11 @@ class PdfPageNumberFieldHelper {
       final int index = PdfSectionHelper.getHelper(section).indexOf(page) + 1;
       return PdfAutomaticFieldHelper.convert(index, base.numberStyle);
     } else {
-      final PdfDocument document =
-          PdfSectionCollectionHelper.getHelper(
-            PdfSectionHelper.getHelper(
-              PdfPageHelper.getHelper(page!).section!,
-            ).parent!,
-          ).document!;
+      final PdfDocument document = PdfSectionCollectionHelper.getHelper(
+        PdfSectionHelper.getHelper(
+          PdfPageHelper.getHelper(page!).section!,
+        ).parent!,
+      ).document!;
       final int pageIndex = document.pages.indexOf(page) + 1;
       return PdfAutomaticFieldHelper.convert(pageIndex, base.numberStyle);
     }

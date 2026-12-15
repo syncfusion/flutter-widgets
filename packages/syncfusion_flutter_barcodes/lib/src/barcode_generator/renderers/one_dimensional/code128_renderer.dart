@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../base/symbology_base.dart';
 import '../../one_dimensional/code128b_symbology.dart';
 import '../../one_dimensional/code128c_symbology.dart';
@@ -655,15 +656,14 @@ class Code128Renderer extends SymbologyRenderer {
     final Paint paint = getBarPaint(foregroundColor);
     final List<List<int>> encodedValue = _getEncodedValue(value);
     final int totalBarLength = _getTotalBarLength(encodedValue);
-    double left =
-        symbology?.module == null
-            ? offset.dx
-            : getLeftPosition(
-              totalBarLength,
-              symbology?.module,
-              size.width,
-              offset.dx,
-            );
+    double left = symbology?.module == null
+        ? offset.dx
+        : getLeftPosition(
+            totalBarLength,
+            symbology?.module,
+            size.width,
+            offset.dx,
+          );
     double ratio = 0;
     if (symbology?.module != null) {
       ratio = symbology!.module!.toDouble();

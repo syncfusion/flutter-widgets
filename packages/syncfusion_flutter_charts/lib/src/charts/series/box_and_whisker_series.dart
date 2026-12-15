@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -164,13 +164,13 @@ class BoxAndWhiskerSeries<T, D> extends CartesianSeries<T, D> {
       case SeriesSlot.dataLabel:
         return dataLabelSettings.isVisible
             ? CartesianDataLabelContainer<T, D>(
-              series: this,
-              dataSource: dataSource!,
-              mapper: dataLabelMapper,
-              builder: dataLabelSettings.builder,
-              settings: dataLabelSettings,
-              positions: positions,
-            )
+                series: this,
+                dataSource: dataSource!,
+                mapper: dataLabelMapper,
+                builder: dataLabelSettings.builder,
+                settings: dataLabelSettings,
+                positions: positions,
+              )
             : null;
 
       case SeriesSlot.marker:
@@ -691,8 +691,8 @@ class BoxAndWhiskerSeriesRenderer<T, D>
         segment as BoxAndWhiskerSegment<T, D>;
     final Color? customBorderColor =
         borderColor == Colors.transparent || borderColor == null
-            ? Colors.black
-            : borderColor;
+        ? Colors.black
+        : borderColor;
     updateSegmentColor(boxAndWhiskerSegment, customBorderColor, borderWidth);
     updateSegmentGradient(
       boxAndWhiskerSegment,
@@ -776,14 +776,20 @@ class BoxAndWhiskerSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -1061,10 +1067,9 @@ class BoxAndWhiskerSegment<T, D> extends ChartSegment {
         if (points.isNotEmpty && points.length == 8) {
           primaryPos = secondaryPos = series.localToGlobal(points[3]);
         } else {
-          primaryPos =
-              tooltipPosition == TooltipPosition.pointer
-                  ? series.localToGlobal(position ?? segmentRect!.topCenter)
-                  : series.localToGlobal(segmentRect!.topCenter);
+          primaryPos = tooltipPosition == TooltipPosition.pointer
+              ? series.localToGlobal(position ?? segmentRect!.topCenter)
+              : series.localToGlobal(segmentRect!.topCenter);
           secondaryPos = primaryPos;
         }
       }
@@ -1072,10 +1077,9 @@ class BoxAndWhiskerSegment<T, D> extends ChartSegment {
         primaryPosition: primaryPos,
         secondaryPosition: secondaryPos,
         text: series.tooltipText(chartPoint, outlierIndex),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,
@@ -1262,15 +1266,14 @@ class BoxAndWhiskerSegment<T, D> extends ChartSegment {
       // only 0.25. So, 0.25 * 4 = 1.0. So, the animation factor is multiplied
       // by 4 to get the animation factor for mean line.
       final double opacity = (animationFactor - 0.75) * 4.0;
-      final Paint meanPaint =
-          Paint()
-            ..color = strokePaint.color.withValues(alpha: opacity)
-            ..strokeWidth = strokePaint.strokeWidth
-            ..shader = strokePaint.shader
-            ..style = strokePaint.style
-            ..strokeCap = strokePaint.strokeCap
-            ..strokeJoin = strokePaint.strokeJoin
-            ..strokeMiterLimit = strokePaint.strokeMiterLimit;
+      final Paint meanPaint = Paint()
+        ..color = strokePaint.color.withValues(alpha: opacity)
+        ..strokeWidth = strokePaint.strokeWidth
+        ..shader = strokePaint.shader
+        ..style = strokePaint.style
+        ..strokeCap = strokePaint.strokeCap
+        ..strokeJoin = strokePaint.strokeJoin
+        ..strokeMiterLimit = strokePaint.strokeMiterLimit;
       drawDashes(
         canvas,
         series.dashArray,

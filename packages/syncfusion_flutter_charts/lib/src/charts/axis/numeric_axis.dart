@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../common/callbacks.dart';
@@ -593,10 +593,9 @@ class RenderNumericAxis extends RenderChartAxis {
       final int piecesLength = pieces.length;
       int digits = piecesLength >= 2 ? pieces[1].length : 0;
       digits = digits > 20 ? 20 : digits;
-      currentValue =
-          currentText.contains('e')
-              ? currentValue
-              : num.tryParse(currentValue.toStringAsFixed(digits))!;
+      currentValue = currentText.contains('e')
+          ? currentValue
+          : num.tryParse(currentValue.toStringAsFixed(digits))!;
 
       String text = numericAxisLabel(this, currentValue, decimalPlaces);
       if (_dependentIsStacked) {
@@ -679,11 +678,10 @@ class RenderNumericAxis extends RenderChartAxis {
       (AxisMultilevelLabel a, AxisMultilevelLabel b) =>
           a.level.compareTo(b.level),
     );
-    final void Function(AxisMultilevelLabel label) add =
-        invertElementsOrder
-            ? (AxisMultilevelLabel label) =>
-                visibleMultilevelLabels.insert(0, label)
-            : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
+    final void Function(AxisMultilevelLabel label) add = invertElementsOrder
+        ? (AxisMultilevelLabel label) =>
+              visibleMultilevelLabels.insert(0, label)
+        : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
 
     final int labelsLength = _multilevelLabels.length;
     final TextStyle textStyle = chartThemeData!.axisMultiLevelLabelTextStyle!

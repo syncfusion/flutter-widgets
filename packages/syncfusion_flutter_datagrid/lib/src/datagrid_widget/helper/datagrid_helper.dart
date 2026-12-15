@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart' hide DataCell, DataRow;
+import 'package:material_ui/material_ui.dart' hide DataCell, DataRow;
 import 'package:syncfusion_flutter_core/localizations.dart';
 
 import '../../grid_common/row_column_index.dart';
@@ -106,10 +106,9 @@ int resolveStartRecordIndex(
     dataGridConfiguration,
   );
   rowIndex -= headerLineCount;
-  final int totalCount =
-      dataGridConfiguration.source.groupedColumns.isNotEmpty
-          ? dataGridConfiguration.group!.displayElements!.grouped.length
-          : dataGridConfiguration.container.rowCount;
+  final int totalCount = dataGridConfiguration.source.groupedColumns.isNotEmpty
+      ? dataGridConfiguration.group!.displayElements!.grouped.length
+      : dataGridConfiguration.container.rowCount;
   if (rowIndex >= 0 && rowIndex < totalCount) {
     return rowIndex;
   } else {
@@ -186,10 +185,9 @@ int resolveToRecordIndex(
   }
 
   rowIndex = rowIndex - resolveStartIndexBasedOnPosition(dataGridConfiguration);
-  final int endIndex =
-      dataGridConfiguration.source.groupedColumns.isNotEmpty
-          ? dataGridConfiguration.group!.displayElements!.grouped.length
-          : effectiveRows(dataGridConfiguration.source).length;
+  final int endIndex = dataGridConfiguration.source.groupedColumns.isNotEmpty
+      ? dataGridConfiguration.group!.displayElements!.grouped.length
+      : effectiveRows(dataGridConfiguration.source).length;
   if (rowIndex >= 0 && (rowIndex < endIndex)) {
     return rowIndex;
   } else {
@@ -439,13 +437,12 @@ int getSummaryTitleColumnSpan(
   DataGridConfiguration dataGridConfiguration,
   GridTableSummaryRow tableSummaryRow,
 ) {
-  int titleSpan =
-      dataGridConfiguration.frozenColumnsCount > 0
-          ? min(
-            dataGridConfiguration.frozenColumnsCount,
-            tableSummaryRow.titleColumnSpan,
-          )
-          : tableSummaryRow.titleColumnSpan;
+  int titleSpan = dataGridConfiguration.frozenColumnsCount > 0
+      ? min(
+          dataGridConfiguration.frozenColumnsCount,
+          tableSummaryRow.titleColumnSpan,
+        )
+      : tableSummaryRow.titleColumnSpan;
   titleSpan = min(titleSpan, dataGridConfiguration.container.columnCount);
   return titleSpan;
 }
@@ -496,10 +493,10 @@ GridTableSummaryRow? getTableSummaryRow(
     GridTableSummaryRowPosition position,
     int index,
   ) {
-    final List<GridTableSummaryRow> summaryRows =
-        dataGridConfiguration.tableSummaryRows
-            .where((GridTableSummaryRow row) => row.position == position)
-            .toList();
+    final List<GridTableSummaryRow> summaryRows = dataGridConfiguration
+        .tableSummaryRows
+        .where((GridTableSummaryRow row) => row.position == position)
+        .toList();
     return summaryRows[index];
   }
 
@@ -1074,10 +1071,9 @@ Future<void> scrollVertical(
     0.0,
   );
   verticalOffset = min(verticalOffset, maxScrollExtent);
-  verticalOffset =
-      verticalOffset.isNegative || verticalOffset == 0.0
-          ? verticalController.position.minScrollExtent
-          : verticalOffset;
+  verticalOffset = verticalOffset.isNegative || verticalOffset == 0.0
+      ? verticalController.position.minScrollExtent
+      : verticalOffset;
 
   if (canAnimate) {
     await dataGridConfiguration.verticalScrollController!.animateTo(
@@ -1111,10 +1107,9 @@ Future<void> scrollHorizontal(
     0.0,
   );
   horizontalOffset = min(horizontalOffset, maxScrollExtent);
-  horizontalOffset =
-      horizontalOffset.isNegative || horizontalOffset == 0.0
-          ? horizontalController.position.minScrollExtent
-          : horizontalOffset;
+  horizontalOffset = horizontalOffset.isNegative || horizontalOffset == 0.0
+      ? horizontalController.position.minScrollExtent
+      : horizontalOffset;
 
   if (canAnimate) {
     await dataGridConfiguration.horizontalScrollController!.animateTo(
@@ -1166,8 +1161,8 @@ DataGridRowSwipeDirection getSwipeDirection(
 ) {
   return swipingOffset >= 0
       ? dataGridConfiguration.textDirection == TextDirection.ltr
-          ? DataGridRowSwipeDirection.startToEnd
-          : DataGridRowSwipeDirection.endToStart
+            ? DataGridRowSwipeDirection.startToEnd
+            : DataGridRowSwipeDirection.endToStart
       : dataGridConfiguration.textDirection == TextDirection.ltr
       ? DataGridRowSwipeDirection.endToStart
       : DataGridRowSwipeDirection.startToEnd;
@@ -1189,12 +1184,11 @@ DataGridRowAdapter? getDataGridRowAdapter(
 ) {
   DataGridRowAdapter buildBlankRow(DataGridRow dataGridRow) {
     return DataGridRowAdapter(
-      cells:
-          dataGridConfiguration.columns
-              .map<Widget>(
-                (GridColumn dataCell) => SizedBox.fromSize(size: Size.zero),
-              )
-              .toList(),
+      cells: dataGridConfiguration.columns
+          .map<Widget>(
+            (GridColumn dataCell) => SizedBox.fromSize(size: Size.zero),
+          )
+          .toList(),
     );
   }
 
@@ -1403,8 +1397,8 @@ double resolveScrollOffsetToPosition(
         (viewDimension - bottomExtent - headerExtent) +
         defaultDimension;
   } else if (position == DataGridScrollPosition.makeVisible) {
-    final VisibleLinesCollection visibleLines =
-        scrollAxisBase.getVisibleLines();
+    final VisibleLinesCollection visibleLines = scrollAxisBase
+        .getVisibleLines();
     final int startIndex =
         visibleLines[visibleLines.firstBodyVisibleIndex].lineIndex;
     final int endIndex =

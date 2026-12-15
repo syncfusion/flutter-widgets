@@ -351,8 +351,8 @@ class PdfMainObjectCollection {
     }
     if (_primitiveObjectCollection != null &&
         _primitiveObjectCollection!.isNotEmpty) {
-      final List<IPdfPrimitive?> primitives =
-          _primitiveObjectCollection!.keys.toList();
+      final List<IPdfPrimitive?> primitives = _primitiveObjectCollection!.keys
+          .toList();
       for (int i = 0; i < primitives.length; i++) {
         primitives[i]!.dispose();
       }

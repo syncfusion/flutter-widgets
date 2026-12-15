@@ -3,7 +3,7 @@
 **General**
 
 * Upgraded the archive package. The Flutter XlsIO widget supports archive package version 4.0.0 and above.
-* The compatible version of our Flutter OfficeChart widget has been updated to Flutter SDK 3.32.0
+* The compatible version of our Flutter OfficeChart widget has been updated to Flutter SDK 3.50.0.
 
 ## [29.1.39] - 22/04/2025
 

@@ -1,8 +1,10 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
+
 import '../series/spark_area_base.dart';
 import '../series/spark_bar_base.dart';
 import '../utils/enum.dart';
@@ -115,77 +117,75 @@ class _SparkChartTrackballRendererState
     return MouseRegion(
       // Using the _enableMouseHover property, prevented mouse hover function in mobile platforms. The mouse hover event should not be triggered for mobile platforms and logged an issue regarding this to the Flutter team.
       // Issue:  https://github.com/flutter/flutter/issues/68690
-      onHover:
-          (PointerHoverEvent event) =>
-              _enableMouseHover
-                  ? _enableAndUpdateTrackball(context, event.position)
-                  : null,
+      onHover: (PointerHoverEvent event) => _enableMouseHover
+          ? _enableAndUpdateTrackball(context, event.position)
+          : null,
       onExit: (PointerExitEvent event) => _hide(),
       child: Listener(
         onPointerUp: (PointerUpEvent event) => _hide(),
         child: GestureDetector(
           onVerticalDragStart:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode !=
-                          SparkChartActivationMode.doubleTap)
-                  ? (DragStartDetails details) =>
-                      _updateDragValue(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode !=
+                      SparkChartActivationMode.doubleTap)
+              ? (DragStartDetails details) =>
+                    _updateDragValue(context, details.globalPosition)
+              : null,
           onVerticalDragUpdate:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode !=
-                          SparkChartActivationMode.doubleTap)
-                  ? (DragUpdateDetails details) =>
-                      _updateDragValue(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode !=
+                      SparkChartActivationMode.doubleTap)
+              ? (DragUpdateDetails details) =>
+                    _updateDragValue(context, details.globalPosition)
+              : null,
           onHorizontalDragStart:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode !=
-                          SparkChartActivationMode.doubleTap)
-                  ? (DragStartDetails details) =>
-                      _updateDragValue(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode !=
+                      SparkChartActivationMode.doubleTap)
+              ? (DragStartDetails details) =>
+                    _updateDragValue(context, details.globalPosition)
+              : null,
           onHorizontalDragUpdate:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode !=
-                          SparkChartActivationMode.doubleTap)
-                  ? (DragUpdateDetails details) =>
-                      _updateDragValue(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode !=
+                      SparkChartActivationMode.doubleTap)
+              ? (DragUpdateDetails details) =>
+                    _updateDragValue(context, details.globalPosition)
+              : null,
           onTapDown:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode ==
-                          SparkChartActivationMode.tap)
-                  ? (TapDownDetails details) =>
-                      _enableAndUpdateTrackball(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode ==
+                      SparkChartActivationMode.tap)
+              ? (TapDownDetails details) =>
+                    _enableAndUpdateTrackball(context, details.globalPosition)
+              : null,
           onLongPressStart:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode ==
-                          SparkChartActivationMode.longPress)
-                  ? (LongPressStartDetails details) =>
-                      _enableAndUpdateTrackball(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode ==
+                      SparkChartActivationMode.longPress)
+              ? (LongPressStartDetails details) =>
+                    _enableAndUpdateTrackball(context, details.globalPosition)
+              : null,
           onLongPressMoveUpdate:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode ==
-                          SparkChartActivationMode.longPress)
-                  ? (LongPressMoveUpdateDetails details) =>
-                      _updateDragValue(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode ==
+                      SparkChartActivationMode.longPress)
+              ? (LongPressMoveUpdateDetails details) =>
+                    _updateDragValue(context, details.globalPosition)
+              : null,
           onDoubleTapDown:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode ==
-                          SparkChartActivationMode.doubleTap)
-                  ? (TapDownDetails details) =>
-                      _enableAndUpdateTrackball(context, details.globalPosition)
-                  : null,
+                  widget.trackball!.activationMode ==
+                      SparkChartActivationMode.doubleTap)
+              ? (TapDownDetails details) =>
+                    _enableAndUpdateTrackball(context, details.globalPosition)
+              : null,
           onDoubleTap:
               (widget.trackball != null &&
-                      widget.trackball!.activationMode ==
-                          SparkChartActivationMode.doubleTap)
-                  ? () => _updateDragValue(context, _globalPosition!)
-                  : null,
+                  widget.trackball!.activationMode ==
+                      SparkChartActivationMode.doubleTap)
+              ? () => _updateDragValue(context, _globalPosition!)
+              : null,
           child: _addTrackballPainter(),
         ),
       ),
@@ -424,12 +424,11 @@ class TrackballPainter extends CustomPainter {
           }
         }
 
-        xPosition =
-            xPosition < 0
-                ? 0
-                : (tooltipRight > totalWidth
-                    ? totalWidth - labelRect.width
-                    : xPosition);
+        xPosition = xPosition < 0
+            ? 0
+            : (tooltipRight > totalWidth
+                  ? totalWidth - labelRect.width
+                  : xPosition);
       }
 
       labelRect = Rect.fromLTWH(
@@ -482,22 +481,18 @@ class TrackballPainter extends CustomPainter {
   /// Method to get the border radius.
   BorderRadius _getBorderRadius(BorderRadius borderRadius, double value) {
     return BorderRadius.only(
-      topLeft:
-          borderRadius.topLeft.x > value
-              ? BorderRadius.circular(value).topLeft
-              : borderRadius.topLeft,
-      topRight:
-          borderRadius.topRight.x > value
-              ? BorderRadius.circular(value).topRight
-              : borderRadius.topRight,
-      bottomLeft:
-          borderRadius.bottomLeft.x > value
-              ? BorderRadius.circular(value).bottomLeft
-              : borderRadius.bottomLeft,
-      bottomRight:
-          borderRadius.bottomRight.x > value
-              ? BorderRadius.circular(value).bottomRight
-              : borderRadius.bottomRight,
+      topLeft: borderRadius.topLeft.x > value
+          ? BorderRadius.circular(value).topLeft
+          : borderRadius.topLeft,
+      topRight: borderRadius.topRight.x > value
+          ? BorderRadius.circular(value).topRight
+          : borderRadius.topRight,
+      bottomLeft: borderRadius.bottomLeft.x > value
+          ? BorderRadius.circular(value).bottomLeft
+          : borderRadius.bottomLeft,
+      bottomRight: borderRadius.bottomRight.x > value
+          ? BorderRadius.circular(value).bottomRight
+          : borderRadius.bottomRight,
     );
   }
 
@@ -515,8 +510,8 @@ class TrackballPainter extends CustomPainter {
     bool isBottom,
   ) {
     final Color backgroundColor = _rendererState._themeData!.tooltipColor!;
-    final Paint paint =
-        Paint()..color = _trackball!.backgroundColor ?? backgroundColor;
+    final Paint paint = Paint()
+      ..color = _trackball!.backgroundColor ?? backgroundColor;
     final Path path = Path();
     if (!isTop) {
       if (isRight) {
@@ -556,11 +551,10 @@ class TrackballPainter extends CustomPainter {
     if (_trackball.borderColor != null &&
         _trackball.borderColor != Colors.transparent &&
         _trackball.borderWidth > 0) {
-      final Paint borderPaint =
-          Paint()
-            ..color = _trackball.borderColor!
-            ..strokeWidth = _trackball.borderWidth
-            ..style = PaintingStyle.stroke;
+      final Paint borderPaint = Paint()
+        ..color = _trackball.borderColor!
+        ..strokeWidth = _trackball.borderWidth
+        ..style = PaintingStyle.stroke;
       canvas.drawPath(path, borderPaint);
     }
   }
@@ -572,13 +566,11 @@ class TrackballPainter extends CustomPainter {
     Offset screenPoint,
     Size size,
   ) {
-    final Paint paint =
-        Paint()
-          ..color =
-              (_trackball!.color ??
-                  _rendererState._themeData!.trackballLineColor)!
-          ..strokeWidth = _trackball.width
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..color =
+          (_trackball!.color ?? _rendererState._themeData!.trackballLineColor)!
+      ..strokeWidth = _trackball.width
+      ..style = PaintingStyle.stroke;
     final Offset point1 = Offset(screenPoint.dx, 0);
     final Offset point2 = Offset(screenPoint.dx, size.height);
     if (_trackball.dashArray != null && _trackball.dashArray!.isNotEmpty) {

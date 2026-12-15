@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/legend_internal.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
@@ -2277,10 +2277,9 @@ class _LegendState extends State<Legend> {
         legendItems.add(
           LegendItem(
             text: mapModel.primaryKey,
-            color:
-                isLegendForBubbles
-                    ? mapModel.bubbleColor ?? widget.themeData.bubbleColor
-                    : mapModel.shapeColor ?? widget.themeData.layerColor,
+            color: isLegendForBubbles
+                ? mapModel.bubbleColor ?? widget.themeData.bubbleColor
+                : mapModel.shapeColor ?? widget.themeData.layerColor,
           ),
         );
       });
@@ -2460,17 +2459,16 @@ class _LegendState extends State<Legend> {
           iconType: _getEffectiveLegendIconType(widget.legend.iconType),
           iconSize: widget.legend.iconSize,
           toggledIndices: _toggledIndices,
-          onToggledIndicesChanged:
-              widget.legend.enableToggleInteraction
-                  ? (List<int> indices, int currentIndex) {
-                    setState(() {
-                      widget.controller!.toggledIndices.clear();
-                      widget.controller!.toggledIndices.addAll(indices);
-                      widget.controller!.currentToggledItemIndex = currentIndex;
-                      _toggledIndices = indices;
-                    });
-                  }
-                  : null,
+          onToggledIndicesChanged: widget.legend.enableToggleInteraction
+              ? (List<int> indices, int currentIndex) {
+                  setState(() {
+                    widget.controller!.toggledIndices.clear();
+                    widget.controller!.toggledIndices.addAll(indices);
+                    widget.controller!.currentToggledItemIndex = currentIndex;
+                    _toggledIndices = indices;
+                  });
+                }
+              : null,
           toggledIconColor: _getEffectiveToggledItemColor(),
           toggledTextOpacity: widget.legend.toggledItemOpacity,
           child: widget.child,
@@ -2502,10 +2500,9 @@ class _LegendState extends State<Legend> {
           ),
           pointerBuilder: widget.legend.pointerBuilder,
           pointerColor: widget.legend.pointerColor,
-          pointerSize:
-              widget.legend.showPointerOnHover
-                  ? widget.legend.pointerSize
-                  : Size.zero,
+          pointerSize: widget.legend.showPointerOnHover
+              ? widget.legend.pointerSize
+              : Size.zero,
           pointerController: widget.pointerController,
           child: widget.child,
         );

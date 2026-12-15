@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
-import '../../maps.dart';
 
+import '../../maps.dart';
 import '../common.dart';
 import '../controller/map_controller.dart';
 import '../utils.dart';
@@ -180,17 +180,13 @@ class _MapTooltipRenderObjectWidget extends SingleChildRenderObjectWidget {
 
 class _RenderMapTooltip extends ShapeLayerChildRenderBoxBase {
   _RenderMapTooltip({
-    required MapShapeSource? source,
-    required MapTooltipSettings tooltipSettings,
-    required SfMapsThemeData themeData,
-    required MediaQueryData mediaQueryData,
+    required this._source,
+    required this._tooltipSettings,
+    required this._themeData,
+    required this._mediaQueryData,
     required this.context,
-    required _MapTooltipState state,
-  }) : _source = source,
-       _tooltipSettings = tooltipSettings,
-       _themeData = themeData,
-       _mediaQueryData = mediaQueryData,
-       _state = state {
+    required this._state,
+  }) {
     _scaleAnimation = CurvedAnimation(
       parent: _state.controller,
       curve: Curves.easeOutBack,
@@ -545,36 +541,29 @@ class _TooltipShape {
     double tooltipTriangleOffsetY = tooltipStartPoint - triangleHeight;
 
     final double endGlobal = parentBox.size.width - marginSpace;
-    double rightLineWidth =
-        center.dx + halfTooltipWidth > endGlobal
-            ? endGlobal - center.dx
-            : halfTooltipWidth;
-    final double leftLineWidth =
-        center.dx - halfTooltipWidth < marginSpace
-            ? center.dx - marginSpace
-            : tooltipWidth - rightLineWidth;
-    rightLineWidth =
-        leftLineWidth < halfTooltipWidth
-            ? halfTooltipWidth - leftLineWidth + rightLineWidth
-            : rightLineWidth;
+    double rightLineWidth = center.dx + halfTooltipWidth > endGlobal
+        ? endGlobal - center.dx
+        : halfTooltipWidth;
+    final double leftLineWidth = center.dx - halfTooltipWidth < marginSpace
+        ? center.dx - marginSpace
+        : tooltipWidth - rightLineWidth;
+    rightLineWidth = leftLineWidth < halfTooltipWidth
+        ? halfTooltipWidth - leftLineWidth + rightLineWidth
+        : rightLineWidth;
 
-    double moveNosePoint =
-        leftLineWidth < tooltipWidth * 0.2
-            ? tooltipWidth * 0.2 - leftLineWidth
-            : 0.0;
-    moveNosePoint =
-        rightLineWidth < tooltipWidth * 0.2
-            ? -(tooltipWidth * 0.2 - rightLineWidth)
-            : moveNosePoint;
+    double moveNosePoint = leftLineWidth < tooltipWidth * 0.2
+        ? tooltipWidth * 0.2 - leftLineWidth
+        : 0.0;
+    moveNosePoint = rightLineWidth < tooltipWidth * 0.2
+        ? -(tooltipWidth * 0.2 - rightLineWidth)
+        : moveNosePoint;
 
-    double shiftText =
-        leftLineWidth > rightLineWidth
-            ? -(halfTooltipWidth - rightLineWidth)
-            : 0.0;
-    shiftText =
-        leftLineWidth < rightLineWidth
-            ? (halfTooltipWidth - leftLineWidth)
-            : shiftText;
+    double shiftText = leftLineWidth > rightLineWidth
+        ? -(halfTooltipWidth - rightLineWidth)
+        : 0.0;
+    shiftText = leftLineWidth < rightLineWidth
+        ? (halfTooltipWidth - leftLineWidth)
+        : shiftText;
 
     rightLineWidth = rightLineWidth + elevation;
     if (!preferTooltipOnTop) {
@@ -630,15 +619,14 @@ class _TooltipShape {
     // To avoid this issue we are drawing stroke before fill.
     final Color? strokeColor =
         tooltipSettings.strokeColor ?? themeData.tooltipStrokeColor;
-    final Paint paint =
-        Paint()
-          ..color = strokeColor ?? Colors.transparent
-          // We are drawing stroke before fill to avoid tooltip rendering issue
-          // in a web HTML rendering. Due to this, half of the stroke width only
-          // visible to us so that we are twice the stroke width.
-          ..strokeWidth =
-              (tooltipSettings.strokeWidth ?? themeData.tooltipStrokeWidth) * 2
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..color = strokeColor ?? Colors.transparent
+      // We are drawing stroke before fill to avoid tooltip rendering issue
+      // in a web HTML rendering. Due to this, half of the stroke width only
+      // visible to us so that we are twice the stroke width.
+      ..strokeWidth =
+          (tooltipSettings.strokeWidth ?? themeData.tooltipStrokeWidth) * 2
+      ..style = PaintingStyle.stroke;
     // Drawing stroke.
     context.canvas.drawPath(path, paint);
     // Drawing fill color.

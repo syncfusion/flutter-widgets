@@ -11,8 +11,9 @@ import 'helper.dart';
 
 /// Signature for `cellExport` callback which is passed as an argument in
 /// `exportToExcelWorkbook` and `exportToExcelWorksheet` methods.
-typedef DataGridCellExcelExportCallback =
-    void Function(DataGridCellExcelExportDetails details);
+typedef DataGridCellExcelExportCallback = void Function(
+  DataGridCellExcelExportDetails details,
+);
 
 /// Details for the callback that use [DataGridCellExcelExportDetails].
 class DataGridCellExcelExportDetails {
@@ -274,12 +275,9 @@ class DataGridToExcelConverter {
       return;
     }
 
-    bool isEqualPosition(GridTableSummaryRow row) {
-      return row.position == position;
-    }
-
-    final List<GridTableSummaryRow> summaryRows =
-        dataGrid.tableSummaryRows.where(isEqualPosition).toList();
+    final List<GridTableSummaryRow> summaryRows = dataGrid.tableSummaryRows
+        .where((GridTableSummaryRow row) => row.position == position)
+        .toList();
 
     if (summaryRows.isEmpty) {
       return;
@@ -384,11 +382,11 @@ class DataGridToExcelConverter {
     List<DataGridRow>? rows,
     Worksheet worksheet,
   ) {
-    bool isExportableColumn(GridColumn column) {
-      return !excludeColumns.contains(column.columnName);
-    }
-
-    _columns = dataGrid.columns.where(isExportableColumn).toList();
+    _columns = dataGrid.columns
+        .where(
+          (GridColumn column) => !excludeColumns.contains(column.columnName),
+        )
+        .toList();
 
     // Return if all the columns are `excludeColumns`.
     if (columns.isEmpty) {
@@ -579,24 +577,20 @@ class DataGridToExcelConverter {
     DataGridExportCellType cellType,
     Worksheet sheet,
   ) {
-    double getHeaderRowHeight(double height) {
-      return height.isNaN ? 56.0 : height;
-    }
-
-    double getRowHeight(double height) {
-      return height.isNaN ? 49.0 : height;
-    }
-
     if (exportRowHeight) {
       switch (cellType) {
         case DataGridExportCellType.columnHeader:
         case DataGridExportCellType.stackedHeader:
-          final double height = getHeaderRowHeight(dataGrid.headerRowHeight);
+          final double height = dataGrid.headerRowHeight.isNaN
+              ? 56.0
+              : dataGrid.headerRowHeight;
           sheet.setRowHeightInPixels(excelRowIndex, height);
           break;
         case DataGridExportCellType.row:
         case DataGridExportCellType.tableSummaryRow:
-          final double height = getRowHeight(dataGrid.rowHeight);
+          final double height = dataGrid.rowHeight.isNaN
+              ? 49.0
+              : dataGrid.rowHeight;
           sheet.setRowHeightInPixels(excelRowIndex, height);
           break;
       }

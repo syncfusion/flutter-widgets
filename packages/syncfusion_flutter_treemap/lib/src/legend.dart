@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/legend_internal.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
@@ -1576,18 +1576,15 @@ class Legend extends StatelessWidget {
               final String startValue = _getStartSegmentLabel(colorMapper);
               items.add(LegendItem(text: startValue, color: colorMapper.color));
             } else {
-              final String text =
-                  colorMapper.from != null
-                      ? colorMapper.name ?? colorMapper.to.toString()
-                      : colorMapper.value!;
+              final String text = colorMapper.from != null
+                  ? colorMapper.name ?? colorMapper.to.toString()
+                  : colorMapper.value!;
               items.add(LegendItem(text: text, color: colorMapper.color));
             }
           } else {
-            final String text =
-                colorMapper.from != null
-                    ? colorMapper.name ??
-                        '${colorMapper.from} - ${colorMapper.to}'
-                    : colorMapper.value!;
+            final String text = colorMapper.from != null
+                ? colorMapper.name ?? '${colorMapper.from} - ${colorMapper.to}'
+                : colorMapper.value!;
             items.add(LegendItem(text: text, color: colorMapper.color));
           }
         }
@@ -1767,8 +1764,9 @@ class Legend extends StatelessWidget {
           ),
           pointerBuilder: legend.pointerBuilder,
           pointerColor: legend.pointerColor,
-          pointerSize:
-              legend.showPointerOnHover ? legend.pointerSize : Size.zero,
+          pointerSize: legend.showPointerOnHover
+              ? legend.pointerSize
+              : Size.zero,
           pointerController: controller,
           child: child,
         );

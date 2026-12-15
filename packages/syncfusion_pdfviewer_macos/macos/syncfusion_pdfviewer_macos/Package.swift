@@ -11,11 +11,15 @@ let package = Package(
     products: [
         .library(name: "syncfusion-pdfviewer-macos", targets: ["syncfusion_pdfviewer_macos"])
     ],
-    dependencies: [],
+    dependencies: [
+        .package(name: "FlutterFramework", path: "../FlutterFramework")
+    ],
     targets: [
         .target(
             name: "syncfusion_pdfviewer_macos",
-            dependencies: [],
+            dependencies: [
+                .product(name: "FlutterFramework", package: "FlutterFramework")
+            ],
             resources: []
         )
     ]

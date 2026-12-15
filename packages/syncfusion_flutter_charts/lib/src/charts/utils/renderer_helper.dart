@@ -118,8 +118,9 @@ Path calculateArcPath(
 double calculateAngle(bool isRealTimeAnimation, int startAngle, int endAngle) {
   // Segment animation
   if (isRealTimeAnimation) {
-    final int finalEndAngle =
-        startAngle == endAngle ? 360 + endAngle : endAngle;
+    final int finalEndAngle = startAngle == endAngle
+        ? 360 + endAngle
+        : endAngle;
     return finalEndAngle - 90;
   }
   // Series animation

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart' show DataMarkerType;
 
 import '../axis/axis.dart';
@@ -574,10 +574,12 @@ class TooltipBehavior extends ChartBehavior {
     assert(!y.isNaN);
     final RenderBehaviorArea? parent = parentBox as RenderBehaviorArea?;
     if (parent != null) {
-      final RenderChartAxis? xAxis =
-          xAxisName != null ? parent.axisFromName(xAxisName) : parent.xAxis;
-      final RenderChartAxis? yAxis =
-          yAxisName != null ? parent.axisFromName(yAxisName) : parent.yAxis;
+      final RenderChartAxis? xAxis = xAxisName != null
+          ? parent.axisFromName(xAxisName)
+          : parent.xAxis;
+      final RenderChartAxis? yAxis = yAxisName != null
+          ? parent.axisFromName(yAxisName)
+          : parent.yAxis;
       final Offset position = rawValueToPixelPoint(
         x,
         y,

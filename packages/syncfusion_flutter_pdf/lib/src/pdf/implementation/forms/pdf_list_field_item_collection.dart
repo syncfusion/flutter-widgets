@@ -133,12 +133,12 @@ class PdfListFieldItemCollection extends PdfObjectCollection
     if (PdfFieldHelper.getHelper(
       _field!,
     ).dictionary!.containsKey(PdfDictionaryProperties.opt)) {
-      final IPdfPrimitive? obj = PdfFieldHelper.getHelper(
-        _field!,
-      ).crossTable!.getObject(
-        PdfFieldHelper.getHelper(_field!).dictionary![PdfDictionaryProperties
-            .opt],
-      );
+      final IPdfPrimitive? obj = PdfFieldHelper.getHelper(_field!).crossTable!
+          .getObject(
+            PdfFieldHelper.getHelper(
+              _field!,
+            ).dictionary![PdfDictionaryProperties.opt],
+          );
       if (obj != null && obj is PdfArray) {
         items = obj;
       }

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -261,50 +261,44 @@ class AreaSegment<T, D> extends ChartSegment {
       final int newPointsLength = _highPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
       } else if (oldPointsLength < newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
         _oldHighPoints.addAll(_highPoints.sublist(oldPointsLength));
         _oldLowPoints.addAll(_lowPoints.sublist(oldPointsLength));
       } else {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
         _oldHighPoints.removeRange(newPointsLength, oldPointsLength);
         _oldLowPoints.removeRange(newPointsLength, oldPointsLength);
@@ -565,8 +559,9 @@ class AreaSegment<T, D> extends ChartSegment {
       final num y = chartPoint.y!;
       final double dx = series.pointToPixelX(x, y);
       final double dy = series.pointToPixelY(x, y);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = Offset(dx, dy);
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -576,10 +571,9 @@ class AreaSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

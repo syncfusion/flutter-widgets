@@ -269,8 +269,8 @@ abstract class PdfField implements IPdfWrapper {
       _export = value;
       _export
           ? _fieldHelper.isLoadedField
-              ? _fieldHelper.removeFlag(FieldFlags.noExport)
-              : _fieldHelper.flags.remove(FieldFlags.noExport)
+                ? _fieldHelper.removeFlag(FieldFlags.noExport)
+                : _fieldHelper.flags.remove(FieldFlags.noExport)
           : _fieldHelper.flags.add(FieldFlags.noExport);
     }
   }
@@ -282,8 +282,9 @@ abstract class PdfField implements IPdfWrapper {
       double x = 0;
       double y = 0;
       if (page != null) {
-        final PdfDictionary dictionary =
-            PdfPageHelper.getHelper(page!).dictionary!;
+        final PdfDictionary dictionary = PdfPageHelper.getHelper(
+          page!,
+        ).dictionary!;
         if (dictionary.containsKey(PdfDictionaryProperties.cropBox)) {
           PdfArray? cropBox;
           if (dictionary[PdfDictionaryProperties.cropBox] is PdfArray) {
@@ -424,16 +425,16 @@ abstract class PdfField implements IPdfWrapper {
 
   //Implementations
   void _initialize() {
-    _fieldHelper.dictionary!.beginSave =
-        this is PdfSignatureField
-            ? _fieldHelper.dictionaryBeginSave
-            : _dictBeginSave;
+    _fieldHelper.dictionary!.beginSave = this is PdfSignatureField
+        ? _fieldHelper.dictionaryBeginSave
+        : _dictBeginSave;
     _fieldHelper.widget = WidgetAnnotation();
     if (this is PdfSignatureField && form!.fieldAutoNaming) {
       _fieldHelper._createBorderPen();
       _fieldHelper._createBackBrush();
-      _fieldHelper.dictionary =
-          PdfAnnotationHelper.getHelper(_fieldHelper.widget!).dictionary;
+      _fieldHelper.dictionary = PdfAnnotationHelper.getHelper(
+        _fieldHelper.widget!,
+      ).dictionary;
     } else {
       _fieldHelper.widget!.parent = this;
       if (this is! PdfSignatureField) {
@@ -483,17 +484,16 @@ abstract class PdfField implements IPdfWrapper {
         }
         visitedParents.add(dic);
         if (dic.containsKey(PdfDictionaryProperties.t)) {
-          name =
-              name == null
-                  ? (PdfFieldHelper.getValue(
-                            dic,
-                            _fieldHelper.crossTable,
-                            PdfDictionaryProperties.t,
-                            false,
-                          )!
-                          as PdfString)
-                      .value
-                  : '${(PdfFieldHelper.getValue(dic, _fieldHelper.crossTable, PdfDictionaryProperties.t, false)! as PdfString).value!}.$name';
+          name = name == null
+              ? (PdfFieldHelper.getValue(
+                          dic,
+                          _fieldHelper.crossTable,
+                          PdfDictionaryProperties.t,
+                          false,
+                        )!
+                        as PdfString)
+                    .value
+              : '${(PdfFieldHelper.getValue(dic, _fieldHelper.crossTable, PdfDictionaryProperties.t, false)! as PdfString).value!}.$name';
         }
         dic =
             _fieldHelper.crossTable!.getObject(
@@ -504,17 +504,16 @@ abstract class PdfField implements IPdfWrapper {
       if (dic != null &&
           dic is PdfDictionary &&
           dic.containsKey(PdfDictionaryProperties.t)) {
-        name =
-            name == null
-                ? (PdfFieldHelper.getValue(
-                          dic,
-                          _fieldHelper.crossTable,
-                          PdfDictionaryProperties.t,
-                          false,
-                        )!
-                        as PdfString)
-                    .value
-                : '${(PdfFieldHelper.getValue(dic, _fieldHelper.crossTable, PdfDictionaryProperties.t, false)! as PdfString).value!}.$name';
+        name = name == null
+            ? (PdfFieldHelper.getValue(
+                        dic,
+                        _fieldHelper.crossTable,
+                        PdfDictionaryProperties.t,
+                        false,
+                      )!
+                      as PdfString)
+                  .value
+            : '${(PdfFieldHelper.getValue(dic, _fieldHelper.crossTable, PdfDictionaryProperties.t, false)! as PdfString).value!}.$name';
         final IPdfPrimitive? strName = PdfFieldHelper.getValue(
           _fieldHelper.dictionary!,
           _fieldHelper.crossTable,
@@ -567,8 +566,9 @@ abstract class PdfField implements IPdfWrapper {
             .getReference(widget);
         for (int j = 0; j < doc!.pages.count; j++) {
           final PdfPage loadedPage = doc.pages[j];
-          final PdfArray? lAnnots =
-              PdfPageHelper.getHelper(loadedPage).obtainAnnotations();
+          final PdfArray? lAnnots = PdfPageHelper.getHelper(
+            loadedPage,
+          ).obtainAnnotations();
           if (lAnnots != null) {
             for (int i = 0; i < lAnnots.count; i++) {
               final IPdfPrimitive? holder = lAnnots[i];
@@ -604,8 +604,11 @@ abstract class PdfField implements IPdfWrapper {
       if (tabName != null &&
           ((tabName is PdfName && tabName.name == '') ||
               (tabName is PdfString && tabName.value == ''))) {
-        PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-            .tabs] = PdfName(' ');
+        PdfPageHelper.getHelper(
+          page,
+        ).dictionary![PdfDictionaryProperties.tabs] = PdfName(
+          ' ',
+        );
       }
     }
     return page;
@@ -635,13 +638,13 @@ abstract class PdfField implements IPdfWrapper {
       );
       form!.fieldAutoNaming
           ? PdfAnnotationHelper.getHelper(widget).dictionary!.setProperty(
-            PdfDictionaryProperties.t,
-            PdfString(_fieldHelper.name!),
-          )
+              PdfDictionaryProperties.t,
+              PdfString(_fieldHelper.name!),
+            )
           : _fieldHelper.dictionary!.setProperty(
-            PdfDictionaryProperties.t,
-            PdfString(_fieldHelper.name!),
-          );
+              PdfDictionaryProperties.t,
+              PdfString(_fieldHelper.name!),
+            );
       annots.add(PdfReferenceHolder(widget));
       PdfPageHelper.getHelper(
         page,
@@ -877,12 +880,9 @@ class PdfFieldHelper {
   }
 
   /// Gets or sets the color of the background.
-  PdfColor get backColor =>
-      isLoadedField
-          ? getBackColor()
-          : WidgetAnnotationHelper.getHelper(
-            widget!,
-          ).widgetAppearance!.backColor;
+  PdfColor get backColor => isLoadedField
+      ? getBackColor()
+      : WidgetAnnotationHelper.getHelper(widget!).widgetAppearance!.backColor;
 
   set backColor(PdfColor value) {
     if (isLoadedField) {
@@ -900,8 +900,9 @@ class PdfFieldHelper {
 
   //Creates the back brush.
   void _createBackBrush() {
-    final PdfColor bc =
-        WidgetAnnotationHelper.getHelper(widget!).widgetAppearance!.backColor;
+    final PdfColor bc = WidgetAnnotationHelper.getHelper(
+      widget!,
+    ).widgetAppearance!.backColor;
     backBrush = PdfSolidBrush(bc);
     final PdfColor color = PdfColor(bc.r, bc.g, bc.b);
     color.r = (color.r - 64 >= 0 ? color.r - 64 : 0).toUnsigned(8);
@@ -971,18 +972,17 @@ class PdfFieldHelper {
       }
       PdfFormHelper.getHelper(field.form!).setAppearanceDictionary = true;
     } else {
-      WidgetAnnotationHelper.getHelper(widget!)
-          .pdfDefaultAppearance!
-          .foreColor = value;
+      WidgetAnnotationHelper.getHelper(
+        widget!,
+      ).pdfDefaultAppearance!.foreColor = value;
       foreBrush = PdfSolidBrush(value);
     }
   }
 
   /// Gets or sets the width of the border.
-  int get borderWidth =>
-      isLoadedField
-          ? _obtainBorderWidth()
-          : widget!.widgetBorder!.width.toInt();
+  int get borderWidth => isLoadedField
+      ? _obtainBorderWidth()
+      : widget!.widgetBorder!.width.toInt();
   set borderWidth(int value) {
     if (widget!.widgetBorder!.width != value) {
       widget!.widgetBorder!.width = value.toDouble();
@@ -991,8 +991,12 @@ class PdfFieldHelper {
       } else {
         value == 0
             ? WidgetAnnotationHelper.getHelper(
-              widget!,
-            ).widgetAppearance!.borderColor = PdfColor(255, 255, 255)
+                widget!,
+              ).widgetAppearance!.borderColor = PdfColor(
+                255,
+                255,
+                255,
+              )
             : _createBorderPen();
       }
     }
@@ -1001,10 +1005,9 @@ class PdfFieldHelper {
   /// Gets or sets the highlighting mode.
   PdfHighlightMode get highlightMode =>
       isLoadedField ? _obtainHighlightMode() : widget!.highlightMode!;
-  set highlightMode(PdfHighlightMode value) =>
-      isLoadedField
-          ? _assignHighlightMode(value)
-          : widget!.highlightMode = value;
+  set highlightMode(PdfHighlightMode value) => isLoadedField
+      ? _assignHighlightMode(value)
+      : widget!.highlightMode = value;
 
   /// Gets or sets the border style.
   PdfBorderStyle get borderStyle =>
@@ -1108,8 +1111,9 @@ class PdfFieldHelper {
         defaultAppearance.fontSize = _internalFont!.size;
         defaultAppearance.foreColor = foreColor;
         final IPdfPrimitive? fontDictionary = PdfCrossTable.dereference(
-          PdfFormHelper.getHelper(form!).resources[PdfDictionaryProperties
-              .font],
+          PdfFormHelper.getHelper(
+            form!,
+          ).resources[PdfDictionaryProperties.font],
         );
         if (fontDictionary != null &&
             fontDictionary is PdfDictionary &&
@@ -1117,9 +1121,8 @@ class PdfFieldHelper {
           final IPdfWrapper fontWrapper = _internalFont!;
           final PdfDictionary? fontElement =
               IPdfWrapper.getElement(fontWrapper) as PdfDictionary?;
-          fontDictionary.items![PdfName(
-            defaultAppearance.fontName,
-          )] = PdfReferenceHolder(fontElement);
+          fontDictionary.items![PdfName(defaultAppearance.fontName)] =
+              PdfReferenceHolder(fontElement);
         }
         final PdfDictionary widget = getWidgetAnnotation(
           dictionary!,
@@ -1445,8 +1448,9 @@ class PdfFieldHelper {
     double height = fontNameDic['height'] as double;
     PdfFont font = PdfStandardFont(PdfFontFamily.helvetica, height);
     IPdfPrimitive? fontDictionary = crossTable!.getObject(
-      PdfFormHelper.getHelper(field.form!).resources[PdfDictionaryProperties
-          .font],
+      PdfFormHelper.getHelper(
+        field.form!,
+      ).resources[PdfDictionaryProperties.font],
     );
     if (height == 0) {
       if (font is PdfStandardFont) {
@@ -1508,15 +1512,15 @@ class PdfFieldHelper {
                       final IPdfPrimitive? dictionary = kids.object;
                       appearanceDictionary =
                           dictionary != null &&
-                                  dictionary is PdfDictionary &&
-                                  dictionary.containsKey(
-                                    PdfDictionaryProperties.ap,
-                                  ) &&
-                                  dictionary[PdfDictionaryProperties.ap]
-                                      is PdfDictionary
-                              ? dictionary[PdfDictionaryProperties.ap]
-                                  as PdfDictionary?
-                              : null;
+                              dictionary is PdfDictionary &&
+                              dictionary.containsKey(
+                                PdfDictionaryProperties.ap,
+                              ) &&
+                              dictionary[PdfDictionaryProperties.ap]
+                                  is PdfDictionary
+                          ? dictionary[PdfDictionaryProperties.ap]
+                                as PdfDictionary?
+                          : null;
                       break;
                     }
                   }
@@ -1580,7 +1584,9 @@ class PdfFieldHelper {
           final IPdfPrimitive? tempName =
               fontDictionary[PdfDictionaryProperties.name];
           if (tempName != null && tempName is PdfName) {
-            if (font is PdfStandardFont && font.name != tempName.name) {
+            if (!isTextChanged &&
+                font is PdfStandardFont &&
+                font.name != tempName.name) {
               final PdfFontHelper fontHelper = PdfFontHelper.getHelper(font);
               final WidthTable? widthTable = fontHelper.metrics!.widthTable;
               fontHelper.metrics = _createFont(
@@ -1589,6 +1595,8 @@ class PdfFieldHelper {
                 baseFont,
               );
               fontHelper.metrics!.widthTable = widthTable;
+              // Widths are still the Helvetica table (codes start at 32).
+              fontHelper.metrics!.usesStandardWidthOffset = true;
             }
           }
         } else if (fontSubtype.name == PdfDictionaryProperties.type0) {
@@ -1615,10 +1623,9 @@ class PdfFieldHelper {
             if (descendantFontsArray != null &&
                 descendantFontsArray is PdfArray &&
                 descendantFontsArray.count > 0) {
-              descendantFontsDic =
-                  descendantFontsArray[0] is PdfDictionary
-                      ? descendantFontsArray[0]
-                      : (descendantFontsArray[0]! as PdfReferenceHolder).object;
+              descendantFontsDic = descendantFontsArray[0] is PdfDictionary
+                  ? descendantFontsArray[0]
+                  : (descendantFontsArray[0]! as PdfReferenceHolder).object;
             }
             if (descendantFontsDic != null &&
                 descendantFontsDic is PdfDictionary) {
@@ -1652,8 +1659,9 @@ class PdfFieldHelper {
                 fontNameStr = fontNameStr.replaceAll('-', '');
               }
               if (font.name != fontNameStr) {
-                final WidthTable? widthTable =
-                    PdfFontHelper.getHelper(font).metrics!.widthTable;
+                final WidthTable? widthTable = PdfFontHelper.getHelper(
+                  font,
+                ).metrics!.widthTable;
                 PdfFontHelper.getHelper(font).metrics = fontMetrics;
                 PdfFontHelper.getHelper(font).metrics!.widthTable = widthTable;
               }
@@ -1955,8 +1963,8 @@ class PdfFieldHelper {
     stringFormat.lineAlignment = PdfVerticalAlignment.middle;
     stringFormat.lineAlignment =
         ((flagValue & _getFieldFlagsValue(FieldFlags.multiline)) > 0)
-            ? PdfVerticalAlignment.top
-            : PdfVerticalAlignment.middle;
+        ? PdfVerticalAlignment.top
+        : PdfVerticalAlignment.middle;
     IPdfPrimitive? number;
     if (widget.containsKey(PdfDictionaryProperties.q)) {
       number = crossTable!.getObject(widget[PdfDictionaryProperties.q]);
@@ -2177,9 +2185,9 @@ class PdfFieldHelper {
     double fontSize = 0;
     final double width =
         prms.style == PdfBorderStyle.beveled ||
-                prms.style == PdfBorderStyle.inset
-            ? gp.bounds!.width - 8 * prms.borderWidth!
-            : gp.bounds!.width - 4 * prms.borderWidth!;
+            prms.style == PdfBorderStyle.inset
+        ? gp.bounds!.width - 8 * prms.borderWidth!
+        : gp.bounds!.width - 4 * prms.borderWidth!;
     final double height = gp.bounds!.height - 2 * gp.borderWidth!;
     const double minimumFontSize = 0.248;
     if (text.endsWith(' ')) {
@@ -2240,10 +2248,9 @@ class PdfFieldHelper {
     PdfCheckFieldBase? item, [
     PdfFieldItem? fieldItem,
   ]) {
-    final GraphicsProperties gp =
-        item != null
-            ? GraphicsProperties(item)
-            : GraphicsProperties.fromFieldItem(fieldItem!);
+    final GraphicsProperties gp = item != null
+        ? GraphicsProperties(item)
+        : GraphicsProperties.fromFieldItem(fieldItem!);
     if (!flattenField) {
       gp.bounds = Rect.fromLTWH(0, 0, gp.bounds!.width, gp.bounds!.height);
     }
@@ -2273,12 +2280,11 @@ class PdfFieldHelper {
             : PdfFieldItemHelper.getHelper(fieldItem!).dictionary!,
       );
       if (stateTemplate != null) {
-        final Rect bounds =
-            item == null && fieldItem == null
-                ? field.bounds
-                : item != null
-                ? item.bounds
-                : fieldItem!.bounds;
+        final Rect bounds = item == null && fieldItem == null
+            ? field.bounds
+            : item != null
+            ? item.bounds
+            : fieldItem!.bounds;
         bool encryptedContent = false;
         if (crossTable != null &&
             crossTable!.document != null &&
@@ -2297,8 +2303,9 @@ class PdfFieldHelper {
             }
           }
         }
-        final PdfStream pdfStream =
-            PdfTemplateHelper.getHelper(stateTemplate).content;
+        final PdfStream pdfStream = PdfTemplateHelper.getHelper(
+          stateTemplate,
+        ).content;
         if (encryptedContent &&
             pdfStream.encrypt! &&
             !pdfStream.decrypted! &&
@@ -2328,10 +2335,9 @@ class PdfFieldHelper {
     PdfDictionary? itemDictionary,
   ) {
     final PdfDictionary dic = itemDictionary ?? dictionary!;
-    final String? value =
-        state == PdfCheckFieldState.checked
-            ? getItemValue(dic, crossTable)
-            : PdfDictionaryProperties.off;
+    final String? value = state == PdfCheckFieldState.checked
+        ? getItemValue(dic, crossTable)
+        : PdfDictionaryProperties.off;
     PdfTemplate? template;
     if (dic.containsKey(PdfDictionaryProperties.ap)) {
       final IPdfPrimitive? appearance = PdfCrossTable.dereference(
@@ -2756,8 +2762,9 @@ class PdfFieldHelper {
           if (item.value == value ||
               PdfRadioButtonListItemHelper.getHelper(item).optionValue ==
                   value) {
-            final String? optionValue =
-                PdfRadioButtonListItemHelper.getHelper(item).optionValue;
+            final String? optionValue = PdfRadioButtonListItemHelper.getHelper(
+              item,
+            ).optionValue;
             if (optionValue != null && optionValue.isNotEmpty) {
               value = optionValue;
             }
@@ -2989,11 +2996,11 @@ class PdfFieldHelper {
         final PdfDictionary pageDic = PdfPageHelper.getHelper(page).dictionary!;
         final PdfArray annots =
             pageDic.containsKey(PdfDictionaryProperties.annots)
-                ? PdfPageHelper.getHelper(page).crossTable!.getObject(
-                      pageDic[PdfDictionaryProperties.annots],
-                    )!
-                    as PdfArray
-                : PdfArray();
+            ? PdfPageHelper.getHelper(page).crossTable!.getObject(
+                    pageDic[PdfDictionaryProperties.annots],
+                  )!
+                  as PdfArray
+            : PdfArray();
         final PdfAnnotationHelper helper = PdfAnnotationHelper.getHelper(
           widget!,
         );
@@ -3191,42 +3198,41 @@ class PdfFieldHelper {
     }
     switch (dim) {
       case 1:
-        color =
-            (colors[0] > 0.0) && (colors[0] <= 1.0)
-                ? PdfColorHelper.fromGray(colors[0])
-                : PdfColorHelper.fromGray(
-                  colors[0].toInt().toUnsigned(8).toDouble(),
-                );
+        color = (colors[0] > 0.0) && (colors[0] <= 1.0)
+            ? PdfColorHelper.fromGray(colors[0])
+            : PdfColorHelper.fromGray(
+                colors[0].toInt().toUnsigned(8).toDouble(),
+              );
         break;
       case 3:
         color =
             ((colors[0] > 0.0) && (colors[0] <= 1.0)) ||
-                    ((colors[1] > 0.0) && (colors[1] <= 1.0)) ||
-                    ((colors[2] > 0.0) && (colors[2] <= 1.0))
-                ? PdfColor(
-                  (colors[0] * 255).toInt().toUnsigned(8),
-                  (colors[1] * 255).toInt().toUnsigned(8),
-                  (colors[2] * 255).toInt().toUnsigned(8),
-                )
-                : PdfColor(
-                  colors[0].toInt().toUnsigned(8),
-                  colors[1].toInt().toUnsigned(8),
-                  colors[2].toInt().toUnsigned(8),
-                );
+                ((colors[1] > 0.0) && (colors[1] <= 1.0)) ||
+                ((colors[2] > 0.0) && (colors[2] <= 1.0))
+            ? PdfColor(
+                (colors[0] * 255).toInt().toUnsigned(8),
+                (colors[1] * 255).toInt().toUnsigned(8),
+                (colors[2] * 255).toInt().toUnsigned(8),
+              )
+            : PdfColor(
+                colors[0].toInt().toUnsigned(8),
+                colors[1].toInt().toUnsigned(8),
+                colors[2].toInt().toUnsigned(8),
+              );
         break;
       case 4:
         color =
             ((colors[0] > 0.0) && (colors[0] <= 1.0)) ||
-                    ((colors[1] > 0.0) && (colors[1] <= 1.0)) ||
-                    ((colors[2] > 0.0) && (colors[2] <= 1.0)) ||
-                    ((colors[3] > 0.0) && (colors[3] <= 1.0))
-                ? PdfColor.fromCMYK(colors[0], colors[1], colors[2], colors[3])
-                : PdfColor.fromCMYK(
-                  colors[0].toInt().toUnsigned(8).toDouble(),
-                  colors[1].toInt().toUnsigned(8).toDouble(),
-                  colors[2].toInt().toUnsigned(8).toDouble(),
-                  colors[3].toInt().toUnsigned(8).toDouble(),
-                );
+                ((colors[1] > 0.0) && (colors[1] <= 1.0)) ||
+                ((colors[2] > 0.0) && (colors[2] <= 1.0)) ||
+                ((colors[3] > 0.0) && (colors[3] <= 1.0))
+            ? PdfColor.fromCMYK(colors[0], colors[1], colors[2], colors[3])
+            : PdfColor.fromCMYK(
+                colors[0].toInt().toUnsigned(8).toDouble(),
+                colors[1].toInt().toUnsigned(8).toDouble(),
+                colors[2].toInt().toUnsigned(8).toDouble(),
+                colors[3].toInt().toUnsigned(8).toDouble(),
+              );
         break;
     }
     return color;
@@ -3240,8 +3246,8 @@ class PdfFieldHelper {
           (crossTable != null
                   ? crossTable!.getObject(widget[PdfDictionaryProperties.mk])
                   : PdfCrossTable.dereference(
-                    widget[PdfDictionaryProperties.mk],
-                  ))!
+                      widget[PdfDictionaryProperties.mk],
+                    ))!
               as PdfDictionary;
       final PdfArray array = PdfColorHelper.toArray(value!);
       mk[PdfDictionaryProperties.bg] = array;
@@ -3265,14 +3271,11 @@ class PdfFieldHelper {
           final IPdfPrimitive? widget = PdfCrossTable.dereference(kids[i]);
           if (widget != null && widget is PdfDictionary) {
             if (widget.containsKey(PdfDictionaryProperties.mk)) {
-              final IPdfPrimitive? mk =
-                  crossTable != null
-                      ? crossTable!.getObject(
-                        widget[PdfDictionaryProperties.mk],
-                      )
-                      : PdfCrossTable.dereference(
-                        widget[PdfDictionaryProperties.mk],
-                      );
+              final IPdfPrimitive? mk = crossTable != null
+                  ? crossTable!.getObject(widget[PdfDictionaryProperties.mk])
+                  : PdfCrossTable.dereference(
+                      widget[PdfDictionaryProperties.mk],
+                    );
               if (mk != null && mk is PdfDictionary) {
                 final PdfArray array = PdfColorHelper.toArray(borderColor);
                 if (PdfColorHelper.getHelper(borderColor).alpha == 0) {
@@ -3297,10 +3300,9 @@ class PdfFieldHelper {
     } else {
       final PdfDictionary widget = getWidgetAnnotation(dictionary!, crossTable);
       if (widget.containsKey(PdfDictionaryProperties.mk)) {
-        final IPdfPrimitive? mk =
-            crossTable != null
-                ? crossTable!.getObject(widget[PdfDictionaryProperties.mk])
-                : PdfCrossTable.dereference(widget[PdfDictionaryProperties.mk]);
+        final IPdfPrimitive? mk = crossTable != null
+            ? crossTable!.getObject(widget[PdfDictionaryProperties.mk])
+            : PdfCrossTable.dereference(widget[PdfDictionaryProperties.mk]);
         if (mk != null && mk is PdfDictionary) {
           final PdfArray array = PdfColorHelper.toArray(borderColor);
           if (PdfColorHelper.getHelper(borderColor).alpha == 0) {
@@ -3359,7 +3361,9 @@ class PdfFieldHelper {
         }
       } else {
         (widget[PdfDictionaryProperties.bs]!
-            as PdfDictionary)[PdfDictionaryProperties.w] = PdfNumber(width);
+            as PdfDictionary)[PdfDictionaryProperties.w] = PdfNumber(
+          width,
+        );
       }
       _createBorderPen();
     } else {
@@ -3457,11 +3461,10 @@ class PdfFieldHelper {
       if (dic.containsKey(value)) {
         primitive = crossTable!.getObject(dic[value]);
       } else {
-        dic =
-            dic.containsKey(PdfDictionaryProperties.parent)
-                ? (crossTable!.getObject(dic[PdfDictionaryProperties.parent])
-                    as PdfDictionary?)!
-                : null;
+        dic = dic.containsKey(PdfDictionaryProperties.parent)
+            ? (crossTable!.getObject(dic[PdfDictionaryProperties.parent])
+                  as PdfDictionary?)!
+            : null;
       }
     }
     return primitive;

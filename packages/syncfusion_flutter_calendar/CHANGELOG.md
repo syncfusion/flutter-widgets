@@ -2,32 +2,23 @@
 
 **General**
 
+* The compatible version of the Flutter Calendar widget has been updated to support Flutter SDK 3.50.
+
+## [35.1.23] - 11/24/2026
+
+**General**
+
+* Migrated the Flutter calendar Material imports from the Flutter SDK to the standalone material_ui package.
+
+## [35.1.37] - 09/29/2026
+
+**General**
+
 *  The compatible version of our Flutter calendar widget has been updated to Flutter SDK 3.47.
-
-## [34.2.5] - 8/25/2026
-
-**Bug**
-
-* Fixed an issue where appointment start times were incorrectly shifted when appointments were dragged from the center or bottom in day, week, work week, and timeline views.
-
-## [34.2.4] - 8/18/2026
-
-**Bug**
-
-* Fixed an issue where appointments could not be dragged to late-hour time slots or across day boundaries in day and week views.
-
-## [34.1.32] - 7/20/2026
-
-**Bugs**
-
-* Resolved a crash that could occur when switching the [viewNavigationMode](https://pub.dev/documentation/syncfusion_flutter_calendar/latest/calendar/SfCalendar/viewNavigationMode.html) from [none](https://pub.dev/documentation/syncfusion_flutter_calendar/latest/calendar/ViewNavigationMode.html) to [snap](https://pub.dev/documentation/syncfusion_flutter_calendar/latest/calendar/ViewNavigationMode.html) while a swipe gesture was in progress.
-
-* Standardized gesture coordinate handling by converting global touch positions to local coordinates for reliable interaction behavior.
 
 ## [33.2.12] - 6/09/2026
 
 **Bugs**
-
 
 * Fixed a crash that occurred during fast navigation and exit, caused by animations continuing after the calendar view was disposed. Added safeguards to ensure that animations are safely stopped, preventing errors.
 

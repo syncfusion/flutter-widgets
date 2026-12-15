@@ -58,15 +58,15 @@ class PdfSignatureField extends PdfField {
     );
     form!.fieldAutoNaming
         ? PdfAnnotationHelper.getHelper(
-          _helper.widget!,
-        ).dictionary!.setProperty(
-          PdfDictionaryProperties.ft,
-          PdfName(PdfDictionaryProperties.sig),
-        )
+            _helper.widget!,
+          ).dictionary!.setProperty(
+            PdfDictionaryProperties.ft,
+            PdfName(PdfDictionaryProperties.sig),
+          )
         : _helper.dictionary!.setProperty(
-          PdfDictionaryProperties.ft,
-          PdfName(PdfDictionaryProperties.sig),
-        );
+            PdfDictionaryProperties.ft,
+            PdfName(PdfDictionaryProperties.sig),
+          );
     if (PdfPageHelper.getHelper(page).document != null) {
       PdfFormHelper.getHelper(form!).signatureFlags = <SignatureFlags>[
         SignatureFlags.signaturesExists,
@@ -181,28 +181,30 @@ class PdfSignatureField extends PdfField {
     if (value != null) {
       _signature = value;
       PdfSignatureHelper.getHelper(_signature!).page = page;
-      PdfSignatureHelper.getHelper(_signature!).document =
-          PdfPageHelper.getHelper(
-            PdfSignatureHelper.getHelper(_signature!).page!,
-          ).document;
+      PdfSignatureHelper.getHelper(
+        _signature!,
+      ).document = PdfPageHelper.getHelper(
+        PdfSignatureHelper.getHelper(_signature!).page!,
+      ).document;
       PdfSignatureHelper.getHelper(
         _signature!,
       ).checkAnnotationElementsContainsSignature(page!, name);
       PdfSignatureHelper.getHelper(_signature!).field = this;
       PdfDocumentHelper.getHelper(
-            PdfSignatureHelper.getHelper(_signature!).document!,
-          ).catalog.beginSave =
-          PdfSignatureHelper.getHelper(_signature!).catalogBeginSave;
+        PdfSignatureHelper.getHelper(_signature!).document!,
+      ).catalog.beginSave = PdfSignatureHelper.getHelper(
+        _signature!,
+      ).catalogBeginSave;
       _helper.dictionary!.beginSaveList ??= <SavePdfPrimitiveCallback>[];
       _helper.dictionary!.beginSaveList!.add(
         PdfSignatureHelper.getHelper(_signature!).dictionaryBeginSave,
       );
       if (!_helper.skipKidsCertificate) {
-        final PdfDocument document =
-            PdfSignatureHelper.getHelper(_signature!).document!;
-        PdfSignatureHelper.getHelper(
+        final PdfDocument document = PdfSignatureHelper.getHelper(
           _signature!,
-        ).signatureDictionary = PdfSignatureDictionary(document, _signature!);
+        ).document!;
+        PdfSignatureHelper.getHelper(_signature!).signatureDictionary =
+            PdfSignatureDictionary(document, _signature!);
         final PdfSignatureDictionary signatureDictionary =
             PdfSignatureHelper.getHelper(_signature!).signatureDictionary!;
         if (!PdfDocumentHelper.getHelper(document).isLoadedDocument ||
@@ -212,8 +214,10 @@ class PdfSignatureField extends PdfField {
             document,
           ).objects.add(signatureDictionary.element);
           PdfDocumentHelper.getHelper(document)
-              .objects[PdfDocumentHelper.getHelper(document).objects.count - 1]
-              .isModified = true;
+                  .objects[PdfDocumentHelper.getHelper(document).objects.count -
+                      1]
+                  .isModified =
+              true;
           signatureDictionary.element!.position = -1;
         }
         if (_helper.isLoadedField) {
@@ -233,8 +237,9 @@ class PdfSignatureField extends PdfField {
           widget.setProperty(PdfDictionaryProperties.fieldFlags, PdfNumber(0));
           signatureDictionary.dictionary!.archive = false;
         } else {
-          final PdfDictionary widget =
-              PdfAnnotationHelper.getHelper(_helper.widget!).dictionary!;
+          final PdfDictionary widget = PdfAnnotationHelper.getHelper(
+            _helper.widget!,
+          ).dictionary!;
           widget.setProperty(
             PdfDictionaryProperties.v,
             PdfReferenceHolder(signatureDictionary),
@@ -292,12 +297,11 @@ class PdfSignatureField extends PdfField {
                     !mainObjectCollection.containsReference(
                       tempReferenceHolder.reference!,
                     )) {
-                  final IPdfPrimitive? tempObject =
-                      mainObjectCollection
-                          .objectCollection![tempReferenceHolder
-                              .reference!
-                              .objectCollectionIndex!]
-                          .object;
+                  final IPdfPrimitive? tempObject = mainObjectCollection
+                      .objectCollection![tempReferenceHolder
+                          .reference!
+                          .objectCollectionIndex!]
+                      .object;
                   tempReferenceHolder = PdfReferenceHolder(tempObject);
                   tempDictionary.setProperty(
                     PdfDictionaryProperties.data,
@@ -367,8 +371,8 @@ class PdfSignatureField extends PdfField {
                 catalog[PdfDictionaryProperties.perms];
             final IPdfPrimitive? catalogDictionary =
                 (primitive is PdfReferenceHolder)
-                    ? primitive.object
-                    : primitive;
+                ? primitive.object
+                : primitive;
             if (catalogDictionary != null &&
                 catalogDictionary is PdfDictionary &&
                 catalogDictionary.containsKey(PdfDictionaryProperties.docMDP)) {
@@ -376,8 +380,8 @@ class PdfSignatureField extends PdfField {
                   catalogDictionary[PdfDictionaryProperties.docMDP];
               final IPdfPrimitive? permissionDictionary =
                   (docPermission is PdfReferenceHolder)
-                      ? docPermission.object
-                      : docPermission;
+                  ? docPermission.object
+                  : docPermission;
               if (permissionDictionary != null &&
                   permissionDictionary is PdfDictionary &&
                   permissionDictionary.containsKey(
@@ -419,10 +423,9 @@ class PdfSignatureField extends PdfField {
             if (primitive is PdfArray) {
               primitive = primitive.elements[0];
             }
-            IPdfPrimitive? reference =
-                (primitive is PdfReferenceHolder)
-                    ? primitive.object
-                    : primitive;
+            IPdfPrimitive? reference = (primitive is PdfReferenceHolder)
+                ? primitive.object
+                : primitive;
             if (reference != null &&
                 reference is PdfDictionary &&
                 reference.containsKey('TransformParams')) {
@@ -439,10 +442,10 @@ class PdfSignatureField extends PdfField {
                       reference[PdfDictionaryProperties.p],
                     );
                 if (permissionNumber != null && permissionNumber is PdfNumber) {
-                  _signature!
-                      .documentPermissions = PdfSignatureHelper.getHelper(
-                    _signature!,
-                  ).getCertificateFlags(permissionNumber.value!.toInt());
+                  _signature!.documentPermissions =
+                      PdfSignatureHelper.getHelper(
+                        _signature!,
+                      ).getCertificateFlags(permissionNumber.value!.toInt());
                 }
               }
             }

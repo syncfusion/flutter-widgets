@@ -115,8 +115,9 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
   PdfArray? rearrange(PdfReference reference, int tabIndex, int index) {
     final PdfArray? annots =
         PdfPageHelper.getHelper(page).crossTable!.getObject(
-              PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-                  .annots],
+              PdfPageHelper.getHelper(
+                page,
+              ).dictionary![PdfDictionaryProperties.annots],
             )
             as PdfArray?;
     if (annots != null) {
@@ -214,8 +215,9 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
     }
     if (PdfPageHelper.getHelper(page).isLoadedPage) {
       PdfArray? array;
-      final PdfDictionary dictionary =
-          PdfPageHelper.getHelper(page).dictionary!;
+      final PdfDictionary dictionary = PdfPageHelper.getHelper(
+        page,
+      ).dictionary!;
       if (dictionary.containsKey(PdfDictionaryProperties.annots)) {
         array =
             PdfCrossTable.dereference(
@@ -289,17 +291,17 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
     ).dictionary!.containsKey(PdfDictionaryProperties.popup)) {
       final IPdfPrimitive? popUpDictionary =
           (PdfAnnotationHelper.getHelper(annot).dictionary![PdfName(
-                    PdfDictionaryProperties.popup,
-                  )]
-                  is PdfReferenceHolder)
-              ? (PdfAnnotationHelper.getHelper(annot).dictionary![PdfName(
-                        PdfDictionaryProperties.popup,
-                      )]!
-                      as PdfReferenceHolder)
-                  .object
-              : PdfAnnotationHelper.getHelper(annot).dictionary![PdfName(
                 PdfDictionaryProperties.popup,
-              )];
+              )]
+              is PdfReferenceHolder)
+          ? (PdfAnnotationHelper.getHelper(annot).dictionary![PdfName(
+                      PdfDictionaryProperties.popup,
+                    )]!
+                    as PdfReferenceHolder)
+                .object
+          : PdfAnnotationHelper.getHelper(annot).dictionary![PdfName(
+              PdfDictionaryProperties.popup,
+            )];
       if (popUpDictionary is PdfDictionary) {
         for (int i = 0; i < annots!.count; i++) {
           if (popUpDictionary ==
@@ -310,10 +312,9 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
             break;
           }
         }
-        final IPdfPrimitive popUpObj =
-            PdfPageHelper.getHelper(
-              page,
-            ).crossTable!.getObject(popUpDictionary)!;
+        final IPdfPrimitive popUpObj = PdfPageHelper.getHelper(
+          page,
+        ).crossTable!.getObject(popUpDictionary)!;
         final int? popUpIndex = PdfPageHelper.getHelper(
           page,
         ).crossTable!.items!.lookFor(popUpObj);
@@ -344,15 +345,17 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
   }
 
   void _removeAllReference(IPdfPrimitive obj) {
-    final IPdfPrimitive? dictionary =
-        obj is PdfReferenceHolder ? obj.object : obj;
+    final IPdfPrimitive? dictionary = obj is PdfReferenceHolder
+        ? obj.object
+        : obj;
     if (dictionary is PdfDictionary) {
       dictionary.items!.forEach((PdfName? k, IPdfPrimitive? v) {
         if ((v is PdfReferenceHolder || v is PdfDictionary) &&
             k!.name != PdfDictionaryProperties.p &&
             k.name != PdfDictionaryProperties.parent) {
-          final IPdfPrimitive newobj =
-              PdfPageHelper.getHelper(page).crossTable!.getObject(v)!;
+          final IPdfPrimitive newobj = PdfPageHelper.getHelper(
+            page,
+          ).crossTable!.getObject(v)!;
           final int? index = PdfPageHelper.getHelper(
             page,
           ).crossTable!.items!.lookFor(newobj);
@@ -372,8 +375,9 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
 
   // Gets the annotation.
   PdfAnnotation? _getAnnotation(int index) {
-    final PdfDictionary dictionary =
-        PdfPageHelper.getHelper(page).terminalAnnotation[index];
+    final PdfDictionary dictionary = PdfPageHelper.getHelper(
+      page,
+    ).terminalAnnotation[index];
     final PdfCrossTable? crossTable = PdfPageHelper.getHelper(page).crossTable;
     PdfAnnotation? annot;
     if (dictionary.containsKey(PdfDictionaryProperties.subtype)) {
@@ -491,14 +495,14 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
                   as PdfName;
           final PdfArray? border =
               (PdfCrossTable.dereference(
-                        dictionary[PdfDictionaryProperties.border],
-                      )
-                      is PdfArray)
-                  ? PdfCrossTable.dereference(
-                        dictionary[PdfDictionaryProperties.border],
-                      )
-                      as PdfArray?
-                  : null;
+                    dictionary[PdfDictionaryProperties.border],
+                  )
+                  is PdfArray)
+              ? PdfCrossTable.dereference(
+                      dictionary[PdfDictionaryProperties.border],
+                    )
+                    as PdfArray?
+              : null;
           final bool mType = _findAnnotation(border);
           if (name.name == 'URI') {
             type = PdfAnnotationTypes.linkAnnotation;
@@ -719,8 +723,9 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
       if (arr[i] is PdfArray) {
         final PdfArray temp = arr[i]! as PdfArray;
         for (int j = 0; j < temp.count; j++) {
-          final PdfNumber? value =
-              (temp[j] is PdfNumber) ? temp[j] as PdfNumber? : null;
+          final PdfNumber? value = (temp[j] is PdfNumber)
+              ? temp[j] as PdfNumber?
+              : null;
           int? val = 0;
           if (value != null) {
             val = value.value?.toInt();
@@ -731,8 +736,9 @@ class PdfAnnotationCollectionHelper extends PdfObjectCollectionHelper {
         }
       } else {
         int val = 0;
-        final PdfNumber? value =
-            (arr[i] is PdfNumber) ? arr[i] as PdfNumber? : null;
+        final PdfNumber? value = (arr[i] is PdfNumber)
+            ? arr[i] as PdfNumber?
+            : null;
         if (value != null) {
           val = value.value!.toInt();
         }

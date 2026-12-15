@@ -353,8 +353,8 @@ class CompressedStreamReader {
       bool bNeedBreak = false;
 
       while (((symbol = treeInternalDecoder.unpackSymbol(this)) & ~15) == 0) {
-        arrResultingCodeLengths[iCurrentCode++] =
-            bLastSymbol = symbol.toUnsigned(8);
+        arrResultingCodeLengths[iCurrentCode++] = bLastSymbol = symbol
+            .toUnsigned(8);
 
         if (iCurrentCode == iResultingCodeLengthsCount) {
           bNeedBreak = true;

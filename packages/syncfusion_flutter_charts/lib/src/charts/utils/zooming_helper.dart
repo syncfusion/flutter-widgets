@@ -17,14 +17,13 @@ String tooltipValue(
   RenderChartAxis axis,
   Rect plotAreaBounds,
 ) {
-  final num value =
-      axis.isVertical
-          ? axis.pixelToPoint(axis.paintBounds, position.dx, position.dy)
-          : axis.pixelToPoint(
-            axis.paintBounds,
-            position.dx - plotAreaBounds.left,
-            position.dy - plotAreaBounds.top,
-          );
+  final num value = axis.isVertical
+      ? axis.pixelToPoint(axis.paintBounds, position.dx, position.dy)
+      : axis.pixelToPoint(
+          axis.paintBounds,
+          position.dx - plotAreaBounds.left,
+          position.dy - plotAreaBounds.top,
+        );
 
   dynamic result = interactiveTooltipLabel(value, axis);
   if (axis.interactiveTooltip.format != null) {
@@ -58,8 +57,9 @@ dynamic interactiveTooltipLabel(dynamic value, RenderChartAxis axis) {
                 : index)
             .round()];
     final num interval = axis.visibleRange!.minimum.ceil();
-    final num previousInterval =
-        labels.isNotEmpty ? labels[labelsLength - 1] : interval;
+    final num previousInterval = labels.isNotEmpty
+        ? labels[labelsLength - 1]
+        : interval;
     final DateFormat dateFormat =
         axis.dateFormat ??
         dateTimeCategoryAxisLabelFormat(
@@ -71,10 +71,9 @@ dynamic interactiveTooltipLabel(dynamic value, RenderChartAxis axis) {
   } else if (axis is RenderDateTimeAxis) {
     final num interval = axis.visibleRange!.minimum.ceil();
     final List<AxisLabel> visibleLabels = axis.visibleLabels;
-    final num previousInterval =
-        visibleLabels.isNotEmpty
-            ? visibleLabels[visibleLabels.length - 1].value
-            : interval;
+    final num previousInterval = visibleLabels.isNotEmpty
+        ? visibleLabels[visibleLabels.length - 1].value
+        : interval;
     final DateFormat dateFormat =
         axis.dateFormat ??
         dateTimeAxisLabelFormat(
@@ -218,10 +217,9 @@ RRect calculateTooltipRect(
   );
   final Rect axisRect = axisOffset & axis.size;
   labelRect = validateRectBounds(labelRect, axisRect);
-  labelRect =
-      axis.isVertical
-          ? validateRectYPosition(labelRect, plotAreaBound)
-          : validateRectXPosition(labelRect, plotAreaBound);
+  labelRect = axis.isVertical
+      ? validateRectYPosition(labelRect, plotAreaBound)
+      : validateRectXPosition(labelRect, plotAreaBound);
   path.reset();
   rect = RRect.fromRectAndRadius(
     labelRect,

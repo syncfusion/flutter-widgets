@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../utils/enum.dart';
 
 /// Measure the text and return the text size

@@ -73,15 +73,14 @@ class TextLayouter extends ElementLayouter {
         _format,
       );
       final LineInfo lineInfo = stringResult.lines![stringResult.lineCount - 1];
-      result.lastLineBounds = PdfGraphicsHelper.getHelper(
-        graphics,
-      ).getLineBounds(
-        stringResult.lineCount - 1,
-        stringResult,
-        element!.font,
-        currentBounds,
-        _format,
-      );
+      result.lastLineBounds = PdfGraphicsHelper.getHelper(graphics)
+          .getLineBounds(
+            stringResult.lineCount - 1,
+            stringResult,
+            element!.font,
+            currentBounds,
+            _format,
+          );
       result.bounds = _getTextPageBounds(
         currentPage,
         currentBounds,
@@ -115,10 +114,9 @@ class TextLayouter extends ElementLayouter {
     PdfRectangle currentBounds,
   ) {
     final Size pageSize = currentPage.graphics.clientSize;
-    currentBounds.height =
-        (currentBounds.height > 0)
-            ? currentBounds.height
-            : pageSize.height - currentBounds.y;
+    currentBounds.height = (currentBounds.height > 0)
+        ? currentBounds.height
+        : pageSize.height - currentBounds.y;
     return currentBounds;
   }
 
@@ -130,17 +128,19 @@ class TextLayouter extends ElementLayouter {
     final PdfSize textSize = stringResult.size;
     double? x = currentBounds.x;
     double? y = currentBounds.y;
-    final double width =
-        (currentBounds.width > 0) ? currentBounds.width : textSize.width;
+    final double width = (currentBounds.width > 0)
+        ? currentBounds.width
+        : textSize.width;
     final double height = textSize.height;
-    final PdfRectangle shiftedRect = PdfGraphicsHelper.getHelper(
-      currentPage.graphics,
-    ).checkCorrectLayoutRectangle(
-      textSize,
-      currentBounds.x,
-      currentBounds.y,
-      _format,
-    );
+    final PdfRectangle shiftedRect =
+        PdfGraphicsHelper.getHelper(
+          currentPage.graphics,
+        ).checkCorrectLayoutRectangle(
+          textSize,
+          currentBounds.x,
+          currentBounds.y,
+          _format,
+        );
     if (currentBounds.width <= 0) {
       x = shiftedRect.x;
     }
@@ -158,14 +158,12 @@ class TextLayouter extends ElementLayouter {
     if (_format != null) {
       PdfStringFormatHelper.getHelper(_format!).firstLineIndent =
           (lineInfo.lineType &
-                      PdfStringLayouter.getLineTypeValue(
-                        LineType.newLineBreak,
-                      )! >
-                  0)
-              ? PdfStringFormatHelper.getHelper(
-                element!.stringFormat!,
-              ).firstLineIndent
-              : 0;
+                  PdfStringLayouter.getLineTypeValue(LineType.newLineBreak)! >
+              0)
+          ? PdfStringFormatHelper.getHelper(
+              element!.stringFormat!,
+            ).firstLineIndent
+          : 0;
     }
   }
 
@@ -228,10 +226,9 @@ class TextLayouter extends ElementLayouter {
           }
           currentBounds = getPaginateBounds(param);
           text = pageResult.remainder;
-          currentPage =
-              endArgs == null || endArgs.nextPage == null
-                  ? getNextPage(currentPage!)
-                  : endArgs.nextPage;
+          currentPage = endArgs == null || endArgs.nextPage == null
+              ? getNextPage(currentPage!)
+              : endArgs.nextPage;
         } else {
           result = _getLayoutResult(pageResult);
           break;

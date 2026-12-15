@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/utils/enum.dart';
 
@@ -117,29 +117,20 @@ abstract class LinearMarkerPointer {
 class RenderLinearPointerBase extends RenderProxyBox {
   /// Creates a instance for [RenderLinearPointerBase]
   RenderLinearPointerBase({
-    required double value,
-    ValueChanged<double>? onChanged,
+    required this._value,
+    this._onChanged,
     this.onChangeStart,
     this.onChangeEnd,
-    required double offset,
-    required LinearElementPosition position,
-    required LinearMarkerAlignment markerAlignment,
-    required bool isAxisInversed,
-    required bool isMirrored,
-    Animation<double>? pointerAnimation,
-    VoidCallback? onAnimationCompleted,
-    required LinearMarkerDragBehavior dragBehavior,
+    required this._offset,
+    required this._position,
+    required LinearMarkerAlignment this._markerAlignment,
+    required this._isAxisInversed,
+    required this._isMirrored,
+    this._pointerAnimation,
+    this._onAnimationCompleted,
+    required this._dragBehavior,
     this.animationController,
-  }) : _value = value,
-       _onChanged = onChanged,
-       _offset = offset,
-       _position = position,
-       _dragBehavior = dragBehavior,
-       _markerAlignment = markerAlignment,
-       _pointerAnimation = pointerAnimation,
-       _isAxisInversed = isAxisInversed,
-       _isMirrored = isMirrored,
-       _onAnimationCompleted = onAnimationCompleted;
+  });
 
   /// Gets or sets the shape pointer old value.
   double? oldValue;

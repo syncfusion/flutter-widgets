@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../behaviors/trackball.dart';
 import '../common/callbacks.dart';
@@ -56,22 +56,18 @@ class RsiIndicator<T, D> extends TechnicalIndicator<T, D> {
     this.lowerLineWidth = 2,
     super.onRenderDetailsUpdate,
   }) : super(
-         xValueMapper:
-             xValueMapper != null && dataSource != null
-                 ? (int index) => xValueMapper(dataSource[index], index)
-                 : null,
-         highValueMapper:
-             highValueMapper != null && dataSource != null
-                 ? (int index) => highValueMapper(dataSource[index], index)
-                 : null,
-         lowValueMapper:
-             lowValueMapper != null && dataSource != null
-                 ? (int index) => lowValueMapper(dataSource[index], index)
-                 : null,
-         closeValueMapper:
-             closeValueMapper != null && dataSource != null
-                 ? (int index) => closeValueMapper(dataSource[index], index)
-                 : null,
+         xValueMapper: xValueMapper != null && dataSource != null
+             ? (int index) => xValueMapper(dataSource[index], index)
+             : null,
+         highValueMapper: highValueMapper != null && dataSource != null
+             ? (int index) => highValueMapper(dataSource[index], index)
+             : null,
+         lowValueMapper: lowValueMapper != null && dataSource != null
+             ? (int index) => lowValueMapper(dataSource[index], index)
+             : null,
+         closeValueMapper: closeValueMapper != null && dataSource != null
+             ? (int index) => closeValueMapper(dataSource[index], index)
+             : null,
        );
 
   /// Show zones boolean value for RSI indicator.
@@ -793,18 +789,17 @@ class RsiIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
 
   CartesianChartPoint<D> _chartPoint(int pointIndex, String type) {
     return CartesianChartPoint<D>(
-      x:
-          type == 'rsi'
-              ? xRawValues[pointIndex + period]
-              : xRawValues[pointIndex],
-      xValue:
-          type == 'rsi' ? xValues[pointIndex + period] : xValues[pointIndex],
-      y:
-          type == 'rsi'
-              ? _signalLineActualValues[pointIndex].dy
-              : type == 'upper'
-              ? _upperLineActualValues[pointIndex].dy
-              : _lowerLineActualValues[pointIndex].dy,
+      x: type == 'rsi'
+          ? xRawValues[pointIndex + period]
+          : xRawValues[pointIndex],
+      xValue: type == 'rsi'
+          ? xValues[pointIndex + period]
+          : xValues[pointIndex],
+      y: type == 'rsi'
+          ? _signalLineActualValues[pointIndex].dy
+          : type == 'upper'
+          ? _upperLineActualValues[pointIndex].dy
+          : _lowerLineActualValues[pointIndex].dy,
     );
   }
 

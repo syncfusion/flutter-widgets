@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../maps.dart';
@@ -71,21 +71,18 @@ class MapBubble extends LeafRenderObjectWidget {
 
 class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
   RenderMapBubble({
-    required MapShapeSource source,
+    required this._source,
     required this.mapDataSource,
-    required MapBubbleSettings bubbleSettings,
-    required MapLegend? legend,
+    required this._bubbleSettings,
+    required this._legend,
     required this.showDataLabels,
-    required SfMapsThemeData themeData,
+    required this._themeData,
     required this.controller,
     required this.bubbleAnimationController,
     required this.dataLabelAnimationController,
     required this.toggleAnimationController,
     required this.hoverBubbleAnimationController,
-  }) : _source = source,
-       _bubbleSettings = bubbleSettings,
-       _legend = legend,
-       _themeData = themeData {
+  }) {
     _bubbleAnimation = CurvedAnimation(
       parent: bubbleAnimationController,
       curve: const Interval(0.2, 1.0, curve: Curves.easeInOut),
@@ -367,10 +364,10 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
   void _initializeToggledBubbleTweenColors() {
     final Color? toggledBubbleColor =
         _themeData.toggledItemColor != Colors.transparent
-            ? _themeData.toggledItemColor!.withValues(
-              alpha: _legend!.toggledItemOpacity,
-            )
-            : null;
+        ? _themeData.toggledItemColor!.withValues(
+            alpha: _legend!.toggledItemOpacity,
+          )
+        : null;
 
     _forwardToggledBubbleColorTween.end = toggledBubbleColor;
     _forwardToggledBubbleStrokeColorTween.begin = _themeData.bubbleStrokeColor;
@@ -437,10 +434,9 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
     final Color defaultColor = bubbleSettings.color!.withValues(alpha: opacity);
     final bool hasToggledIndices = controller!.toggledIndices.isNotEmpty;
     final Paint fillPaint = Paint()..isAntiAlias = true;
-    final Paint strokePaint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
+    final Paint strokePaint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
 
     mapDataSource.forEach((String key, MapModel model) {
       if (model.bubbleSizeValue == null ||
@@ -487,8 +483,9 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
   ) {
     if (hasToggledStroke || hasDefaultStroke) {
       _updateStrokePaint(model, strokePaint, hasToggledIndices, bubbleRadius);
-      strokePaint.strokeWidth /=
-          controller!.gesture == Gesture.scale ? controller!.localScale : 1;
+      strokePaint.strokeWidth /= controller!.gesture == Gesture.scale
+          ? controller!.localScale
+          : 1;
       context.canvas.drawCircle(
         model.shapePathCenter!,
         _getDesiredRadius(bubbleRadius, strokePaint.strokeWidth),
@@ -518,14 +515,9 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
         // legend item. If the legend item is toggled, then the
         // [_forwardToggledBubbleColorTween] return. If the legend item is
         // un-toggled, then the [_reverseToggledBubbleColorTween] return.
-        final Color? bubbleColor =
-            controller!.wasToggled(model)
-                ? _forwardToggledBubbleColorTween.evaluate(
-                  _toggleBubbleAnimation,
-                )
-                : _reverseToggledBubbleColorTween.evaluate(
-                  _toggleBubbleAnimation,
-                );
+        final Color? bubbleColor = controller!.wasToggled(model)
+            ? _forwardToggledBubbleColorTween.evaluate(_toggleBubbleAnimation)
+            : _reverseToggledBubbleColorTween.evaluate(_toggleBubbleAnimation);
         fillPaint.color = bubbleColor ?? Colors.transparent;
         return;
       } else if (hasToggledIndices && controller!.wasToggled(model)) {
@@ -538,10 +530,9 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
 
     if (_previousHoverItem != null &&
         _previousHoverItem!.primaryKey == model.primaryKey) {
-      fillPaint.color =
-          _themeData.bubbleHoverColor != Colors.transparent
-              ? _reverseBubbleHoverColorTween.evaluate(_hoverBubbleAnimation)!
-              : (_previousHoverItem!.bubbleColor ?? defaultColor);
+      fillPaint.color = _themeData.bubbleHoverColor != Colors.transparent
+          ? _reverseBubbleHoverColorTween.evaluate(_hoverBubbleAnimation)!
+          : (_previousHoverItem!.bubbleColor ?? defaultColor);
       return;
     }
     fillPaint.color = model.bubbleColor ?? defaultColor;
@@ -564,18 +555,16 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
         // If the legend item is un-toggled, then the
         // [_reverseToggledBubbleStrokeColorTween] return.
         strokePaint
-          ..color =
-              controller!.wasToggled(model)
-                  ? _forwardToggledBubbleStrokeColorTween.evaluate(
-                    _toggleBubbleAnimation,
-                  )!
-                  : _reverseToggledBubbleStrokeColorTween.evaluate(
-                    _toggleBubbleAnimation,
-                  )!
-          ..strokeWidth =
-              controller!.wasToggled(model)
-                  ? _legend!.toggledItemStrokeWidth
-                  : _bubbleSettings.strokeWidth!;
+          ..color = controller!.wasToggled(model)
+              ? _forwardToggledBubbleStrokeColorTween.evaluate(
+                  _toggleBubbleAnimation,
+                )!
+              : _reverseToggledBubbleStrokeColorTween.evaluate(
+                  _toggleBubbleAnimation,
+                )!
+          ..strokeWidth = controller!.wasToggled(model)
+              ? _legend!.toggledItemStrokeWidth
+              : _bubbleSettings.strokeWidth!;
         return;
       } else if (hasToggledIndices && controller!.wasToggled(model)) {
         // Set toggled stroke color to the previously toggled bubbles.
@@ -592,10 +581,9 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
           _themeData.bubbleHoverStrokeColor != Colors.transparent) {
         strokePaint
           ..style = PaintingStyle.stroke
-          ..color =
-              _reverseBubbleHoverStrokeColorTween.evaluate(
-                _hoverBubbleAnimation,
-              )!
+          ..color = _reverseBubbleHoverStrokeColorTween.evaluate(
+            _hoverBubbleAnimation,
+          )!
           ..strokeWidth = _themeData.bubbleStrokeWidth;
         return;
       } else if (hasDefaultStroke) {
@@ -608,10 +596,9 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
     }
     strokePaint
       ..color = _bubbleSettings.strokeColor!
-      ..strokeWidth =
-          _bubbleSettings.strokeWidth! > bubbleRadius
-              ? bubbleRadius
-              : _bubbleSettings.strokeWidth!;
+      ..strokeWidth = _bubbleSettings.strokeWidth! > bubbleRadius
+          ? bubbleRadius
+          : _bubbleSettings.strokeWidth!;
   }
 
   void _drawHoveredBubble(
@@ -624,15 +611,11 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
         _currentHoverItem!.bubbleRadius!,
       );
       final Color defaultColor = bubbleSettings.color!;
-      final Paint paint =
-          Paint()
-            ..style = PaintingStyle.fill
-            ..color =
-                _themeData.bubbleHoverColor != Colors.transparent
-                    ? _forwardBubbleHoverColorTween.evaluate(
-                      _hoverBubbleAnimation,
-                    )!
-                    : (_currentHoverItem!.bubbleColor ?? defaultColor);
+      final Paint paint = Paint()
+        ..style = PaintingStyle.fill
+        ..color = _themeData.bubbleHoverColor != Colors.transparent
+            ? _forwardBubbleHoverColorTween.evaluate(_hoverBubbleAnimation)!
+            : (_currentHoverItem!.bubbleColor ?? defaultColor);
       if (paint.color != Colors.transparent) {
         context.canvas.drawCircle(
           _currentHoverItem!.shapePathCenter!,
@@ -646,15 +629,15 @@ class RenderMapBubble extends ShapeLayerChildRenderBoxBase {
   }
 
   void _drawHoveredBubbleStroke(PaintingContext context, double bubbleRadius) {
-    final Paint strokePaint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
+    final Paint strokePaint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
     if (_themeData.bubbleHoverStrokeWidth! > 0.0 &&
         _themeData.bubbleHoverStrokeColor != Colors.transparent) {
       strokePaint
-        ..color =
-            _forwardBubbleHoverStrokeColorTween.evaluate(_hoverBubbleAnimation)!
+        ..color = _forwardBubbleHoverStrokeColorTween.evaluate(
+          _hoverBubbleAnimation,
+        )!
         ..strokeWidth = _getDesiredValue(themeData.bubbleHoverStrokeWidth!);
     } else if (hasDefaultStroke) {
       strokePaint

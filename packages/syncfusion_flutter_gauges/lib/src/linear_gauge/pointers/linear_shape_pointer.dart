@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/gauge/linear_gauge_scope.dart';
 import '../../linear_gauge/pointers/linear_marker_pointer.dart';
@@ -444,12 +444,11 @@ class LinearShapePointer extends LeafRenderObjectWidget
     final ThemeData theme = Theme.of(context);
     final bool isDarkTheme = theme.brightness == Brightness.dark;
     final bool isMaterial3 = theme.useMaterial3;
-    final Color shapePointerColor =
-        isMaterial3
-            ? theme.colorScheme.onSurfaceVariant
-            : isDarkTheme
-            ? theme.colorScheme.onSurface.withValues(alpha: 0.70)
-            : theme.colorScheme.onSurface.withValues(alpha: 0.54);
+    final Color shapePointerColor = isMaterial3
+        ? theme.colorScheme.onSurfaceVariant
+        : isDarkTheme
+        ? theme.colorScheme.onSurface.withValues(alpha: 0.70)
+        : theme.colorScheme.onSurface.withValues(alpha: 0.54);
     return RenderLinearShapePointer(
       value: value,
       onChanged: onChanged,
@@ -486,12 +485,11 @@ class LinearShapePointer extends LeafRenderObjectWidget
     final ThemeData theme = Theme.of(context);
     final bool isDarkTheme = theme.brightness == Brightness.dark;
     final bool isMaterial3 = theme.useMaterial3;
-    final Color shapePointerColor =
-        isMaterial3
-            ? theme.colorScheme.onSurfaceVariant
-            : isDarkTheme
-            ? theme.colorScheme.onSurface.withValues(alpha: 0.70)
-            : theme.colorScheme.onSurface.withValues(alpha: 0.54);
+    final Color shapePointerColor = isMaterial3
+        ? theme.colorScheme.onSurfaceVariant
+        : isDarkTheme
+        ? theme.colorScheme.onSurface.withValues(alpha: 0.70)
+        : theme.colorScheme.onSurface.withValues(alpha: 0.54);
 
     renderObject
       ..value = value

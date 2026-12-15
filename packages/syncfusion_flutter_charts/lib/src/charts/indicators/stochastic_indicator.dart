@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../behaviors/trackball.dart';
 import '../common/callbacks.dart';
@@ -58,26 +58,21 @@ class StochasticIndicator<T, D> extends TechnicalIndicator<T, D> {
     this.dPeriod = 5,
     super.onRenderDetailsUpdate,
   }) : super(
-         xValueMapper:
-             xValueMapper != null && dataSource != null
-                 ? (int index) => xValueMapper(dataSource[index], index)
-                 : null,
-         highValueMapper:
-             highValueMapper != null && dataSource != null
-                 ? (int index) => highValueMapper(dataSource[index], index)
-                 : null,
-         lowValueMapper:
-             lowValueMapper != null && dataSource != null
-                 ? (int index) => lowValueMapper(dataSource[index], index)
-                 : null,
-         openValueMapper:
-             openValueMapper != null && dataSource != null
-                 ? (int index) => openValueMapper(dataSource[index], index)
-                 : null,
-         closeValueMapper:
-             closeValueMapper != null && dataSource != null
-                 ? (int index) => closeValueMapper(dataSource[index], index)
-                 : null,
+         xValueMapper: xValueMapper != null && dataSource != null
+             ? (int index) => xValueMapper(dataSource[index], index)
+             : null,
+         highValueMapper: highValueMapper != null && dataSource != null
+             ? (int index) => highValueMapper(dataSource[index], index)
+             : null,
+         lowValueMapper: lowValueMapper != null && dataSource != null
+             ? (int index) => lowValueMapper(dataSource[index], index)
+             : null,
+         openValueMapper: openValueMapper != null && dataSource != null
+             ? (int index) => openValueMapper(dataSource[index], index)
+             : null,
+         closeValueMapper: closeValueMapper != null && dataSource != null
+             ? (int index) => closeValueMapper(dataSource[index], index)
+             : null,
        );
 
   /// Show zones boolean value for stochastic indicator.
@@ -994,30 +989,27 @@ class StochasticIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
 
   CartesianChartPoint<D> _chartPoint(int pointIndex, String type) {
     return CartesianChartPoint<D>(
-      x:
-          type == 'stocastic'
-              ? xRawValues[pointIndex +
-                  (signalLinePoints.length - xRawValues.length).abs()]
-              : type == 'periodLine'
-              ? xRawValues[pointIndex +
-                  (_periodLinePoints.length - xRawValues.length).abs()]
-              : xRawValues[pointIndex],
-      xValue:
-          type == 'stocastic'
-              ? xValues[pointIndex +
-                  (signalLinePoints.length - xRawValues.length).abs()]
-              : type == 'periodLine'
-              ? xValues[pointIndex +
-                  (_periodLinePoints.length - xValues.length).abs()]
-              : xValues[pointIndex],
-      y:
-          type == 'stocastic'
-              ? _signalLineActualValues[pointIndex].dy
-              : type == 'periodLine'
-              ? _periodLineActualValues[pointIndex].dy
-              : type == 'upperLine'
-              ? _upperLineActualValues[pointIndex].dy
-              : _lowerLineActualValues[pointIndex].dy,
+      x: type == 'stocastic'
+          ? xRawValues[pointIndex +
+                (signalLinePoints.length - xRawValues.length).abs()]
+          : type == 'periodLine'
+          ? xRawValues[pointIndex +
+                (_periodLinePoints.length - xRawValues.length).abs()]
+          : xRawValues[pointIndex],
+      xValue: type == 'stocastic'
+          ? xValues[pointIndex +
+                (signalLinePoints.length - xRawValues.length).abs()]
+          : type == 'periodLine'
+          ? xValues[pointIndex +
+                (_periodLinePoints.length - xValues.length).abs()]
+          : xValues[pointIndex],
+      y: type == 'stocastic'
+          ? _signalLineActualValues[pointIndex].dy
+          : type == 'periodLine'
+          ? _periodLineActualValues[pointIndex].dy
+          : type == 'upperLine'
+          ? _upperLineActualValues[pointIndex].dy
+          : _lowerLineActualValues[pointIndex].dy,
     );
   }
 

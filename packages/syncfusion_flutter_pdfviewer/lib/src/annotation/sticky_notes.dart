@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../control/enums.dart';
 import 'annotation.dart';
@@ -220,11 +220,10 @@ class RenderStickyNoteAnnotationView extends RenderInteractiveGraphicsView {
     this.onAnnotationMoved,
     this.onAnnotationMoving,
     VoidCallback? onTap,
-    void Function()? onDoubleTap,
+    this._onDoubleTap,
     double zoomLevel = 1,
     double scaleFactor = 1,
-  }) : _onDoubleTap = onDoubleTap,
-       super(
+  }) : super(
          strokeColor: color,
          opacity: opacity,
          strokeWidth: 1,

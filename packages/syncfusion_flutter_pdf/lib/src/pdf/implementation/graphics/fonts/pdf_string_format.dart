@@ -312,6 +312,34 @@ class PdfStringFormat {
   /// ```
   late PdfWordWrapType wordWrap;
 
+  /// Gets and sets a value indicating whether the text layout is complex script.
+  ///
+  /// When `true`, the layout engine enables OpenType-driven complex script
+  /// rendering (Arabic, Indic, Thai, etc.). Mirrors the .NET
+  /// `PdfStringFormat.ComplexScript` property.
+  ///
+  /// The setter also propagates the new value to the internal
+  /// [PdfStringFormatHelper], so the layout engine observes the change
+  /// even when [complexScript] is toggled after construction.
+  ///
+  /// ```dart
+  /// //Create a new PDF document.
+  /// PdfDocument document = PdfDocument()
+  ///   ..pages.add().graphics.drawString(
+  ///       'Hello World!', PdfStandardFont(PdfFontFamily.helvetica, 12),
+  ///       format: PdfStringFormat()..complexScript = true);
+  /// //Save the document.
+  /// List<int> bytes = await document.save();
+  /// //Close the document.
+  /// document.dispose();
+  /// ```
+  bool _complexScript = false;
+  bool get complexScript => _complexScript;
+  set complexScript(bool value) {
+    _complexScript = value;
+    _helper.isComplexScript = value;
+  }
+
   //Indent of the first line in the paragraph.
   late double _paragraphIndent;
 
@@ -358,6 +386,7 @@ class PdfStringFormat {
     this.textDirection = textDirection;
     this.wordSpacing = wordSpacing;
     this.wordWrap = wordWrap;
+    complexScript = _complexScript;
   }
 }
 
@@ -373,4 +402,7 @@ class PdfStringFormatHelper {
 
   /// internal field
   late double firstLineIndent;
+
+  /// internal field
+  bool isComplexScript = false;
 }

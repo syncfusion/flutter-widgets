@@ -413,11 +413,11 @@ class TextElement {
         final String letter = text[i];
         final dynamic retrievedCharCode =
             (retrievedCharCodes != null &&
-                    i < retrievedCharCodes.length &&
-                    retrievedCharCodes[i] != null &&
-                    retrievedCharCodes[i] != 0)
-                ? retrievedCharCodes[i]
-                : null;
+                i < retrievedCharCodes.length &&
+                retrievedCharCodes[i] != null &&
+                retrievedCharCodes[i] != 0)
+            ? retrievedCharCodes[i]
+            : null;
         letterCount += 1;
         final int charCode = letter.codeUnitAt(0);
         isTextGlyphAdded = false;
@@ -592,8 +592,8 @@ class TextElement {
         if (!isEmbeddedFont &&
             structure.font != null &&
             (structure.isStandardFont || structure.isStandardCJKFont)) {
-          final MatrixHelper defaultTransformations =
-              g!.transformMatrix!.clone();
+          final MatrixHelper defaultTransformations = g!.transformMatrix!
+              .clone();
           if (word != '' && word[word.length - 1] == 's') {
             word = word.substring(0, word.length - 1);
           }
@@ -682,11 +682,11 @@ class TextElement {
               final int charCode = reverseMapTable![word]!.toInt();
               final dynamic retrievedCharCode =
                   (keys != null &&
-                          keys.isNotEmpty &&
-                          keys[0] != null &&
-                          keys[0] != 0)
-                      ? keys[0]
-                      : null;
+                      keys.isNotEmpty &&
+                      keys[0] != null &&
+                      keys[0] != 0)
+                  ? keys[0]
+                  : null;
               if (characterMapTable.isNotEmpty &&
                   characterMapTable.containsKey(charCode)) {
                 final String tempLetter = characterMapTable[charCode]!;
@@ -713,11 +713,11 @@ class TextElement {
                 int charCode = letter.codeUnitAt(0);
                 final dynamic retrievedCharCode =
                     (keys != null &&
-                            i < keys.length &&
-                            keys[i] != null &&
-                            keys[i] != 0)
-                        ? keys[i]
-                        : null;
+                        i < keys.length &&
+                        keys[i] != null &&
+                        keys[i] != 0)
+                    ? keys[i]
+                    : null;
                 isTextGlyphAdded = false;
                 if (charCode.toUnsigned(8) > 126 &&
                     fontEncoding == 'MacRomanEncoding' &&
@@ -917,10 +917,9 @@ class TextElement {
       tempFontSize = glyph.transformMatrix.m11;
     } else if (glyph.transformMatrix.m12 != 0 &&
         glyph.transformMatrix.m21 != 0) {
-      tempFontSize =
-          glyph.transformMatrix.m12 < 0
-              ? -glyph.transformMatrix.m12
-              : glyph.transformMatrix.m12;
+      tempFontSize = glyph.transformMatrix.m12 < 0
+          ? -glyph.transformMatrix.m12
+          : glyph.transformMatrix.m12;
     } else {
       tempFontSize = glyph.fontSize;
     }
@@ -1066,10 +1065,9 @@ class TextElement {
     if (gly.transformMatrix.m11 > 0) {
       tempFontSize = gly.transformMatrix.m11;
     } else if (gly.transformMatrix.m12 != 0 && gly.transformMatrix.m21 != 0) {
-      tempFontSize =
-          gly.transformMatrix.m12 < 0
-              ? -gly.transformMatrix.m12
-              : gly.transformMatrix.m12;
+      tempFontSize = gly.transformMatrix.m12 < 0
+          ? -gly.transformMatrix.m12
+          : gly.transformMatrix.m12;
     } else {
       tempFontSize = gly.fontSize;
     }
@@ -1173,10 +1171,9 @@ class TextElement {
 
 class TransformationStack {
   TransformationStack([MatrixHelper? transformMatrix]) {
-    _initialTransform =
-        (transformMatrix != null)
-            ? transformMatrix
-            : MatrixHelper(1.0, 0.0, 0.0, 1.0, 0.0, 0.0);
+    _initialTransform = (transformMatrix != null)
+        ? transformMatrix
+        : MatrixHelper(1.0, 0.0, 0.0, 1.0, 0.0, 0.0);
     transformStack = Queue<MatrixHelper>();
   }
 

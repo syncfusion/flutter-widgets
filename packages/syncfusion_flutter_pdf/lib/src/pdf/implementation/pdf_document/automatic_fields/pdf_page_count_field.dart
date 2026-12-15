@@ -156,12 +156,11 @@ class PdfPageCountField extends PdfSingleValueField {
         final int count = PdfSectionHelper.getHelper(section).count;
         return PdfAutomaticFieldHelper.convert(count, numberStyle);
       } else {
-        final PdfDocument document =
-            PdfSectionCollectionHelper.getHelper(
-              PdfSectionHelper.getHelper(
-                PdfPageHelper.getHelper(page).section!,
-              ).parent!,
-            ).document!;
+        final PdfDocument document = PdfSectionCollectionHelper.getHelper(
+          PdfSectionHelper.getHelper(
+            PdfPageHelper.getHelper(page).section!,
+          ).parent!,
+        ).document!;
         final int number = document.pages.count;
         return PdfAutomaticFieldHelper.convert(number, numberStyle);
       }

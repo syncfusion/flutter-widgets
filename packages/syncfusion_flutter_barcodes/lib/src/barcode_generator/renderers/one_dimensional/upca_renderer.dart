@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../base/symbology_base.dart';
 import '../../utils/helper.dart';
 import 'symbology_base_renderer.dart';
@@ -70,23 +71,24 @@ class UPCARenderer extends SymbologyRenderer {
     if (showValue) {
       singleDigitValues[1] = measureText(_encodedValue[0], textStyle).width;
       singleDigitValues[1] = singleDigitValues[1]! + additionalWidth;
-      singleDigitValues[3] =
-          measureText(_encodedValue[_encodedValue.length - 1], textStyle).width;
+      singleDigitValues[3] = measureText(
+        _encodedValue[_encodedValue.length - 1],
+        textStyle,
+      ).width;
       singleDigitValues[3] = singleDigitValues[3]! + additionalWidth;
     } else {
       singleDigitValues[1] = singleDigitValues[3] = 0;
     }
     final double width =
         size.width - (singleDigitValues[1]! + singleDigitValues[3]!);
-    double left =
-        symbology?.module == null
-            ? offset.dx + singleDigitValues[1]!
-            : getLeftPosition(
-              barTotalLength,
-              symbology?.module,
-              width,
-              offset.dx + singleDigitValues[1]!,
-            );
+    double left = symbology?.module == null
+        ? offset.dx + singleDigitValues[1]!
+        : getLeftPosition(
+            barTotalLength,
+            symbology?.module,
+            width,
+            offset.dx + singleDigitValues[1]!,
+          );
     final Rect barCodeRect = Rect.fromLTRB(
       offset.dx,
       offset.dy,
@@ -110,13 +112,12 @@ class UPCARenderer extends SymbologyRenderer {
       final String codeValue = code[i];
       final bool hasExtraHeight = getHasExtraHeight(i, code);
       final double additionalHeight = i == code.length - 4 ? 0.4 : 0.5;
-      final double barHeight =
-          hasExtraHeight
-              ? size.height +
-                  (showValue
-                      ? (textSize!.height * additionalHeight) + textSpacing
-                      : 0)
-              : size.height;
+      final double barHeight = hasExtraHeight
+          ? size.height +
+                (showValue
+                    ? (textSize!.height * additionalHeight) + textSpacing
+                    : 0)
+          : size.height;
       final int codeLength = codeValue.length;
       for (int j = 0; j < codeLength; j++) {
         final bool canDraw = codeValue[j] == '1';

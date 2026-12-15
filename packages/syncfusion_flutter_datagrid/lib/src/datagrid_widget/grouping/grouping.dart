@@ -138,10 +138,9 @@ class Group extends DataRowEntry {
       return groupResult;
     } else {
       entry.value.entries.forEach((dynamic newEntry) {
-        Group newGroupResult =
-            Group()
-              ..key = newEntry.key
-              ..length = newEntry.value.length;
+        Group newGroupResult = Group()
+          ..key = newEntry.key
+          ..length = newEntry.value.length;
 
         newGroupResult = _createGroupResult(
           entry: newEntry,
@@ -312,8 +311,9 @@ class Group extends DataRowEntry {
 
     if (individualGroup.subGroups.isNotEmpty) {
       for (final Group nestedSubGroup in individualGroup.subGroups) {
-        subgroupCount +=
-            nestedSubGroup.isExpanded ? _countSubGroups(nestedSubGroup) : 1;
+        subgroupCount += nestedSubGroup.isExpanded
+            ? _countSubGroups(nestedSubGroup)
+            : 1;
       }
     } else if (individualGroup.isExpanded) {
       subgroupCount += individualGroup.rows.length as int;

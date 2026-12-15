@@ -100,9 +100,9 @@ class PdfButtonField extends PdfField {
     } else {
       if (_text != value) {
         _text = value;
-        WidgetAnnotationHelper.getHelper(_helper.widget!)
-            .widgetAppearance!
-            .normalCaption = _text;
+        WidgetAnnotationHelper.getHelper(
+          _helper.widget!,
+        ).widgetAppearance!.normalCaption = _text;
       }
     }
   }
@@ -169,8 +169,9 @@ class PdfButtonField extends PdfField {
                 )!
                 as PdfDictionary;
         _helper.actions = PdfFieldActionsHelper.load(actionDict);
-        _helper.widget!.actions =
-            PdfFieldActionsHelper.getHelper(_helper.actions!).annotationActions;
+        _helper.widget!.actions = PdfFieldActionsHelper.getHelper(
+          _helper.actions!,
+        ).annotationActions;
       } else {
         _helper.actions = PdfFieldActionsHelper.load(PdfDictionary());
         _helper.dictionary!.setProperty(
@@ -220,8 +221,9 @@ class PdfButtonFieldHelper extends PdfFieldHelper {
     buttonField.text = txt ?? buttonField.name!;
     if (action != null) {
       actions = action;
-      widget!.actions =
-          PdfFieldActionsHelper.getHelper(action).annotationActions;
+      widget!.actions = PdfFieldActionsHelper.getHelper(
+        action,
+      ).annotationActions;
       dictionary!.setProperty(PdfDictionaryProperties.aa, actions);
     }
   }
@@ -444,8 +446,9 @@ class PdfButtonFieldHelper extends PdfFieldHelper {
         _drawButton(buttonField.page!.graphics, null);
       }
     } else {
-      final PdfAppearance? appearance =
-          PdfAnnotationHelper.getHelper(widget!).appearance;
+      final PdfAppearance? appearance = PdfAnnotationHelper.getHelper(
+        widget!,
+      ).appearance;
       if (appearance != null) {
         buttonField.page!.graphics.drawPdfTemplate(
           appearance.normal,

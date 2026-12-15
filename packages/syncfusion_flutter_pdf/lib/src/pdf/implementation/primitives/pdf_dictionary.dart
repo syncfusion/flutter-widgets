@@ -227,8 +227,9 @@ class PdfDictionary implements IPdfPrimitive, IPdfChangable {
       onBeginSave(args);
     }
     if (count > 0) {
-      final PdfEncryptor encryptor =
-          PdfSecurityHelper.getHelper(writer.document!.security).encryptor;
+      final PdfEncryptor encryptor = PdfSecurityHelper.getHelper(
+        writer.document!.security,
+      ).encryptor;
       final bool state = encryptor.encrypt;
       if (!_encrypt!) {
         encryptor.encrypt = false;
@@ -449,13 +450,9 @@ class PdfDictionary implements IPdfPrimitive, IPdfChangable {
       return DateTime.now();
     }
     if (dateTimeString.value!.length >= localTime.length) {
-      localTime =
-          containPrefixD
-              ? dateTimeString.value!.substring(
-                prefixD.length,
-                localTime.length,
-              )
-              : dateTimeString.value!.substring(0, localTime.length);
+      localTime = containPrefixD
+          ? dateTimeString.value!.substring(prefixD.length, localTime.length)
+          : dateTimeString.value!.substring(0, localTime.length);
     }
     final String dateWithT =
         '${localTime.substring(0, 8)}T${localTime.substring(8)}';

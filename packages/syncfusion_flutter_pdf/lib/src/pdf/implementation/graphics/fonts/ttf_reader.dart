@@ -2,6 +2,7 @@ import 'dart:math';
 
 import '../../drawing/drawing.dart';
 import '../../io/big_endian_writer.dart';
+import 'open_type/otf_table.dart';
 import 'ttf_metrics.dart';
 
 /// internal class
@@ -59,6 +60,10 @@ class TtfReader {
   int? currentOffset;
   late bool _isMacTtf;
   late bool _isTtcFont;
+
+  /// `true` when the font's magic number is `OTTO` (CFF-flavored
+  /// OpenType).  Mirrors the .NET `TtfReader.IsOTFFont` flag.
+  bool _isOtfFont = false;
   Map<String, _TtfTableInfo>? _tableDirectory;
   Map<int, TtfGlyphInfo>? _macintoshDirectory;
   Map<int, TtfGlyphInfo>? _microsoftDirectory;
@@ -71,6 +76,7 @@ class TtfReader {
   int _surrogateHigh = 0;
   int? _maxMacIndex;
   String _surrogateHighChar = '';
+  OtfTable? _openTypeTable;
 
   /// internal field
   List<String>? internalUsedChars;
@@ -147,7 +153,11 @@ class TtfReader {
   void _checkPreambula() {
     final int version = _readInt32(currentOffset!);
     _isMacTtf = version == 0x74727565;
-    if (version != 0x10000 && !_isMacTtf && version != 0x4f54544f) {
+    // 'OTTO' (0x4F54544F) signals a CFF-flavored OpenType font.  The
+    // flag is later read by `UnicodeTrueTypeFont.GetOtfGlyphs` to
+    // decide whether to take the OpenType shaping path.
+    _isOtfFont = version == 0x4f54544f;
+    if (version != 0x10000 && !_isMacTtf && !_isOtfFont) {
       _isTtcFont = true;
       currentOffset = 0;
       if (_readString(4) != 'ttcf') {
@@ -163,6 +173,43 @@ class TtfReader {
       _readInt32(currentOffset!);
     }
   }
+
+  /// Returns `true` if the font's magic number was `OTTO`, i.e. the
+  /// file is a CFF-flavored OpenType font.  Mirrors the .NET
+  /// `TtfReader.IsOTFFont` property.
+  bool isOTFFont() => _isOtfFont;
+
+  /// Returns the raw bytes of the named OpenType table, or `null` if
+  /// the table is not present in the font directory.
+  ///
+  /// Used by the OpenType shaping pipeline (GSUB / GPOS / GDEF / cmap)
+  /// to read the relevant sub-tables directly.
+  List<int>? getTableBytes(String tableName) {
+    final _TtfTableInfo? info = _getTable(tableName);
+    if (info == null || info.offset == null || info.length == null) {
+      return null;
+    }
+    final List<int> result = List<int>.filled(info.length!, 0, growable: true);
+    for (int i = 0; i < info.length!; i++) {
+      result[i] = _fontData[info.offset! + i] & 0xff;
+    }
+    return result;
+  }
+
+  OtfTable get _openTypeTables {
+    _openTypeTable ??= OtfTable()
+      ..initialize(
+        cmapBytes: getTableBytes('cmap'),
+        gsubBytes: getTableBytes('GSUB'),
+        gposBytes: getTableBytes('GPOS'),
+        gdefBytes: getTableBytes('GDEF'),
+      );
+    return _openTypeTable!;
+  }
+
+  dynamic get gsub => _openTypeTables.gsub;
+  dynamic get gpos => _openTypeTables.gpos;
+  dynamic get gdef => _openTypeTables.gdef;
 
   void _fixOffsets() {
     int minOffset = pow(2, 53) as int;
@@ -372,10 +419,9 @@ class TtfReader {
     final double factor = 1000 / headTable.unitsPerEm!;
     metrics!.winAscent = os2Table.sTypoAscender * factor;
     metrics!.macAscent = horizontalHeadTable.ascender * factor;
-    metrics!.capHeight =
-        (os2Table.sCapHeight != 0)
-            ? os2Table.sCapHeight!.toDouble()
-            : 0.7 * headTable.unitsPerEm! * factor;
+    metrics!.capHeight = (os2Table.sCapHeight != 0)
+        ? os2Table.sCapHeight!.toDouble()
+        : 0.7 * headTable.unitsPerEm! * factor;
     metrics!.winDescent = os2Table.sTypoDescender * factor;
     metrics!.macDescent = horizontalHeadTable.descender * factor;
     metrics!.leading =
@@ -541,10 +587,9 @@ class TtfReader {
         final TtfGlyphInfo glyph = TtfGlyphInfo();
         glyph.index = codeOffset;
         glyph.width = _getWidth(glyph.index);
-        final int id =
-            (encoding == _TtfCmapEncoding.symbol)
-                ? ((k & 0xff00) == 0xf000 ? k & 0xff : k)
-                : k;
+        final int id = (encoding == _TtfCmapEncoding.symbol)
+            ? ((k & 0xff00) == 0xf000 ? k & 0xff : k)
+            : k;
         glyph.charCode = id;
         collection![id] = glyph;
         _addGlyph(glyph, encoding);
@@ -624,11 +669,17 @@ class TtfReader {
   /// internal method
   double getCharWidth(String code) {
     TtfGlyphInfo? glyphInfo = getGlyph(char: code);
-    glyphInfo =
-        (glyphInfo != null && !glyphInfo.empty)
-            ? glyphInfo
-            : _getDefaultGlyph();
+    glyphInfo = (glyphInfo != null && !glyphInfo.empty)
+        ? glyphInfo
+        : _getDefaultGlyph();
     return (!glyphInfo!.empty) ? glyphInfo.width.toDouble() : 0;
+  }
+
+  double getGlyphWidthByIndex(int glyphIndex) {
+    if (_width.isEmpty || glyphIndex < 0) {
+      return 0;
+    }
+    return _width[glyphIndex.clamp(0, _width.length - 1)].toDouble();
   }
 
   /// internal method
@@ -881,9 +932,28 @@ class TtfReader {
     return dictionary;
   }
 
+  Map<int, int> getGlyphCharsWithIndexes(
+    List<String> chars,
+    Iterable<int> glyphIndexes,
+  ) {
+    final Map<int, int> dictionary = getGlyphChars(chars);
+    for (final int glyphIndex in glyphIndexes) {
+      if (glyphIndex >= 0) {
+        dictionary.putIfAbsent(glyphIndex, () => 0);
+      }
+    }
+    return dictionary;
+  }
+
   /// internal method
-  List<int>? readFontProgram(List<String> chars) {
-    final Map<int, int> glyphChars = getGlyphChars(chars);
+  List<int>? readFontProgram(
+    List<String> chars, {
+    Iterable<int> additionalGlyphIndexes = const <int>[],
+  }) {
+    final Map<int, int> glyphChars = getGlyphCharsWithIndexes(
+      chars,
+      additionalGlyphIndexes,
+    );
     final List<int> offsets = _readLocaTable(_isLocaShort);
     _updateGlyphChars(glyphChars, offsets);
     final Map<String, dynamic> returnedValue =
@@ -931,8 +1001,9 @@ class TtfReader {
     bool isLocaShort,
     List<int>? newLocaTableOut,
   ) {
-    final int size =
-        isLocaShort ? newLocaTable.length * 2 : newLocaTable.length * 4;
+    final int size = isLocaShort
+        ? newLocaTable.length * 2
+        : newLocaTable.length * 4;
     final int count = _align(size);
     final BigEndianWriter writer = BigEndianWriter(count);
     for (int i = 0; i < newLocaTable.length; i++) {

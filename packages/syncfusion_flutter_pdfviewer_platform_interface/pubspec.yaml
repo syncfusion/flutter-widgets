@@ -1,12 +1,12 @@
 
 name: syncfusion_pdfviewer_platform_interface
 description: A common platform interface for the Flutter PDF Viewer library that lets you view the PDF documents seamlessly and efficiently.
-version: 35.1.37
+version: 36.1.28
 homepage: https://github.com/syncfusion/flutter-widgets/tree/master/packages/syncfusion_pdfviewer_platform_interface
 
 environment:
-  sdk: ^3.7.0
-  flutter: '>=3.35.1'
+  sdk: ^3.12.0
+  flutter: '>=3.44.0'
 
 dependencies:
   flutter:

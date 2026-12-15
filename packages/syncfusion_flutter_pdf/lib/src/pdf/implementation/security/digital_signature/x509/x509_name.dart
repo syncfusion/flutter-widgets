@@ -12,8 +12,9 @@ class X509Name extends Asn1Encode {
     sequence.objects!.forEach((dynamic encode) {
       final Asn1Set asn1Set = Asn1Set.getAsn1Set(encode.getAsn1())!;
       for (int i = 0; i < asn1Set.objects.length; i++) {
-        final Asn1Sequence asn1Sequence =
-            Asn1Sequence.getSequence(asn1Set[i]!.getAsn1())!;
+        final Asn1Sequence asn1Sequence = Asn1Sequence.getSequence(
+          asn1Set[i]!.getAsn1(),
+        )!;
         if (asn1Sequence.count != 2) {
           throw ArgumentError.value(
             sequence,

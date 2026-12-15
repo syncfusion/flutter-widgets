@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../radial_gauge/axis/radial_axis_widget.dart';
 import '../../radial_gauge/utils/enum.dart';
@@ -11,22 +11,15 @@ import '../../radial_gauge/utils/helper.dart';
 class RenderGaugeAnnotation extends RenderOpacity {
   /// Creates a instance for [RenderGaugeAnnotation].
   RenderGaugeAnnotation({
-    double? axisValue,
-    required GaugeAlignment horizontalAlignment,
-    double? angle,
-    required GaugeAlignment verticalAlignment,
-    required double positionFactor,
-    Animation<double>? annotationAnimation,
-    required ValueNotifier<int> repaintNotifier,
+    this._axisValue,
+    required this._horizontalAlignment,
+    this._angle,
+    required this._verticalAlignment,
+    required this._positionFactor,
+    this._annotationAnimation,
+    required this._repaintNotifier,
     RenderBox? child,
-  }) : _axisValue = axisValue,
-       _horizontalAlignment = horizontalAlignment,
-       _angle = angle,
-       _verticalAlignment = verticalAlignment,
-       _positionFactor = positionFactor,
-       _repaintNotifier = repaintNotifier,
-       _annotationAnimation = annotationAnimation,
-       super(child: child);
+  }) : super(child: child);
 
   /// Specifies the offset of positioning the annotation.
   late Offset _annotationPosition;

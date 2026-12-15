@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart' hide Image;
 import 'package:syncfusion_flutter_core/localizations.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -831,8 +831,9 @@ class SfCircularChartState extends State<SfCircularChart>
       legendWrapDirection: orientation,
       legendTitle: buildLegendTitle(_chartThemeData, widget.legend),
       legendOverflowMode: effectiveOverflowMode(widget.legend),
-      legendItemBuilder:
-          widget.legend.legendItemBuilder != null ? _buildLegendItem : null,
+      legendItemBuilder: widget.legend.legendItemBuilder != null
+          ? _buildLegendItem
+          : null,
       legendFloatingOffset: widget.legend.offset,
       child: ChartArea(
         legendKey: _legendKey,
@@ -892,7 +893,7 @@ class SfCircularChartState extends State<SfCircularChart>
                     borderWidth: widget.tooltipBehavior!.borderWidth,
                     color:
                         (widget.tooltipBehavior!.color ??
-                            _chartThemeData.tooltipColor)!,
+                        _chartThemeData.tooltipColor)!,
                     showDuration: widget.tooltipBehavior!.duration.toInt(),
                     shadowColor: widget.tooltipBehavior!.shadowColor,
                     elevation: widget.tooltipBehavior!.elevation,
@@ -911,13 +912,12 @@ class SfCircularChartState extends State<SfCircularChart>
     return RepaintBoundary(
       child: Container(
         decoration: BoxDecoration(
-          image:
-              widget.backgroundImage != null
-                  ? DecorationImage(
-                    image: widget.backgroundImage!,
-                    fit: BoxFit.fill,
-                  )
-                  : null,
+          image: widget.backgroundImage != null
+              ? DecorationImage(
+                  image: widget.backgroundImage!,
+                  fit: BoxFit.fill,
+                )
+              : null,
           color: _chartThemeData.backgroundColor,
           border: Border.all(
             color: widget.borderColor,

@@ -46,6 +46,11 @@ class PdfFontMetrics {
   /// Indicate whether the true type font reader font has bold style.
   bool? isBold;
 
+  /// True when [widthTable] is a standard-font table indexed from character
+  /// code 32, even if [name] was replaced (non-embedded TrueType form font
+  /// that keeps the Helvetica widths).
+  bool usesStandardWidthOffset = false;
+
   //Implementation
   /// Calculates size of the font depending on the subscript/superscript value.
   double? getSize([PdfStringFormat? format]) {

@@ -284,8 +284,8 @@ class PdfTextBoxField extends PdfField {
       _spellCheck = value;
       _spellCheck
           ? _helper.isLoadedField
-              ? _helper.removeFlag(FieldFlags.doNotSpellCheck)
-              : _helper.flags.remove(FieldFlags.doNotSpellCheck)
+                ? _helper.removeFlag(FieldFlags.doNotSpellCheck)
+                : _helper.flags.remove(FieldFlags.doNotSpellCheck)
           : _helper.flags.add(FieldFlags.doNotSpellCheck);
     }
   }
@@ -392,8 +392,8 @@ class PdfTextBoxField extends PdfField {
       _scrollable = value;
       _spellCheck
           ? _helper.isLoadedField
-              ? _helper.removeFlag(FieldFlags.doNotScroll)
-              : _helper.flags.remove(FieldFlags.doNotScroll)
+                ? _helper.removeFlag(FieldFlags.doNotScroll)
+                : _helper.flags.remove(FieldFlags.doNotScroll)
           : _helper.flags.add(FieldFlags.doNotScroll);
     }
   }
@@ -516,18 +516,16 @@ class PdfTextBoxField extends PdfField {
                   ch.length < maxLength) {
                 final int startLocation =
                     (maxLength / 2 - (ch.length / 2).ceil()).toInt();
-                newText =
-                    i >= startLocation && i < startLocation + ch.length
-                        ? ch[i - startLocation]
-                        : '';
+                newText = i >= startLocation && i < startLocation + ch.length
+                    ? ch[i - startLocation]
+                    : '';
               } else {
                 newText = ch.length > i ? ch[i] : '';
               }
             } else {
-              newText =
-                  maxLength - ch.length <= i
-                      ? ch[i - (maxLength - ch.length)]
-                      : '';
+              newText = maxLength - ch.length <= i
+                  ? ch[i - (maxLength - ch.length)]
+                  : '';
             }
             params.bounds = Rect.fromLTWH(
               params.bounds!.left,
@@ -589,10 +587,9 @@ class PdfTextBoxField extends PdfField {
       }
       graphics.restore();
     } else {
-      final GraphicsProperties gp =
-          item != null
-              ? GraphicsProperties.fromFieldItem(item)
-              : GraphicsProperties(this);
+      final GraphicsProperties gp = item != null
+          ? GraphicsProperties.fromFieldItem(item)
+          : GraphicsProperties(this);
       if (gp.borderWidth == 0 && gp.borderPen != null) {
         gp.borderWidth = 1;
         gp.borderPen!.width = 1;
@@ -682,8 +679,16 @@ class PdfTextBoxField extends PdfField {
         if (template == null) {
           template = PdfTemplate(bounds.size.width, bounds.size.height);
           PdfTemplateHelper.getHelper(template).writeTransformation = false;
-          PdfTemplateHelper.getHelper(template).content[PdfDictionaryProperties
-              .matrix] = PdfArray(<int>[1, 0, 0, 1, 0, 0]);
+          PdfTemplateHelper.getHelper(
+            template,
+          ).content[PdfDictionaryProperties.matrix] = PdfArray(<int>[
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+          ]);
         }
         if (item != null) {
           _helper.beginMarkupSequence(

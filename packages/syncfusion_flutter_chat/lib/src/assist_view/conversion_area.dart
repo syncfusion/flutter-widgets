@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart';
 
 import '../../assist_view.dart';
 import '../conversion_area.dart';
@@ -404,10 +404,9 @@ class _AssistMessageBubbleState extends MessageBubbleState<AssistMessage> {
   @override
   Widget buildMessage(BuildContext context) {
     return Column(
-      crossAxisAlignment:
-          widget.alignment == BubbleAlignment.end
-              ? CrossAxisAlignment.end
-              : CrossAxisAlignment.start,
+      crossAxisAlignment: widget.alignment == BubbleAlignment.end
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       textDirection: TextDirection.ltr,
       children: _buildElements(context),
@@ -503,10 +502,9 @@ class _AssistMessageBubbleState extends MessageBubbleState<AssistMessage> {
       edgeColor: edgeColor,
       midColor: midColor,
       avatarSize: showAvatar ? widget.avatarSize : Size.zero,
-      avatarPadding:
-          showAvatar
-              ? widget.avatarPadding.resolve(widget.alignmentDirection)
-              : null,
+      avatarPadding: showAvatar
+          ? widget.avatarPadding.resolve(widget.alignmentDirection)
+          : null,
       alignment: widget.alignment,
     );
   }
@@ -806,20 +804,14 @@ class _ShimmerRenderObjectWidget extends LeafRenderObjectWidget {
 
 class _ShimmerRenderBox extends RenderBox {
   _ShimmerRenderBox({
-    required double bubbleWidth,
-    required Color edgeColor,
-    required Color midColor,
-    required Size avatarSize,
-    required EdgeInsets? avatarPadding,
-    required BubbleAlignment alignment,
-    required Animation<double> animation,
-  }) : _bubbleWidth = bubbleWidth,
-       _edgeColor = edgeColor,
-       _midColor = midColor,
-       _avatarSize = avatarSize,
-       _avatarPadding = avatarPadding,
-       _alignment = alignment,
-       _animation = animation;
+    required this._bubbleWidth,
+    required this._edgeColor,
+    required this._midColor,
+    required this._avatarSize,
+    required this._avatarPadding,
+    required this._alignment,
+    required this._animation,
+  });
 
   final Animation<double> _animation;
   final double _stripeHeight = 16.0;

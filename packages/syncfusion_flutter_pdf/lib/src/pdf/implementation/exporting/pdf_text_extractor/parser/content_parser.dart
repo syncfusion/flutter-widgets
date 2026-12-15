@@ -184,20 +184,18 @@ class ContentParser {
       ArgumentError.value('Invalid operand');
     }
     PdfRecord record;
-    final List<String> op =
-        operands.isNotEmpty
-            ? List<String>.filled(operands.length, '', growable: true)
-            : <String>[];
+    final List<String> op = operands.isNotEmpty
+        ? List<String>.filled(operands.length, '', growable: true)
+        : <String>[];
     if (operands.isNotEmpty) {
       List.copyRange(op, 0, operands);
     }
     if (!_isByteOperands) {
       record = PdfRecord(operand, op);
     } else {
-      final List<int> imBytes =
-          inlineImageBytes!.isNotEmpty
-              ? List<int>.filled(inlineImageBytes.length, 0, growable: true)
-              : <int>[];
+      final List<int> imBytes = inlineImageBytes!.isNotEmpty
+          ? List<int>.filled(inlineImageBytes.length, 0, growable: true)
+          : <int>[];
       if (inlineImageBytes.isNotEmpty) {
         List.copyRange(imBytes, 0, inlineImageBytes);
       }

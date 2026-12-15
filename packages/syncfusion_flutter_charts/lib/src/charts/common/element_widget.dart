@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../axis/axis.dart';
 import '../series/chart_series.dart';
@@ -325,10 +325,9 @@ class CustomLayoutBuilderElement<ConstraintType extends Constraints>
             ErrorDescription('building $widget'),
             e,
             stack,
-            informationCollector:
-                () => <DiagnosticsNode>[
-                  if (kDebugMode) DiagnosticsDebugCreator(DebugCreator(this)),
-                ],
+            informationCollector: () => <DiagnosticsNode>[
+              if (kDebugMode) DiagnosticsDebugCreator(DebugCreator(this)),
+            ],
           ),
         );
       }
@@ -341,10 +340,9 @@ class CustomLayoutBuilderElement<ConstraintType extends Constraints>
             ErrorDescription('building $widget'),
             e,
             stack,
-            informationCollector:
-                () => <DiagnosticsNode>[
-                  if (kDebugMode) DiagnosticsDebugCreator(DebugCreator(this)),
-                ],
+            informationCollector: () => <DiagnosticsNode>[
+              if (kDebugMode) DiagnosticsDebugCreator(DebugCreator(this)),
+            ],
           ),
         );
         _child = updateChild(null, built, slot);

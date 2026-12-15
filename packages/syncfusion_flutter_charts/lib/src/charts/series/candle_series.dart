@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -204,9 +204,9 @@ class CandleSeriesRenderer<T, D> extends FinancialSeriesRendererBase<T, D>
       color = isHollow ? bullColor : bearColor;
       final Color? segmentColor =
           pointColorMapper != null &&
-                  pointColors[segment.currentSegmentIndex] != null
-              ? null
-              : color;
+              pointColors[segment.currentSegmentIndex] != null
+          ? null
+          : color;
       updateSegmentColor(
         segment,
         segmentColor,
@@ -218,9 +218,9 @@ class CandleSeriesRenderer<T, D> extends FinancialSeriesRendererBase<T, D>
       color = isBull ? bullColor : bearColor;
       final Color? segmentColor =
           pointColorMapper != null &&
-                  pointColors[segment.currentSegmentIndex] != null
-              ? null
-              : color;
+              pointColors[segment.currentSegmentIndex] != null
+          ? null
+          : color;
       updateSegmentColor(
         segment,
         segmentColor,
@@ -283,14 +283,20 @@ class CandleSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -426,10 +432,9 @@ class CandleSegment<T, D> extends ChartSegment {
       primaryPosition: primaryPos,
       secondaryPosition: secondaryPos,
       text: series.tooltipText(chartPoint),
-      header:
-          series.parent!.tooltipBehavior!.shared
-              ? series.tooltipHeaderText(chartPoint)
-              : series.name,
+      header: series.parent!.tooltipBehavior!.shared
+          ? series.tooltipHeaderText(chartPoint)
+          : series.name,
       data: series.dataSource![pointIndex],
       point: chartPoint,
       series: series.widget,
@@ -471,10 +476,9 @@ class CandleSegment<T, D> extends ChartSegment {
         pointIndex: pointIndex,
         text: series.trackballText(chartPoint, series.name),
         header: series.tooltipHeaderText(chartPoint),
-        color:
-            fillPaint.color == Colors.transparent
-                ? strokePaint.color
-                : fillPaint.color,
+        color: fillPaint.color == Colors.transparent
+            ? strokePaint.color
+            : fillPaint.color,
       );
     }
     return null;
@@ -519,16 +523,28 @@ class CandleSegment<T, D> extends ChartSegment {
       }
       drawDashes(canvas, series.dashArray, paint, path: strokePath);
 
-      final Offset start =
-          Offset.lerp(_oldPoints[0], points[0], animationFactor)!;
-      final Offset end =
-          Offset.lerp(_oldPoints[1], points[1], animationFactor)!;
+      final Offset start = Offset.lerp(
+        _oldPoints[0],
+        points[0],
+        animationFactor,
+      )!;
+      final Offset end = Offset.lerp(
+        _oldPoints[1],
+        points[1],
+        animationFactor,
+      )!;
       drawDashes(canvas, series.dashArray, paint, start: start, end: end);
 
-      final Offset start2 =
-          Offset.lerp(_oldPoints[2], points[2], animationFactor)!;
-      final Offset end2 =
-          Offset.lerp(_oldPoints[3], points[3], animationFactor)!;
+      final Offset start2 = Offset.lerp(
+        _oldPoints[2],
+        points[2],
+        animationFactor,
+      )!;
+      final Offset end2 = Offset.lerp(
+        _oldPoints[3],
+        points[3],
+        animationFactor,
+      )!;
       drawDashes(canvas, series.dashArray, paint, start: start2, end: end2);
     }
   }

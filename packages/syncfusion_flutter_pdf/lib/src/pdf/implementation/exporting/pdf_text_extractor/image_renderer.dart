@@ -33,8 +33,9 @@ class ImageRenderer {
       0.0,
       0.0,
     );
-    final MatrixHelper transformMatrix =
-        g != null ? g.transformMatrix! : _graphicsObject!.transformMatrix!;
+    final MatrixHelper transformMatrix = g != null
+        ? g.transformMatrix!
+        : _graphicsObject!.transformMatrix!;
     newObject.currentTransformationMatrix!.translate(
       transformMatrix.offsetX / 1.333,
       transformMatrix.offsetY / 1.333,
@@ -224,8 +225,9 @@ class ImageRenderer {
 
   /// internal method
   void renderAsImage() {
-    final PdfRecordCollection? pdfRecordCollection =
-        _isType3Font ? _type3RecordCollection : _contentElements;
+    final PdfRecordCollection? pdfRecordCollection = _isType3Font
+        ? _type3RecordCollection
+        : _contentElements;
     if (pdfRecordCollection != null) {
       final List<PdfRecord> records = pdfRecordCollection.recordCollection;
       for (int i = 0; i < records.length; i++) {
@@ -587,6 +589,11 @@ class ImageRenderer {
       }
     }
     fontSize = double.tryParse(fontElements[i + 1]);
+    if (!_resources!.containsKey(currentFont) &&
+        currentFont != null &&
+        currentFont!.contains('-')) {
+      currentFont = currentFont!.replaceAll('-', '#2D');
+    }
     if (_resources!.containsKey(currentFont)) {
       final FontStructure structure =
           _resources![currentFont!] as FontStructure;

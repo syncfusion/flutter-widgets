@@ -10,7 +10,12 @@ import '../../primitives/pdf_number.dart';
 import '../../primitives/pdf_reference_holder.dart';
 import '../../primitives/pdf_stream.dart';
 import '../../primitives/pdf_string.dart';
+import 'complex_script/language_util/language_util.dart';
+import 'complex_script/otf_glyph_info.dart';
+import 'complex_script/script_layouter.dart';
+import 'complex_script/script_tags.dart';
 import 'pdf_font_metrics.dart';
+import 'rtl/bidi.dart';
 import 'ttf_metrics.dart';
 import 'ttf_reader.dart';
 
@@ -29,15 +34,13 @@ class UnicodeTrueTypeFont {
   final String _cmapEndCodespaceRange =
       'endcodespacerange${PdfOperators.newLine}';
 
-  /// Cmap's begin range marker.
-  final String _cmapBeginRange = 'beginbfrange${PdfOperators.newLine}';
+  final String _cmapBeginChar = 'beginbfchar${PdfOperators.newLine}';
 
-  /// Cmap's end range marker.
-  final String _cmapEndRange = 'endbfrange${PdfOperators.newLine}';
+  final String _cmapEndChar = 'endbfchar${PdfOperators.newLine}';
 
   /// Cmap table's end
   final String _cmapSuffix =
-      'endbfrange\nendcmap\nCMapName currentdict /CMap defineresource pop\nend end${PdfOperators.newLine}';
+      'endcmap\nCMapName currentdict /CMap defineresource pop\nend end${PdfOperators.newLine}';
 
   //Fields
   /// internal field
@@ -63,6 +66,8 @@ class UnicodeTrueTypeFont {
   String? _subsetName;
   List<String>? _usedChars;
   List<String>? _surrogateChars;
+  final Map<int, String> _usedOpenTypeGlyphs = <int, String>{};
+  final Set<int> _usedOpenTypeGlyphIndexes = <int>{};
   PdfDictionary? _fontDescriptor;
   PdfStream? _cidStream;
 
@@ -170,8 +175,8 @@ class UnicodeTrueTypeFont {
     );
     _descendantFont![PdfDictionaryProperties.dw] = PdfNumber(1000);
     _fontDescriptor = _createFontDescriptor();
-    _descendantFont![PdfDictionaryProperties
-        .fontDescriptor] = PdfReferenceHolder(_fontDescriptor);
+    _descendantFont![PdfDictionaryProperties.fontDescriptor] =
+        PdfReferenceHolder(_fontDescriptor);
     _descendantFont![PdfDictionaryProperties.cidSystemInfo] =
         _createSystemInfo();
   }
@@ -305,6 +310,15 @@ class UnicodeTrueTypeFont {
         }
         glyphInfo.add(glyph);
       }
+      for (final int glyphIndex in _usedOpenTypeGlyphIndexes) {
+        if (!glyphInfo.any((TtfGlyphInfo glyph) => glyph.index == glyphIndex)) {
+          glyphInfo.add(
+            TtfGlyphInfo()
+              ..index = glyphIndex
+              ..width = reader.getGlyphWidthByIndex(glyphIndex).toInt(),
+          );
+        }
+      }
       glyphInfo.sort(
         (TtfGlyphInfo a, TtfGlyphInfo b) => a.index.compareTo(b.index),
       );
@@ -344,8 +358,12 @@ class UnicodeTrueTypeFont {
     if (_usedChars != null && _usedChars!.isNotEmpty) {
       final Map<int, int> glyphChars = reader.getGlyphChars(_usedChars!);
       if (glyphChars.isNotEmpty) {
-        final List<int> keys = glyphChars.keys.toList();
-        keys.sort();
+        final Map<int, String> glyphTexts = <int, String>{
+          for (final MapEntry<int, int> entry in glyphChars.entries)
+            entry.key: String.fromCharCode(entry.value),
+        };
+        glyphTexts.addAll(_usedOpenTypeGlyphs);
+        final List<int> keys = glyphTexts.keys.toList()..sort();
         final int first = keys[0];
         final int last = keys[keys.length - 1];
         final String middlePart =
@@ -356,21 +374,18 @@ class UnicodeTrueTypeFont {
         builder += _cmapPrefix;
         builder += middlePart;
         builder += _cmapEndCodespaceRange;
-        int nextRange = 0;
-        for (int i = 0; i < keys.length; i++) {
-          if (nextRange == 0) {
-            if (i != 0) {
-              builder += _cmapEndRange;
+        for (int start = 0; start < keys.length; start += 100) {
+          final int end = (start + 100).clamp(0, keys.length);
+          builder += '${end - start} $_cmapBeginChar';
+          for (int i = start; i < end; i++) {
+            final int key = keys[i];
+            final String? text = glyphTexts[key];
+            if (text != null && text.isNotEmpty) {
+              builder +=
+                  '${_getHexString(key, true)}${_getUnicodeHexString(text)}\n';
             }
-            nextRange = 100 <= keys.length - i ? 100 : keys.length - i;
-            builder += nextRange.toString();
-            builder += PdfOperators.whiteSpace;
-            builder += _cmapBeginRange;
           }
-          nextRange -= 1;
-          final int key = keys[i];
-          builder +=
-              '${_getHexString(key, true)}${_getHexString(key, true)}${_getHexString(glyphChars[key]!, true)}\n';
+          builder += _cmapEndChar;
         }
         builder += _cmapSuffix;
         _cmap!.clearStream();
@@ -391,7 +406,10 @@ class UnicodeTrueTypeFont {
     List<int>? fontProgram;
     _usedChars ??= <String>[];
     reader.currentOffset = 0;
-    fontProgram = reader.readFontProgram(_usedChars!);
+    fontProgram = reader.readFontProgram(
+      _usedChars!,
+      additionalGlyphIndexes: _usedOpenTypeGlyphIndexes,
+    );
     _fontProgram!.clearStream();
     _fontProgram!.write(fontProgram);
   }
@@ -404,6 +422,14 @@ class UnicodeTrueTypeFont {
     return '${'<0000'.substring(0, 5 - s.length)}$s>';
   }
 
+  String _getUnicodeHexString(String text) {
+    final String value = text.codeUnits
+        .map((int unit) => unit.toRadixString(16).padLeft(4, '0'))
+        .join()
+        .toUpperCase();
+    return '<$value>';
+  }
+
   /// internal method
   double getLineWidth(String line) {
     double width = 0;
@@ -411,6 +437,124 @@ class UnicodeTrueTypeFont {
       width += reader.getCharWidth(line[i]);
     }
     return width;
+  }
+
+  OtfGlyphInfoList getOtfGlyphs(String text) {
+    final List<OtfGlyphInfo> glyphs = <OtfGlyphInfo>[];
+    for (final int codePoint in text.runes) {
+      final TtfGlyphInfo glyph = codePoint <= 0xFFFF
+          ? reader.getGlyph(char: String.fromCharCode(codePoint))!
+          : reader.getGlyph(charCode: codePoint)!;
+      final OtfGlyphInfo glyphInfo = OtfGlyphInfo(
+        codePoint,
+        glyph.index,
+        glyph.width.toDouble(),
+      );
+      glyphInfo.unsupportedGlyph = glyph.empty && codePoint != 0x20;
+      glyphs.add(glyphInfo);
+    }
+    final OtfGlyphInfoList glyphList = OtfGlyphInfoList.fromFullList(glyphs);
+    final int script = _getShapingScript(text);
+    if (script != ScriptTags.unknown) {
+      ScriptLayouter().doLayout(this, glyphList, script);
+    }
+    if (script == ScriptTags.arabic) {
+      _reorderArabicGlyphs(glyphList, text);
+    }
+    for (final OtfGlyphInfo glyph in glyphList.glyphs) {
+      glyph.width = reader.getGlyphWidthByIndex(glyph.index);
+    }
+    return glyphList;
+  }
+
+  void _reorderArabicGlyphs(OtfGlyphInfoList glyphList, String text) {
+    final Bidi bidi = Bidi()..isVisualOrder = false;
+    final List<int> visualOrder =
+        bidi.getLogicalToVisualString(text, true)['orderedIndexes']
+            as List<int>;
+    final List<int> visualRank = List<int>.filled(text.length, 0);
+    for (int i = 0; i < visualOrder.length; i++) {
+      visualRank[visualOrder[i]] = i;
+    }
+    final List<OtfGlyphInfo> sourceGlyphs = List<OtfGlyphInfo>.from(
+      glyphList.glyphs,
+    );
+    final Map<OtfGlyphInfo, int> glyphRanks = <OtfGlyphInfo, int>{};
+    int searchFrom = 0;
+    for (final OtfGlyphInfo glyph in sourceGlyphs) {
+      final String sourceText =
+          glyph.unicodeText ?? glyph.characters?.join() ?? '';
+      if (sourceText.isEmpty) {
+        glyphRanks[glyph] = text.length;
+        continue;
+      }
+      int sourceIndex = text.indexOf(sourceText, searchFrom);
+      if (sourceIndex < 0) {
+        sourceIndex = text.indexOf(sourceText);
+      }
+      if (sourceIndex < 0) {
+        glyphRanks[glyph] = text.length;
+        continue;
+      }
+      int rank = text.length;
+      for (
+        int i = sourceIndex;
+        i < sourceIndex + sourceText.length && i < visualRank.length;
+        i++
+      ) {
+        rank = min(rank, visualRank[i]);
+      }
+      glyphRanks[glyph] = rank;
+      searchFrom = sourceIndex + sourceText.length;
+    }
+    final Map<OtfGlyphInfo, int> originalOrder = <OtfGlyphInfo, int>{
+      for (int i = 0; i < sourceGlyphs.length; i++) sourceGlyphs[i]: i,
+    };
+    glyphList.glyphs.sort((OtfGlyphInfo first, OtfGlyphInfo second) {
+      final int rank = glyphRanks[first]!.compareTo(glyphRanks[second]!);
+      return rank != 0
+          ? rank
+          : originalOrder[first]!.compareTo(originalOrder[second]!);
+    });
+  }
+
+  int _getShapingScript(String text) {
+    const Set<int> supportedScripts = <int>{
+      ScriptTags.arabic,
+      ScriptTags.bengali,
+      ScriptTags.devanagari,
+      ScriptTags.gurmukhi,
+      ScriptTags.gujarati,
+      ScriptTags.oriya,
+      ScriptTags.tamil,
+      ScriptTags.telugu,
+      ScriptTags.kannada,
+      ScriptTags.malayalam,
+      ScriptTags.khmer,
+      ScriptTags.thai,
+    };
+    final LanguageUtil languageUtil = LanguageUtil();
+    for (final int codePoint in text.runes) {
+      final int script = languageUtil.getGlyphTag(codePoint);
+      if (supportedScripts.contains(script)) {
+        return script;
+      }
+    }
+    return ScriptTags.unknown;
+  }
+
+  void setOpenTypeGlyphs(OtfGlyphInfoList glyphList) {
+    for (final OtfGlyphInfo glyph in glyphList.glyphs) {
+      if (glyph.index >= 0) {
+        _usedOpenTypeGlyphIndexes.add(glyph.index);
+      }
+      if (glyph.index >= 0 &&
+          glyph.unicodeText != null &&
+          glyph.unicodeText!.isNotEmpty) {
+        _usedOpenTypeGlyphs.putIfAbsent(glyph.index, () => glyph.unicodeText!);
+      }
+    }
+    _getDescendantWidth();
   }
 
   /// internal method
@@ -474,7 +618,10 @@ class UnicodeTrueTypeFont {
       0x01,
     ];
     if (_usedChars != null && _usedChars!.isNotEmpty) {
-      final Map<int, int> glyphChars = reader.getGlyphChars(_usedChars!);
+      final Map<int, int> glyphChars = reader.getGlyphCharsWithIndexes(
+        _usedChars!,
+        _usedOpenTypeGlyphIndexes,
+      );
       List<int>? charBytes;
       if (glyphChars.isNotEmpty) {
         final List<int> cidChars = glyphChars.keys.toList();

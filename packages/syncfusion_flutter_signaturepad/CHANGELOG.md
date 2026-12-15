@@ -2,6 +2,18 @@
 
 **General**
 
+* The compatible version of the Flutter Signaturepad widget has been updated to support Flutter SDK 3.50.
+
+## [35.1.23] - 11/24/2026
+
+**General**
+
+* Migrated the Flutter signaturepad Material imports from the Flutter SDK to the standalone material_ui package.
+
+## [35.1.37] - 09/29/2026
+
+**General**
+
 * The compatible version of our Flutter signaturepad widget has been updated to Flutter SDK 3.47.
 
 ## [32.2.3] - 02/05/2026

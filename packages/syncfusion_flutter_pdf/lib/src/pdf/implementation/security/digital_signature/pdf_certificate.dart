@@ -51,8 +51,8 @@ class PdfCertificate {
     try {
       certificateChain = <List<int>>[];
       _pkcsCertificate.getChainCertificates().forEach((X509Certificates entry) {
-        final List<int> certificateBytes =
-            entry.certificate!.c!.getDerEncoded()!;
+        final List<int> certificateBytes = entry.certificate!.c!
+            .getDerEncoded()!;
         certificateChain!.add(certificateBytes);
       });
     } catch (e) {
@@ -76,8 +76,9 @@ class PdfCertificate {
         isContinue = false;
       }
     });
-    final X509Certificates entry =
-        _pkcsCertificate.getCertificate(certificateAlias)!;
+    final X509Certificates entry = _pkcsCertificate.getCertificate(
+      certificateAlias,
+    )!;
     _loadDetails(entry.certificate!);
   }
 
@@ -93,10 +94,9 @@ class PdfCertificate {
     _validFrom = certificate.c!.startDate!.toDateTime();
     _validTo = certificate.c!.endDate!.toDateTime();
     _version = certificate.c!.version;
-    final List<int> serialNumber =
-        <int>[]
-          // ignore: prefer_spread_collections
-          ..addAll(certificate.c!.serialNumber!.intValue!.reversed.toList());
+    final List<int> serialNumber = <int>[]
+      // ignore: prefer_spread_collections
+      ..addAll(certificate.c!.serialNumber!.intValue!.reversed.toList());
     _serialNumber = serialNumber;
   }
 
@@ -155,8 +155,10 @@ class PdfCertificate {
       );
       keyNameArray[0] = name.substring(0, index).trimLeft().trimRight();
       index++;
-      keyNameArray[1] =
-          name.substring(index, name.length).trimLeft().trimRight();
+      keyNameArray[1] = name
+          .substring(index, name.length)
+          .trimLeft()
+          .trimRight();
       if (keyNameArray[0] != null &&
           keyNameArray[0] != '' &&
           keyNameArray[1] != null &&

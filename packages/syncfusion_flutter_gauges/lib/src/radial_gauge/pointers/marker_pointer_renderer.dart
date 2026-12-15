@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as dart_ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart' as core;
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -19,57 +19,37 @@ import '../../radial_gauge/utils/radial_callback_args.dart';
 class RenderMarkerPointer extends RenderBox {
   /// Creates a object for [RenderMarkerPointer].
   RenderMarkerPointer({
-    required double value,
+    required this._value,
     required this.enableDragging,
     this.onValueChanged,
     this.onValueChangeStart,
     this.onValueChangeEnd,
     this.onValueChanging,
-    required MarkerType markerType,
-    Color? color,
-    required double markerWidth,
-    required double markerHeight,
-    required double borderWidth,
-    required double markerOffset,
-    String? text,
-    Color? borderColor,
-    required GaugeSizeUnit offsetUnit,
-    String? imageUrl,
-    MarkerPointerRenderer? markerPointerRenderer,
-    required GaugeTextStyle textStyle,
-    Color? overlayColor,
-    double? overlayRadius,
-    double elevation = 0,
-    AnimationController? pointerAnimationController,
+    required this._markerType,
+    this._color,
+    required this._markerWidth,
+    required this._markerHeight,
+    required this._borderWidth,
+    required this._markerOffset,
+    this._text,
+    this._borderColor,
+    required this._offsetUnit,
+    this._imageUrl,
+    this._markerPointerRenderer,
+    required this._textStyle,
+    this._overlayColor,
+    this._overlayRadius,
+    this._elevation = 0,
+    this._pointerAnimationController,
     this.pointerInterval,
     required this.animationType,
     required this.enableAnimation,
     required this.isRadialGaugeAnimationEnabled,
-    required ValueNotifier<int> repaintNotifier,
-    required SfGaugeThemeData gaugeThemeData,
-    required ThemeData themeData,
-    required SfColorScheme colorScheme,
-  }) : _value = value,
-       _markerType = markerType,
-       _color = color,
-       _markerWidth = markerWidth,
-       _markerHeight = markerHeight,
-       _borderWidth = borderWidth,
-       _markerOffset = markerOffset,
-       _text = text,
-       _borderColor = borderColor,
-       _offsetUnit = offsetUnit,
-       _imageUrl = imageUrl,
-       _textStyle = textStyle,
-       _overlayColor = overlayColor,
-       _overlayRadius = overlayRadius,
-       _elevation = elevation,
-       _markerPointerRenderer = markerPointerRenderer,
-       _pointerAnimationController = pointerAnimationController,
-       _repaintNotifier = repaintNotifier,
-       _gaugeThemeData = gaugeThemeData,
-       _themeData = themeData,
-       _colorScheme = colorScheme;
+    required this._repaintNotifier,
+    required this._gaugeThemeData,
+    required this._themeData,
+    required this._colorScheme,
+  });
 
   final double _margin = 15;
   dart_ui.Image? _image;
@@ -594,10 +574,10 @@ class RenderMarkerPointer extends RenderBox {
   double _getPointerAngle() {
     final double currentFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer?.valueToFactor(value) != null)
-            ? axisRenderer!.renderer?.valueToFactor(value) ??
-                axisRenderer!.valueToFactor(value)
-            : axisRenderer!.valueToFactor(value);
+            axisRenderer!.renderer?.valueToFactor(value) != null)
+        ? axisRenderer!.renderer?.valueToFactor(value) ??
+              axisRenderer!.valueToFactor(value)
+        : axisRenderer!.valueToFactor(value);
     return (currentFactor * _sweepAngle) + axisRenderer!.startAngle;
   }
 
@@ -608,10 +588,9 @@ class RenderMarkerPointer extends RenderBox {
       offsetUnit,
       true,
     );
-    _totalOffset =
-        _actualMarkerOffset < 0
-            ? axisRenderer!.getAxisOffset() + _actualMarkerOffset
-            : (_actualMarkerOffset + axisRenderer!.getAxisOffset());
+    _totalOffset = _actualMarkerOffset < 0
+        ? axisRenderer!.getAxisOffset() + _actualMarkerOffset
+        : (_actualMarkerOffset + axisRenderer!.getAxisOffset());
     if (!axisRenderer!.canScaleToFit) {
       final double x =
           (size.width / 2) +
@@ -679,37 +658,32 @@ class RenderMarkerPointer extends RenderBox {
     PointerPaintingDetails pointerPaintingDetails,
     SfGaugeThemeData gaugeThemeData,
   ) {
-    final Paint paint =
-        Paint()
-          ..color =
-              color ??
-              gaugeThemeData.markerColor ??
-              colorScheme.secondaryContainer[205]!
-          ..style = PaintingStyle.fill;
+    final Paint paint = Paint()
+      ..color =
+          color ??
+          gaugeThemeData.markerColor ??
+          colorScheme.secondaryContainer[205]!
+      ..style = PaintingStyle.fill;
     const Color shadowColor = Colors.black;
 
     Paint? overlayPaint;
     if ((isHovered != null && isHovered!) &&
         overlayColor != colorScheme.transparent) {
-      overlayPaint =
-          Paint()
-            ..color =
-                overlayColor ??
-                color?.withValues(alpha: 0.12) ??
-                gaugeThemeData.markerColor?.withValues(alpha: 0.12) ??
-                _themeData.colorScheme.secondaryContainer.withValues(
-                  alpha: 0.12,
-                )
-            ..style = PaintingStyle.fill;
+      overlayPaint = Paint()
+        ..color =
+            overlayColor ??
+            color?.withValues(alpha: 0.12) ??
+            gaugeThemeData.markerColor?.withValues(alpha: 0.12) ??
+            _themeData.colorScheme.secondaryContainer.withValues(alpha: 0.12)
+        ..style = PaintingStyle.fill;
     }
 
     Paint? borderPaint;
     if (borderWidth > 0) {
-      borderPaint =
-          Paint()
-            ..color = borderColor ?? gaugeThemeData.markerBorderColor
-            ..strokeWidth = borderWidth
-            ..style = PaintingStyle.stroke;
+      borderPaint = Paint()
+        ..color = borderColor ?? gaugeThemeData.markerBorderColor
+        ..strokeWidth = borderWidth
+        ..style = PaintingStyle.stroke;
     }
 
     canvas.save();
@@ -981,10 +955,9 @@ class RenderMarkerPointer extends RenderBox {
     Color shadowColor,
   ) {
     canvas.translate(startPosition.dx, startPosition.dy);
-    final double triangleAngle =
-        markerType == MarkerType.triangle
-            ? pointerAngle + 90
-            : pointerAngle - 90;
+    final double triangleAngle = markerType == MarkerType.triangle
+        ? pointerAngle + 90
+        : pointerAngle - 90;
     canvas.rotate(getDegreeToRadian(triangleAngle));
 
     if (overlayPaint != null) {
@@ -1037,10 +1010,9 @@ class RenderMarkerPointer extends RenderBox {
 
     if (isRadialGaugeAnimationEnabled) {
       if (_pointerAnimation != null && _isInitialLoading) {
-        needsShowPointer =
-            axisRenderer!.isInversed
-                ? _pointerAnimation!.value < 1
-                : _pointerAnimation!.value > 0;
+        needsShowPointer = axisRenderer!.isInversed
+            ? _pointerAnimation!.value < 1
+            : _pointerAnimation!.value > 0;
       } else {
         needsShowPointer = true;
       }

@@ -57,12 +57,12 @@ class WidgetAnnotation extends PdfAnnotation {
       _parent = value;
       _parent != null
           ? PdfAnnotationHelper.getHelper(this).dictionary!.setProperty(
-            PdfDictionaryProperties.parent,
-            PdfReferenceHolder(_parent),
-          )
+              PdfDictionaryProperties.parent,
+              PdfReferenceHolder(_parent),
+            )
           : PdfAnnotationHelper.getHelper(
-            this,
-          ).dictionary!.remove(PdfDictionaryProperties.parent);
+              this,
+            ).dictionary!.remove(PdfDictionaryProperties.parent);
     }
   }
 
@@ -81,8 +81,8 @@ class WidgetAnnotation extends PdfAnnotation {
   /// Gets or sets the highlighting mode.
   PdfHighlightMode? get highlightMode =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._obtainHighlightMode()
-          : _highlightMode;
+      ? _helper._obtainHighlightMode()
+      : _highlightMode;
   set highlightMode(PdfHighlightMode? value) {
     _highlightMode = value;
     PdfAnnotationHelper.getHelper(this).dictionary!.setName(
@@ -191,8 +191,9 @@ class WidgetAnnotationHelper extends PdfAnnotationHelper {
   /// internal method
   void save() {
     final PdfAnnotationHelper helper = PdfAnnotationHelper.getHelper(base);
-    final PdfDocument? document =
-        PdfPageHelper.getHelper(helper.page!).document;
+    final PdfDocument? document = PdfPageHelper.getHelper(
+      helper.page!,
+    ).document;
     if (helper.appearance == null &&
         document != null &&
         (PdfDocumentHelper.getHelper(document).conformanceLevel ==

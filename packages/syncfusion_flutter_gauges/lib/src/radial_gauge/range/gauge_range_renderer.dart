@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis_widget.dart';
@@ -13,32 +13,20 @@ import '../../radial_gauge/utils/helper.dart';
 class RenderGaugeRange extends RenderBox {
   ///Creates a object for [RenderGaugeRange].
   RenderGaugeRange({
-    required double startValue,
-    required double endValue,
-    double? startWidth,
-    double? endWidth,
-    required GaugeSizeUnit sizeUnit,
-    Color? color,
-    Gradient? gradient,
-    required double rangeOffset,
-    String? label,
-    required GaugeTextStyle labelStyle,
-    Animation<double>? rangeAnimation,
-    required ValueNotifier<int> repaintNotifier,
-    required SfGaugeThemeData gaugeThemeData,
-  }) : _startValue = startValue,
-       _endValue = endValue,
-       _startWidth = startWidth,
-       _endWidth = endWidth,
-       _sizeUnit = sizeUnit,
-       _color = color,
-       _gradient = gradient,
-       _rangeOffset = rangeOffset,
-       _label = label,
-       _labelStyle = labelStyle,
-       _repaintNotifier = repaintNotifier,
-       _rangeAnimation = rangeAnimation,
-       _gaugeThemeData = gaugeThemeData;
+    required this._startValue,
+    required this._endValue,
+    this._startWidth,
+    this._endWidth,
+    required this._sizeUnit,
+    this._color,
+    this._gradient,
+    required this._rangeOffset,
+    this._label,
+    required this._labelStyle,
+    this._rangeAnimation,
+    required this._repaintNotifier,
+    required this._gaugeThemeData,
+  });
 
   late double _rangeMidRadian;
   late double _maxAngle;
@@ -328,14 +316,12 @@ class RenderGaugeRange extends RenderBox {
       sizeUnit,
       true,
     );
-    _center =
-        !axisRenderer!.canScaleToFit
-            ? Offset(size.width / 2, size.height / 2)
-            : _axisCenter;
-    _totalOffset =
-        _actualRangeOffset < 0
-            ? axisRenderer!.getAxisOffset() + _actualRangeOffset
-            : (_actualRangeOffset + axisRenderer!.getAxisOffset());
+    _center = !axisRenderer!.canScaleToFit
+        ? Offset(size.width / 2, size.height / 2)
+        : _axisCenter;
+    _totalOffset = _actualRangeOffset < 0
+        ? axisRenderer!.getAxisOffset() + _actualRangeOffset
+        : (_actualRangeOffset + axisRenderer!.getAxisOffset());
     _maxAngle = _sweepAngle;
     _calculateRangeAngle();
     if (_actualStartWidth != _actualEndWidth) {
@@ -369,22 +355,18 @@ class RenderGaugeRange extends RenderBox {
     );
     _innerArcSweepAngle *= -1;
 
-    final double left =
-        _outerArc.arcRect.left < _innerArc.arcRect.left
-            ? _outerArc.arcRect.left
-            : _innerArc.arcRect.left;
-    final double top =
-        _outerArc.arcRect.top < _innerArc.arcRect.top
-            ? _outerArc.arcRect.top
-            : _innerArc.arcRect.top;
-    final double right =
-        _outerArc.arcRect.right < _innerArc.arcRect.right
-            ? _innerArc.arcRect.right
-            : _outerArc.arcRect.right;
-    final double bottom =
-        _outerArc.arcRect.bottom < _innerArc.arcRect.bottom
-            ? _innerArc.arcRect.bottom
-            : _outerArc.arcRect.bottom;
+    final double left = _outerArc.arcRect.left < _innerArc.arcRect.left
+        ? _outerArc.arcRect.left
+        : _innerArc.arcRect.left;
+    final double top = _outerArc.arcRect.top < _innerArc.arcRect.top
+        ? _outerArc.arcRect.top
+        : _innerArc.arcRect.top;
+    final double right = _outerArc.arcRect.right < _innerArc.arcRect.right
+        ? _innerArc.arcRect.right
+        : _outerArc.arcRect.right;
+    final double bottom = _outerArc.arcRect.bottom < _innerArc.arcRect.bottom
+        ? _innerArc.arcRect.bottom
+        : _outerArc.arcRect.bottom;
     _pathRect = Rect.fromLTRB(left, top, right, bottom);
   }
 
@@ -437,19 +419,19 @@ class RenderGaugeRange extends RenderBox {
     _thickness = _actualStartWidth;
     final double startFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer!.valueToFactor(startValue) != null)
-            ? axisRenderer!.renderer!.valueToFactor(startValue) ??
-                axisRenderer!.valueToFactor(startValue)
-            : axisRenderer!.valueToFactor(startValue);
+            axisRenderer!.renderer!.valueToFactor(startValue) != null)
+        ? axisRenderer!.renderer!.valueToFactor(startValue) ??
+              axisRenderer!.valueToFactor(startValue)
+        : axisRenderer!.valueToFactor(startValue);
     _rangeStartRadian = getDegreeToRadian(
       (startFactor * _sweepAngle) + axisRenderer!.startAngle,
     );
     final double endFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer!.valueToFactor(endValue) != null)
-            ? axisRenderer!.renderer!.valueToFactor(endValue) ??
-                axisRenderer!.valueToFactor(endValue)
-            : axisRenderer!.valueToFactor(endValue);
+            axisRenderer!.renderer!.valueToFactor(endValue) != null)
+        ? axisRenderer!.renderer!.valueToFactor(endValue) ??
+              axisRenderer!.valueToFactor(endValue)
+        : axisRenderer!.valueToFactor(endValue);
     final double endRadian = getDegreeToRadian(
       (endFactor * _sweepAngle) + axisRenderer!.startAngle,
     );
@@ -461,13 +443,11 @@ class RenderGaugeRange extends RenderBox {
         startValue > endValue) {
       final double midFactor =
           (axisRenderer!.renderer != null &&
-                  axisRenderer!.renderer!.valueToFactor(
-                        axisRenderer!.maximum,
-                      ) !=
-                      null)
-              ? axisRenderer!.renderer!.valueToFactor(axisRenderer!.maximum) ??
-                  axisRenderer!.valueToFactor(axisRenderer!.maximum)
-              : axisRenderer!.valueToFactor(axisRenderer!.maximum);
+              axisRenderer!.renderer!.valueToFactor(axisRenderer!.maximum) !=
+                  null)
+          ? axisRenderer!.renderer!.valueToFactor(axisRenderer!.maximum) ??
+                axisRenderer!.valueToFactor(axisRenderer!.maximum)
+          : axisRenderer!.valueToFactor(axisRenderer!.maximum);
       final double midRadian = getDegreeToRadian(
         (midFactor * _sweepAngle) + axisRenderer!.startAngle,
       );
@@ -579,15 +559,13 @@ class RenderGaugeRange extends RenderBox {
   /// calculates the control point for range arc
   Offset _getPointConversion(Offset offset1, Offset offset2, Offset offset3) {
     double distance1 = (offset1.dy - offset2.dy) / (offset1.dx - offset2.dx);
-    distance1 =
-        (offset1.dy - offset2.dy) == 0 || (offset1.dx - offset2.dx) == 0
-            ? 0
-            : distance1;
+    distance1 = (offset1.dy - offset2.dy) == 0 || (offset1.dx - offset2.dx) == 0
+        ? 0
+        : distance1;
     double distance2 = (offset3.dy - offset2.dy) / (offset3.dx - offset2.dx);
-    distance2 =
-        (offset3.dy - offset2.dy) == 0 || (offset3.dx - offset2.dx) == 0
-            ? 0
-            : distance2;
+    distance2 = (offset3.dy - offset2.dy) == 0 || (offset3.dx - offset2.dx) == 0
+        ? 0
+        : distance2;
     double x =
         (distance1 * distance2 * (offset3.dy - offset1.dy) +
             distance1 * (offset2.dx + offset3.dx) -
@@ -635,23 +613,20 @@ class RenderGaugeRange extends RenderBox {
   void _calculateLabelPosition() {
     final double midValueFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer!.valueToFactor(
-                      (endValue + startValue) / 2,
-                    ) !=
-                    null)
-            ? axisRenderer!.renderer!.valueToFactor(
+            axisRenderer!.renderer!.valueToFactor(
                   (endValue + startValue) / 2,
-                ) ??
-                axisRenderer!.valueToFactor((endValue + startValue) / 2)
-            : axisRenderer!.valueToFactor((endValue + startValue) / 2);
+                ) !=
+                null)
+        ? axisRenderer!.renderer!.valueToFactor((endValue + startValue) / 2) ??
+              axisRenderer!.valueToFactor((endValue + startValue) / 2)
+        : axisRenderer!.valueToFactor((endValue + startValue) / 2);
     final double midAngle =
         (midValueFactor * _sweepAngle) + axisRenderer!.startAngle;
     final double labelRadian = getDegreeToRadian(midAngle);
     _labelAngle = midAngle - 90;
-    final double height =
-        _actualStartWidth != _actualEndWidth
-            ? (_actualEndWidth - _actualStartWidth).abs() / 2
-            : _actualEndWidth / 2;
+    final double height = _actualStartWidth != _actualEndWidth
+        ? (_actualEndWidth - _actualStartWidth).abs() / 2
+        : _actualEndWidth / 2;
     if (!axisRenderer!.canScaleToFit) {
       final double x =
           size.width / 2 +
@@ -680,12 +655,10 @@ class RenderGaugeRange extends RenderBox {
       opacity = _rangeAnimation!.value;
     }
 
-    final Paint paint =
-        Paint()
-          ..style = isFill ? PaintingStyle.fill : PaintingStyle.stroke
-          ..strokeWidth = strokeWidth
-          ..color =
-              color ?? _gaugeThemeData.rangeColor ?? const Color(0xFFF67280);
+    final Paint paint = Paint()
+      ..style = isFill ? PaintingStyle.fill : PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..color = color ?? _gaugeThemeData.rangeColor ?? const Color(0xFFF67280);
     final double actualOpacity = paint.color.a;
     paint.color = paint.color.withValues(alpha: opacity * actualOpacity);
     if (gradient != null && gradient!.colors.isNotEmpty) {
@@ -704,10 +677,9 @@ class RenderGaugeRange extends RenderBox {
 
   /// To calculate the gradient stop based on the sweep angle
   List<double?> _getGradientStops() {
-    final double sweepRadian =
-        _actualStartWidth != _actualEndWidth
-            ? _rangeEndRadian - _rangeStartRadian
-            : _rangeEndRadian;
+    final double sweepRadian = _actualStartWidth != _actualEndWidth
+        ? _rangeEndRadian - _rangeStartRadian
+        : _rangeEndRadian;
     double rangeStartAngle =
         axisRenderer!.valueToFactor(startValue) * _sweepAngle +
         axisRenderer!.startAngle;

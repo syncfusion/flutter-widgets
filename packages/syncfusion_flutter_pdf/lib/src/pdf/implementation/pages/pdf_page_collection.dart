@@ -67,10 +67,9 @@ class PdfPageCollection {
   int get count {
     if (PdfDocumentHelper.getHelper(_helper.document!).isLoadedDocument) {
       int tempCount = 0;
-      final IPdfPrimitive? obj =
-          PdfDocumentHelper.getHelper(
-            _helper.document!,
-          ).catalog[PdfDictionaryProperties.pages];
+      final IPdfPrimitive? obj = PdfDocumentHelper.getHelper(
+        _helper.document!,
+      ).catalog[PdfDictionaryProperties.pages];
       final PdfDictionary? node =
           PdfCrossTable.dereference(obj) as PdfDictionary?;
       if (node != null) {
@@ -152,10 +151,9 @@ class PdfPageCollection {
       size = PdfPageSize.a4;
     }
     rotation ??= PdfPageRotateAngle.rotateAngle0;
-    orientation ??=
-        (size.width > size.height)
-            ? PdfPageOrientation.landscape
-            : PdfPageOrientation.portrait;
+    orientation ??= (size.width > size.height)
+        ? PdfPageOrientation.landscape
+        : PdfPageOrientation.portrait;
     final PdfPage page = PdfPage();
     final PdfPageSettings settings = PdfPageSettings(size, orientation);
     if (margins == null) {
@@ -182,8 +180,11 @@ class PdfPageCollection {
           parent[PdfDictionaryProperties.rotate]! as PdfNumber;
       if (parentRotation.value!.toInt() != rotationValue &&
           (!dic.containsKey(PdfDictionaryProperties.rotate))) {
-        PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-            .rotate] = PdfNumber(rotationValue);
+        PdfPageHelper.getHelper(
+          page,
+        ).dictionary![PdfDictionaryProperties.rotate] = PdfNumber(
+          rotationValue,
+        );
       }
     }
     dic[PdfDictionaryProperties.parent] = PdfReferenceHolder(parent);
@@ -194,9 +195,8 @@ class PdfPageCollection {
     _helper._pageCache![dic] = page;
     page.graphics.colorSpace = _helper.document!.colorSpace;
     PdfPageLayerHelper.getHelper(
-          PdfGraphicsHelper.getHelper(page.graphics).layer!,
-        ).colorSpace =
-        _helper.document!.colorSpace;
+      PdfGraphicsHelper.getHelper(page.graphics).layer!,
+    ).colorSpace = _helper.document!.colorSpace;
     return page;
   }
 
@@ -321,10 +321,9 @@ class PdfPageCollection {
     if (index < 0 && index > count) {
       throw ArgumentError.value(index, 'page index is not within range');
     }
-    final IPdfPrimitive? obj =
-        PdfDocumentHelper.getHelper(
-          _helper.document!,
-        ).catalog[PdfDictionaryProperties.pages];
+    final IPdfPrimitive? obj = PdfDocumentHelper.getHelper(
+      _helper.document!,
+    ).catalog[PdfDictionaryProperties.pages];
     PdfDictionary node = _helper._crossTable!.getObject(obj)! as PdfDictionary;
     int lowIndex = 0;
     localIndex = _getNodeCount(node);
@@ -403,10 +402,9 @@ class PdfPageCollection {
     if (index < 0 && index > count) {
       throw ArgumentError.value(index, 'page index is not within range');
     }
-    _pageCatalog ??=
-        PdfDocumentHelper.getHelper(
-          _helper.document!,
-        ).catalog[PdfDictionaryProperties.pages];
+    _pageCatalog ??= PdfDocumentHelper.getHelper(
+      _helper.document!,
+    ).catalog[PdfDictionaryProperties.pages];
     bool isNodeChanged = false;
     PdfDictionary? node;
     if (_nodeDictionary == null) {
@@ -646,8 +644,9 @@ class PdfPageCollection {
       dic[PdfDictionaryProperties.parent] = PdfReferenceHolder(parent);
       PdfArray? kids = _getNodeKids(parent);
       if (index == 0) {
-        final PdfCrossTable table =
-            PdfDocumentHelper.getHelper(_helper.document!).crossTable;
+        final PdfCrossTable table = PdfDocumentHelper.getHelper(
+          _helper.document!,
+        ).crossTable;
         if (table.documentCatalog != null) {
           final IPdfPrimitive? primitive = table.documentCatalog!['OpenAction'];
           PdfArray? documentCatalog;
@@ -765,8 +764,9 @@ class PdfPageCollection {
       final IPdfPrimitive? primitive = PdfCrossTable.dereference(
         parent[PdfDictionaryProperties.parent],
       );
-      parent =
-          (primitive != null && primitive is PdfDictionary) ? primitive : null;
+      parent = (primitive != null && primitive is PdfDictionary)
+          ? primitive
+          : null;
     }
   }
 }
@@ -813,8 +813,9 @@ class PdfPageCollectionHelper {
     if (_section == null) {
       if (!_checkPageSettings(PdfSectionHelper.getHelper(section).settings)) {
         section = document!.sections!.add();
-        section.pageSettings =
-            PdfPageSettingsHelper.getHelper(document!.pageSettings).clone();
+        section.pageSettings = PdfPageSettingsHelper.getHelper(
+          document!.pageSettings,
+        ).clone();
       }
       if (!pageCollectionIndex.containsKey(page)) {
         pageCollectionIndex[page] = _count++;

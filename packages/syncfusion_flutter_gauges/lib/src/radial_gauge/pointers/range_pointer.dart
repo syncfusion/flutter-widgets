@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis_scope.dart';
@@ -451,9 +451,8 @@ class RangePointer extends LeafRenderObjectWidget implements GaugePointer {
     final SfGaugeThemeData gaugeTheme = SfGaugeTheme.of(context)!;
     final ThemeData themeData = Theme.of(context);
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
 
     return RenderRangePointer(
       value: value.clamp(ancestor.minimum, ancestor.maximum),
@@ -489,9 +488,8 @@ class RangePointer extends LeafRenderObjectWidget implements GaugePointer {
     final SfGaugeThemeData gaugeTheme = SfGaugeTheme.of(context)!;
     final ThemeData themeData = Theme.of(context);
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
 
     renderObject
       ..enableDragging = enableDragging

@@ -247,8 +247,11 @@ class _OctetStream extends PdfStreamReader {
     bool isContinue = true;
     int? result;
     while (isContinue) {
-      final int numRead =
-          _stream!.read(buffer, offset + totalRead, count - totalRead)!;
+      final int numRead = _stream!.read(
+        buffer,
+        offset + totalRead,
+        count - totalRead,
+      )!;
       if (numRead > 0) {
         totalRead += numRead;
         if (totalRead == count) {

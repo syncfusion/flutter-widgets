@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/utils/enum.dart';
 
@@ -92,10 +92,9 @@ LinearLabelPosition getEffectiveLabelPosition(
   bool isMirrored,
 ) {
   if (isMirrored) {
-    labelPlacement =
-        (labelPlacement == LinearLabelPosition.inside)
-            ? LinearLabelPosition.outside
-            : LinearLabelPosition.inside;
+    labelPlacement = (labelPlacement == LinearLabelPosition.inside)
+        ? LinearLabelPosition.outside
+        : LinearLabelPosition.inside;
   }
 
   return labelPlacement;

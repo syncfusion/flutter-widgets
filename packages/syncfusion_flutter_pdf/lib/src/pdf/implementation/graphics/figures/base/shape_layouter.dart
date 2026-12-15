@@ -55,10 +55,9 @@ class ShapeLayouter extends ElementLayouter {
       if (!pageResult._end && !cancel) {
         currentBounds = getPaginateBounds(param);
         shapeLayoutBounds = _getNextShapeBounds(shapeLayoutBounds!, pageResult);
-        currentPage =
-            (endArgs == null || endArgs.nextPage == null)
-                ? getNextPage(currentPage!)
-                : endArgs.nextPage;
+        currentPage = (endArgs == null || endArgs.nextPage == null)
+            ? getNextPage(currentPage!)
+            : endArgs.nextPage;
       } else {
         result = _getLayoutResult(pageResult);
         break;
@@ -109,8 +108,10 @@ class ShapeLayouter extends ElementLayouter {
         shapeLayoutBounds,
       );
       _drawShape(currentPage.graphics, currentBounds.rect, drawRectangle);
-      result._bounds =
-          _getPageResultBounds(currentBounds, shapeLayoutBounds).rect;
+      result._bounds = _getPageResultBounds(
+        currentBounds,
+        shapeLayoutBounds,
+      ).rect;
       shapeFinished =
           currentBounds.height.toInt() >= shapeLayoutBounds.height.toInt();
     }
@@ -127,14 +128,12 @@ class ShapeLayouter extends ElementLayouter {
     PdfLayoutParams param,
   ) {
     final Size pageSize = currentPage.graphics.clientSize;
-    currentBounds.width =
-        (currentBounds.width > 0)
-            ? currentBounds.width
-            : pageSize.width - currentBounds.x;
-    currentBounds.height =
-        (currentBounds.height > 0)
-            ? currentBounds.height
-            : pageSize.height - currentBounds.y;
+    currentBounds.width = (currentBounds.width > 0)
+        ? currentBounds.width
+        : pageSize.width - currentBounds.x;
+    currentBounds.height = (currentBounds.height > 0)
+        ? currentBounds.height
+        : pageSize.height - currentBounds.y;
     return currentBounds;
   }
 
@@ -183,10 +182,9 @@ class ShapeLayouter extends ElementLayouter {
     PdfRectangle shapeLayoutBounds,
   ) {
     final PdfRectangle result = currentBounds;
-    result.height =
-        (result.height > shapeLayoutBounds.height)
-            ? shapeLayoutBounds.height
-            : result.height;
+    result.height = (result.height > shapeLayoutBounds.height)
+        ? shapeLayoutBounds.height
+        : result.height;
     return result;
   }
 

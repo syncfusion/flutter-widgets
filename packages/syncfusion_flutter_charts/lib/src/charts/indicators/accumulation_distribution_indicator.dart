@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../behaviors/trackball.dart';
 import '../common/callbacks.dart';
@@ -46,26 +46,21 @@ class AccumulationDistributionIndicator<T, D> extends TechnicalIndicator<T, D> {
     super.signalLineWidth,
     super.onRenderDetailsUpdate,
   }) : super(
-         xValueMapper:
-             xValueMapper != null && dataSource != null
-                 ? (int index) => xValueMapper(dataSource[index], index)
-                 : null,
-         highValueMapper:
-             highValueMapper != null && dataSource != null
-                 ? (int index) => highValueMapper(dataSource[index], index)
-                 : null,
-         lowValueMapper:
-             lowValueMapper != null && dataSource != null
-                 ? (int index) => lowValueMapper(dataSource[index], index)
-                 : null,
-         closeValueMapper:
-             closeValueMapper != null && dataSource != null
-                 ? (int index) => closeValueMapper(dataSource[index], index)
-                 : null,
-         volumeValueMapper:
-             volumeValueMapper != null && dataSource != null
-                 ? (int index) => volumeValueMapper(dataSource[index], index)
-                 : null,
+         xValueMapper: xValueMapper != null && dataSource != null
+             ? (int index) => xValueMapper(dataSource[index], index)
+             : null,
+         highValueMapper: highValueMapper != null && dataSource != null
+             ? (int index) => highValueMapper(dataSource[index], index)
+             : null,
+         lowValueMapper: lowValueMapper != null && dataSource != null
+             ? (int index) => lowValueMapper(dataSource[index], index)
+             : null,
+         closeValueMapper: closeValueMapper != null && dataSource != null
+             ? (int index) => closeValueMapper(dataSource[index], index)
+             : null,
+         volumeValueMapper: volumeValueMapper != null && dataSource != null
+             ? (int index) => volumeValueMapper(dataSource[index], index)
+             : null,
        );
 
   @override

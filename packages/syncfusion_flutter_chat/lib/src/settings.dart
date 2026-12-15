@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef BaseWidgetBuilder<T> =
     Widget Function(BuildContext context, int index, T message);

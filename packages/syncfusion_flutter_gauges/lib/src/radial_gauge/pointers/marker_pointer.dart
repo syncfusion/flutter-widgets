@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis_scope.dart';
@@ -658,9 +658,8 @@ class MarkerPointer extends LeafRenderObjectWidget implements GaugePointer {
     final ThemeData themeData = Theme.of(context);
     final SfColorScheme colorScheme = SfTheme.colorScheme(context);
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
 
     MarkerPointerRenderer? markerPointerRenderer;
     if (onCreatePointerRenderer != null) {
@@ -711,9 +710,8 @@ class MarkerPointer extends LeafRenderObjectWidget implements GaugePointer {
     final SfGaugeThemeData gaugeTheme = SfGaugeTheme.of(context)!;
     final ThemeData themeData = Theme.of(context);
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
     MarkerPointerRenderer? markerPointerRenderer;
     if (onCreatePointerRenderer != null) {
       markerPointerRenderer = onCreatePointerRenderer!();

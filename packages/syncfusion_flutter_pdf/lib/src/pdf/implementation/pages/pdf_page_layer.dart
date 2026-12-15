@@ -260,14 +260,12 @@ class PdfPageLayer implements IPdfWrapper {
               PdfPageHelper.getHelper(page).section!,
             ).parent;
         if (sectionCollection != null) {
-          _helper.graphics!.colorSpace =
-              PdfSectionCollectionHelper.getHelper(
-                sectionCollection,
-              ).document!.colorSpace;
-          _helper.colorSpace =
-              PdfSectionCollectionHelper.getHelper(
-                sectionCollection,
-              ).document!.colorSpace;
+          _helper.graphics!.colorSpace = PdfSectionCollectionHelper.getHelper(
+            sectionCollection,
+          ).document!.colorSpace;
+          _helper.colorSpace = PdfSectionCollectionHelper.getHelper(
+            sectionCollection,
+          ).document!.colorSpace;
         }
       }
       _helper._content!.beginSave = _beginSaveContent;
@@ -316,8 +314,9 @@ class PdfPageLayer implements IPdfWrapper {
           ).clipTranslateMarginsWithBounds(clipRect);
         }
       } else {
-        final PdfMargins margins =
-            PdfPageHelper.getHelper(page).section!.pageSettings.margins;
+        final PdfMargins margins = PdfPageHelper.getHelper(
+          page,
+        ).section!.pageSettings.margins;
         PdfGraphicsHelper.getHelper(_helper.graphics!).clipTranslateMargins(
           clipRect.x,
           clipRect.y,
@@ -342,17 +341,17 @@ class PdfPageLayer implements IPdfWrapper {
       page,
     ).dictionary!.containsKey(PdfDictionaryProperties.rotate)) {
       rotation =
-          PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-                  .rotate]
+          PdfPageHelper.getHelper(
+                page,
+              ).dictionary![PdfDictionaryProperties.rotate]
               as PdfNumber?;
-      rotation ??=
-          rotation =
-              PdfCrossTable.dereference(
-                    PdfPageHelper.getHelper(
-                      page,
-                    ).dictionary![PdfDictionaryProperties.rotate],
-                  )
-                  as PdfNumber?;
+      rotation ??= rotation =
+          PdfCrossTable.dereference(
+                PdfPageHelper.getHelper(
+                  page,
+                ).dictionary![PdfDictionaryProperties.rotate],
+              )
+              as PdfNumber?;
     } else if (page.rotation != PdfPageRotateAngle.rotateAngle0) {
       if (page.rotation == PdfPageRotateAngle.rotateAngle90) {
         rotation = PdfNumber(90);

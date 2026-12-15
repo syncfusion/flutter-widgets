@@ -71,10 +71,9 @@ class PdfTemplate implements IPdfWrapper {
   PdfTemplate._fromPdfStream(PdfStream template) {
     _helper = PdfTemplateHelper(this);
     _helper.content = template;
-    final IPdfPrimitive obj =
-        PdfCrossTable.dereference(
-          _helper.content[PdfDictionaryProperties.bBox],
-        )!;
+    final IPdfPrimitive obj = PdfCrossTable.dereference(
+      _helper.content[PdfDictionaryProperties.bBox],
+    )!;
     final PdfRectangle rect = (obj as PdfArray).toRectangle();
     _size = rect.size;
     _helper.isReadonly = true;

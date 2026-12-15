@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui' as dart_ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' show NumberFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../linear_gauge/axis/linear_axis_label.dart';
@@ -155,85 +155,46 @@ class RenderLinearAxis extends RenderBox {
   /// Creates a instance for [RenderLinearAxis].
   RenderLinearAxis({
     required LinearGaugeOrientation orientation,
-    required bool showAxisTrack,
-    required double thickness,
-    required Color color,
-    required Color borderColor,
-    required double borderWidth,
-    required LinearEdgeStyle edgeStyle,
-    required double minimum,
-    required double maximum,
-    required int minorTicksPerInterval,
-    required NumberFormat? numberFormat,
-    required double labelOffset,
-    required LinearLabelPosition labelPosition,
-    required LinearElementPosition tickPosition,
-    required double tickOffset,
-    required TextStyle textStyle,
-    required bool showLabels,
-    required bool showTicks,
-    required bool isAxisInversed,
-    required bool isMirrored,
-    required bool useRangeColorForAxis,
-    required int maximumLabels,
-    required double majorTickLength,
-    required double majorTickThickness,
-    required Color majorTickColor,
-    required double minorTickLength,
-    required double minorTickThickness,
-    required Color minorTickColor,
-    required double axisTrackExtent,
-    Gradient? gradient,
-    double? interval,
-    Animation<double>? fadeAnimation,
-    GenerateLabelsCallback? onGenerateLabels,
-    LabelFormatterCallback? labelFormatterCallback,
-    ValueToFactorCallback? valueToFactorCallback,
-    FactorToValueCallback? factorToValueCallback,
-    List<LinearGaugeRange>? ranges,
+    required this._showAxisTrack,
+    required this._thickness,
+    required this._color,
+    required this._borderColor,
+    required this._borderWidth,
+    required this._edgeStyle,
+    required this._minimum,
+    required this._maximum,
+    required this._minorTicksPerInterval,
+    required this._numberFormat,
+    required this._labelOffset,
+    required this._labelPosition,
+    required this._tickPosition,
+    required this._tickOffset,
+    required this._textStyle,
+    required this._showLabels,
+    required this._showTicks,
+    required this._isAxisInversed,
+    required this._isMirrored,
+    required this._useRangeColorForAxis,
+    required this._maximumLabels,
+    required this._majorTickLength,
+    required this._majorTickThickness,
+    required this._majorTickColor,
+    required this._minorTickLength,
+    required this._minorTickThickness,
+    required this._minorTickColor,
+    required this._axisTrackExtent,
+    this._gradient,
+    this._interval,
+    this._fadeAnimation,
+    this._onGenerateLabels,
+    this._labelFormatterCallback,
+    this._valueToFactorCallback,
+    this._factorToValueCallback,
+    this._ranges,
     required BuildContext context,
-  }) : _orientation = orientation,
-       _showAxisTrack = showAxisTrack,
-       _thickness = thickness,
-       _color = color,
-       _borderColor = borderColor,
-       _borderWidth = borderWidth,
-       _gradient = gradient,
-       _edgeStyle = edgeStyle,
-       _minimum = minimum,
-       _maximum = maximum,
-       _interval = interval,
-       _minorTicksPerInterval = minorTicksPerInterval,
-       _numberFormat = numberFormat,
-       _labelOffset = labelOffset,
-       _labelPosition = labelPosition,
-       _tickPosition = tickPosition,
-       _tickOffset = tickOffset,
-       _textStyle = textStyle,
-       _showLabels = showLabels,
-       _isMirrored = isMirrored,
-       _majorTickLength = majorTickLength,
-       _majorTickThickness = majorTickThickness,
-       _majorTickColor = majorTickColor,
-       _minorTickLength = minorTickLength,
-       _minorTickThickness = minorTickThickness,
-       _minorTickColor = minorTickColor,
-       _showTicks = showTicks,
-       _isAxisInversed = isAxisInversed,
-       _maximumLabels = maximumLabels,
-       _onGenerateLabels = onGenerateLabels,
-       _axisTrackExtent = axisTrackExtent,
-       _fadeAnimation = fadeAnimation,
-       _labelFormatterCallback = labelFormatterCallback,
-       _ranges = ranges,
-       _useRangeColorForAxis = useRangeColorForAxis,
-       _factorToValueCallback = factorToValueCallback,
-       _valueToFactorCallback = valueToFactorCallback {
-    _axisPaint =
-        Paint()
-          ..color = Theme.of(
-            context,
-          ).colorScheme.onSurface.withValues(alpha: 0.12);
+  }) : _orientation = orientation {
+    _axisPaint = Paint()
+      ..color = Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.12);
     _textPainter = TextPainter(textDirection: TextDirection.ltr);
     _visibleLabels = <LinearAxisLabel>[];
     _isHorizontalOrientation = orientation == LinearGaugeOrientation.horizontal;
@@ -924,16 +885,16 @@ class RenderLinearAxis extends RenderBox {
           case LinearLabelPosition.inside:
             axisOffset = 0;
             _tickTop = showTicks ? axisSize + tickMarginSize : 0;
-            _labelTop =
-                showLabels ? (axisSize + tickSize + labelMarginSize) : 0;
+            _labelTop = showLabels
+                ? (axisSize + tickSize + labelMarginSize)
+                : 0;
             break;
           case LinearLabelPosition.outside:
             _labelTop = 0;
             axisOffset = showAxisTrack ? labelSize + labelMarginSize : 0;
-            _tickTop =
-                showTicks
-                    ? labelSize + labelMarginSize + axisSize + tickMarginSize
-                    : 0;
+            _tickTop = showTicks
+                ? labelSize + labelMarginSize + axisSize + tickMarginSize
+                : 0;
             break;
         }
         break;
@@ -942,17 +903,18 @@ class RenderLinearAxis extends RenderBox {
           case LinearLabelPosition.inside:
             _tickTop = 0;
             axisOffset = showAxisTrack ? tickSize + tickMarginSize : 0;
-            _labelTop =
-                showLabels
-                    ? axisSize + tickSize + labelMarginSize + tickMarginSize
-                    : 0;
+            _labelTop = showLabels
+                ? axisSize + tickSize + labelMarginSize + tickMarginSize
+                : 0;
             break;
           case LinearLabelPosition.outside:
             _labelTop = 0;
-            _tickTop =
-                showTicks ? (labelSize + labelMarginSize - tickMarginSize) : 0;
-            axisOffset =
-                showAxisTrack ? (labelSize + tickSize + labelMarginSize) : 0;
+            _tickTop = showTicks
+                ? (labelSize + labelMarginSize - tickMarginSize)
+                : 0;
+            axisOffset = showAxisTrack
+                ? (labelSize + tickSize + labelMarginSize)
+                : 0;
 
             if (tickMarginSize > labelSize + labelMarginSize) {
               _labelTop = tickMarginSize - (labelSize + labelMarginSize);
@@ -968,10 +930,9 @@ class RenderLinearAxis extends RenderBox {
             if (axisSize < tickSize && tickSize > 0) {
               _tickTop = 0;
               axisOffset = showAxisTrack ? (tickSize - axisSize) / 2 : 0;
-              _labelTop =
-                  showLabels
-                      ? (axisSize + (tickSize - axisSize) + labelMarginSize)
-                      : 0;
+              _labelTop = showLabels
+                  ? (axisSize + (tickSize - axisSize) + labelMarginSize)
+                  : 0;
             } else if (axisSize > tickSize && tickSize > 0) {
               axisOffset = 0;
               _tickTop = showTicks ? (axisSize - tickSize) / 2 : 0;
@@ -986,17 +947,15 @@ class RenderLinearAxis extends RenderBox {
             if (axisSize < tickSize && tickSize > 0) {
               _labelTop = 0;
               _tickTop = showTicks ? labelSize + labelMarginSize : 0;
-              axisOffset =
-                  showAxisTrack
-                      ? labelSize + labelMarginSize + (tickSize - axisSize) / 2
-                      : 0;
+              axisOffset = showAxisTrack
+                  ? labelSize + labelMarginSize + (tickSize - axisSize) / 2
+                  : 0;
             } else if (axisSize > tickSize && tickSize > 0) {
               _labelTop = 0;
               axisOffset = showAxisTrack ? labelSize + labelMarginSize : 0;
-              _tickTop =
-                  showTicks
-                      ? labelSize + labelMarginSize + (axisSize - tickSize) / 2
-                      : 0;
+              _tickTop = showTicks
+                  ? labelSize + labelMarginSize + (axisSize - tickSize) / 2
+                  : 0;
             } else {
               _labelTop = 0;
               axisOffset = showAxisTrack ? labelSize + labelMarginSize : 0;
@@ -1128,10 +1087,9 @@ class RenderLinearAxis extends RenderBox {
     if (child != null &&
         (child is RenderLinearWidgetPointer ||
             child is RenderLinearShapePointer)) {
-      final double childSize =
-          _isHorizontalOrientation
-              ? child.size.width as double
-              : child.size.height as double;
+      final double childSize = _isHorizontalOrientation
+          ? child.size.width as double
+          : child.size.height as double;
 
       if (child.markerAlignment == LinearMarkerAlignment.start) {
         return paddingSize;
@@ -1430,10 +1388,10 @@ class RenderLinearAxis extends RenderBox {
         _setPaintColor(
           useRangeColorForAxis
               ? _getRangeColor(
-                    _visibleLabels[majorTickIndex].value +
-                        (valueGap! * minorTickIndex),
-                  ) ??
-                  minorTickColor
+                      _visibleLabels[majorTickIndex].value +
+                          (valueGap! * minorTickIndex),
+                    ) ??
+                    minorTickColor
               : minorTickColor,
         );
 
@@ -1479,8 +1437,9 @@ class RenderLinearAxis extends RenderBox {
       textBaseline: style.textBaseline,
       fontFamily: style.fontFamily,
       fontFamilyFallback: style.fontFamilyFallback,
-      fontSize:
-          style.fontSize == null ? null : style.fontSize! * textScaleFactor,
+      fontSize: style.fontSize == null
+          ? null
+          : style.fontSize! * textScaleFactor,
       letterSpacing: style.letterSpacing,
       wordSpacing: style.wordSpacing,
       height: style.height,
@@ -1511,11 +1470,10 @@ class RenderLinearAxis extends RenderBox {
     final double value = _visibleLabels[majorTickIndex].value;
     final dart_ui.TextStyle labelTextStyle = _getTextStyle(
       style: textStyle,
-      color:
-          useRangeColorForAxis
-              ? _getRangeColor(_visibleLabels[majorTickIndex].value) ??
-                  textStyle.color
-              : textStyle.color,
+      color: useRangeColorForAxis
+          ? _getRangeColor(_visibleLabels[majorTickIndex].value) ??
+                textStyle.color
+          : textStyle.color,
     );
     final dart_ui.ParagraphBuilder paragraphBuilder =
         dart_ui.ParagraphBuilder(paragraphStyle)

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis_widget.dart';
@@ -13,39 +13,28 @@ import '../utils/radial_callback_args.dart';
 class RenderRangePointer extends RenderBox {
   /// Creates a object for [RenderRangePointer].
   RenderRangePointer({
-    required double value,
+    required this._value,
     required this.enableDragging,
     this.onValueChanged,
     this.onValueChangeStart,
     this.onValueChangeEnd,
     this.onValueChanging,
-    required CornerStyle cornerStyle,
-    Gradient? gradient,
-    required double pointerOffset,
-    required GaugeSizeUnit sizeUnit,
-    required double width,
-    List<double>? dashArray,
-    Color? color,
-    AnimationController? pointerAnimationController,
+    required this._cornerStyle,
+    this._gradient,
+    required this._pointerOffset,
+    required this._sizeUnit,
+    required this._width,
+    this._dashArray,
+    this._color,
+    this._pointerAnimationController,
     this.pointerInterval,
     required this.animationType,
     required this.enableAnimation,
     required this.isRadialGaugeAnimationEnabled,
-    required ValueNotifier<int> repaintNotifier,
-    required ThemeData themeData,
-    required SfGaugeThemeData gaugeThemeData,
-  }) : _value = value,
-       _cornerStyle = cornerStyle,
-       _gradient = gradient,
-       _pointerOffset = pointerOffset,
-       _sizeUnit = sizeUnit,
-       _width = width,
-       _dashArray = dashArray,
-       _color = color,
-       _pointerAnimationController = pointerAnimationController,
-       _repaintNotifier = repaintNotifier,
-       _themeData = themeData,
-       _gaugeThemeData = gaugeThemeData;
+    required this._repaintNotifier,
+    required this._themeData,
+    required this._gaugeThemeData,
+  });
 
   late double _rangeArcTop;
   late double _rangeArcBottom;
@@ -428,24 +417,23 @@ class RenderRangePointer extends RenderBox {
       sizeUnit,
       true,
     );
-    _totalOffset =
-        _actualPointerOffset < 0
-            ? axisRenderer!.getAxisOffset() + _actualPointerOffset
-            : (_actualPointerOffset + axisRenderer!.getAxisOffset());
+    _totalOffset = _actualPointerOffset < 0
+        ? axisRenderer!.getAxisOffset() + _actualPointerOffset
+        : (_actualPointerOffset + axisRenderer!.getAxisOffset());
     final double minFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer!.valueToFactor(axisRenderer!.minimum) !=
-                    null)
-            ? axisRenderer!.renderer!.valueToFactor(axisRenderer!.minimum) ??
-                axisRenderer!.valueToFactor(axisRenderer!.minimum)
-            : axisRenderer!.valueToFactor(axisRenderer!.minimum);
+            axisRenderer!.renderer!.valueToFactor(axisRenderer!.minimum) !=
+                null)
+        ? axisRenderer!.renderer!.valueToFactor(axisRenderer!.minimum) ??
+              axisRenderer!.valueToFactor(axisRenderer!.minimum)
+        : axisRenderer!.valueToFactor(axisRenderer!.minimum);
     _startArc = (minFactor * _sweepAngle) + axisRenderer!.startAngle;
     final double maxFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer!.valueToFactor(value) != null)
-            ? axisRenderer!.renderer!.valueToFactor(value) ??
-                axisRenderer!.valueToFactor(value)
-            : axisRenderer!.valueToFactor(value);
+            axisRenderer!.renderer!.valueToFactor(value) != null)
+        ? axisRenderer!.renderer!.valueToFactor(value) ??
+              axisRenderer!.valueToFactor(value)
+        : axisRenderer!.valueToFactor(value);
     final double rangeEndAngle =
         (maxFactor * _sweepAngle) + axisRenderer!.startAngle;
     _endArc = rangeEndAngle - _startArc;
@@ -490,35 +478,30 @@ class RenderRangePointer extends RenderBox {
     switch (cornerStyle) {
       case CornerStyle.startCurve:
         {
-          _startCornerRadian =
-              axisRenderer!.isInversed
-                  ? getDegreeToRadian(-_cornerAngle)
-                  : getDegreeToRadian(_cornerAngle);
-          _sweepCornerRadian =
-              axisRenderer!.isInversed
-                  ? getDegreeToRadian(_endArc + _cornerAngle)
-                  : getDegreeToRadian(_endArc - _cornerAngle);
+          _startCornerRadian = axisRenderer!.isInversed
+              ? getDegreeToRadian(-_cornerAngle)
+              : getDegreeToRadian(_cornerAngle);
+          _sweepCornerRadian = axisRenderer!.isInversed
+              ? getDegreeToRadian(_endArc + _cornerAngle)
+              : getDegreeToRadian(_endArc - _cornerAngle);
         }
         break;
       case CornerStyle.endCurve:
         {
           _startCornerRadian = getDegreeToRadian(0);
-          _sweepCornerRadian =
-              axisRenderer!.isInversed
-                  ? getDegreeToRadian(_endArc + _cornerAngle)
-                  : getDegreeToRadian(_endArc - _cornerAngle);
+          _sweepCornerRadian = axisRenderer!.isInversed
+              ? getDegreeToRadian(_endArc + _cornerAngle)
+              : getDegreeToRadian(_endArc - _cornerAngle);
         }
         break;
       case CornerStyle.bothCurve:
         {
-          _startCornerRadian =
-              axisRenderer!.isInversed
-                  ? getDegreeToRadian(-_cornerAngle)
-                  : getDegreeToRadian(_cornerAngle);
-          _sweepCornerRadian =
-              axisRenderer!.isInversed
-                  ? getDegreeToRadian(_endArc + 2 * _cornerAngle)
-                  : getDegreeToRadian(_endArc - 2 * _cornerAngle);
+          _startCornerRadian = axisRenderer!.isInversed
+              ? getDegreeToRadian(-_cornerAngle)
+              : getDegreeToRadian(_cornerAngle);
+          _sweepCornerRadian = axisRenderer!.isInversed
+              ? getDegreeToRadian(_endArc + 2 * _cornerAngle)
+              : getDegreeToRadian(_endArc - 2 * _cornerAngle);
         }
         break;
       case CornerStyle.bothFlat:
@@ -563,12 +546,12 @@ class RenderRangePointer extends RenderBox {
     double innerRadius,
     double outerRadius,
   ) {
-    final double cornerAngle =
-        cornerStyle == CornerStyle.bothCurve ? _cornerAngle : 0;
-    final double angle =
-        axisRenderer!.isInversed
-            ? getRadianToDegree(sweepRadian) - cornerAngle
-            : getRadianToDegree(sweepRadian) + cornerAngle;
+    final double cornerAngle = cornerStyle == CornerStyle.bothCurve
+        ? _cornerAngle
+        : 0;
+    final double angle = axisRenderer!.isInversed
+        ? getRadianToDegree(sweepRadian) - cornerAngle
+        : getRadianToDegree(sweepRadian) + cornerAngle;
     final Offset midPoint = getDegreeToPoint(
       angle,
       (innerRadius + outerRadius) / 2,
@@ -577,10 +560,9 @@ class RenderRangePointer extends RenderBox {
 
     final double midStartAngle = sweepRadian / 2;
 
-    final double midEndAngle =
-        axisRenderer!.isInversed
-            ? midStartAngle - getDegreeToRadian(180)
-            : midStartAngle + getDegreeToRadian(180);
+    final double midEndAngle = axisRenderer!.isInversed
+        ? midStartAngle - getDegreeToRadian(180)
+        : midStartAngle + getDegreeToRadian(180);
 
     path.arcTo(
       Rect.fromCircle(
@@ -617,17 +599,16 @@ class RenderRangePointer extends RenderBox {
 
   /// Returns the paint for the pointer.
   Paint _getPointerPaint(Rect rect, bool isFill) {
-    final Paint paint =
-        Paint()
-          ..color =
-              color ??
-              gaugeThemeData.rangePointerColor ??
-              (_themeData.useMaterial3
-                      ? _themeData.colorScheme.primary
-                      : _themeData.colorScheme.secondaryContainer)
-                  .withValues(alpha: 0.8)
-          ..strokeWidth = _actualRangeThickness
-          ..style = isFill ? PaintingStyle.fill : PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..color =
+          color ??
+          gaugeThemeData.rangePointerColor ??
+          (_themeData.useMaterial3
+                  ? _themeData.colorScheme.primary
+                  : _themeData.colorScheme.secondaryContainer)
+              .withValues(alpha: 0.8)
+      ..strokeWidth = _actualRangeThickness
+      ..style = isFill ? PaintingStyle.fill : PaintingStyle.stroke;
 
     if (gradient != null && gradient!.colors.isNotEmpty) {
       // Holds the color for gradient.
@@ -706,12 +687,11 @@ class RenderRangePointer extends RenderBox {
       canvas.save();
       canvas.translate(_axisCenter.dx, _axisCenter.dy);
       canvas.rotate(getDegreeToRadian(_startArc));
-      final double curveRadius =
-          cornerStyle != CornerStyle.bothFlat
-              ? cornerStyle == CornerStyle.startCurve
-                  ? cornerRadius
-                  : cornerRadius * 2
-              : 0;
+      final double curveRadius = cornerStyle != CornerStyle.bothFlat
+          ? cornerStyle == CornerStyle.startCurve
+                ? cornerRadius
+                : cornerRadius * 2
+          : 0;
       if (cornerStyle != CornerStyle.bothFlat &&
           !isDashedPointerLine &&
           (refCurveRadius.floorToDouble() > curveRadius)) {
@@ -748,10 +728,9 @@ class RenderRangePointer extends RenderBox {
         }
       } else {
         isFill = false;
-        sweepRadian =
-            cornerStyle == CornerStyle.bothFlat
-                ? sweepRadian
-                : getDegreeToRadian(_endArc);
+        sweepRadian = cornerStyle == CornerStyle.bothFlat
+            ? sweepRadian
+            : getDegreeToRadian(_endArc);
 
         path.addArc(_arcRect, 0, sweepRadian);
       }

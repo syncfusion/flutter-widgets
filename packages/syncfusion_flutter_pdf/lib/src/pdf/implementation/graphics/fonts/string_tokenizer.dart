@@ -171,8 +171,9 @@ class StringTokenizer {
 
   /// internal method
   String? readToEnd() {
-    final String? text =
-        position == 0 ? _text : _text!.substring(position!, length);
+    final String? text = position == 0
+        ? _text
+        : _text!.substring(position!, length);
     position = length;
     return text;
   }

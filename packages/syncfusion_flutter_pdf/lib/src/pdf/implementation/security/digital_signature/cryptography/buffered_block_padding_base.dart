@@ -190,8 +190,9 @@ class BufferedCipher extends BufferedBlockPaddingBase {
   @override
   List<int>? processByte(int input) {
     final int length = getUpdateOutputSize(1);
-    List<int>? bytes =
-        length > 0 ? List<int>.generate(length, (int i) => 0) : null;
+    List<int>? bytes = length > 0
+        ? List<int>.generate(length, (int i) => 0)
+        : null;
     final Map<String, dynamic> result = copyBytes(input, bytes, 0)!;
     final int? position = result['length'] as int?;
     bytes = result['output'] as List<int>?;
@@ -223,8 +224,9 @@ class BufferedCipher extends BufferedBlockPaddingBase {
       return null;
     }
     final int outLength = getUpdateOutputSize(length);
-    List<int>? outBytes =
-        outLength > 0 ? List<int>.generate(outLength, (int i) => 0) : null;
+    List<int>? outBytes = outLength > 0
+        ? List<int>.generate(outLength, (int i) => 0)
+        : null;
     final Map<String, dynamic> result = processBytes(
       input,
       inOff,
@@ -355,8 +357,12 @@ class BufferedCipher extends BufferedBlockPaddingBase {
   Map<String, dynamic> writeFinal(List<int>? output, int? outOff) {
     try {
       if (_offset != 0) {
-        final Map<String, dynamic> result =
-            _cipher.processBlock(_bytes, 0, _bytes, 0)!;
+        final Map<String, dynamic> result = _cipher.processBlock(
+          _bytes,
+          0,
+          _bytes,
+          0,
+        )!;
         _bytes = result['output'] as List<int>?;
         List.copyRange(_bytes!, 0, output!, outOff, _offset);
       }
@@ -413,8 +419,12 @@ class BufferedBlockPadding extends BufferedCipher {
   Map<String, dynamic> copyBytes(int input, List<int>? output, int outOff) {
     int? resultLen = 0;
     if (_offset == _bytes!.length) {
-      final Map<String, dynamic> result =
-          _cipher.processBlock(_bytes, 0, output, outOff)!;
+      final Map<String, dynamic> result = _cipher.processBlock(
+        _bytes,
+        0,
+        output,
+        outOff,
+      )!;
       resultLen = result['length'] as int?;
       output = result['output'] as List<int>?;
       _offset = 0;

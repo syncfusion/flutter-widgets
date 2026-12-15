@@ -44,9 +44,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
   PdfSignatureDictionary(PdfDocument doc, PdfSignature sig) {
     _doc = doc;
     _sig = sig;
-    (PdfDocumentHelper.getHelper(doc).documentSavedList ??=
-            <DocumentSavedHandler>[])
-        .add(_documentSaved);
+    (PdfDocumentHelper.getHelper(
+      doc,
+    ).documentSavedList ??= <DocumentSavedHandler>[]).add(_documentSaved);
     (PdfDocumentHelper.getHelper(doc).documentSavedListAsync ??=
             <DocumentSavedHandlerAsync>[])
         .add(_documentSavedAsync);
@@ -58,9 +58,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
   /// internal constructor
   PdfSignatureDictionary.fromDictionary(PdfDocument doc, this.dictionary) {
     _doc = doc;
-    (PdfDocumentHelper.getHelper(doc).documentSavedList ??=
-            <DocumentSavedHandler>[])
-        .add(_documentSaved);
+    (PdfDocumentHelper.getHelper(
+      doc,
+    ).documentSavedList ??= <DocumentSavedHandler>[]).add(_documentSaved);
     (PdfDocumentHelper.getHelper(doc).documentSavedListAsync ??=
             <DocumentSavedHandlerAsync>[])
         .add(_documentSavedAsync);
@@ -88,8 +88,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
 
   //Implementations
   void _dictionaryBeginSave(Object sender, SavePdfPrimitiveArgs? args) {
-    final bool state =
-        PdfSecurityHelper.getHelper(_doc.security).encryptor.encrypt;
+    final bool state = PdfSecurityHelper.getHelper(
+      _doc.security,
+    ).encryptor.encrypt;
     dictionary!.encrypt = state;
     if (_sig != null) {
       _addRequiredItems();
@@ -286,8 +287,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
 
   void _addDigest(IPdfWriter? writer) {
     if (_allowMDP()) {
-      final PdfDictionary cat =
-          PdfDocumentHelper.getHelper(writer!.document!).catalog;
+      final PdfDictionary cat = PdfDocumentHelper.getHelper(
+        writer!.document!,
+      ).catalog;
       writer.write(PdfName(PdfDictionaryProperties.reference));
       writer.write(PdfArray.startMark);
       writer.write('<<');
@@ -360,8 +362,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
   }
 
   void _documentSaved(Object sender, DocumentSavedArgs e) {
-    final bool enabled =
-        PdfSecurityHelper.getHelper(_doc.security).encryptor.encrypt;
+    final bool enabled = PdfSecurityHelper.getHelper(
+      _doc.security,
+    ).encryptor.encrypt;
     PdfSecurityHelper.getHelper(_doc.security).encryptor.encrypt = false;
     final PdfWriter writer = e.writer! as PdfWriter;
     final int number = e.writer!.length! - _secondRangeIndex!;
@@ -401,8 +404,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
   }
 
   Future<void> _documentSavedAsync(Object sender, DocumentSavedArgs e) async {
-    final bool enabled =
-        PdfSecurityHelper.getHelper(_doc.security).encryptor.encrypt;
+    final bool enabled = PdfSecurityHelper.getHelper(
+      _doc.security,
+    ).encryptor.encrypt;
     PdfSecurityHelper.getHelper(_doc.security).encryptor.encrypt = false;
     final PdfWriter writer = e.writer! as PdfWriter;
     final int number = e.writer!.length! - _secondRangeIndex!;
@@ -464,9 +468,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
                       newPos + emptyText.length + 1,
                       utf8.encode('>'),
                     );
-                    PdfSecurityHelper.getHelper(_doc.security)
-                        .encryptor
-                        .encrypt = enabled;
+                    PdfSecurityHelper.getHelper(
+                      _doc.security,
+                    ).encryptor.encrypt = enabled;
                   });
                 });
               });
@@ -500,9 +504,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
                       newPos + emptyText.length + 1,
                       utf8.encode('>'),
                     );
-                    PdfSecurityHelper.getHelper(_doc.security)
-                        .encryptor
-                        .encrypt = enabled;
+                    PdfSecurityHelper.getHelper(
+                      _doc.security,
+                    ).encryptor.encrypt = enabled;
                   });
                 });
               });
@@ -520,8 +524,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
     List<List<int>>? crlBytes;
     List<int>? ocspByte;
     List<X509Certificate?>? chain = <X509Certificate?>[];
-    final IPdfExternalSigner? externalSigner =
-        PdfSignatureHelper.getHelper(_sig!).externalSigner;
+    final IPdfExternalSigner? externalSigner = PdfSignatureHelper.getHelper(
+      _sig!,
+    ).externalSigner;
     if (externalSigner != null &&
         PdfSignatureHelper.getHelper(_sig!).externalChain != null) {
       chain = PdfSignatureHelper.getHelper(_sig!).externalChain;
@@ -531,10 +536,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
       externalSignature = pks;
     } else {
       String certificateAlias = '';
-      final List<String> keys =
-          PdfCertificateHelper.getPkcsCertificate(
-            _cert!,
-          ).getContentTable().keys.toList();
+      final List<String> keys = PdfCertificateHelper.getPkcsCertificate(
+        _cert!,
+      ).getContentTable().keys.toList();
       bool isContinue = true;
       // ignore: avoid_function_literals_in_foreach_calls
       keys.forEach((String key) {
@@ -547,10 +551,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
           isContinue = false;
         }
       });
-      final KeyEntry pk =
-          PdfCertificateHelper.getPkcsCertificate(
-            _cert!,
-          ).getKey(certificateAlias)!;
+      final KeyEntry pk = PdfCertificateHelper.getPkcsCertificate(
+        _cert!,
+      ).getKey(certificateAlias)!;
       final List<X509Certificates> certificates =
           PdfCertificateHelper.getPkcsCertificate(
             _cert!,
@@ -560,10 +563,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
         chain!.add(c.certificate);
       });
       final RsaPrivateKeyParam? parameters = pk.key as RsaPrivateKeyParam?;
-      final String digest =
-          _sig != null
-              ? getDigestAlgorithm(_sig!.digestAlgorithm)
-              : MessageDigestAlgorithms.secureHash256;
+      final String digest = _sig != null
+          ? getDigestAlgorithm(_sig!.digestAlgorithm)
+          : MessageDigestAlgorithms.secureHash256;
       final _SignaturePrivateKey pks = _SignaturePrivateKey(digest, parameters);
       hashAlgorithm = pks.getHashAlgorithm();
       externalSignature = pks;
@@ -634,8 +636,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
     List<List<int>>? crlBytes;
     List<int>? ocspByte;
     List<X509Certificate?>? chain = <X509Certificate?>[];
-    final IPdfExternalSigner? externalSigner =
-        PdfSignatureHelper.getHelper(_sig!).externalSigner;
+    final IPdfExternalSigner? externalSigner = PdfSignatureHelper.getHelper(
+      _sig!,
+    ).externalSigner;
     if (externalSigner != null &&
         PdfSignatureHelper.getHelper(_sig!).externalChain != null) {
       chain = PdfSignatureHelper.getHelper(_sig!).externalChain;
@@ -661,10 +664,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
             isContinue = false;
           }
         });
-        final KeyEntry pk =
-            PdfCertificateHelper.getPkcsCertificate(
-              _cert!,
-            ).getKey(certificateAlias)!;
+        final KeyEntry pk = PdfCertificateHelper.getPkcsCertificate(
+          _cert!,
+        ).getKey(certificateAlias)!;
         await PdfCertificateHelper.getPkcsCertificate(
           _cert!,
         ).getCertificateChainAsync(certificateAlias).then((
@@ -675,10 +677,9 @@ class PdfSignatureDictionary implements IPdfWrapper {
             chain!.add(c.certificate);
           });
           final RsaPrivateKeyParam? parameters = pk.key as RsaPrivateKeyParam?;
-          final String digest =
-              _sig != null
-                  ? getDigestAlgorithm(_sig!.digestAlgorithm)
-                  : MessageDigestAlgorithms.secureHash256;
+          final String digest = _sig != null
+              ? getDigestAlgorithm(_sig!.digestAlgorithm)
+              : MessageDigestAlgorithms.secureHash256;
           final _SignaturePrivateKey pks = _SignaturePrivateKey(
             digest,
             parameters,
@@ -1048,10 +1049,9 @@ class MessageDigestAlgorithms {
     dynamic hashAlgorithm,
   ) async {
     dynamic algorithm;
-    algorithm =
-        hashAlgorithm is String
-            ? await getMessageDigestAsync(hashAlgorithm)
-            : hashAlgorithm;
+    algorithm = hashAlgorithm is String
+        ? await getMessageDigestAsync(hashAlgorithm)
+        : hashAlgorithm;
     final dynamic output = AccumulatorSink<Digest>();
     final dynamic input = algorithm.startChunkedConversion(output);
     int? count;

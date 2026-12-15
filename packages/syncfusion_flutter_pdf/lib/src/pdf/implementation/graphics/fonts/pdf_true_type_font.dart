@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../../interfaces/pdf_interface.dart';
 import '../enums.dart';
+import 'complex_script/otf_glyph_info.dart';
 import 'enums.dart';
 import 'pdf_font.dart';
 import 'pdf_string_format.dart';
@@ -167,11 +168,24 @@ class PdfTrueTypeFontHelper {
 
   /// internal method
   double getLineWidth(String line, PdfStringFormat? format) {
-    double width = 0;
+    double width;
     String text = line;
     if (format != null && format.textDirection != PdfTextDirection.none) {
       final ArabicShapeRenderer renderer = ArabicShapeRenderer();
       text = renderer.shape(line.split(''), 0);
+    } else if (format != null &&
+        PdfStringFormatHelper.getHelper(format).isComplexScript) {
+      final OtfGlyphInfoList glyphList = fontInternal.getOtfGlyphs(line);
+      width = glyphList.glyphs.fold<double>(
+        0,
+        (double total, OtfGlyphInfo glyph) =>
+            total + glyph.width + glyph.xAdvance,
+      );
+      final double size = PdfFontHelper.getHelper(
+        base,
+      ).metrics!.getSize(format)!;
+      width *= 0.001 * size;
+      return PdfFontHelper.applyFormatSettings(base, line, format, width);
     }
     width = fontInternal.getLineWidth(text);
     final double size = PdfFontHelper.getHelper(base).metrics!.getSize(format)!;

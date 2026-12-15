@@ -3,8 +3,8 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vector_math/vector_math_64.dart' show Vector3, Matrix4;
 
 /// Signature for when the zoom level or actual rect value changes get
@@ -397,8 +397,8 @@ class _ZoomableState extends State<Zoomable> with TickerProviderStateMixin {
     final double zoomLevel = _getZoomLevel(_newMatrix.getMaxScaleOnAxis());
     final int direction =
         _lastScaleValueOnInteraction >= _maximumReachedScaleOnInteraction
-            ? 1
-            : -1;
+        ? 1
+        : -1;
     double newZoomLevel =
         zoomLevel +
         (direction *
@@ -476,8 +476,9 @@ class _ZoomableState extends State<Zoomable> with TickerProviderStateMixin {
   }
 
   void _handleZoomLevelAnimation() {
-    _zoomLevelAnimation.curve =
-        _isFlingAnimationActive ? Curves.decelerate : Curves.easeInOut;
+    _zoomLevelAnimation.curve = _isFlingAnimationActive
+        ? Curves.decelerate
+        : Curves.easeInOut;
     final double scale = _newMatrix.getMaxScaleOnAxis();
     final double desiredScale = _zoomLevelTween.evaluate(_zoomLevelAnimation);
     final double scaleChange = desiredScale / scale;
@@ -509,8 +510,9 @@ class _ZoomableState extends State<Zoomable> with TickerProviderStateMixin {
   }
 
   void _handleActualRectAnimation() {
-    _actualRectAnimation.curve =
-        _isFlingAnimationActive ? Curves.decelerate : Curves.easeInOut;
+    _actualRectAnimation.curve = _isFlingAnimationActive
+        ? Curves.decelerate
+        : Curves.easeInOut;
     final Vector3 translationVector = _newMatrix.getTranslation();
     final Offset translation = Offset(translationVector.x, translationVector.y);
     final Offset matrixActualPoint = _getActualPointInMatrix(
@@ -843,20 +845,20 @@ class _ZoomableState extends State<Zoomable> with TickerProviderStateMixin {
             .._zoomLevel = widget.initialZoomLevel;
           _boundaryRect = _getBoundaryRect();
           final double clampedScale = _getScale(widget.initialZoomLevel);
-          widget.zoomController.controllerMatrix =
-              Matrix4.identity()
-                ..scaleByDouble(clampedScale, clampedScale, clampedScale, 1.0)
-                ..setTranslation(
-                  Vector3(widget.initialRect.left, widget.initialRect.top, 0.0),
-                );
+          widget.zoomController.controllerMatrix = Matrix4.identity()
+            ..scaleByDouble(clampedScale, clampedScale, clampedScale, 1.0)
+            ..setTranslation(
+              Vector3(widget.initialRect.left, widget.initialRect.top, 0.0),
+            );
         }
 
         return Listener(
           onPointerDown: _handlePointerDown,
           onPointerUp: _handlePointerUp,
           onPointerCancel: _handlePointerCancel,
-          onPointerSignal:
-              widget.enableMouseWheelZooming ? _handleMouseWheelZooming : null,
+          onPointerSignal: widget.enableMouseWheelZooming
+              ? _handleMouseWheelZooming
+              : null,
           behavior: HitTestBehavior.translucent,
           child: GestureDetector(
             onScaleStart: _handleScaleStart,
@@ -948,10 +950,9 @@ class ZoomableController {
     if (actionType != ActionType.none) {
       _actualRect = value;
       final double newScale = pow(2, _zoomLevel - 1).toDouble();
-      controllerMatrix =
-          Matrix4.identity()
-            ..scaleByDouble(newScale, newScale, newScale, 1.0)
-            ..setTranslation(Vector3(_actualRect.left, _actualRect.top, 0.0));
+      controllerMatrix = Matrix4.identity()
+        ..scaleByDouble(newScale, newScale, newScale, 1.0)
+        ..setTranslation(Vector3(_actualRect.left, _actualRect.top, 0.0));
       notifyListeners();
       return;
     }
@@ -962,10 +963,9 @@ class ZoomableController {
     _zoomLevel = zoomLevel;
     _actualRect = actualRect;
     final double newScale = pow(2, _zoomLevel - 1).toDouble();
-    controllerMatrix =
-        Matrix4.identity()
-          ..scaleByDouble(newScale, newScale, newScale, 1.0)
-          ..setTranslation(Vector3(_actualRect.left, _actualRect.top, 0.0));
+    controllerMatrix = Matrix4.identity()
+      ..scaleByDouble(newScale, newScale, newScale, 1.0)
+      ..setTranslation(Vector3(_actualRect.left, _actualRect.top, 0.0));
     notifyListeners();
   }
 

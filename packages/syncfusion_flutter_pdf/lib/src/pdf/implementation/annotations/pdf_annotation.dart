@@ -309,12 +309,11 @@ class PdfAnnotationHelper {
       return rectangle.rect;
     } else {
       final PdfRectangle rect = _getBounds(dictionary!, crossTable);
-      rect.y =
-          page != null
-              ? rect.y == 0 && rect.height == 0
-                  ? rect.y + rect.height
-                  : page!.size.height - (rect.y + rect.height)
-              : rect.y - rect.height;
+      rect.y = page != null
+          ? rect.y == 0 && rect.height == 0
+                ? rect.y + rect.height
+                : page!.size.height - (rect.y + rect.height)
+          : rect.y - rect.height;
       return rect.rect;
     }
   }
@@ -412,12 +411,11 @@ class PdfAnnotationHelper {
       annotationColor = value;
       PdfColorSpace? cs = PdfColorSpace.rgb;
       if (page != null && !PdfPageHelper.getHelper(page!).isLoadedPage) {
-        cs =
-            PdfSectionCollectionHelper.getHelper(
-              PdfSectionHelper.getHelper(
-                PdfPageHelper.getHelper(page!).section!,
-              ).parent!,
-            ).document!.colorSpace;
+        cs = PdfSectionCollectionHelper.getHelper(
+          PdfSectionHelper.getHelper(
+            PdfPageHelper.getHelper(page!).section!,
+          ).parent!,
+        ).document!.colorSpace;
       }
       final PdfArray colours = PdfColorHelper.toArray(annotationColor, cs);
       dictionary!.setProperty(PdfDictionaryProperties.c, colours);
@@ -774,8 +772,9 @@ class PdfAnnotationHelper {
     final PdfDocument? document = PdfPageHelper.getHelper(page!).document;
     if (!PdfPageHelper.getHelper(pdfPage).isLoadedPage) {
       if (document != null) {
-        final PdfCatalog catalog =
-            PdfDocumentHelper.getHelper(document).catalog;
+        final PdfCatalog catalog = PdfDocumentHelper.getHelper(
+          document,
+        ).catalog;
         catalog.beginSaveList ??= <SavePdfPrimitiveCallback>[];
         final PdfGraphics graphics =
             pdfPage.graphics; //Accessed for creating page content.
@@ -803,8 +802,9 @@ class PdfAnnotationHelper {
       }
     } else {
       if (document != null) {
-        final PdfCatalog catalog =
-            PdfDocumentHelper.getHelper(document).catalog;
+        final PdfCatalog catalog = PdfDocumentHelper.getHelper(
+          document,
+        ).catalog;
         if (dictionary!.containsKey(PdfDictionaryProperties.subtype)) {
           final PdfName? name =
               dictionary!.items![PdfName(PdfDictionaryProperties.subtype)]
@@ -862,10 +862,10 @@ class PdfAnnotationHelper {
             borderArray[1] is PdfNumber &&
             borderArray[2] is PdfNumber) {
           final double width = (borderArray[0]! as PdfNumber).value!.toDouble();
-          final double hRadius =
-              (borderArray[1]! as PdfNumber).value!.toDouble();
-          final double vRadius =
-              (borderArray[2]! as PdfNumber).value!.toDouble();
+          final double hRadius = (borderArray[1]! as PdfNumber).value!
+              .toDouble();
+          final double vRadius = (borderArray[2]! as PdfNumber).value!
+              .toDouble();
           border.width = vRadius;
           border.horizontalRadius = width;
           border.verticalRadius = hRadius;
@@ -1108,15 +1108,13 @@ class PdfAnnotationHelper {
     String subject,
     String text,
   ) {
-    final Size clientSize =
-        PdfPageHelper.getHelper(page).isLoadedPage
-            ? page.size
-            : page.getClientSize();
+    final Size clientSize = PdfPageHelper.getHelper(page).isLoadedPage
+        ? page.size
+        : page.getClientSize();
     final double x = clientSize.width - 180;
-    final double y =
-        (annotBounds.top + 142) < clientSize.height
-            ? annotBounds.top
-            : clientSize.height - 142;
+    final double y = (annotBounds.top + 142) < clientSize.height
+        ? annotBounds.top
+        : clientSize.height - 142;
     Rect bounds = Rect.fromLTWH(x, y, 180, 142);
     // Draw annotation based on bounds
     if (dictionary![PdfDictionaryProperties.popup] != null) {
@@ -1129,8 +1127,9 @@ class PdfAnnotationHelper {
                   tempDictionary[PdfDictionaryProperties.rect],
                 )
                 as PdfArray?;
-        final PdfCrossTable? crosstable =
-            PdfPageHelper.getHelper(page).crossTable;
+        final PdfCrossTable? crosstable = PdfPageHelper.getHelper(
+          page,
+        ).crossTable;
         if (rectValue != null) {
           final PdfNumber left =
               crosstable!.getReference(rectValue[0]) as PdfNumber;
@@ -2070,14 +2069,12 @@ class PdfAnnotationHelper {
     PdfPath path = PdfPath();
     for (int i = 0; i < circles.length; i++) {
       final _CloudStyleArc curr = circles[i];
-      final double angle =
-          curr.startAngle < 0
-              ? ((curr.startAngle * -1) % 360) * -1
-              : curr.startAngle % 360;
-      final double angle1 =
-          curr.endAngle < 0
-              ? ((curr.endAngle * -1) % 360) * -1
-              : curr.endAngle % 360;
+      final double angle = curr.startAngle < 0
+          ? ((curr.startAngle * -1) % 360) * -1
+          : curr.startAngle % 360;
+      final double angle1 = curr.endAngle < 0
+          ? ((curr.endAngle * -1) % 360) * -1
+          : curr.endAngle % 360;
       double sweepAngel = 0;
       if (angle > 0 && angle1 < 0) {
         sweepAngel = (180 - angle) + (180 - (angle1 < 0 ? -angle1 : angle1));

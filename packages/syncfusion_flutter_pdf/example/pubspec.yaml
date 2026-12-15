@@ -16,3 +16,4 @@ dependencies:
   path_provider: ^2.1.2
   syncfusion_flutter_pdf:
     path: ../
+  material_ui: ^1.7.0

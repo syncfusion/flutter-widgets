@@ -335,10 +335,9 @@ class PdfDocumentTemplateHelper {
   }
 
   bool _isEven(PdfPage page) {
-    final PdfPageCollection pages =
-        PdfSectionHelper.getHelper(
-          PdfPageHelper.getHelper(page).section!,
-        ).document!.pages;
+    final PdfPageCollection pages = PdfSectionHelper.getHelper(
+      PdfPageHelper.getHelper(page).section!,
+    ).document!.pages;
     int index = 0;
     if (PdfPageCollectionHelper.getHelper(
       pages,

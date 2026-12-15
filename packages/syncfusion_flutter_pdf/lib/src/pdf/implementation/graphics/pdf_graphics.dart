@@ -28,6 +28,7 @@ import 'enums.dart';
 import 'figures/enums.dart';
 import 'figures/pdf_path.dart';
 import 'figures/pdf_template.dart';
+import 'fonts/complex_script/otf_glyph_info.dart';
 import 'fonts/enums.dart';
 import 'fonts/pdf_cjk_standard_font.dart';
 import 'fonts/pdf_font.dart';
@@ -775,11 +776,11 @@ class PdfGraphics {
     final PdfRectangle bounds = PdfRectangle.fromRect(
       (rectangle.width <= 0 && rectangle.height <= 0)
           ? Rect.fromLTWH(
-            rectangle.left,
-            rectangle.top,
-            image.width * 0.75,
-            image.height * 0.75,
-          )
+              rectangle.left,
+              rectangle.top,
+              image.width * 0.75,
+              image.height * 0.75,
+            )
           : rectangle,
     );
     PdfGraphicsState? beforeOrientation;
@@ -923,40 +924,37 @@ class PdfGraphics {
       PdfCrossTable? crossTable;
       if (PdfPageHelper.getHelper(_helper.page!).isLoadedPage) {
         if (PdfPageHelper.getHelper(_helper.page!).section != null) {
-          crossTable =
-              PdfDocumentHelper.getHelper(
-                PdfSectionHelper.getHelper(
-                  PdfPageHelper.getHelper(_helper.page!).section!,
-                ).document!,
-              ).crossTable;
+          crossTable = PdfDocumentHelper.getHelper(
+            PdfSectionHelper.getHelper(
+              PdfPageHelper.getHelper(_helper.page!).section!,
+            ).document!,
+          ).crossTable;
         } else {
-          crossTable =
-              PdfDocumentHelper.getHelper(
-                PdfPageHelper.getHelper(_helper.page!).document!,
-              ).crossTable;
+          crossTable = PdfDocumentHelper.getHelper(
+            PdfPageHelper.getHelper(_helper.page!).document!,
+          ).crossTable;
         }
       } else {
         if (PdfPageHelper.getHelper(_helper.page!).section != null) {
           crossTable =
               (PdfSectionHelper.getHelper(
-                        PdfPageHelper.getHelper(_helper.page!).section!,
-                      ).document !=
-                      null)
-                  ? PdfDocumentHelper.getHelper(
-                    PdfSectionHelper.getHelper(
-                      PdfPageHelper.getHelper(_helper.page!).section!,
-                    ).document!,
-                  ).crossTable
-                  : PdfDocumentHelper.getHelper(
-                    PdfSectionHelper.getHelper(
-                      PdfPageHelper.getHelper(_helper.page!).section!,
-                    ).pdfDocument!,
-                  ).crossTable;
+                    PdfPageHelper.getHelper(_helper.page!).section!,
+                  ).document !=
+                  null)
+              ? PdfDocumentHelper.getHelper(
+                  PdfSectionHelper.getHelper(
+                    PdfPageHelper.getHelper(_helper.page!).section!,
+                  ).document!,
+                ).crossTable
+              : PdfDocumentHelper.getHelper(
+                  PdfSectionHelper.getHelper(
+                    PdfPageHelper.getHelper(_helper.page!).section!,
+                  ).pdfDocument!,
+                ).crossTable;
         } else {
-          crossTable =
-              PdfDocumentHelper.getHelper(
-                PdfPageHelper.getHelper(_helper.page!).document!,
-              ).crossTable;
+          crossTable = PdfDocumentHelper.getHelper(
+            PdfPageHelper.getHelper(_helper.page!).document!,
+          ).crossTable;
         }
       }
       if ((PdfTemplateHelper.getHelper(template).isReadonly) ||
@@ -969,10 +967,12 @@ class PdfGraphics {
         template.size > size) {
       size = template.size;
     }
-    final double scaleX =
-        (template.size.width > 0) ? size.width / template.size.width : 1;
-    final double scaleY =
-        (template.size.height > 0) ? size.height / template.size.height : 1;
+    final double scaleX = (template.size.width > 0)
+        ? size.width / template.size.width
+        : 1;
+    final double scaleY = (template.size.height > 0)
+        ? size.height / template.size.height
+        : 1;
     final bool hasScale = !(scaleX == 1 && scaleY == 1);
     final PdfGraphicsState state = save();
     final PdfTransformationMatrix matrix = PdfTransformationMatrix();
@@ -981,8 +981,9 @@ class PdfGraphics {
         PdfTemplateHelper.getHelper(template).isLoadedPageTemplate &&
         PdfPageHelper.getHelper(_helper.page!).isLoadedPage) {
       bool needTransformation = false;
-      final PdfDictionary dictionary =
-          PdfPageHelper.getHelper(_helper.page!).dictionary!;
+      final PdfDictionary dictionary = PdfPageHelper.getHelper(
+        _helper.page!,
+      ).dictionary!;
       if (dictionary.containsKey(PdfDictionaryProperties.cropBox) &&
           dictionary.containsKey(PdfDictionaryProperties.mediaBox)) {
         PdfArray? cropBox;
@@ -1066,21 +1067,20 @@ class PdfGraphics {
     final PdfGraphics? g = template.graphics;
 
     if (g != null) {
-      for (final Object? fieldInfo
-          in PdfObjectCollectionHelper.getHelper(
-            PdfGraphicsHelper.getHelper(g).autoFields!,
-          ).list) {
+      for (final Object? fieldInfo in PdfObjectCollectionHelper.getHelper(
+        PdfGraphicsHelper.getHelper(g).autoFields!,
+      ).list) {
         if (fieldInfo is PdfAutomaticFieldInfo) {
           final PdfPoint newLocation = PdfPoint(
             fieldInfo.location.x + location.dx,
             fieldInfo.location.y + location.dy,
           );
-          final double scalingX =
-              template.size.width == 0 ? 0 : size.width / template.size.width;
-          final double scalingY =
-              template.size.height == 0
-                  ? 0
-                  : size.height / template.size.height;
+          final double scalingX = template.size.width == 0
+              ? 0
+              : size.width / template.size.width;
+          final double scalingY = template.size.height == 0
+              ? 0
+              : size.height / template.size.height;
           _helper.autoFields!.add(
             PdfAutomaticFieldInfo(
               fieldInfo.field,
@@ -1253,8 +1253,8 @@ class PdfGraphics {
     final double rx = (x2 - x1) / 2;
     final double ry = (y2 - y1) / 2;
     final double halfAng = fragAngle * pi / 360.0;
-    final double kappa =
-        (4.0 / 3.0 * (1.0 - cos(halfAng)) / sin(halfAng)).abs();
+    final double kappa = (4.0 / 3.0 * (1.0 - cos(halfAng)) / sin(halfAng))
+        .abs();
     final List<List<double>> pointList = <List<double>>[];
     for (int i = 0; i < numFragments; ++i) {
       final double theta0 = (startAng + i * fragAngle) * pi / 180.0;
@@ -1598,10 +1598,9 @@ class PdfGraphicsHelper {
         _isItalic = true;
       }
       _applyStringSettings(font, pen, brush, format, layoutRectangle);
-      final double textScaling =
-          format != null
-              ? PdfStringFormatHelper.getHelper(format).scalingFactor
-              : 100.0;
+      final double textScaling = format != null
+          ? PdfStringFormatHelper.getHelper(format).scalingFactor
+          : 100.0;
       if (textScaling != _previousTextScaling) {
         streamWriter!.setTextScaling(textScaling);
         _previousTextScaling = textScaling;
@@ -1613,22 +1612,18 @@ class PdfGraphicsHelper {
       );
       double? height;
       if (_isItalic) {
-        height =
-            (format == null || format.lineSpacing == 0)
-                ? font.height
-                : format.lineSpacing + font.height;
+        height = (format == null || format.lineSpacing == 0)
+            ? font.height
+            : format.lineSpacing + font.height;
         final bool subScript =
             format != null &&
             format.subSuperscript == PdfSubSuperscript.subscript;
-        final double shift =
-            subScript
-                ? height -
-                    (font.height +
-                        PdfFontHelper.getHelper(
-                          font,
-                        ).metrics!.getDescent(format))
-                : (height -
-                    PdfFontHelper.getHelper(font).metrics!.getAscent(format));
+        final double shift = subScript
+            ? height -
+                  (font.height +
+                      PdfFontHelper.getHelper(font).metrics!.getDescent(format))
+            : (height -
+                  PdfFontHelper.getHelper(font).metrics!.getAscent(format));
         base.translateTransform(
           layoutRectangle.left + font.size / 5,
           layoutRectangle.top - shift + verticalAlignShift,
@@ -1642,11 +1637,11 @@ class PdfGraphicsHelper {
           (-(layoutRectangle.y + font.height) -
                   (PdfFontHelper.getHelper(font).metrics!.getDescent(format) > 0
                       ? -PdfFontHelper.getHelper(
-                        font,
-                      ).metrics!.getDescent(format)
+                          font,
+                        ).metrics!.getDescent(format)
                       : PdfFontHelper.getHelper(
-                        font,
-                      ).metrics!.getDescent(format))) -
+                          font,
+                        ).metrics!.getDescent(format))) -
               verticalAlignShift,
         );
         streamWriter!.modifyTransformationMatrix(matrix);
@@ -1699,10 +1694,9 @@ class PdfGraphicsHelper {
       unicode = PdfTrueTypeFontHelper.getHelper(font).unicode;
     }
     final List<LineInfo> lines = result.lines!;
-    final double height =
-        (format == null || format.lineSpacing == 0)
-            ? font.height
-            : format.lineSpacing + font.height;
+    final double height = (format == null || format.lineSpacing == 0)
+        ? font.height
+        : format.lineSpacing + font.height;
     for (int i = 0; i < lines.length; i++) {
       final LineInfo lineInfo = lines[i];
       final String? line = lineInfo.text;
@@ -1835,8 +1829,9 @@ class PdfGraphicsHelper {
 
   String _addChars(PdfTrueTypeFont font, String line, PdfStringFormat? format) {
     String text = line;
-    final UnicodeTrueTypeFont internalFont =
-        PdfTrueTypeFontHelper.getHelper(font).fontInternal;
+    final UnicodeTrueTypeFont internalFont = PdfTrueTypeFontHelper.getHelper(
+      font,
+    ).fontInternal;
     final TtfReader ttfReader = internalFont.reader;
     // Reconvert string according to unicode standard.
     text = ttfReader.convertString(text);
@@ -1864,6 +1859,9 @@ class PdfGraphicsHelper {
         format != null &&
         (format.wordSpacing != 0 ||
             format.alignment == PdfTextAlignment.justify);
+    final bool isComplexScript =
+        format != null &&
+        PdfStringFormatHelper.getHelper(format).isComplexScript;
     final PdfTrueTypeFont ttfFont = font as PdfTrueTypeFont;
     final double wordSpacing = _justifyLine(
       lineInfo,
@@ -1898,6 +1896,8 @@ class PdfGraphicsHelper {
         words.add(result);
       }
       _drawUnicodeBlocks(blocks, words, ttfFont, format, wordSpacing);
+    } else if (isComplexScript) {
+      _drawComplexScriptLine(line!, ttfFont, format, wordSpacing);
     } else if (useWordSpace) {
       final dynamic result = _breakUnicodeLine(line!, ttfFont, null);
       final List<String> blocks = result['tokens'] as List<String>;
@@ -1908,6 +1908,85 @@ class PdfGraphicsHelper {
       final PdfString value = _getUnicodeString(token);
       streamWriter!.showNextLineText(value);
     }
+  }
+
+  /// Renders a line of text that was flagged as complex script.
+  void _drawComplexScriptLine(
+    String line,
+    PdfTrueTypeFont font,
+    PdfStringFormat format,
+    double wordSpacing,
+  ) {
+    final UnicodeTrueTypeFont internalFont = PdfTrueTypeFontHelper.getHelper(
+      font,
+    ).fontInternal;
+    final OtfGlyphInfoList glyphList = internalFont.getOtfGlyphs(line);
+    if (glyphList.glyphs.isEmpty) {
+      return;
+    }
+    final bool requiresPositioning = glyphList.glyphs.any(
+      (OtfGlyphInfo glyph) =>
+          glyph.leadingX != 0 ||
+          glyph.leadingY != 0 ||
+          glyph.xAdvance != 0 ||
+          glyph.yAdvance != 0,
+    );
+    if (!requiresPositioning) {
+      final String glyphCodes = String.fromCharCodes(
+        glyphList.glyphs.map((OtfGlyphInfo glyph) => glyph.index),
+      );
+      final String token = PdfString.byteToString(
+        PdfString.toUnicodeArray(glyphCodes),
+      );
+      final TtfReader reader = internalFont.reader;
+      internalFont.setSymbols(line, reader.internalUsedChars);
+      reader.internalUsedChars = null;
+      internalFont.setOpenTypeGlyphs(glyphList);
+      streamWriter!.showNextLineText(_getUnicodeString(token));
+      return;
+    }
+    final TtfReader reader = internalFont.reader;
+    internalFont.setSymbols(line, reader.internalUsedChars);
+    reader.internalUsedChars = null;
+    internalFont.setOpenTypeGlyphs(glyphList);
+    final double size =
+        PdfFontHelper.getHelper(font).metrics!.getSize(format)! * 0.001;
+    final double characterSpacing = format.characterSpacing;
+    double cursorX = 0;
+    double cursorY = 0;
+    double lineX = 0;
+    double lineY = 0;
+    OtfGlyphInfo? previousGlyph;
+    streamWriter!.startNextLine();
+    for (final OtfGlyphInfo glyph in glyphList.glyphs) {
+      if (previousGlyph != null) {
+        cursorX += (previousGlyph.width + previousGlyph.xAdvance) * size;
+        cursorX += characterSpacing;
+        if (previousGlyph.unicodeText?.contains(' ') ?? false) {
+          cursorX += wordSpacing;
+        }
+        cursorY += previousGlyph.yAdvance * size;
+      }
+      final double glyphX = cursorX + glyph.leadingX * size;
+      final double glyphY = cursorY + glyph.leadingY * size;
+      streamWriter!.startNextLine(glyphX - lineX, glyphY - lineY);
+      final String glyphCode = String.fromCharCode(glyph.index);
+      final String encodedGlyph = PdfString.byteToString(
+        PdfString.toUnicodeArray(glyphCode),
+      );
+      streamWriter!.showText(_getUnicodeString(encodedGlyph));
+      lineX = glyphX;
+      lineY = glyphY;
+      previousGlyph = glyph;
+    }
+    final OtfGlyphInfo lastGlyph = previousGlyph!;
+    cursorX += (lastGlyph.width + lastGlyph.xAdvance) * size;
+    cursorX += characterSpacing;
+    if (lastGlyph.unicodeText?.contains(' ') ?? false) {
+      cursorX += wordSpacing;
+    }
+    cursorY += lastGlyph.yAdvance * size;
+    streamWriter!.startNextLine(cursorX - lineX, cursorY - lineY);
   }
 
   void _drawUnicodeBlocks(
@@ -1924,8 +2003,9 @@ class PdfGraphicsHelper {
     double paragraphIndent = 0;
     try {
       if (format != null) {
-        firstLineIndent =
-            PdfStringFormatHelper.getHelper(format).firstLineIndent;
+        firstLineIndent = PdfStringFormatHelper.getHelper(
+          format,
+        ).firstLineIndent;
         paragraphIndent = format.paragraphIndent;
         PdfStringFormatHelper.getHelper(format).firstLineIndent = 0;
         format.paragraphIndent = 0;
@@ -1933,10 +2013,12 @@ class PdfGraphicsHelper {
       double spaceWidth =
           PdfTrueTypeFontHelper.getHelper(font).getCharWidth(' ', format) +
           wordSpacing;
-      final double characterSpacing =
-          format != null ? format.characterSpacing : 0;
-      final double wordSpace =
-          format != null && wordSpacing == 0 ? format.wordSpacing : 0;
+      final double characterSpacing = format != null
+          ? format.characterSpacing
+          : 0;
+      final double wordSpace = format != null && wordSpacing == 0
+          ? format.wordSpacing
+          : 0;
       spaceWidth += characterSpacing + wordSpace;
       for (int i = 0; i < blocks.length; i++) {
         final String token = blocks[i];
@@ -2041,8 +2123,9 @@ class PdfGraphicsHelper {
       streamWriter!.setTextRenderingMode(renderingMode);
       base._previousTextRenderingMode = renderingMode;
     }
-    final double characterSpace =
-        (format != null) ? format.characterSpacing : 0;
+    final double characterSpace = (format != null)
+        ? format.characterSpacing
+        : 0;
     if (characterSpace != base._previousCharacterSpacing) {
       streamWriter!.setCharacterSpacing(characterSpace);
       base._previousCharacterSpacing = characterSpace;
@@ -2070,8 +2153,9 @@ class PdfGraphicsHelper {
             ).isLoadedDocument) {
           if (_colorSpaceChanged == false) {
             if (page != null) {
-              base.colorSpace =
-                  PdfPageHelper.getHelper(page!).document!.colorSpace;
+              base.colorSpace = PdfPageHelper.getHelper(
+                page!,
+              ).document!.colorSpace;
             }
             _colorSpaceChanged = true;
           }
@@ -2162,12 +2246,12 @@ class PdfGraphicsHelper {
               PdfConformanceLevel.a1b) {
         PdfTrueTypeFontHelper.getHelper(font).fontInternal.initializeCidSet();
       }
-      final PdfSubSuperscript current =
-          format != null ? format.subSuperscript : PdfSubSuperscript.none;
-      final PdfSubSuperscript privious =
-          currentStringFormat != null
-              ? currentStringFormat!.subSuperscript
-              : PdfSubSuperscript.none;
+      final PdfSubSuperscript current = format != null
+          ? format.subSuperscript
+          : PdfSubSuperscript.none;
+      final PdfSubSuperscript privious = currentStringFormat != null
+          ? currentStringFormat!.subSuperscript
+          : PdfSubSuperscript.none;
       if (saveState || font != _currentFont || current != privious) {
         final PdfResources resources = _getResources!() as PdfResources;
         _currentFont = font;
@@ -2296,8 +2380,8 @@ class PdfGraphicsHelper {
           final double x1 = layoutRectangle.x + horizontalShift;
           final double x2 =
               (!_shouldJustify(lineInfo, layoutRectangle.width, format))
-                  ? x1 + lineWidth! - lineIndent!
-                  : x1 + layoutRectangle.width - lineIndent!;
+              ? x1 + lineWidth! - lineIndent!
+              : x1 + layoutRectangle.width - lineIndent!;
           if (PdfFontHelper.getHelper(font).isUnderline) {
             base.drawLine(
               linePen,
@@ -2426,8 +2510,9 @@ class PdfGraphicsHelper {
     if (page != null) {
       PdfPageHelper.getHelper(page).beginSave = () {
         if (_automaticFields != null) {
-          for (final Object? fieldInfo
-              in PdfObjectCollectionHelper.getHelper(_automaticFields!).list) {
+          for (final Object? fieldInfo in PdfObjectCollectionHelper.getHelper(
+            _automaticFields!,
+          ).list) {
             if (fieldInfo is PdfAutomaticFieldInfo) {
               PdfAutomaticFieldHelper.getHelper(fieldInfo.field).performDraw(
                 base,
@@ -2519,8 +2604,8 @@ class PdfGraphicsHelper {
       final double x = layoutRectangle.x + horizontalShift;
       final double width =
           (!_shouldJustify(line, layoutRectangle.width, format))
-              ? lineWidth! - lineIndent!
-              : layoutRectangle.width - lineIndent!;
+          ? lineWidth! - lineIndent!
+          : layoutRectangle.width - lineIndent!;
       final double height = result.lineHeight;
       bounds = PdfRectangle(x, y, width, height);
     }
@@ -2539,24 +2624,21 @@ class PdfGraphicsHelper {
             PdfStringLayouter.getLineTypeValue(LineType.firstParagraphLine)!) >
         0;
     if (format != null && firstParagraphLine) {
-      lineIndent =
-          firstLine
-              ? PdfStringFormatHelper.getHelper(format).firstLineIndent
-              : format.paragraphIndent;
-      lineIndent =
-          (layoutBounds.width > 0)
-              ? (layoutBounds.width <= lineIndent
-                  ? layoutBounds.width
-                  : lineIndent)
-              : lineIndent;
+      lineIndent = firstLine
+          ? PdfStringFormatHelper.getHelper(format).firstLineIndent
+          : format.paragraphIndent;
+      lineIndent = (layoutBounds.width > 0)
+          ? (layoutBounds.width <= lineIndent ? layoutBounds.width : lineIndent)
+          : lineIndent;
     }
     return lineIndent;
   }
 
   String? _convertToUnicode(String text, PdfTrueTypeFont font) {
     String? token;
-    final TtfReader ttfReader =
-        PdfTrueTypeFontHelper.getHelper(font).fontInternal.reader;
+    final TtfReader ttfReader = PdfTrueTypeFontHelper.getHelper(
+      font,
+    ).fontInternal.reader;
     token = ttfReader.convertString(text);
     PdfTrueTypeFontHelper.getHelper(
       font,

@@ -1,7 +1,9 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
+
 import '../plot_band.dart';
 import '../utils/enum.dart';
 import '../utils/helper.dart';
@@ -101,46 +103,27 @@ abstract class RenderSparkChart extends RenderBox {
   RenderSparkChart({
     //ignore: avoid_unused_constructor_parameters
     Widget? child,
-    List<dynamic>? data,
-    int? dataCount,
-    SparkChartIndexedValueMapper<dynamic>? xValueMapper,
-    SparkChartIndexedValueMapper<num>? yValueMapper,
+    this._data,
+    this._dataCount,
+    this._xValueMapper,
+    this._yValueMapper,
     bool? isInversed,
-    double? axisCrossesAt,
-    double? axisLineWidth,
-    Color? axisLineColor,
-    List<double>? axisLineDashArray,
-    Color? color,
-    Color? firstPointColor,
-    Color? lastPointColor,
-    Color? highPointColor,
-    Color? lowPointColor,
-    Color? negativePointColor,
-    SparkChartPlotBand? plotBand,
-    SparkChartDataDetails? sparkChartDataDetails,
-    SfSparkChartThemeData? themeData,
-    List<Offset>? coordinatePoints,
-    List<SparkChartPoint>? dataPoints,
-  }) : _data = data,
-       _dataCount = dataCount,
-       _xValueMapper = xValueMapper,
-       _yValueMapper = yValueMapper,
-       _isInversed = isInversed,
-       _axisCrossesAt = axisCrossesAt,
-       _axisLineWidth = axisLineWidth,
-       _axisLineDashArray = axisLineDashArray,
-       _axisLineColor = axisLineColor,
-       _color = color,
-       _firstPointColor = firstPointColor,
-       _lastPointColor = lastPointColor,
-       _highPointColor = highPointColor,
-       _lowPointColor = lowPointColor,
-       _negativePointColor = negativePointColor,
-       _plotBand = plotBand,
-       _sparkChartDataDetails = sparkChartDataDetails,
-       _themeData = themeData,
-       _dataPoints = dataPoints,
-       _coordinatePoints = coordinatePoints {
+    this._axisCrossesAt,
+    this._axisLineWidth,
+    this._axisLineColor,
+    this._axisLineDashArray,
+    this._color,
+    this._firstPointColor,
+    this._lastPointColor,
+    this._highPointColor,
+    this._lowPointColor,
+    this._negativePointColor,
+    this._plotBand,
+    this._sparkChartDataDetails,
+    this._themeData,
+    this._coordinatePoints,
+    this._dataPoints,
+  }) : _isInversed = isInversed {
     processDataSource();
     if (isInversed ?? false) {
       inverseDataPoints();
@@ -565,18 +548,16 @@ abstract class RenderSparkChart extends RenderBox {
     final double value = axisCrossesAt!;
     final double areaHeight = areaSize!.height;
     double? axisLineHeight = areaHeight - ((areaHeight / diffY!) * (-minY!));
-    axisLineHeight =
-        minY! < value && maxY! <= value
-            ? 0
-            : (minY! < value && maxY! > value)
-            ? axisHeight
-            : areaHeight;
+    axisLineHeight = minY! < value && maxY! <= value
+        ? 0
+        : (minY! < value && maxY! > value)
+        ? axisHeight
+        : areaHeight;
     if (value >= minY! && value <= maxY!) {
-      axisLineHeight =
-          (minY! == maxY!)
-              ? 0
-              : areaHeight -
-                  (areaHeight * ((value - minY!) / diffY!)).roundToDouble();
+      axisLineHeight = (minY! == maxY!)
+          ? 0
+          : areaHeight -
+                (areaHeight * ((value - minY!) / diffY!)).roundToDouble();
     }
     return axisLineHeight;
   }
@@ -647,18 +628,16 @@ abstract class RenderSparkChart extends RenderBox {
     }
 
     final double height = areaSize!.height;
-    final double? start =
-        plotBand == null
-            ? 0
-            : (plotBand!.start ?? minY!) < minY!
-            ? minY
-            : (plotBand!.start ?? minY);
-    final double? end =
-        plotBand == null
-            ? 0
-            : (plotBand!.end ?? maxY!) > maxY!
-            ? maxY
-            : (plotBand!.end ?? maxY);
+    final double? start = plotBand == null
+        ? 0
+        : (plotBand!.start ?? minY!) < minY!
+        ? minY
+        : (plotBand!.start ?? minY);
+    final double? end = plotBand == null
+        ? 0
+        : (plotBand!.end ?? maxY!) > maxY!
+        ? maxY
+        : (plotBand!.end ?? maxY);
     plotBandStartHeight = height - ((height / diffY!) * (start! - minY!));
     plotBandEndHeight = height - ((height / diffY!) * (end! - minY!));
   }
@@ -671,11 +650,10 @@ abstract class RenderSparkChart extends RenderBox {
       final double x2 = offset.dx + areaSize!.width;
       final Offset point1 = Offset(x1, y1);
       final Offset point2 = Offset(x2, y1);
-      final Paint paint =
-          Paint()
-            ..strokeWidth = axisLineWidth!
-            ..style = PaintingStyle.stroke
-            ..color = axisLineColor!;
+      final Paint paint = Paint()
+        ..strokeWidth = axisLineWidth!
+        ..style = PaintingStyle.stroke
+        ..color = axisLineColor!;
       if (axisLineDashArray != null && axisLineDashArray!.isNotEmpty) {
         drawDashedPath(canvas, paint, point1, point2, axisLineDashArray);
       } else {
@@ -705,20 +683,18 @@ abstract class RenderSparkChart extends RenderBox {
         canvas.drawRect(plotBandRect, paint);
         if (plotBand!.borderColor != Colors.transparent &&
             plotBand!.borderWidth > 0) {
-          final Paint borderPaint =
-              Paint()
-                ..style = PaintingStyle.stroke
-                ..strokeWidth = plotBand!.borderWidth
-                ..color = plotBand!.borderColor!;
+          final Paint borderPaint = Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = plotBand!.borderWidth
+            ..color = plotBand!.borderColor!;
           canvas.drawRect(plotBandRect, borderPaint);
         }
       }
     } else {
-      final Paint paint =
-          Paint()
-            ..color = plotBand!.color
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 3;
+      final Paint paint = Paint()
+        ..color = plotBand!.color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3;
       final Offset point1 = Offset(offset.dx, offset.dy + plotBandStartHeight!);
       final Offset point2 = Offset(
         offset.dx + areaSize!.width,

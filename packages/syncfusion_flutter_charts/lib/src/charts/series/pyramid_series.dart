@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -304,12 +304,12 @@ class PyramidSeries<T, D> extends ChartSeries<T, D> {
       case SeriesSlot.dataLabel:
         return dataLabelSettings.isVisible
             ? PyramidDataLabelContainer<T, D>(
-              series: this,
-              dataSource: dataSource!,
-              mapper: dataLabelMapper,
-              builder: dataLabelSettings.builder,
-              settings: dataLabelSettings,
-            )
+                series: this,
+                dataSource: dataSource!,
+                mapper: dataLabelMapper,
+                builder: dataLabelSettings.builder,
+                settings: dataLabelSettings,
+              )
             : null;
 
       case SeriesSlot.marker:
@@ -544,14 +544,14 @@ class PyramidSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
                   dataLabelSettings.margin.right >
               paintBounds.right)
           ? connectorLengthWithXValue -
-              (percentToValue(explodeOffset, paintBounds.width)!)
+                (percentToValue(explodeOffset, paintBounds.width)!)
           : connectorLengthWithXValue,
       insideLabelOffset.dy,
     );
     final Offset finalOffset =
         dataLabelSettings.labelPosition == ChartDataLabelPosition.inside
-            ? insideLabelOffset
-            : outsideLabelOffset;
+        ? insideLabelOffset
+        : outsideLabelOffset;
 
     return finalOffset;
   }
@@ -636,13 +636,12 @@ class PyramidSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
     List<Offset> points,
     DataLabelSettings settings,
   ) {
-    final Path segmentPath =
-        Path()
-          ..moveTo(points[0].dx, points[0].dy)
-          ..lineTo(points[1].dx, points[1].dy)
-          ..lineTo(points[2].dx, points[2].dy)
-          ..lineTo(points[3].dx, points[3].dy)
-          ..close();
+    final Path segmentPath = Path()
+      ..moveTo(points[0].dx, points[0].dy)
+      ..lineTo(points[1].dx, points[1].dy)
+      ..lineTo(points[2].dx, points[2].dy)
+      ..lineTo(points[3].dx, points[3].dy)
+      ..close();
     final Rect segmentBounds = segmentPath.getBounds();
     final double connectorLength =
         percentToValue(
@@ -787,13 +786,12 @@ class PyramidSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
       connectorPoints,
       dataLabelSettings,
     );
-    final Paint connectorPaint =
-        Paint()
-          ..color =
-              dataLabelSettings.connectorLineSettings.color ??
-              segments[index].fillPaint.color
-          ..strokeWidth = dataLabelSettings.connectorLineSettings.width
-          ..style = PaintingStyle.stroke;
+    final Paint connectorPaint = Paint()
+      ..color =
+          dataLabelSettings.connectorLineSettings.color ??
+          segments[index].fillPaint.color
+      ..strokeWidth = dataLabelSettings.connectorLineSettings.width
+      ..style = PaintingStyle.stroke;
 
     if ((yValues[index] == 0 && !dataLabelSettings.showZeroValue) ||
         yValues[index].isNaN ||
@@ -910,9 +908,9 @@ class PyramidSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
             labelPosition = ChartDataLabelPosition.outside;
             finalOffset =
                 dataLabelSettings.labelPosition ==
-                        ChartDataLabelPosition.outside
-                    ? offset
-                    : offset + Offset(connectorLength + size.width / 2, 0);
+                    ChartDataLabelPosition.outside
+                ? offset
+                : offset + Offset(connectorLength + size.width / 2, 0);
             labelRect = _calculateRect(
               finalOffset,
               labelPadding,
@@ -933,10 +931,9 @@ class PyramidSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
                 radius,
               );
             }
-            final RRect previous =
-                previousRect.isEmpty
-                    ? labelRect
-                    : previousRect[previousRect.length - 1];
+            final RRect previous = previousRect.isEmpty
+                ? labelRect
+                : previousRect[previousRect.length - 1];
             final bool isIntersectOutside = _isDataLabelIntersectOutside(
               labelRect,
               previous,
@@ -969,17 +966,13 @@ class PyramidSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
                 ),
                 radius,
               );
-              connectorPath =
-                  Path()
-                    ..moveTo(startPoint, finalOffset.dy + size.height / 2)
-                    ..lineTo(
-                      labelRect.left - connectorPadding,
-                      labelRect.top + labelRect.height / 2,
-                    )
-                    ..lineTo(
-                      labelRect.left,
-                      labelRect.top + labelRect.height / 2,
-                    );
+              connectorPath = Path()
+                ..moveTo(startPoint, finalOffset.dy + size.height / 2)
+                ..lineTo(
+                  labelRect.left - connectorPadding,
+                  labelRect.top + labelRect.height / 2,
+                )
+                ..lineTo(labelRect.left, labelRect.top + labelRect.height / 2);
             }
             finalOffset = Offset(
               labelRect.left + margin.left,
@@ -1297,10 +1290,9 @@ class PyramidSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
         series: this,
         seriesIndex: index,
         pointIndex: i,
-        imageProvider:
-            legendIconType == LegendIconType.image
-                ? parent?.legend?.image
-                : null,
+        imageProvider: legendIconType == LegendIconType.image
+            ? parent?.legend?.image
+            : null,
         isToggled: i < segmentsCount && !segmentAt(i).isVisible,
         onTap: handleLegendItemTapped,
         onRender: _handleLegendItemCreated,
@@ -1541,10 +1533,9 @@ class PyramidSegment<T, D> extends ChartSegment {
     final Offset location = path.getBounds().center;
     final TooltipPosition? tooltipPosition =
         series.parent?.tooltipBehavior?.tooltipPosition;
-    final Offset preferredPos =
-        tooltipPosition == TooltipPosition.pointer
-            ? series.localToGlobal(position ?? location)
-            : series.localToGlobal(location);
+    final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+        ? series.localToGlobal(position ?? location)
+        : series.localToGlobal(location);
     return ChartTooltipInfo<T, D>(
       primaryPosition: preferredPos,
       secondaryPosition: preferredPos,

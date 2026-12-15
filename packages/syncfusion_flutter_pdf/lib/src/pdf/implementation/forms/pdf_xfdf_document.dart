@@ -619,18 +619,15 @@ class XFdfDocument {
     String color = '';
     final PdfArray colorArray = primitive as PdfArray;
     if (colorArray.count >= 3) {
-      final String r =
-          PdfString.bytesToHex(<int>[
-            ((colorArray.elements[0]! as PdfNumber).value! * 255).round(),
-          ]).toUpperCase();
-      final String g =
-          PdfString.bytesToHex(<int>[
-            ((colorArray.elements[1]! as PdfNumber).value! * 255).round(),
-          ]).toUpperCase();
-      final String b =
-          PdfString.bytesToHex(<int>[
-            ((colorArray.elements[2]! as PdfNumber).value! * 255).round(),
-          ]).toUpperCase();
+      final String r = PdfString.bytesToHex(<int>[
+        ((colorArray.elements[0]! as PdfNumber).value! * 255).round(),
+      ]).toUpperCase();
+      final String g = PdfString.bytesToHex(<int>[
+        ((colorArray.elements[1]! as PdfNumber).value! * 255).round(),
+      ]).toUpperCase();
+      final String b = PdfString.bytesToHex(<int>[
+        ((colorArray.elements[2]! as PdfNumber).value! * 255).round(),
+      ]).toUpperCase();
       color = '#$r$g$b';
     }
     return color;

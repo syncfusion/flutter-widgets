@@ -2,6 +2,16 @@
 
 **General**
 
+* The compatible version of the Flutter Chat and AI assistView widget has been updated to support Flutter SDK 3.50.
+
+## [35.1.23] - 11/24/2026
+
+**General**
+
+* Migrated the Flutter chat and AI assistView Material imports from the Flutter SDK to the standalone material_ui package.
+
+## [35.1.37] - 09/29/2026
+
 *  The compatible version of our Flutter chat and AI assistView widgets has been updated to Flutter SDK 3.47.
 
 ## [34.2.4] - 02/10/2026

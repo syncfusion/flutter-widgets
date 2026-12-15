@@ -135,8 +135,9 @@ class XObjectElement {
           //check for rotate transform
           if (!a.isNaN && !b.isNaN && a >= -1 && a <= 1 && b >= -1 && b <= 1) {
             final double degree = ((180 / pi) * acos(a)).round().toDouble();
-            final double checkDegree =
-                ((180 / pi) * asin(b)).round().toDouble();
+            final double checkDegree = ((180 / pi) * asin(b))
+                .round()
+                .toDouble();
             if (degree == checkDegree) {
               g!.rotateTransform(-degree);
             } else {

@@ -1,7 +1,7 @@
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../base.dart';
@@ -258,10 +258,9 @@ class _PyramidDataLabelContainerState<T, D>
           if (widget.builder != null) {
             callback = _dataLabelFromBuilder;
           } else {
-            callback =
-                widget.mapper != null
-                    ? _dataLabelFromMapper
-                    : _defaultDataLabel;
+            callback = widget.mapper != null
+                ? _dataLabelFromMapper
+                : _defaultDataLabel;
           }
           void Function(PyramidChartDataLabelPositioned child) add;
           if (widget.builder != null) {
@@ -384,10 +383,9 @@ class RenderPyramidDataLabelStack<T, D> extends RenderChartElementStack {
         return;
       }
 
-      final String text =
-          childCount > 0
-              ? ''
-              : (labels!.elementAt(selectedIndex).child as DataLabelText).text;
+      final String text = childCount > 0
+          ? ''
+          : (labels!.elementAt(selectedIndex).child as DataLabelText).text;
       series!.parent!.onDataLabelTapped!(
         DataLabelTapDetails(
           series!.index,
@@ -442,12 +440,11 @@ class RenderPyramidDataLabelStack<T, D> extends RenderChartElementStack {
       }
     } else if (labels != null) {
       for (final PyramidChartDataLabelPositioned currentLabel in labels!) {
-        final ChartElementParentData currentLabelData =
-            ChartElementParentData()
-              ..x = currentLabel.x
-              ..y = currentLabel.y
-              ..dataPointIndex = currentLabel.dataPointIndex
-              ..position = currentLabel.position;
+        final ChartElementParentData currentLabelData = ChartElementParentData()
+          ..x = currentLabel.x
+          ..y = currentLabel.y
+          ..dataPointIndex = currentLabel.dataPointIndex
+          ..position = currentLabel.position;
         final DataLabelText details = currentLabel.child as DataLabelText;
         final Offset offset = _invokeDataLabelRender(
           currentLabel.dataPointIndex,
@@ -520,11 +517,10 @@ class RenderPyramidDataLabelStack<T, D> extends RenderChartElementStack {
     } else if (labels != null) {
       final List<RRect> previousRect = <RRect>[];
       final Paint fillPaint = Paint();
-      final Paint strokePaint =
-          Paint()
-            ..color = settings.borderColor
-            ..strokeWidth = settings.borderWidth
-            ..style = PaintingStyle.stroke;
+      final Paint strokePaint = Paint()
+        ..color = settings.borderColor
+        ..strokeWidth = settings.borderWidth
+        ..style = PaintingStyle.stroke;
       for (final PyramidChartDataLabelPositioned label in labels!) {
         final DataLabelText details = label.child as DataLabelText;
         fillPaint.color = details.color;

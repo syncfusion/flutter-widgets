@@ -3,7 +3,7 @@ description: This project demonstrates how to use Syncfusion Flutter Gauges widg
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.7.0
+  sdk: ^3.12.0
 
 flutter:
   uses-material-design: true
@@ -11,6 +11,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.7.0
   syncfusion_flutter_gauges:
     path: ../
 

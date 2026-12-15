@@ -96,10 +96,10 @@ class PdfEncryptor {
   int? get revisionNumber {
     return _revision == 0
         ? (encryptionAlgorithm == PdfEncryptionAlgorithm.rc4x40Bit
-            ? (_revisionNumberOut! > 2
-                ? _revisionNumberOut
-                : _revisionNumber40Bit)
-            : _revisionNumber128Bit)
+              ? (_revisionNumberOut! > 2
+                    ? _revisionNumberOut
+                    : _revisionNumber40Bit)
+              : _revisionNumber128Bit)
         : _revision;
   }
 
@@ -396,8 +396,9 @@ class PdfEncryptor {
   }
 
   Uint8List _createOwnerPassword() {
-    final String password =
-        ownerPassword.isEmpty ? userPassword : ownerPassword;
+    final String password = ownerPassword.isEmpty
+        ? userPassword
+        : ownerPassword;
     final Uint8List customKey = _getKeyFromOwnerPassword(password);
     final Uint8List userPasswordBytes = _padTrancateString(
       Uint8List.fromList(utf8.encode(userPassword)),
@@ -429,8 +430,9 @@ class PdfEncryptor {
       _ownerRandomBytes![i] = random.nextInt(256);
     }
 
-    final String password =
-        ownerPassword.isEmpty ? userPassword : ownerPassword;
+    final String password = ownerPassword.isEmpty
+        ? userPassword
+        : ownerPassword;
     final Uint8List ownerPasswordBytes = Uint8List.fromList(
       utf8.encode(password),
     );
@@ -466,8 +468,9 @@ class PdfEncryptor {
   }
 
   Uint8List? _createOwnerEncryptionKey() {
-    final String password =
-        ownerPassword.isEmpty ? userPassword : ownerPassword;
+    final String password = ownerPassword.isEmpty
+        ? userPassword
+        : ownerPassword;
 
     final BytesBuilder hashBuilder = BytesBuilder(copy: false);
     hashBuilder.add(Uint8List.fromList(utf8.encode(password)));
@@ -551,8 +554,9 @@ class PdfEncryptor {
   }
 
   void _createAcrobatX256BitOwnerPassword() {
-    final String password =
-        ownerPassword.isEmpty ? userPassword : ownerPassword;
+    final String password = ownerPassword.isEmpty
+        ? userPassword
+        : ownerPassword;
     final Uint8List ownerPasswordBytes = Uint8List.fromList(
       utf8.encode(password),
     );
@@ -680,11 +684,12 @@ class PdfEncryptor {
     return keyLength != 0
         ? (keyLength! ~/ 8)
         : (encryptionAlgorithm == PdfEncryptionAlgorithm.rc4x40Bit
-            ? _key40
-            : ((encryptionAlgorithm == PdfEncryptionAlgorithm.rc4x128Bit ||
-                    encryptionAlgorithm == PdfEncryptionAlgorithm.aesx128Bit)
-                ? _key128
-                : _key256));
+              ? _key40
+              : ((encryptionAlgorithm == PdfEncryptionAlgorithm.rc4x128Bit ||
+                        encryptionAlgorithm ==
+                            PdfEncryptionAlgorithm.aesx128Bit)
+                    ? _key128
+                    : _key256));
   }
 
   Uint8List _padTrancateString(Uint8List source) {
@@ -787,10 +792,9 @@ class PdfEncryptor {
               (finalHashKey[finalHashKey.length - 1] & 0xFF) > i - 32);
       i++
     ) {
-      final int roundHashSize =
-          (key != null && key.length >= 48)
-              ? 64 * (password.length + hash.length + 48)
-              : 64 * (password.length + hash.length);
+      final int roundHashSize = (key != null && key.length >= 48)
+          ? 64 * (password.length + hash.length + 48)
+          : 64 * (password.length + hash.length);
 
       final Uint8List roundHash = Uint8List(roundHashSize);
       int position = 0;
@@ -811,8 +815,9 @@ class PdfEncryptor {
       final AesCipher encrypt = AesCipher(true, hashFirst, hashSecond);
 
       final updateResult = encrypt.update(roundHash, 0, roundHash.length);
-      finalHashKey =
-          updateResult != null ? Uint8List.fromList(updateResult) : null;
+      finalHashKey = updateResult != null
+          ? Uint8List.fromList(updateResult)
+          : null;
 
       if (finalHashKey != null) {
         final Uint8List finalHashKeyFirst = Uint8List.view(
@@ -919,10 +924,9 @@ class PdfEncryptor {
     _ownerPasswordOut = Uint8List.fromList(
       dictionary.getString(PdfDictionaryProperties.o)!.data!,
     );
-    keyLength =
-        dictionary.containsKey(PdfDictionaryProperties.length)
-            ? dictionary.getInt(PdfDictionaryProperties.length)
-            : (keySize == 1 ? 40 : (keySize == 2 ? 128 : 256));
+    keyLength = dictionary.containsKey(PdfDictionaryProperties.length)
+        ? dictionary.getInt(PdfDictionaryProperties.length)
+        : (keySize == 1 ? 40 : (keySize == 2 ? 128 : 256));
 
     if (keyLength == 128 && _revisionNumberOut! < 4) {
       keySize = 2;
@@ -945,10 +949,9 @@ class PdfEncryptor {
           (standardCryptFilter[PdfDictionaryProperties.cfm]! as PdfName).name;
       if (keyLength == 128) {
         keySize = 2;
-        encryptionAlgorithm =
-            filterName != 'V2'
-                ? PdfEncryptionAlgorithm.aesx128Bit
-                : PdfEncryptionAlgorithm.rc4x128Bit;
+        encryptionAlgorithm = filterName != 'V2'
+            ? PdfEncryptionAlgorithm.aesx128Bit
+            : PdfEncryptionAlgorithm.rc4x128Bit;
       } else {
         keySize = 3;
         encryptionAlgorithm = PdfEncryptionAlgorithm.aesx256Bit;
@@ -1468,9 +1471,9 @@ class PdfEncryptor {
                   PdfEncryptionAlgorithm.aesx256BitRevision6)
           ? _key256!
           : ((encryptionAlgorithm! == PdfEncryptionAlgorithm.aesx128Bit ||
-                  encryptionAlgorithm! == PdfEncryptionAlgorithm.rc4x128Bit)
-              ? _key128!
-              : 128),
+                    encryptionAlgorithm! == PdfEncryptionAlgorithm.rc4x128Bit)
+                ? _key128!
+                : 128),
     );
     final PdfDictionary cryptFilterDictionary = PdfDictionary();
     cryptFilterDictionary[PdfDictionaryProperties.stdCF] = standardCryptFilter;
@@ -1540,11 +1543,11 @@ class PdfEncryptor {
     } else {
       final int additionalBytes =
           (encryptionAlgorithm == PdfEncryptionAlgorithm.aesx256Bit ||
-                  encryptionAlgorithm ==
-                      PdfEncryptionAlgorithm.aesx256BitRevision6 ||
-                  encryptionAlgorithm == PdfEncryptionAlgorithm.aesx128Bit)
-              ? 9
-              : 5;
+              encryptionAlgorithm ==
+                  PdfEncryptionAlgorithm.aesx256BitRevision6 ||
+              encryptionAlgorithm == PdfEncryptionAlgorithm.aesx128Bit)
+          ? 9
+          : 5;
 
       newKey = Uint8List(_encryptionKey!.length + additionalBytes);
       newKey.setRange(0, _encryptionKey!.length, _encryptionKey!);
@@ -1669,80 +1672,80 @@ class PdfEncryptor {
   }
 
   PdfEncryptor clone() {
-    final PdfEncryptor encryptor =
-        PdfEncryptor()
-          .._stringLength = _stringLength
-          .._revisionNumber40Bit = _revisionNumber40Bit
-          .._revisionNumber128Bit = _revisionNumber128Bit
-          .._ownerLoopNum2 = _ownerLoopNum2
-          .._ownerLoopNum = _ownerLoopNum
-          .._bytesAmount = _bytesAmount
-          .._permissionSet = _permissionSet
-          .._permissionCleared = _permissionCleared
-          .._permissionRevisionTwoMask = _permissionRevisionTwoMask
-          .._revisionNumberOut = _revisionNumberOut
-          .._versionNumberOut = _versionNumberOut
-          .._permissionValue = _permissionValue
-          .._key40 = _key40
-          .._key128 = _key128
-          .._key256 = _key256
-          .._randomBytesAmount = _randomBytesAmount
-          .._newKeyOffset = _newKeyOffset
-          ..isEncrypt = isEncrypt
-          ..changed = changed
-          ..hasComputedPasswordValues = hasComputedPasswordValues
-          .._revision = _revision
-          ..keyLength = keyLength
-          ..encryptOnlyMetadata = encryptOnlyMetadata
-          ..encryptAttachmentOnly = encryptAttachmentOnly
-          ..encryptionAlgorithm = encryptionAlgorithm
-          .._userPassword = _userPassword
-          .._ownerPassword = _ownerPassword
-          ..encryptionOptions = encryptionOptions
-          .._permissionFlagValues = _cloneList(_permissionFlagValues);
+    final PdfEncryptor encryptor = PdfEncryptor()
+      .._stringLength = _stringLength
+      .._revisionNumber40Bit = _revisionNumber40Bit
+      .._revisionNumber128Bit = _revisionNumber128Bit
+      .._ownerLoopNum2 = _ownerLoopNum2
+      .._ownerLoopNum = _ownerLoopNum
+      .._bytesAmount = _bytesAmount
+      .._permissionSet = _permissionSet
+      .._permissionCleared = _permissionCleared
+      .._permissionRevisionTwoMask = _permissionRevisionTwoMask
+      .._revisionNumberOut = _revisionNumberOut
+      .._versionNumberOut = _versionNumberOut
+      .._permissionValue = _permissionValue
+      .._key40 = _key40
+      .._key128 = _key128
+      .._key256 = _key256
+      .._randomBytesAmount = _randomBytesAmount
+      .._newKeyOffset = _newKeyOffset
+      ..isEncrypt = isEncrypt
+      ..changed = changed
+      ..hasComputedPasswordValues = hasComputedPasswordValues
+      .._revision = _revision
+      ..keyLength = keyLength
+      ..encryptOnlyMetadata = encryptOnlyMetadata
+      ..encryptAttachmentOnly = encryptAttachmentOnly
+      ..encryptionAlgorithm = encryptionAlgorithm
+      .._userPassword = _userPassword
+      .._ownerPassword = _ownerPassword
+      ..encryptionOptions = encryptionOptions
+      .._permissionFlagValues = _cloneList(_permissionFlagValues);
 
-    encryptor._paddingBytes =
-        _paddingBytes != null ? Uint8List.fromList(_paddingBytes!) : null;
-    encryptor._randomBytes =
-        _randomBytes != null ? Uint8List.fromList(_randomBytes!) : null;
-    encryptor._ownerPasswordOut =
-        _ownerPasswordOut != null
-            ? Uint8List.fromList(_ownerPasswordOut!)
-            : null;
-    encryptor._userPasswordOut =
-        _userPasswordOut != null ? Uint8List.fromList(_userPasswordOut!) : null;
-    encryptor._encryptionKey =
-        _encryptionKey != null ? Uint8List.fromList(_encryptionKey!) : null;
-    encryptor.customArray =
-        customArray != null ? Uint8List.fromList(customArray!) : null;
-    encryptor._fileEncryptionKey =
-        _fileEncryptionKey != null
-            ? Uint8List.fromList(_fileEncryptionKey!)
-            : null;
-    encryptor._userEncryptionKeyOut =
-        _userEncryptionKeyOut != null
-            ? Uint8List.fromList(_userEncryptionKeyOut!)
-            : null;
-    encryptor._ownerEncryptionKeyOut =
-        _ownerEncryptionKeyOut != null
-            ? Uint8List.fromList(_ownerEncryptionKeyOut!)
-            : null;
-    encryptor._permissionFlag =
-        _permissionFlag != null ? Uint8List.fromList(_permissionFlag!) : null;
-    encryptor._userRandomBytes =
-        _userRandomBytes != null ? Uint8List.fromList(_userRandomBytes!) : null;
-    encryptor._ownerRandomBytes =
-        _ownerRandomBytes != null
-            ? Uint8List.fromList(_ownerRandomBytes!)
-            : null;
+    encryptor._paddingBytes = _paddingBytes != null
+        ? Uint8List.fromList(_paddingBytes!)
+        : null;
+    encryptor._randomBytes = _randomBytes != null
+        ? Uint8List.fromList(_randomBytes!)
+        : null;
+    encryptor._ownerPasswordOut = _ownerPasswordOut != null
+        ? Uint8List.fromList(_ownerPasswordOut!)
+        : null;
+    encryptor._userPasswordOut = _userPasswordOut != null
+        ? Uint8List.fromList(_userPasswordOut!)
+        : null;
+    encryptor._encryptionKey = _encryptionKey != null
+        ? Uint8List.fromList(_encryptionKey!)
+        : null;
+    encryptor.customArray = customArray != null
+        ? Uint8List.fromList(customArray!)
+        : null;
+    encryptor._fileEncryptionKey = _fileEncryptionKey != null
+        ? Uint8List.fromList(_fileEncryptionKey!)
+        : null;
+    encryptor._userEncryptionKeyOut = _userEncryptionKeyOut != null
+        ? Uint8List.fromList(_userEncryptionKeyOut!)
+        : null;
+    encryptor._ownerEncryptionKeyOut = _ownerEncryptionKeyOut != null
+        ? Uint8List.fromList(_ownerEncryptionKeyOut!)
+        : null;
+    encryptor._permissionFlag = _permissionFlag != null
+        ? Uint8List.fromList(_permissionFlag!)
+        : null;
+    encryptor._userRandomBytes = _userRandomBytes != null
+        ? Uint8List.fromList(_userRandomBytes!)
+        : null;
+    encryptor._ownerRandomBytes = _ownerRandomBytes != null
+        ? Uint8List.fromList(_ownerRandomBytes!)
+        : null;
 
-    encryptor._permissions =
-        _permissions != null
-            ? List<PdfPermissionsFlags>.generate(
-              _permissions!.length,
-              (int i) => _permissions![i],
-            )
-            : null;
+    encryptor._permissions = _permissions != null
+        ? List<PdfPermissionsFlags>.generate(
+            _permissions!.length,
+            (int i) => _permissions![i],
+          )
+        : null;
 
     return encryptor;
   }

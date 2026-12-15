@@ -216,20 +216,21 @@ class PdfGridLayouter extends ElementLayouter {
       double? startingHeight = 0;
       bool flag = true;
       if (isParentCell!) {
-        _cellEndIndex =
-            _cellStartIndex = PdfGridHelper.getHelper(_grid!).parentCellIndex;
+        _cellEndIndex = _cellStartIndex = PdfGridHelper.getHelper(
+          _grid!,
+        ).parentCellIndex;
         _parentCellIndexList = <int>[];
         _parentCellIndexList.add(
           PdfGridHelper.getHelper(_grid!).parentCellIndex,
         );
-        PdfGridCellHelper.getHelper(PdfGridHelper.getHelper(_grid!).parentCell!)
-            .present = true;
-        PdfGrid parentGrid =
-            PdfGridRowHelper.getHelper(
-              PdfGridCellHelper.getHelper(
-                PdfGridHelper.getHelper(_grid!).parentCell!,
-              ).row!,
-            ).grid;
+        PdfGridCellHelper.getHelper(
+          PdfGridHelper.getHelper(_grid!).parentCell!,
+        ).present = true;
+        PdfGrid parentGrid = PdfGridRowHelper.getHelper(
+          PdfGridCellHelper.getHelper(
+            PdfGridHelper.getHelper(_grid!).parentCell!,
+          ).row!,
+        ).grid;
         while (PdfGridHelper.getHelper(parentGrid).parentCell != null) {
           _parentCellIndexList.add(
             PdfGridHelper.getHelper(parentGrid).parentCellIndex,
@@ -237,15 +238,13 @@ class PdfGridLayouter extends ElementLayouter {
           _cellEndIndex = PdfGridHelper.getHelper(parentGrid).parentCellIndex;
           _cellStartIndex = PdfGridHelper.getHelper(parentGrid).parentCellIndex;
           PdfGridCellHelper.getHelper(
-                PdfGridHelper.getHelper(parentGrid).parentCell!,
-              ).present =
-              true;
-          parentGrid =
-              PdfGridRowHelper.getHelper(
-                PdfGridCellHelper.getHelper(
-                  PdfGridHelper.getHelper(parentGrid).parentCell!,
-                ).row!,
-              ).grid;
+            PdfGridHelper.getHelper(parentGrid).parentCell!,
+          ).present = true;
+          parentGrid = PdfGridRowHelper.getHelper(
+            PdfGridCellHelper.getHelper(
+              PdfGridHelper.getHelper(parentGrid).parentCell!,
+            ).row!,
+          ).grid;
           if (PdfGridHelper.getHelper(parentGrid).parentCell == null) {
             _parentCellIndexList.removeAt(_parentCellIndexList.length - 1);
           }
@@ -256,10 +255,9 @@ class PdfGridLayouter extends ElementLayouter {
             (!PdfGridHelper.getHelper(
               parentGrid,
             ).listOfNavigatePages.contains(index))) {
-          section =
-              PdfPageHelper.getHelper(
-                PdfGraphicsHelper.getHelper(_currentGraphics!).page!,
-              ).section!;
+          section = PdfPageHelper.getHelper(
+            PdfGraphicsHelper.getHelper(_currentGraphics!).page!,
+          ).section!;
           index = PdfSectionHelper.getHelper(section).indexOf(_currentPage!);
           PdfGridHelper.getHelper(parentGrid).isDrawn = true;
           for (int rowIndex = 0; rowIndex < parentGrid.rows.count; rowIndex++) {
@@ -316,14 +314,13 @@ class PdfGridLayouter extends ElementLayouter {
             (startingHeight! + _childHeight).toInt() <
                 (_currentBounds.y + row.height).toInt()) {
           if (_grid!.rows.count > i) {
-            final PdfGrid temp =
-                PdfGridRowHelper.getHelper(
-                  PdfGridCellHelper.getHelper(
-                    PdfGridHelper.getHelper(
-                      PdfGridRowHelper.getHelper(row).grid,
-                    ).parentCell!,
-                  ).row!,
-                ).grid;
+            final PdfGrid temp = PdfGridRowHelper.getHelper(
+              PdfGridCellHelper.getHelper(
+                PdfGridHelper.getHelper(
+                  PdfGridRowHelper.getHelper(row).grid,
+                ).parentCell!,
+              ).row!,
+            ).grid;
             for (
               int tempRowIndex = 0;
               tempRowIndex < temp.rows.count;
@@ -336,12 +333,11 @@ class PdfGridLayouter extends ElementLayouter {
                   PdfGridHelper.getHelper(
                     PdfGridRowHelper.getHelper(row).grid,
                   ).parentCell) {
-                final dynamic grid =
-                    tempRow
-                        .cells[PdfGridHelper.getHelper(
-                          PdfGridRowHelper.getHelper(row).grid,
-                        ).parentCellIndex]
-                        .value;
+                final dynamic grid = tempRow
+                    .cells[PdfGridHelper.getHelper(
+                      PdfGridRowHelper.getHelper(row).grid,
+                    ).parentCellIndex]
+                    .value;
                 if (grid is PdfGrid) {
                   PdfGridRowCollectionHelper.getRows(
                     grid.rows,
@@ -372,10 +368,11 @@ class PdfGridLayouter extends ElementLayouter {
                 if (PdfGridRowHelper.getHelper(
                   grid.rows[m - 1],
                 ).isRowBreaksNextPage) {
-                  PdfGridRowHelper.getHelper(row).rowBreakHeight =
-                      PdfGridRowHelper.getHelper(
-                        grid.rows[m - 1],
-                      ).rowBreakHeight;
+                  PdfGridRowHelper.getHelper(
+                    row,
+                  ).rowBreakHeight = PdfGridRowHelper.getHelper(
+                    grid.rows[m - 1],
+                  ).rowBreakHeight;
                   break;
                 }
                 PdfGridRowHelper.getHelper(row).rowBreakHeight =
@@ -392,8 +389,9 @@ class PdfGridLayouter extends ElementLayouter {
               row.cells[j].value = '';
               PdfRectangle rect;
               PdfPage page = getNextPage(_currentPage!)!;
-              final PdfSection section =
-                  PdfPageHelper.getHelper(_currentPage!).section!;
+              final PdfSection section = PdfPageHelper.getHelper(
+                _currentPage!,
+              ).section!;
               final int index = PdfSectionHelper.getHelper(
                 section,
               ).indexOf(page);
@@ -480,8 +478,9 @@ class PdfGridLayouter extends ElementLayouter {
                 double cellWidth = 0.0;
                 if (cell.columnSpan > 1) {
                   for (; c < cell.columnSpan; c++) {
-                    cellWidth +=
-                        PdfGridRowHelper.getHelper(row).grid.columns[c].width;
+                    cellWidth += PdfGridRowHelper.getHelper(
+                      row,
+                    ).grid.columns[c].width;
                   }
                 } else {
                   cellWidth = max(
@@ -489,12 +488,16 @@ class PdfGridLayouter extends ElementLayouter {
                     PdfGridRowHelper.getHelper(row).grid.columns[c].width,
                   );
                 }
-                _currentGraphics = PdfGridCellHelper.getHelper(
-                  cell,
-                ).drawCellBorders(
-                  _currentGraphics!,
-                  PdfRectangle(bounds.x, bounds.y, cellWidth, bounds.height),
-                );
+                _currentGraphics = PdfGridCellHelper.getHelper(cell)
+                    .drawCellBorders(
+                      _currentGraphics!,
+                      PdfRectangle(
+                        bounds.x,
+                        bounds.y,
+                        cellWidth,
+                        bounds.height,
+                      ),
+                    );
                 bounds.x = bounds.x + cellWidth;
                 c += cell.columnSpan - 1;
               }
@@ -539,12 +542,11 @@ class PdfGridLayouter extends ElementLayouter {
                           ).row!,
                         ).grid.style.cellPadding.top <
                     _currentBounds.height) {
-                  _currentBounds.y =
-                      PdfGridRowHelper.getHelper(
-                        PdfGridCellHelper.getHelper(
-                          PdfGridHelper.getHelper(_grid!).parentCell!,
-                        ).row!,
-                      ).grid.style.cellPadding.top;
+                  _currentBounds.y = PdfGridRowHelper.getHelper(
+                    PdfGridCellHelper.getHelper(
+                      PdfGridHelper.getHelper(_grid!).parentCell!,
+                    ).row!,
+                  ).grid.style.cellPadding.top;
                 }
               }
             }
@@ -553,13 +555,12 @@ class PdfGridLayouter extends ElementLayouter {
                 ).parentCell !=
                 null) {
               PdfGridRowHelper.getHelper(
-                    PdfGridCellHelper.getHelper(
-                      PdfGridHelper.getHelper(
-                        PdfGridRowHelper.getHelper(row).grid,
-                      ).parentCell!,
-                    ).row!,
-                  ).isRowBreaksNextPage =
-                  true;
+                PdfGridCellHelper.getHelper(
+                  PdfGridHelper.getHelper(
+                    PdfGridRowHelper.getHelper(row).grid,
+                  ).parentCell!,
+                ).row!,
+              ).isRowBreaksNextPage = true;
               PdfGridRowHelper.getHelper(
                     PdfGridCellHelper.getHelper(
                       PdfGridHelper.getHelper(
@@ -580,8 +581,9 @@ class PdfGridLayouter extends ElementLayouter {
                   ).grid.style.cellPadding.bottom;
             }
             if (PdfGridRowHelper.getHelper(row).noOfPageCount > 1) {
-              final double temp =
-                  PdfGridRowHelper.getHelper(row).rowBreakHeight;
+              final double temp = PdfGridRowHelper.getHelper(
+                row,
+              ).rowBreakHeight;
               for (
                 int j = 1;
                 j < PdfGridRowHelper.getHelper(row).noOfPageCount;
@@ -632,8 +634,9 @@ class PdfGridLayouter extends ElementLayouter {
             }
           }
           if (!PdfGridHelper.getHelper(_grid!).isRearranged && isAddNextPage) {
-            final PdfSection section =
-                PdfPageHelper.getHelper(_currentPage!).section!;
+            final PdfSection section = PdfPageHelper.getHelper(
+              _currentPage!,
+            ).section!;
             final PdfPage page = PdfPage();
             PdfSectionHelper.getHelper(section).isNewPageSection = true;
             PdfSectionHelper.getHelper(section).add(page);
@@ -676,10 +679,9 @@ class PdfGridLayouter extends ElementLayouter {
           final bool isSameSection =
               PdfPageHelper.getHelper(_currentPage!).section ==
               PdfPageHelper.getHelper(param.page!).section;
-          _currentBounds.y =
-              format.paginateBounds.top == 0
-                  ? PdfGridHelper.getHelper(_grid!).defaultBorder.top.width / 2
-                  : format.paginateBounds.top;
+          _currentBounds.y = format.paginateBounds.top == 0
+              ? PdfGridHelper.getHelper(_grid!).defaultBorder.top.width / 2
+              : format.paginateBounds.top;
           if (_currentPage != null) {
             final Map<String, dynamic> pageLayoutResult =
                 _raiseBeforePageLayout(
@@ -734,21 +736,22 @@ class PdfGridLayouter extends ElementLayouter {
             PdfGridRowHelper.getHelper(row).gridResult!.bounds.left,
             PdfGridRowHelper.getHelper(row).gridResult!.bounds.top,
           );
-          _currentBounds.y =
-              PdfGridRowHelper.getHelper(row).gridResult!.bounds.bottom;
+          _currentBounds.y = PdfGridRowHelper.getHelper(
+            row,
+          ).gridResult!.bounds.bottom;
           if (startPage != _currentPage) {
-            final PdfSection secion =
-                PdfPageHelper.getHelper(_currentPage!).section!;
+            final PdfSection secion = PdfPageHelper.getHelper(
+              _currentPage!,
+            ).section!;
             final int startIndex =
                 PdfSectionHelper.getHelper(secion).indexOf(startPage!) + 1;
             final int endIndex = PdfSectionHelper.getHelper(
               secion,
             ).indexOf(_currentPage!);
             for (int page = startIndex; page < endIndex + 1; page++) {
-              PdfGraphics pageGraphics =
-                  PdfSectionHelper.getHelper(
-                    secion,
-                  ).getPageByIndex(page)!.graphics;
+              PdfGraphics pageGraphics = PdfSectionHelper.getHelper(
+                secion,
+              ).getPageByIndex(page)!.graphics;
               final PdfPoint location = PdfPoint(
                 format.paginateBounds.left,
                 format.paginateBounds.top,
@@ -764,13 +767,10 @@ class PdfGridLayouter extends ElementLayouter {
                       null) {
                 location.x = _currentBounds.x;
               }
-              double height =
-                  page == endIndex
-                      ? (PdfGridRowHelper.getHelper(
-                            row,
-                          ).gridResult!.bounds.height -
-                          param.bounds!.y)
-                      : (_currentBounds.height - location.y);
+              double height = page == endIndex
+                  ? (PdfGridRowHelper.getHelper(row).gridResult!.bounds.height -
+                        param.bounds!.y)
+                  : (_currentBounds.height - location.y);
               if (height <= pageGraphics.clientSize.height) {
                 height += param.bounds!.y;
               }
@@ -789,31 +789,26 @@ class PdfGridLayouter extends ElementLayouter {
                 double cellWidth = 0.0;
                 if (cell.columnSpan > 1) {
                   for (; c < cell.columnSpan; c++) {
-                    cellWidth +=
-                        PdfGridRowHelper.getHelper(row).grid.columns[c].width;
+                    cellWidth += PdfGridRowHelper.getHelper(
+                      row,
+                    ).grid.columns[c].width;
                   }
                 } else {
-                  cellWidth =
-                      PdfGridHelper.getHelper(_grid!).isWidthSet
-                          ? min(
-                            cell.width,
-                            PdfGridRowHelper.getHelper(
-                              row,
-                            ).grid.columns[c].width,
-                          )
-                          : max(
-                            cell.width,
-                            PdfGridRowHelper.getHelper(
-                              row,
-                            ).grid.columns[c].width,
-                          );
+                  cellWidth = PdfGridHelper.getHelper(_grid!).isWidthSet
+                      ? min(
+                          cell.width,
+                          PdfGridRowHelper.getHelper(row).grid.columns[c].width,
+                        )
+                      : max(
+                          cell.width,
+                          PdfGridRowHelper.getHelper(row).grid.columns[c].width,
+                        );
                 }
-                pageGraphics = PdfGridCellHelper.getHelper(
-                  cell,
-                ).drawCellBorders(
-                  pageGraphics,
-                  PdfRectangle(location.x, location.y, cellWidth, height),
-                );
+                pageGraphics = PdfGridCellHelper.getHelper(cell)
+                    .drawCellBorders(
+                      pageGraphics,
+                      PdfRectangle(location.x, location.y, cellWidth, height),
+                    );
                 location.x = location.x + cellWidth;
                 c += cell.columnSpan - 1;
               }
@@ -841,10 +836,9 @@ class PdfGridLayouter extends ElementLayouter {
           isPdfGrid = true;
           if (largeNavigatePage[0][0]! <
               PdfGridHelper.getHelper(grid).listOfNavigatePages.length) {
-            largeNavigatePage[0][0] =
-                PdfGridHelper.getHelper(
-                  grid,
-                ).listOfNavigatePages.length.toDouble();
+            largeNavigatePage[0][0] = PdfGridHelper.getHelper(
+              grid,
+            ).listOfNavigatePages.length.toDouble();
             largeNavigatePage[0][1] = cellBounds[c];
           } else if ((largeNavigatePage[0][0] ==
                   PdfGridHelper.getHelper(grid).listOfNavigatePages.length) &&
@@ -870,8 +864,9 @@ class PdfGridLayouter extends ElementLayouter {
           format.layoutType != PdfLayoutType.onePage) {
         isParentCell = PdfGridHelper.getHelper(_grid!).isChildGrid;
         if (largeNavigatePage[0][0]!.toInt() != 0) {
-          final PdfSection section =
-              PdfPageHelper.getHelper(_currentPage!).section!;
+          final PdfSection section = PdfPageHelper.getHelper(
+            _currentPage!,
+          ).section!;
           final int pageIndex = PdfSectionHelper.getHelper(
             section,
           ).indexOf(_currentPage!);
@@ -963,8 +958,9 @@ class PdfGridLayouter extends ElementLayouter {
         if (grid.rows[j].cells[_cellStartIndex].value is PdfGrid) {
           final PdfGrid? childGrid =
               grid.rows[j].cells[_cellStartIndex].value as PdfGrid?;
-          PdfGridCellHelper.getHelper(grid.rows[j].cells[_cellStartIndex])
-              .present = false;
+          PdfGridCellHelper.getHelper(
+            grid.rows[j].cells[_cellStartIndex],
+          ).present = false;
           if (childGrid == _grid) {
             if (!_isChildGrid!) {
               _currentBounds.y = y!;
@@ -1049,8 +1045,9 @@ class PdfGridLayouter extends ElementLayouter {
           }
         }
         for (int i = currRowIndex; i < currRowIndex + maxSpan; i++) {
-          rowHeightWithSpan +=
-              isHeader ? _grid!.headers[i].height : _grid!.rows[i].height;
+          rowHeightWithSpan += isHeader
+              ? _grid!.headers[i].height
+              : _grid!.rows[i].height;
         }
         if ((rowHeightWithSpan > _currentBounds.height ||
                 rowHeightWithSpan + _currentBounds.y > _currentBounds.height) &&
@@ -1061,12 +1058,14 @@ class PdfGridLayouter extends ElementLayouter {
             final PdfGridCell cell = row.cells[cellIndex];
             maxSpan = cell.rowSpan;
             for (int i = currRowIndex; i < currRowIndex + maxSpan; i++) {
-              rowHeightWithSpan +=
-                  isHeader ? _grid!.headers[i].height : _grid!.rows[i].height;
+              rowHeightWithSpan += isHeader
+                  ? _grid!.headers[i].height
+                  : _grid!.rows[i].height;
               if ((_currentBounds.y + rowHeightWithSpan) >
                   _currentPageBounds.height) {
-                rowHeightWithSpan -=
-                    isHeader ? _grid!.headers[i].height : _grid!.rows[i].height;
+                rowHeightWithSpan -= isHeader
+                    ? _grid!.headers[i].height
+                    : _grid!.rows[i].height;
                 for (
                   int j = 0;
                   j < _grid!.rows[currRowIndex].cells.count;
@@ -1075,10 +1074,14 @@ class PdfGridLayouter extends ElementLayouter {
                   final int newSpan = i - currRowIndex;
                   if (!isHeader &&
                       (_grid!.rows[currRowIndex].cells[j].rowSpan == maxSpan)) {
-                    _grid!.rows[currRowIndex].cells[j].rowSpan =
-                        newSpan == 0 ? 1 : newSpan;
-                    PdfGridRowHelper.getHelper(_grid!.rows[currRowIndex])
-                        .maximumRowSpan = newSpan == 0 ? 1 : newSpan;
+                    _grid!.rows[currRowIndex].cells[j].rowSpan = newSpan == 0
+                        ? 1
+                        : newSpan;
+                    PdfGridRowHelper.getHelper(
+                      _grid!.rows[currRowIndex],
+                    ).maximumRowSpan = newSpan == 0
+                        ? 1
+                        : newSpan;
                     _grid!.rows[i].cells[j].rowSpan = maxSpan - newSpan;
                     PdfGrid? pdfGrid;
                     if (_grid!.rows[currRowIndex].cells[j].value is PdfGrid) {
@@ -1106,16 +1109,19 @@ class PdfGridLayouter extends ElementLayouter {
                           _grid!.rows[currRowIndex].cells[j].value;
                     }
                     if (i > 0) {
-                      PdfGridRowHelper.getHelper(_grid!.rows[i - 1])
-                          .rowSpanExists = true;
+                      PdfGridRowHelper.getHelper(
+                        _grid!.rows[i - 1],
+                      ).rowSpanExists = true;
                     }
-                    PdfGridCellHelper.getHelper(_grid!.rows[i].cells[j])
-                        .isRowMergeContinue = false;
+                    PdfGridCellHelper.getHelper(
+                      _grid!.rows[i].cells[j],
+                    ).isRowMergeContinue = false;
                   } else if (isHeader &&
                       (_grid!.headers[currRowIndex].cells[j].rowSpan ==
                           maxSpan)) {
-                    _grid!.headers[currRowIndex].cells[j].rowSpan =
-                        newSpan == 0 ? 1 : newSpan;
+                    _grid!.headers[currRowIndex].cells[j].rowSpan = newSpan == 0
+                        ? 1
+                        : newSpan;
                     _grid!.headers[i].cells[j].rowSpan = maxSpan - newSpan;
                     _grid!.headers[i].cells[j].stringFormat =
                         _grid!.headers[currRowIndex].cells[j].stringFormat;
@@ -1125,10 +1131,12 @@ class PdfGridLayouter extends ElementLayouter {
                         _grid!.headers[currRowIndex].cells[j].columnSpan;
                     _grid!.headers[i].cells[j].value =
                         _grid!.headers[currRowIndex].cells[j].value;
-                    PdfGridRowHelper.getHelper(_grid!.headers[i - 1])
-                        .rowSpanExists = false;
-                    PdfGridCellHelper.getHelper(_grid!.headers[i].cells[j])
-                        .isRowMergeContinue = false;
+                    PdfGridRowHelper.getHelper(
+                      _grid!.headers[i - 1],
+                    ).rowSpanExists = false;
+                    PdfGridCellHelper.getHelper(
+                      _grid!.headers[i].cells[j],
+                    ).isRowMergeContinue = false;
                   }
                 }
                 break;
@@ -1138,10 +1146,9 @@ class PdfGridLayouter extends ElementLayouter {
           }
         }
       }
-      double? height =
-          PdfGridRowHelper.getHelper(row).rowBreakHeight > 0.0
-              ? PdfGridRowHelper.getHelper(row).rowBreakHeight
-              : row.height;
+      double? height = PdfGridRowHelper.getHelper(row).rowBreakHeight > 0.0
+          ? PdfGridRowHelper.getHelper(row).rowBreakHeight
+          : row.height;
       if (PdfGridHelper.getHelper(_grid!).isChildGrid! &&
           PdfGridHelper.getHelper(_grid!).parentCell != null) {
         if (height +
@@ -1244,12 +1251,11 @@ class PdfGridLayouter extends ElementLayouter {
           result.isFinish = true;
           if (PdfGridHelper.getHelper(_grid!).isChildGrid! &&
               PdfGridRowHelper.getHelper(row).rowBreakHeight > 0) {
-            height +=
-                PdfGridRowHelper.getHelper(
-                  PdfGridCellHelper.getHelper(
-                    PdfGridHelper.getHelper(_grid!).parentCell!,
-                  ).row!,
-                ).grid.style.cellPadding.bottom;
+            height += PdfGridRowHelper.getHelper(
+              PdfGridCellHelper.getHelper(
+                PdfGridHelper.getHelper(_grid!).parentCell!,
+              ).row!,
+            ).grid.style.cellPadding.bottom;
           }
           _drawRow(row, result, height);
         }
@@ -1369,17 +1375,20 @@ class PdfGridLayouter extends ElementLayouter {
             row
                 .cells[PdfGridRowHelper.getHelper(row).rowOverflowIndex + 1]
                 .value = stringResult != null && stringResult.remainder != null
-                    ? stringResult.remainder
-                    : '';
+                ? stringResult.remainder
+                : '';
             row
-                .cells[PdfGridRowHelper.getHelper(row).rowOverflowIndex + 1]
-                .stringFormat = row.cells[i].stringFormat;
+                    .cells[PdfGridRowHelper.getHelper(row).rowOverflowIndex + 1]
+                    .stringFormat =
+                row.cells[i].stringFormat;
             row
-                .cells[PdfGridRowHelper.getHelper(row).rowOverflowIndex + 1]
-                .style = row.cells[i].style;
+                    .cells[PdfGridRowHelper.getHelper(row).rowOverflowIndex + 1]
+                    .style =
+                row.cells[i].style;
             row
-                .cells[PdfGridRowHelper.getHelper(row).rowOverflowIndex + 1]
-                .columnSpan = row.cells[i].columnSpan - _cellEndIndex + i - 1;
+                    .cells[PdfGridRowHelper.getHelper(row).rowOverflowIndex + 1]
+                    .columnSpan =
+                row.cells[i].columnSpan - _cellEndIndex + i - 1;
           }
         }
 
@@ -1405,8 +1414,9 @@ class PdfGridLayouter extends ElementLayouter {
             k < PdfGridHelper.getHelper(grid).listOfNavigatePages.length;
             k++
           ) {
-            final int pageIndex =
-                PdfGridHelper.getHelper(grid).listOfNavigatePages[k];
+            final int pageIndex = PdfGridHelper.getHelper(
+              grid,
+            ).listOfNavigatePages[k];
             if (!PdfGridHelper.getHelper(
               _grid!,
             ).listOfNavigatePages.contains(pageIndex)) {
@@ -1469,12 +1479,11 @@ class PdfGridLayouter extends ElementLayouter {
       location.x = _startLocation.x;
     }
     result.bounds = PdfRectangle(location.x, location.y, 0, 0);
-    _newheight =
-        PdfGridRowHelper.getHelper(row).rowBreakHeight > 0
-            ? _currentBounds.height < _currentPageBounds.height
-                ? _currentBounds.height
-                : _currentPageBounds.height
-            : 0;
+    _newheight = PdfGridRowHelper.getHelper(row).rowBreakHeight > 0
+        ? _currentBounds.height < _currentPageBounds.height
+              ? _currentBounds.height
+              : _currentPageBounds.height
+        : 0;
     if (PdfGridRowHelper.getHelper(row).grid.style.cellPadding.top +
             _currentBounds.y +
             PdfGridRowHelper.getHelper(row).grid.style.cellPadding.bottom <
@@ -1489,13 +1498,12 @@ class PdfGridLayouter extends ElementLayouter {
     for (int cellIndex = 0; cellIndex < row.cells.count; cellIndex++) {
       final PdfGridCell cell = row.cells[cellIndex];
       if (PdfGridCellHelper.getHelper(cell).measureHeight() == height) {
-        PdfGridRowHelper.getHelper(row).rowBreakHeight =
-            cell.value is PdfGrid
-                ? 0
-                : _currentBounds.y + height - _currentBounds.height <
-                    _currentPageBounds.height
-                ? _currentBounds.height
-                : _currentPageBounds.height;
+        PdfGridRowHelper.getHelper(row).rowBreakHeight = cell.value is PdfGrid
+            ? 0
+            : _currentBounds.y + height - _currentBounds.height <
+                  _currentPageBounds.height
+            ? _currentBounds.height
+            : _currentPageBounds.height;
       }
     }
     for (int i = _cellStartIndex; i <= _cellEndIndex; i++) {
@@ -1563,10 +1571,9 @@ class PdfGridLayouter extends ElementLayouter {
           PdfGridCellHelper.getHelper(row.cells[i]).finished = false;
         }
       }
-      result.isFinish =
-          (!result.isFinish)
-              ? result.isFinish
-              : PdfGridCellHelper.getHelper(row.cells[i]).finished;
+      result.isFinish = (!result.isFinish)
+          ? result.isFinish
+          : PdfGridCellHelper.getHelper(row.cells[i]).finished;
       if (!cancelSpans) {
         _raiseAfterCellLayout(
           _currentGraphics,
@@ -1588,8 +1595,9 @@ class PdfGridLayouter extends ElementLayouter {
           i < PdfGridHelper.getHelper(grid).listOfNavigatePages.length;
           i++
         ) {
-          final int pageIndex =
-              PdfGridHelper.getHelper(grid).listOfNavigatePages[i];
+          final int pageIndex = PdfGridHelper.getHelper(
+            grid,
+          ).listOfNavigatePages[i];
           if (!PdfGridHelper.getHelper(
             _grid!,
           ).listOfNavigatePages.contains(pageIndex)) {
@@ -1639,8 +1647,9 @@ class PdfGridLayouter extends ElementLayouter {
   }
 
   void _reArrangeLayoutedPages(Map<PdfPage?, List<int>> layoutedPages) {
-    final PdfDocument? document =
-        PdfPageHelper.getHelper(_currentPage!).document;
+    final PdfDocument? document = PdfPageHelper.getHelper(
+      _currentPage!,
+    ).document;
     final List<PdfPage?> pages = layoutedPages.keys.toList();
     for (int i = 0; i < pages.length; i++) {
       final PdfPage page = pages[i]!;
@@ -1762,20 +1771,19 @@ class PdfGridLayouter extends ElementLayouter {
         }
       }
     }
-    final Rect bounds =
-        _isChanged
-            ? Rect.fromLTWH(
-              _currentLocation.x,
-              _currentLocation.y,
-              _currentBounds.width,
-              _currentBounds.y - _currentLocation.y,
-            )
-            : Rect.fromLTWH(
-              _startLocation.x,
-              _startLocation.y,
-              _currentBounds.width,
-              _currentBounds.y - _startLocation.y,
-            );
+    final Rect bounds = _isChanged
+        ? Rect.fromLTWH(
+            _currentLocation.x,
+            _currentLocation.y,
+            _currentBounds.width,
+            _currentBounds.y - _currentLocation.y,
+          )
+        : Rect.fromLTWH(
+            _startLocation.x,
+            _startLocation.y,
+            _currentBounds.width,
+            _currentBounds.y - _startLocation.y,
+          );
     return PdfLayoutResultHelper.load(_currentPage!, bounds);
   }
 
@@ -1903,16 +1911,16 @@ class PdfGridLayouter extends ElementLayouter {
     if (PdfGraphicsHelper.getHelper(_currentGraphics!).layer != null) {
       final int index =
           !PdfPageHelper.getHelper(
+            PdfGraphicsHelper.getHelper(_currentGraphics!).page!,
+          ).isLoadedPage
+          ? PdfSectionHelper.getHelper(
+              PdfPageHelper.getHelper(
                 PdfGraphicsHelper.getHelper(_currentGraphics!).page!,
-              ).isLoadedPage
-              ? PdfSectionHelper.getHelper(
-                PdfPageHelper.getHelper(
-                  PdfGraphicsHelper.getHelper(_currentGraphics!).page!,
-                ).section!,
-              ).indexOf(PdfGraphicsHelper.getHelper(_currentGraphics!).page!)
-              : PdfGraphicsHelper.getHelper(
-                _currentGraphics!,
-              ).page!.defaultLayerIndex;
+              ).section!,
+            ).indexOf(PdfGraphicsHelper.getHelper(_currentGraphics!).page!)
+          : PdfGraphicsHelper.getHelper(
+              _currentGraphics!,
+            ).page!.defaultLayerIndex;
       if (!PdfGridHelper.getHelper(
         _grid!,
       ).listOfNavigatePages.contains(index)) {
@@ -1928,17 +1936,15 @@ class PdfGridLayouter extends ElementLayouter {
       _currentGraphics!.clientSize.height,
     );
     if (_grid!.rows.count != 0) {
-      _currentBounds.width =
-          (param.bounds!.width > 0)
-              ? param.bounds!.width
-              : (_currentBounds.width -
-                  _grid!.rows[0].cells[0].style.borders.left.width / 2);
+      _currentBounds.width = (param.bounds!.width > 0)
+          ? param.bounds!.width
+          : (_currentBounds.width -
+                _grid!.rows[0].cells[0].style.borders.left.width / 2);
     } else if (_grid!.headers.count != 0) {
-      _currentBounds.width =
-          (param.bounds!.width > 0)
-              ? param.bounds!.width
-              : (_currentBounds.width -
-                  _grid!.headers[0].cells[0].style.borders.left.width / 2);
+      _currentBounds.width = (param.bounds!.width > 0)
+          ? param.bounds!.width
+          : (_currentBounds.width -
+                _grid!.headers[0].cells[0].style.borders.left.width / 2);
     }
     _startLocation = param.bounds!.location;
     if (_grid!.style.allowHorizontalOverflow &&

@@ -84,8 +84,9 @@ class PdfWriter implements IPdfWriter {
   void _addDataInChunks(List<int> data) {
     const int chunkSize = 8190;
     for (int i = 0; i < data.length; i += chunkSize) {
-      final int end =
-          (i + chunkSize < data.length) ? i + chunkSize : data.length;
+      final int end = (i + chunkSize < data.length)
+          ? i + chunkSize
+          : data.length;
       buffer!.addAll(data.sublist(i, end));
     }
   }

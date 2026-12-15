@@ -1,8 +1,6 @@
 ## Unreleased
 
-**General**
-
-* The compatible version of our Flutter charts widget has been updated to Flutter SDK 3.47.
+* The compatible version of the Flutter charts widget has been updated to support Flutter SDK 3.50.
 
 ## [34.1.29] - 06/07/2026
 

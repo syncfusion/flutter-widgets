@@ -15,12 +15,10 @@ import 'utility_helper.dart';
 abstract class DistanceCounterCollectionBase {
   /// Create the DistanceCounterCollection Base
   DistanceCounterCollectionBase({
-    int count = 0,
-    double defaultDistance = 0.0,
-    double totalDistance = 0.0,
-  }) : _count = count,
-       _defaultDistance = defaultDistance,
-       _totalDistance = totalDistance;
+    this._count = 0,
+    this._defaultDistance = 0.0,
+    this._totalDistance = 0.0,
+  });
 
   /// Gets the raw number of entities (lines, rows or columns).
   ///
@@ -592,10 +590,9 @@ class DistanceRangeCounterCollection extends DistanceCounterCollectionBase {
 
   ///
   DistanceLineCounterEntry createTreeTableEntry(double distance, int count) {
-    final DistanceLineCounterEntry entry =
-        DistanceLineCounterEntry()
-          ..value = DistanceLineCounterSource(distance, count)
-          ..tree = _rbTree;
+    final DistanceLineCounterEntry entry = DistanceLineCounterEntry()
+      ..value = DistanceLineCounterSource(distance, count)
+      ..tree = _rbTree;
     return entry;
   }
 
@@ -686,8 +683,8 @@ class DistanceRangeCounterCollection extends DistanceCounterCollectionBase {
     int lineIndex,
     bool determineEntryPosition,
   ) {
-    final LineIndexEntryAt e =
-        LineIndexEntryAt()..searchPosition = DistanceLineCounter(0, lineIndex);
+    final LineIndexEntryAt e = LineIndexEntryAt()
+      ..searchPosition = DistanceLineCounter(0, lineIndex);
     e.rbEntry = _rbTree.getEntryAtCounterPositionWithThreeArgs(
       e.searchPosition!,
       DistanceLineCounterKind.lines,
@@ -696,10 +693,9 @@ class DistanceRangeCounterCollection extends DistanceCounterCollectionBase {
     e.rbValue = e.rbEntry!.value;
     e.rbEntryPosition = null;
     if (determineEntryPosition) {
-      e.rbEntryPosition =
-          e.rbValue!.lineCount > 1
-              ? e.rbEntry!.getCounterPosition
-              : e.searchPosition;
+      e.rbEntryPosition = e.rbValue!.lineCount > 1
+          ? e.rbEntry!.getCounterPosition
+          : e.searchPosition;
     }
 
     return e;

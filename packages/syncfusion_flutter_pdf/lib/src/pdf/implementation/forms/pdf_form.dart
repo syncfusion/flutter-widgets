@@ -60,9 +60,9 @@ class PdfForm implements IPdfWrapper {
       PdfDictionaryProperties.needAppearances,
       _helper.needAppearances,
     );
-    PdfDocumentHelper.getHelper(_helper.crossTable!.document!)
-        .catalog
-        .beginSaveList ??= <SavePdfPrimitiveCallback>[];
+    PdfDocumentHelper.getHelper(
+      _helper.crossTable!.document!,
+    ).catalog.beginSaveList ??= <SavePdfPrimitiveCallback>[];
     PdfDocumentHelper.getHelper(
       _helper.crossTable!.document!,
     ).catalog.beginSaveList!.add(_helper.beginSave);
@@ -717,9 +717,8 @@ class PdfForm implements IPdfWrapper {
         }
       }
       if (fieldKey != null && fieldValue != null) {
-        table[PdfFormHelper.decodeXMLConversion(
-          fieldKey,
-        )] = PdfFormHelper.decodeXMLConversion(fieldValue);
+        table[PdfFormHelper.decodeXMLConversion(fieldKey)] =
+            PdfFormHelper.decodeXMLConversion(fieldValue);
         fieldKey = fieldValue = null;
       }
       token = reader.getNextJsonToken();
@@ -842,13 +841,13 @@ class PdfForm implements IPdfWrapper {
     // ignore: unnecessary_string_escapes
     return value.contains(RegExp('[":,{}]|[\[]|]'))
         ? value
-            .replaceAll(',', '_x002C_')
-            .replaceAll('"', '_x0022_')
-            .replaceAll(':', '_x003A_')
-            .replaceAll('{', '_x007B_')
-            .replaceAll('}', '_x007D_')
-            .replaceAll('[', '_x005B_')
-            .replaceAll(']', '_x005D_')
+              .replaceAll(',', '_x002C_')
+              .replaceAll('"', '_x0022_')
+              .replaceAll(':', '_x003A_')
+              .replaceAll('{', '_x007B_')
+              .replaceAll('}', '_x007D_')
+              .replaceAll('[', '_x005B_')
+              .replaceAll(']', '_x005D_')
         : value;
   }
 
@@ -911,8 +910,9 @@ class PdfForm implements IPdfWrapper {
       final PdfField field = fields[i];
       if (field.canExport) {
         PdfFieldHelper.getHelper(field).exportEmptyField = exportEmptyFields;
-        final XmlElement? element =
-            PdfFieldHelper.getHelper(field).exportFieldForXml();
+        final XmlElement? element = PdfFieldHelper.getHelper(
+          field,
+        ).exportFieldForXml();
         if (element != null) {
           elements.add(element);
         }
@@ -1138,8 +1138,9 @@ class PdfFormHelper {
   }
 
   void _addFieldResourcesToPage(PdfField field) {
-    final PdfResources formResources =
-        PdfFormHelper.getHelper(field.form!).resources;
+    final PdfResources formResources = PdfFormHelper.getHelper(
+      field.form!,
+    ).resources;
     if (formResources.containsKey(PdfDictionaryProperties.font)) {
       IPdfPrimitive? fieldFontResource =
           formResources[PdfDictionaryProperties.font];
@@ -1149,8 +1150,9 @@ class PdfFormHelper {
       if (fieldFontResource != null && fieldFontResource is PdfDictionary) {
         // ignore: avoid_function_literals_in_foreach_calls
         fieldFontResource.items!.keys.forEach((PdfName? key) {
-          final PdfResources pageResources =
-              PdfPageHelper.getHelper(field.page!).getResources()!;
+          final PdfResources pageResources = PdfPageHelper.getHelper(
+            field.page!,
+          ).getResources()!;
           IPdfPrimitive? pageFontResource =
               pageResources[PdfDictionaryProperties.font];
           if (pageFontResource is PdfDictionary) {
@@ -1326,12 +1328,11 @@ class PdfFormHelper {
       } else {
         IPdfPrimitive? page;
         if (!isLoaded) {
-          final PdfReferenceHolder pageRef =
-              dic.containsKey(pName)
-                  ? (dic[pName] as PdfReferenceHolder?)!
-                  : PdfReferenceHolder(
-                    PdfPageHelper.getHelper(field.page!).dictionary,
-                  );
+          final PdfReferenceHolder pageRef = dic.containsKey(pName)
+              ? (dic[pName] as PdfReferenceHolder?)!
+              : PdfReferenceHolder(
+                  PdfPageHelper.getHelper(field.page!).dictionary,
+                );
           page = pageRef.object;
         } else {
           PdfReference? pageRef;
@@ -1348,10 +1349,9 @@ class PdfFormHelper {
         if (page != null &&
             page is PdfDictionary &&
             page.containsKey(PdfDictionaryProperties.annots)) {
-          final IPdfPrimitive? annots =
-              isLoaded
-                  ? crossTable!.getObject(page[annotsName])
-                  : page[PdfDictionaryProperties.annots];
+          final IPdfPrimitive? annots = isLoaded
+              ? crossTable!.getObject(page[annotsName])
+              : page[PdfDictionaryProperties.annots];
           if (annots != null && annots is PdfArray) {
             for (int i = 0; i < annots.count; i++) {
               final IPdfPrimitive? obj = annots.elements[i];
@@ -1409,11 +1409,10 @@ class PdfFormHelper {
     if (dic.items != null) {
       if (dic.containsKey(PdfDictionaryProperties.kids)) {
         PdfArray? array;
-        array =
-            !helper.isLoadedField
-                ? dic[PdfDictionaryProperties.kids] as PdfArray?
-                : crossTable!.getObject(dic[PdfDictionaryProperties.kids])
-                    as PdfArray?;
+        array = !helper.isLoadedField
+            ? dic[PdfDictionaryProperties.kids] as PdfArray?
+            : crossTable!.getObject(dic[PdfDictionaryProperties.kids])
+                  as PdfArray?;
         array!.clear();
         dic.setProperty(PdfDictionaryProperties.kids, array);
       }

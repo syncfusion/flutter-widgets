@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../maps.dart';
@@ -64,16 +64,13 @@ class _RenderMapDataLabel extends ShapeLayerChildRenderBoxBase {
   _RenderMapDataLabel({
     required this.source,
     required this.mapDataSource,
-    required MapDataLabelSettings settings,
-    required TextStyle effectiveTextStyle,
-    required SfMapsThemeData themeData,
+    required this._settings,
+    required this._effectiveTextStyle,
+    required this._themeData,
     required this.controller,
     required this.dataLabelAnimationController,
-    required MediaQueryData mediaQueryData,
-  }) : _settings = settings,
-       _effectiveTextStyle = effectiveTextStyle,
-       _themeData = themeData,
-       _mediaQueryData = mediaQueryData {
+    required this._mediaQueryData,
+  }) {
     _effectiveTextScaleFactor = _mediaQueryData.textScaler;
 
     _textPainter = TextPainter(textDirection: TextDirection.ltr)
@@ -217,12 +214,11 @@ class _RenderMapDataLabel extends ShapeLayerChildRenderBoxBase {
     );
     final bool hasMapper = source.dataLabelMapper != null;
     mapDataSource.forEach((String key, MapModel model) {
-      dataLabelText =
-          controller!.isInInteractive
-              ? model.visibleDataLabelText
-              : hasMapper
-              ? model.dataLabelText
-              : model.primaryKey;
+      dataLabelText = controller!.isInInteractive
+          ? model.visibleDataLabelText
+          : hasMapper
+          ? model.dataLabelText
+          : model.primaryKey;
       if (dataLabelText == null) {
         return;
       }
@@ -284,8 +280,9 @@ class _RenderMapDataLabel extends ShapeLayerChildRenderBoxBase {
       final Brightness brightness = ThemeData.estimateBrightnessForColor(
         _getActualShapeColor(model),
       );
-      final Color color =
-          brightness == Brightness.dark ? Colors.white : Colors.black;
+      final Color color = brightness == Brightness.dark
+          ? Colors.white
+          : Colors.black;
       style = style.copyWith(color: _getAnimatedColor(color));
     }
 

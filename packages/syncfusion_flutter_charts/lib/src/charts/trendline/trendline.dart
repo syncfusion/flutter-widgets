@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../axis/axis.dart';
@@ -1115,10 +1115,12 @@ class TrendlineRenderer extends RenderBox {
     for (final int segmentIndex in trendSegmentIndexes) {
       pointIndex ??= segmentIndex;
       final CartesianChartPoint<dynamic> chartPoint = _chartPoint(pointIndex);
-      final ChartMarker marker =
-          _markers.isNotEmpty ? _markers[pointIndex] : ChartMarker();
-      final double markerHeight =
-          markerSettings.isVisible ? marker.height / 2 : 0;
+      final ChartMarker marker = _markers.isNotEmpty
+          ? _markers[pointIndex]
+          : ChartMarker();
+      final double markerHeight = markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = _points[pointIndex];
       return TrendlineTooltipInfo(
         primaryPosition: localToGlobal(
@@ -1128,10 +1130,9 @@ class TrendlineRenderer extends RenderBox {
           preferredPos.translate(0, markerHeight),
         ),
         text: series!.tooltipText(chartPoint),
-        header:
-            series!.parent!.tooltipBehavior!.shared
-                ? series!.tooltipHeaderText(chartPoint)
-                : series!.name,
+        header: series!.parent!.tooltipBehavior!.shared
+            ? series!.tooltipHeaderText(chartPoint)
+            : series!.name,
         data: series!.dataSource![pointIndex],
         point: chartPoint,
         series: series!.widget,
@@ -1743,8 +1744,8 @@ class TrendlineRenderer extends RenderBox {
 
       trendIntercept =
           (type == TrendlineType.exponential || type == TrendlineType.power)
-              ? exp((yAvg - (slope * xAvg)) / length)
-              : (yAvg - (slope * xAvg)) / length;
+          ? exp((yAvg - (slope * xAvg)) / length)
+          : (yAvg - (slope * xAvg)) / length;
     }
 
     slopeIntercept.slope = slope;
@@ -2228,7 +2229,7 @@ class TrendlineRenderer extends RenderBox {
         (type == TrendlineType.polynomial
             ? (polynomialOrder >= 2 && polynomialOrder <= 6)
             : !(type == TrendlineType.movingAverage) ||
-                (period >= 2 && period <= seriesXValues.length - 1));
+                  (period >= 2 && period <= seriesXValues.length - 1));
 
     if (series == null ||
         !series!.controller.isVisible ||
@@ -2588,11 +2589,10 @@ class TrendlineRenderer extends RenderBox {
     final Color themeFillColor = series!.parent!.themeData!.colorScheme.surface;
     final int length = trendlineXValues.length;
     for (int i = 0; i < length; i++) {
-      final ChartMarker marker =
-          ChartMarker()
-            ..x = trendlineXValues[i]
-            ..y = trendlineYValues[i]
-            ..index = i;
+      final ChartMarker marker = ChartMarker()
+        ..x = trendlineXValues[i]
+        ..y = trendlineYValues[i]
+        ..index = i;
       marker.merge(
         borderColor: markerSettings.borderColor ?? color,
         borderWidth: markerSettings.borderWidth,
@@ -2617,11 +2617,10 @@ class TrendlineRenderer extends RenderBox {
       return;
     }
 
-    final Paint trendlinePaint =
-        Paint()
-          ..color = color!.withValues(alpha: opacity)
-          ..strokeWidth = width
-          ..style = PaintingStyle.stroke;
+    final Paint trendlinePaint = Paint()
+      ..color = color!.withValues(alpha: opacity)
+      ..strokeWidth = width
+      ..style = PaintingStyle.stroke;
 
     if (trendlinePaint.color != Colors.transparent &&
         trendlinePaint.strokeWidth > 0) {
@@ -2630,10 +2629,9 @@ class TrendlineRenderer extends RenderBox {
 
     if (_markers.isNotEmpty) {
       final Paint fillPaint = Paint()..isAntiAlias = true;
-      final Paint strokePaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.stroke;
+      final Paint strokePaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke;
       for (final ChartMarker marker in _markers) {
         fillPaint.color = marker.color!;
         strokePaint

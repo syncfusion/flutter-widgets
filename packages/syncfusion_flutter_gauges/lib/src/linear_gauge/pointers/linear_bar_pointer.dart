@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/gauge/linear_gauge.dart';
 import '../../linear_gauge/gauge/linear_gauge_scope.dart';
@@ -273,10 +273,9 @@ class LinearBarPointer extends SingleChildRenderObjectWidget {
     final ThemeData themeData = Theme.of(context);
     final bool isMaterial3 = themeData.useMaterial3;
     final bool isDarkTheme = themeData.brightness == Brightness.dark;
-    final Color barPointerColor =
-        isMaterial3
-            ? (isDarkTheme ? const Color(0XFFFFF500) : const Color(0XFF06AEE0))
-            : themeData.colorScheme.primary;
+    final Color barPointerColor = isMaterial3
+        ? (isDarkTheme ? const Color(0XFFFFF500) : const Color(0XFF06AEE0))
+        : themeData.colorScheme.primary;
     return RenderLinearBarPointer(
       value: value,
       edgeStyle: edgeStyle,
@@ -304,10 +303,9 @@ class LinearBarPointer extends SingleChildRenderObjectWidget {
     final ThemeData themeData = Theme.of(context);
     final bool isMaterial3 = themeData.useMaterial3;
     final bool isDarkTheme = themeData.brightness == Brightness.dark;
-    final Color barPointerColor =
-        isMaterial3
-            ? (isDarkTheme ? const Color(0XFFFFF500) : const Color(0XFF06AEE0))
-            : themeData.colorScheme.primary;
+    final Color barPointerColor = isMaterial3
+        ? (isDarkTheme ? const Color(0XFFFFF500) : const Color(0XFF06AEE0))
+        : themeData.colorScheme.primary;
     renderObject
       ..value = value
       ..edgeStyle = edgeStyle

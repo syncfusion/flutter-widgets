@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../axis/axis.dart';
@@ -136,8 +136,8 @@ class FastLineSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
   @override
   ShapeMarkerType effectiveLegendIconType() =>
       dashArray != null && !dashArray!.every((double value) => value <= 0)
-          ? ShapeMarkerType.fastLineSeriesWithDashArray
-          : ShapeMarkerType.fastLineSeries;
+      ? ShapeMarkerType.fastLineSeriesWithDashArray
+      : ShapeMarkerType.fastLineSeries;
 
   @override
   void onPaint(PaintingContext context, Offset offset) {
@@ -193,14 +193,20 @@ class FastLineSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -380,8 +386,9 @@ class FastLineSegment<T, D> extends ChartSegment {
       final double dx = series.pointToPixelX(x, y);
       final double dy = series.pointToPixelY(x, y);
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = Offset(dx, dy);
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -391,10 +398,9 @@ class FastLineSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![currentSegmentIndex],
         point: chartPoint,
         series: series.widget,
@@ -442,14 +448,12 @@ class FastLineSegment<T, D> extends ChartSegment {
     int? pointIndex;
     final int length = points.length;
     for (int i = 0; i < length; i++) {
-      nearPointX ??=
-          series.isTransposed
-              ? series.xAxis!.visibleRange!.minimum
-              : points[0].dx;
-      nearPointY ??=
-          series.isTransposed
-              ? points[0].dy
-              : series.yAxis!.visibleRange!.minimum;
+      nearPointX ??= series.isTransposed
+          ? series.xAxis!.visibleRange!.minimum
+          : points[0].dx;
+      nearPointY ??= series.isTransposed
+          ? points[0].dy
+          : series.yAxis!.visibleRange!.minimum;
 
       final num touchXValue = position.dx;
       final num touchYValue = position.dy;

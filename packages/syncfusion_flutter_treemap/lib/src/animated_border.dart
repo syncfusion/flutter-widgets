@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Ignore scaling for the tile border.
 class AnimatedBorder extends RoundedRectangleBorder {
@@ -76,12 +76,9 @@ class AnimatedBorder extends RoundedRectangleBorder {
             Rect.fromLTRB(outer.left, outer.top, outer.right, outer.bottom),
             width,
           );
-          final RRect inner =
-              scaleSize != null
-                  ? currentBorderRadius
-                      .resolve(textDirection)
-                      .toRRect(innerRect)
-                  : outer.deflate(width);
+          final RRect inner = scaleSize != null
+              ? currentBorderRadius.resolve(textDirection).toRRect(innerRect)
+              : outer.deflate(width);
           final Paint paint = Paint()..color = side.color;
           canvas.drawDRRect(outer, inner, paint);
         }

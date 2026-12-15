@@ -488,11 +488,10 @@ class PdfTextExtractor {
               dy = renderer.imageRenderGlyphList[i].boundingRect.top;
               if (hasRotation && rotation == 270) {
                 width = renderer.imageRenderGlyphList[i].boundingRect.width;
-                height =
-                    renderer
-                        .imageRenderGlyphList[lastIndex]
-                        .boundingRect
-                        .bottom;
+                height = renderer
+                    .imageRenderGlyphList[lastIndex]
+                    .boundingRect
+                    .bottom;
                 wordBound = Rect.fromLTWH(dx, dy, width, height - dy);
               } else if (hasRotation && rotation == 90) {
                 final double startX =
@@ -1014,8 +1013,8 @@ class PdfTextExtractor {
         if (searchOption == null ||
             (searchOption != TextSearchOption.caseSensitive &&
                 searchOption != TextSearchOption.both)) {
-          renderedStringCollection[i] =
-              renderedStringCollection[i].toLowerCase();
+          renderedStringCollection[i] = renderedStringCollection[i]
+              .toLowerCase();
         }
         textLengthCollection.add(renderedStringCollection[i].length);
       }
@@ -1024,10 +1023,10 @@ class PdfTextExtractor {
           final List<int> indexes = <int>[];
           final String currentText =
               (searchOption != null &&
-                      (searchOption == TextSearchOption.caseSensitive ||
-                          searchOption == TextSearchOption.both))
-                  ? term
-                  : term.toLowerCase();
+                  (searchOption == TextSearchOption.caseSensitive ||
+                      searchOption == TextSearchOption.both))
+              ? term
+              : term.toLowerCase();
           int startIndex = 0;
           final int length = currentText.length;
           for (int i = 0; i < renderedStringCollection.length; i++) {
@@ -1136,9 +1135,9 @@ class PdfTextExtractor {
     if (PdfPageHelper.getHelper(
       page,
     ).dictionary!.containsKey(PdfDictionaryProperties.contents)) {
-      final IPdfPrimitive? contents =
-          PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-              .contents];
+      final IPdfPrimitive? contents = PdfPageHelper.getHelper(
+        page,
+      ).dictionary![PdfDictionaryProperties.contents];
       if (contents is PdfReferenceHolder) {
         final PdfReferenceHolder holder = contents;
         final IPdfPrimitive? primitive = holder.object;
@@ -1400,8 +1399,9 @@ class PdfTextExtractor {
       } else if (!PdfPageHelper.getHelper(_currentPage!).mediaBox.isEmpty &&
           (PdfPageHelper.getHelper(_currentPage!).mediaBox.left != 0 ||
               PdfPageHelper.getHelper(_currentPage!).mediaBox.top != 0)) {
-        final double cLeft =
-            PdfPageHelper.getHelper(_currentPage!).mediaBox.left;
+        final double cLeft = PdfPageHelper.getHelper(
+          _currentPage!,
+        ).mediaBox.left;
         final double ctop = PdfPageHelper.getHelper(_currentPage!).mediaBox.top;
         final double x = bounds.left - cLeft;
         final double y = bounds.top + ctop;
@@ -1563,13 +1563,8 @@ class PdfTextExtractor {
             {
               final String? resultText =
                   (_actualText != null && _actualText!.isNotEmpty)
-                      ? _actualText
-                      : _renderTextElement(
-                        elements!,
-                        token,
-                        pageResources,
-                        null,
-                      );
+                  ? _actualText
+                  : _renderTextElement(elements!, token, pageResources, null);
               if (resultText != null) {
                 resultantText += resultText;
               }
@@ -1809,8 +1804,9 @@ class PdfTextExtractor {
               if (_fontSize! >= 10) {
                 difference = ((currentY - prevY!) / 10).round().toDouble();
               } else {
-                difference =
-                    ((currentY - prevY!) / _fontSize!).round().toDouble();
+                difference = ((currentY - prevY!) / _fontSize!)
+                    .round()
+                    .toDouble();
               }
               if (difference < 0) {
                 difference = -difference;
@@ -1839,20 +1835,19 @@ class PdfTextExtractor {
               }
               spaceBetweenWord = false;
               hasTj = true;
-              currentText =
-                  currentToken == 'TJ'
-                      ? _renderTextElementTJ(
-                        elements!,
-                        token,
-                        pageResources,
-                        horizontalScaling,
-                      )
-                      : _renderTextElement(
-                        elements!,
-                        token,
-                        pageResources,
-                        horizontalScaling,
-                      );
+              currentText = currentToken == 'TJ'
+                  ? _renderTextElementTJ(
+                      elements!,
+                      token,
+                      pageResources,
+                      horizontalScaling,
+                    )
+                  : _renderTextElement(
+                      elements!,
+                      token,
+                      pageResources,
+                      horizontalScaling,
+                    );
               if (_actualText != null && _actualText!.isNotEmpty) {
                 currentText = _actualText;
                 _actualText = null;
@@ -1882,8 +1877,9 @@ class PdfTextExtractor {
               if (_fontSize! >= 10) {
                 difference = ((currentY - prevY!) / 10).round().toDouble();
               } else {
-                difference =
-                    ((currentY - prevY!) / _fontSize!).round().toDouble();
+                difference = ((currentY - prevY!) / _fontSize!)
+                    .round()
+                    .toDouble();
               }
               if (difference < 0) {
                 difference = -difference;

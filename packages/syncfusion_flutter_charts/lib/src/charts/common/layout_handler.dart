@@ -13,10 +13,12 @@ class ChartLayoutHandler extends SingleChildRenderObjectWidget {
 class RenderChartLayoutHandler extends RenderProxyBox {
   @override
   void performLayout() {
-    final double desiredWidth =
-        constraints.maxWidth.isInfinite ? 300 : constraints.maxWidth;
-    final double desiredHeight =
-        constraints.maxHeight.isInfinite ? 300 : constraints.maxHeight;
+    final double desiredWidth = constraints.maxWidth.isInfinite
+        ? 300
+        : constraints.maxWidth;
+    final double desiredHeight = constraints.maxHeight.isInfinite
+        ? 300
+        : constraints.maxHeight;
     child?.layout(BoxConstraints.tight(Size(desiredWidth, desiredHeight)));
     size = Size(desiredWidth, desiredHeight);
   }

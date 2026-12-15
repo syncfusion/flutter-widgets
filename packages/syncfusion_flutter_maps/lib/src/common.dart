@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show DiagnosticableTree;
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../maps.dart';
@@ -285,10 +285,9 @@ class MapIconShape {
         strokeWidth > 0 &&
         strokeColor != null &&
         strokeColor != Colors.transparent;
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color = color;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color = color;
     Path path;
 
     switch (iconType) {
@@ -325,12 +324,11 @@ class MapIconShape {
         }
         break;
       case MapIconType.triangle:
-        path =
-            Path()
-              ..moveTo(offset.dx + halfIconWidth, offset.dy)
-              ..lineTo(offset.dx + iconSize.width, offset.dy + iconSize.height)
-              ..lineTo(offset.dx, offset.dy + iconSize.height)
-              ..close();
+        path = Path()
+          ..moveTo(offset.dx + halfIconWidth, offset.dy)
+          ..lineTo(offset.dx + iconSize.width, offset.dy + iconSize.height)
+          ..lineTo(offset.dx, offset.dy + iconSize.height)
+          ..close();
         context.canvas.drawPath(path, paint);
         if (hasStroke) {
           paint
@@ -341,13 +339,12 @@ class MapIconShape {
         }
         break;
       case MapIconType.diamond:
-        path =
-            Path()
-              ..moveTo(offset.dx + halfIconWidth, offset.dy)
-              ..lineTo(offset.dx + iconSize.width, offset.dy + halfIconHeight)
-              ..lineTo(offset.dx + halfIconWidth, offset.dy + iconSize.height)
-              ..lineTo(offset.dx, offset.dy + halfIconHeight)
-              ..close();
+        path = Path()
+          ..moveTo(offset.dx + halfIconWidth, offset.dy)
+          ..lineTo(offset.dx + iconSize.width, offset.dy + halfIconHeight)
+          ..lineTo(offset.dx + halfIconWidth, offset.dy + iconSize.height)
+          ..lineTo(offset.dx, offset.dy + halfIconHeight)
+          ..close();
         context.canvas.drawPath(path, paint);
         if (hasStroke) {
           paint

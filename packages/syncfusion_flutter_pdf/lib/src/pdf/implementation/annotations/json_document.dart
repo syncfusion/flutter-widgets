@@ -274,11 +274,10 @@ class JsonDocument {
                   if (paramsDictionary.containsKey(
                     PdfDictionaryProperties.creationDate,
                   )) {
-                    final IPdfPrimitive? creationDate =
-                        PdfCrossTable.dereference(
-                          paramsDictionary[PdfDictionaryProperties
-                              .creationDate],
-                        );
+                    final IPdfPrimitive?
+                    creationDate = PdfCrossTable.dereference(
+                      paramsDictionary[PdfDictionaryProperties.creationDate],
+                    );
                     if (creationDate != null && creationDate is PdfString) {
                       final DateTime dateTime = dictionary.getDateTime(
                         creationDate,
@@ -330,8 +329,8 @@ class JsonDocument {
                   fStream.dataStream!.isNotEmpty) {
                 final String data = PdfString.bytesToHex(fStream.dataStream!);
                 if (!isNullOrEmpty(data)) {
-                  table[XfdfProperties.mode.toLowerCase()] =
-                      XfdfProperties.raw.toLowerCase();
+                  table[XfdfProperties.mode.toLowerCase()] = XfdfProperties.raw
+                      .toLowerCase();
                   table[PdfDictionaryProperties.encoding.toLowerCase()] =
                       XfdfProperties.hex.toLowerCase();
                   if (fStream.containsKey(PdfDictionaryProperties.length)) {
@@ -848,12 +847,11 @@ class JsonDocument {
               PdfAnnotationHelper.obtainAnnotationFlags(
                 primitive.value!.toInt(),
               );
-          final String flag =
-              annotationFlags
-                  .map((PdfAnnotationFlags flag) => getEnumName(flag))
-                  .toString()
-                  .replaceAll(RegExp('[ ()]'), '')
-                  .toLowerCase();
+          final String flag = annotationFlags
+              .map((PdfAnnotationFlags flag) => getEnumName(flag))
+              .toString()
+              .replaceAll(RegExp('[ ()]'), '')
+              .toLowerCase();
           table[PdfDictionaryProperties.flags.toLowerCase()] = flag;
         }
         break;
@@ -998,18 +996,15 @@ class JsonDocument {
   String _getColor(IPdfPrimitive primitive) {
     String color = '';
     if (primitive is PdfArray && primitive.count >= 3) {
-      final String r =
-          PdfString.bytesToHex(<int>[
-            ((primitive.elements[0]! as PdfNumber).value! * 255).round(),
-          ]).toUpperCase();
-      final String g =
-          PdfString.bytesToHex(<int>[
-            ((primitive.elements[1]! as PdfNumber).value! * 255).round(),
-          ]).toUpperCase();
-      final String b =
-          PdfString.bytesToHex(<int>[
-            ((primitive.elements[2]! as PdfNumber).value! * 255).round(),
-          ]).toUpperCase();
+      final String r = PdfString.bytesToHex(<int>[
+        ((primitive.elements[0]! as PdfNumber).value! * 255).round(),
+      ]).toUpperCase();
+      final String g = PdfString.bytesToHex(<int>[
+        ((primitive.elements[1]! as PdfNumber).value! * 255).round(),
+      ]).toUpperCase();
+      final String b = PdfString.bytesToHex(<int>[
+        ((primitive.elements[2]! as PdfNumber).value! * 255).round(),
+      ]).toUpperCase();
       color = '#$r$g$b';
     }
     return color;
@@ -1193,13 +1188,13 @@ class JsonDocument {
     // ignore: unnecessary_string_escapes
     return value.contains(RegExp('[":,{}]|[\[]|]'))
         ? value
-            .replaceAll(',', '_x002C_')
-            .replaceAll('"', '_x0022_')
-            .replaceAll(':', '_x003A_')
-            .replaceAll('{', '_x007B_')
-            .replaceAll('}', '_x007D_')
-            .replaceAll('[', '_x005B_')
-            .replaceAll(']', '_x005D_')
+              .replaceAll(',', '_x002C_')
+              .replaceAll('"', '_x0022_')
+              .replaceAll(':', '_x003A_')
+              .replaceAll('{', '_x007B_')
+              .replaceAll('}', '_x007D_')
+              .replaceAll('[', '_x005B_')
+              .replaceAll(']', '_x005D_')
         : value;
   }
 

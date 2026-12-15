@@ -220,8 +220,9 @@ class PdfTextWebLink extends PdfAnnotation {
     }
     _url = value;
     if (PdfAnnotationHelper.getHelper(this).isLoadedAnnotation) {
-      final PdfDictionary tempDictionary =
-          PdfAnnotationHelper.getHelper(this).dictionary!;
+      final PdfDictionary tempDictionary = PdfAnnotationHelper.getHelper(
+        this,
+      ).dictionary!;
       if (tempDictionary.containsKey(PdfDictionaryProperties.a)) {
         final PdfDictionary? dictionary =
             PdfCrossTable.dereference(tempDictionary[PdfDictionaryProperties.a])
@@ -280,8 +281,9 @@ class PdfTextWebLink extends PdfAnnotation {
   /// ```
   void draw(PdfPage page, Offset location) {
     if (!PdfAnnotationHelper.getHelper(this).isLoadedAnnotation) {
-      final PdfFont pdfFont =
-          font != null ? font! : PdfStandardFont(PdfFontFamily.helvetica, 8);
+      final PdfFont pdfFont = font != null
+          ? font!
+          : PdfStandardFont(PdfFontFamily.helvetica, 8);
       final Size textSize = pdfFont.measureString(text);
       final Rect rect = Rect.fromLTWH(
         location.dx,
@@ -309,8 +311,9 @@ class PdfTextWebLink extends PdfAnnotation {
 
   String? _obtainUrl() {
     String? url = '';
-    final PdfDictionary tempDictionary =
-        PdfAnnotationHelper.getHelper(this).dictionary!;
+    final PdfDictionary tempDictionary = PdfAnnotationHelper.getHelper(
+      this,
+    ).dictionary!;
     if (tempDictionary.containsKey(PdfDictionaryProperties.a)) {
       final PdfDictionary? dictionary =
           PdfCrossTable.dereference(tempDictionary[PdfDictionaryProperties.a])

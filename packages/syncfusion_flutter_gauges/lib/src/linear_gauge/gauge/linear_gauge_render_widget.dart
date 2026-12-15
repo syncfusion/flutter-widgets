@@ -8,8 +8,8 @@ import 'package:flutter/gestures.dart'
         HitTestTarget,
         HorizontalDragGestureRecognizer,
         VerticalDragGestureRecognizer;
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/axis/linear_axis_renderer.dart';
 import '../../linear_gauge/pointers/linear_bar_renderer.dart';
@@ -112,32 +112,29 @@ class RenderLinearGauge extends RenderBox
   /// By default, the non-positioned children of the stack are aligned by their
   /// top left corners.
   RenderLinearGauge({
-    required List<Animation<double>> pointerAnimations,
+    required this._pointerAnimations,
     required DeviceGestureSettings gestureSettings,
-  }) : _gestureArenaTeam = GestureArenaTeam(),
-       _pointerAnimations = pointerAnimations {
+  }) : _gestureArenaTeam = GestureArenaTeam() {
     _ranges = <RenderLinearRange>[];
     _barPointers = <RenderLinearBarPointer>[];
     _shapePointers = <RenderLinearShapePointer>[];
     _widgetPointers = <RenderLinearWidgetPointer>[];
     _markerPointers = <RenderLinearPointerBase>[];
-    _verticalDragGestureRecognizer =
-        VerticalDragGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..onStart = _handleDragStart
-          ..onUpdate = _handleDragUpdate
-          ..onEnd = _handleDragEnd
-          ..gestureSettings = gestureSettings
-          ..dragStartBehavior = DragStartBehavior.start;
+    _verticalDragGestureRecognizer = VerticalDragGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..onStart = _handleDragStart
+      ..onUpdate = _handleDragUpdate
+      ..onEnd = _handleDragEnd
+      ..gestureSettings = gestureSettings
+      ..dragStartBehavior = DragStartBehavior.start;
 
-    _horizontalDragGestureRecognizer =
-        HorizontalDragGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..onStart = _handleDragStart
-          ..onUpdate = _handleDragUpdate
-          ..onEnd = _handleDragEnd
-          ..gestureSettings = gestureSettings
-          ..dragStartBehavior = DragStartBehavior.start;
+    _horizontalDragGestureRecognizer = HorizontalDragGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..onStart = _handleDragStart
+      ..onUpdate = _handleDragUpdate
+      ..onEnd = _handleDragEnd
+      ..gestureSettings = gestureSettings
+      ..dragStartBehavior = DragStartBehavior.start;
   }
 
   final GestureArenaTeam _gestureArenaTeam;
@@ -296,10 +293,9 @@ class RenderLinearGauge extends RenderBox
     switch (position) {
       case LinearElementPosition.inside:
         if (isInsideLabel) {
-          insideElementSize =
-              (_axisWidgetThickness - axisLineSize) > thickness
-                  ? 0
-                  : thickness - (_axisWidgetThickness - axisLineSize);
+          insideElementSize = (_axisWidgetThickness - axisLineSize) > thickness
+              ? 0
+              : thickness - (_axisWidgetThickness - axisLineSize);
         } else {
           insideElementSize = thickness - tickSize;
         }
@@ -313,10 +309,9 @@ class RenderLinearGauge extends RenderBox
         break;
       case LinearElementPosition.cross:
         if (isInsideLabel) {
-          insideElementSize =
-              (_axisWidgetThickness - axisLineSize) > thickness
-                  ? 0
-                  : thickness - (_axisWidgetThickness - axisLineSize);
+          insideElementSize = (_axisWidgetThickness - axisLineSize) > thickness
+              ? 0
+              : thickness - (_axisWidgetThickness - axisLineSize);
         } else {
           insideElementSize =
               (axis!.showLabels ? thickness : 0) -
@@ -506,8 +501,9 @@ class RenderLinearGauge extends RenderBox
     required double offset,
     required Size size,
   }) {
-    final double markerSize =
-        _isHorizontalOrientation ? size.height : size.width;
+    final double markerSize = _isHorizontalOrientation
+        ? size.height
+        : size.width;
     final LinearElementPosition pointerPosition = getEffectiveElementPosition(
       elementPosition,
       axis!.isMirrored,
@@ -568,12 +564,11 @@ class RenderLinearGauge extends RenderBox
     final double endPosition = axis!.valueToPixel(pointer.value).abs();
 
     _pointX = startPosition + ((endPosition - startPosition) * animationValue);
-    _pointY =
-        _calculateMarkerOffset(
-          elementPosition: pointer.position,
-          offset: pointer.offset,
-          size: Size(pointer.size.width, pointer.size.height),
-        )!;
+    _pointY = _calculateMarkerOffset(
+      elementPosition: pointer.position,
+      offset: pointer.offset,
+      size: Size(pointer.size.width, pointer.size.height),
+    )!;
 
     /// _pointX calculation is depends on animation, so the constrained marker
     /// goes beyond the reference marker even though it's constrained. To avoid
@@ -623,20 +618,17 @@ class RenderLinearGauge extends RenderBox
     _pointerEndPadding = 0;
 
     _markerPointers.clear();
-    _markerPointers =
-        <List<RenderLinearPointerBase>>[
-          _shapePointers,
-          _widgetPointers,
-        ].expand((List<RenderLinearPointerBase> x) => x).toList();
+    _markerPointers = <List<RenderLinearPointerBase>>[
+      _shapePointers,
+      _widgetPointers,
+    ].expand((List<RenderLinearPointerBase> x) => x).toList();
 
-    final double width =
-        constraints.hasBoundedWidth
-            ? constraints.maxWidth
-            : kDefaultLinearGaugeWidth;
-    final double height =
-        constraints.hasBoundedHeight
-            ? constraints.maxHeight
-            : kDefaultLinearGaugeHeight;
+    final double width = constraints.hasBoundedWidth
+        ? constraints.maxWidth
+        : kDefaultLinearGaugeWidth;
+    final double height = constraints.hasBoundedHeight
+        ? constraints.maxHeight
+        : kDefaultLinearGaugeHeight;
     _parentConstraints = BoxConstraints(maxWidth: width, maxHeight: height);
   }
 
@@ -646,10 +638,9 @@ class RenderLinearGauge extends RenderBox
       for (final dynamic pointer in _markerPointers) {
         pointer.layout(_parentConstraints, parentUsesSize: true);
 
-        final double thickness =
-            _isHorizontalOrientation
-                ? pointer.size.width as double
-                : pointer.size.height as double;
+        final double thickness = _isHorizontalOrientation
+            ? pointer.size.width as double
+            : pointer.size.height as double;
 
         if (pointer.markerAlignment == LinearMarkerAlignment.start) {
           _pointerEndPadding = math.max(_pointerEndPadding, thickness);
@@ -664,8 +655,9 @@ class RenderLinearGauge extends RenderBox
   }
 
   void _updateAxisValues() {
-    _axisWidgetThickness =
-        _isHorizontalOrientation ? axis!.size.height : axis!.size.width;
+    _axisWidgetThickness = _isHorizontalOrientation
+        ? axis!.size.height
+        : axis!.size.width;
     _axisTop = axis!.axisOffset;
     _axisLineActualSize =
         (axis!.valueToPixel(axis!.maximum) - axis!.valueToPixel(axis!.minimum))
@@ -708,8 +700,9 @@ class RenderLinearGauge extends RenderBox
     if (_ranges.isNotEmpty) {
       for (final RenderLinearRange range in _ranges) {
         range.layout(_childConstraints, parentUsesSize: true);
-        final double rangeThickness =
-            _isHorizontalOrientation ? range.size.height : range.size.width;
+        final double rangeThickness = _isHorizontalOrientation
+            ? range.size.height
+            : range.size.width;
         final LinearElementPosition position = getEffectiveElementPosition(
           range.position,
           range.isMirrored,
@@ -752,10 +745,9 @@ class RenderLinearGauge extends RenderBox
   void _measureMarkerPointersSize() {
     if (_markerPointers.isNotEmpty) {
       for (final dynamic markerPointer in _markerPointers) {
-        final double thickness =
-            _isHorizontalOrientation
-                ? markerPointer.size.height as double
-                : markerPointer.size.width as double;
+        final double thickness = _isHorizontalOrientation
+            ? markerPointer.size.height as double
+            : markerPointer.size.width as double;
 
         _layoutPointerChild(
           renderObject: markerPointer,
@@ -772,21 +764,19 @@ class RenderLinearGauge extends RenderBox
     double actualHeight, actualWidth;
 
     if (_isHorizontalOrientation) {
-      actualHeight =
-          constraints.hasBoundedHeight
-              ? constraints.maxHeight
-              : _axisWidgetThickness +
-                  _outsideWidgetElementSize +
-                  _insideWidgetElementSize;
+      actualHeight = constraints.hasBoundedHeight
+          ? constraints.maxHeight
+          : _axisWidgetThickness +
+                _outsideWidgetElementSize +
+                _insideWidgetElementSize;
       actualWidth = _parentConstraints.maxWidth;
     } else {
       actualHeight = _parentConstraints.maxHeight;
-      actualWidth =
-          constraints.hasBoundedWidth
-              ? constraints.maxWidth
-              : _axisWidgetThickness +
-                  _outsideWidgetElementSize +
-                  _insideWidgetElementSize;
+      actualWidth = constraints.hasBoundedWidth
+          ? constraints.maxWidth
+          : _axisWidgetThickness +
+                _outsideWidgetElementSize +
+                _insideWidgetElementSize;
     }
 
     _actualSizeDelta =
@@ -819,10 +809,12 @@ class RenderLinearGauge extends RenderBox
   void _positionRanges() {
     if (_ranges.isNotEmpty) {
       for (final RenderLinearRange range in _ranges) {
-        final double thickness =
-            _isHorizontalOrientation ? range.size.height : range.size.width;
-        final double rangeWidth =
-            _isHorizontalOrientation ? range.size.width : range.size.height;
+        final double thickness = _isHorizontalOrientation
+            ? range.size.height
+            : range.size.width;
+        final double rangeWidth = _isHorizontalOrientation
+            ? range.size.width
+            : range.size.height;
 
         _pointX = axis!.valueToPixel(range.startValue).abs();
 
@@ -843,8 +835,8 @@ class RenderLinearGauge extends RenderBox
           case LinearElementPosition.outside:
             final double positionY =
                 thickness < _outsideWidgetElementSize + _axisTop
-                    ? _outsideWidgetElementSize + _axisTop - thickness
-                    : 0;
+                ? _outsideWidgetElementSize + _axisTop - thickness
+                : 0;
             _pointY = positionY + (_actualSizeDelta! / 2);
             break;
           case LinearElementPosition.cross:
@@ -866,10 +858,9 @@ class RenderLinearGauge extends RenderBox
       for (final RenderLinearBarPointer barPointer in _barPointers) {
         _pointX = axis!.valueToPixel(axis!.minimum).abs();
 
-        final double barWidth =
-            _isHorizontalOrientation
-                ? barPointer.size.width
-                : barPointer.size.height;
+        final double barWidth = _isHorizontalOrientation
+            ? barPointer.size.width
+            : barPointer.size.height;
 
         final LinearElementPosition position = getEffectiveElementPosition(
           barPointer.position,
@@ -891,8 +882,8 @@ class RenderLinearGauge extends RenderBox
                 (barPointer.offset * -1) +
                 (_outsideWidgetElementSize + _axisTop > barPointer.thickness
                     ? _outsideWidgetElementSize +
-                        _axisTop -
-                        barPointer.thickness
+                          _axisTop -
+                          barPointer.thickness
                     : 0);
             break;
           case LinearElementPosition.cross:
@@ -1060,14 +1051,12 @@ class RenderLinearGauge extends RenderBox
   }
 
   void _findDraggableRange(RenderLinearPointerBase pointer) {
-    pointer.dragRangeMin =
-        pointer.constrainedBy == ConstrainedBy.min
-            ? pointer.value
-            : axis!.minimum;
-    pointer.dragRangeMax =
-        pointer.constrainedBy == ConstrainedBy.max
-            ? pointer.value
-            : axis!.maximum;
+    pointer.dragRangeMin = pointer.constrainedBy == ConstrainedBy.min
+        ? pointer.value
+        : axis!.minimum;
+    pointer.dragRangeMax = pointer.constrainedBy == ConstrainedBy.max
+        ? pointer.value
+        : axis!.maximum;
     for (int i = 0; i < _markerPointers.length; i++) {
       final double currentValue = _markerPointers[i].value;
       if (pointer.constrainedBy != ConstrainedBy.min &&

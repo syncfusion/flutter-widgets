@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../radial_gauge/axis/radial_axis_scope.dart';
 import '../../radial_gauge/pointers/gauge_pointer.dart';
@@ -377,9 +377,8 @@ class WidgetPointer extends SingleChildRenderObjectWidget
   @override
   RenderObject createRenderObject(BuildContext context) {
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
     return RenderWidgetPointer(
       value: value.clamp(ancestor.minimum, ancestor.maximum),
       enableDragging: enableDragging,
@@ -405,9 +404,8 @@ class WidgetPointer extends SingleChildRenderObjectWidget
     RenderWidgetPointer renderObject,
   ) {
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
 
     renderObject
       ..enableDragging = enableDragging

@@ -108,8 +108,9 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
   void _parseLayers(PdfPage page) {
     if (!PdfPageHelper.getHelper(page).isTextExtraction) {
       final PdfArray contents = PdfPageHelper.getHelper(page).contents;
-      final PdfDictionary? resource =
-          PdfPageHelper.getHelper(page).getResources();
+      final PdfDictionary? resource = PdfPageHelper.getHelper(
+        page,
+      ).getResources();
       PdfDictionary? ocProperties;
       PdfDictionary? propertie;
       PdfPage? pdfLoaded;
@@ -192,8 +193,9 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
     final List<int> data = <int>[];
     for (int i = 0; i < PdfPageHelper.getHelper(page).contents.count; i++) {
       PdfStream? layerStream;
-      final IPdfPrimitive? contentPrimitive =
-          PdfPageHelper.getHelper(page).contents[i];
+      final IPdfPrimitive? contentPrimitive = PdfPageHelper.getHelper(
+        page,
+      ).contents[i];
       if (contentPrimitive != null && contentPrimitive is PdfReferenceHolder) {
         final IPdfPrimitive? primitive = contentPrimitive.object;
         if (primitive != null && primitive is PdfStream) {
@@ -318,8 +320,8 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
     }
     if (!isPresent && PdfPageHelper.getHelper(_page).document != null) {
       ocProperties[PdfDictionaryProperties.ocg] = ocgroups;
-      ocProperties[PdfDictionaryProperties
-          .defaultView] = _createOptionalContentViews(layer);
+      ocProperties[PdfDictionaryProperties.defaultView] =
+          _createOptionalContentViews(layer);
       PdfDocumentHelper.getHelper(
         PdfPageHelper.getHelper(_page).document!,
       ).catalog.setProperty(PdfDictionaryProperties.ocProperties, ocProperties);
@@ -364,8 +366,9 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
     }
     PdfDocumentHelper.getHelper(document).position =
         PdfDocumentHelper.getHelper(document).position! + 1;
-    final PdfResources? resource =
-        PdfPageHelper.getHelper(_page).getResources();
+    final PdfResources? resource = PdfPageHelper.getHelper(
+      _page,
+    ).getResources();
     if (resource != null &&
         resource.containsKey(PdfDictionaryProperties.properties) &&
         PdfPageHelper.getHelper(_page).isLoadedPage) {
@@ -389,8 +392,11 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
   PdfDictionary _setPrintOption(PdfPageLayer layer) {
     final PdfDictionary usage = PdfDictionary();
     PdfPageLayerHelper.getHelper(layer).printOption = PdfDictionary();
-    PdfPageLayerHelper.getHelper(layer).printOption![PdfDictionaryProperties
-        .subtype] = PdfName('Print');
+    PdfPageLayerHelper.getHelper(
+      layer,
+    ).printOption![PdfDictionaryProperties.subtype] = PdfName(
+      'Print',
+    );
     usage[PdfDictionaryProperties.print] = PdfReferenceHolder(
       PdfPageLayerHelper.getHelper(layer).printOption,
     );
@@ -493,8 +499,9 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
     _removeLayerContent(layer);
     final PdfDictionary? resource =
         PdfCrossTable.dereference(
-              PdfPageHelper.getHelper(_page).dictionary![PdfDictionaryProperties
-                  .resources],
+              PdfPageHelper.getHelper(
+                _page,
+              ).dictionary![PdfDictionaryProperties.resources],
             )
             as PdfDictionary?;
     if (resource != null) {
@@ -637,8 +644,9 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
       bool isNewContentStream = false;
       bool? removePageContent = false;
       List<int>? stream = <int>[];
-      final IPdfPrimitive? primitive =
-          PdfPageHelper.getHelper(_page).contents[m];
+      final IPdfPrimitive? primitive = PdfPageHelper.getHelper(
+        _page,
+      ).contents[m];
       if (primitive! is PdfReferenceHolder) {
         final PdfReferenceHolder pdfReference = primitive as PdfReferenceHolder;
         if (pdfReference.reference == null) {
@@ -729,10 +737,9 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
                   PdfPageLayerHelper.getHelper(layer).graphics!,
                 ).streamWriter !=
                 null) {
-          final PdfStream? lcontent =
-              PdfGraphicsHelper.getHelper(
-                PdfPageLayerHelper.getHelper(layer).graphics!,
-              ).streamWriter!.stream;
+          final PdfStream? lcontent = PdfGraphicsHelper.getHelper(
+            PdfPageLayerHelper.getHelper(layer).graphics!,
+          ).streamWriter!.stream;
           if (lcontent != null) {
             _removeContent(
               PdfPageHelper.getHelper(_page).contents,
@@ -833,14 +840,13 @@ class PdfPageLayerCollectionHelper extends PdfObjectCollectionHelper {
         _createLayerLoadedPage(layer);
       } else {
         final PdfDictionary ocProperties = PdfDictionary();
-        ocProperties[PdfDictionaryProperties
-            .ocg] = _createOptionContentDictionary(layer);
-        ocProperties[PdfDictionaryProperties
-            .defaultView] = _createOptionalContentViews(layer);
+        ocProperties[PdfDictionaryProperties.ocg] =
+            _createOptionContentDictionary(layer);
+        ocProperties[PdfDictionaryProperties.defaultView] =
+            _createOptionalContentViews(layer);
         PdfDocumentHelper.getHelper(
-              PdfPageHelper.getHelper(_page).document!,
-            ).catalog[PdfDictionaryProperties.ocProperties] =
-            ocProperties;
+          PdfPageHelper.getHelper(_page).document!,
+        ).catalog[PdfDictionaryProperties.ocProperties] = ocProperties;
       }
     }
     return listIndex;

@@ -138,8 +138,9 @@ class FdfParser {
               if (pageIndex < document.pages.count) {
                 final PdfPage loadedPage = document.pages[pageIndex];
                 PdfPageHelper.getHelper(loadedPage).importAnnotation = true;
-                final PdfDictionary? pageDictionary =
-                    PdfPageHelper.getHelper(loadedPage).dictionary;
+                final PdfDictionary? pageDictionary = PdfPageHelper.getHelper(
+                  loadedPage,
+                ).dictionary;
                 if (pageDictionary != null) {
                   if (!pageDictionary.containsKey(
                     PdfDictionaryProperties.annots,

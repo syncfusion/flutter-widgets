@@ -2,8 +2,8 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../common/chart_point.dart';
@@ -298,13 +298,9 @@ class DoughnutSeriesRenderer<T, D> extends CircularSeriesRenderer<T, D> {
     final double degree =
         (yValue.abs() / (sumOfY != 0 ? sumOfY : 1)) * totalAngle;
     final double pointEndAngle = pointStartAngle + degree;
-    final double outerRadius =
-        pointRadii.isNotEmpty
-            ? percentToValue(
-              pointRadii[index],
-              (min(size.width, size.height)) / 2,
-            )!
-            : currentRadius;
+    final double outerRadius = pointRadii.isNotEmpty
+        ? percentToValue(pointRadii[index], (min(size.width, size.height)) / 2)!
+        : currentRadius;
 
     segment as DoughnutSegment<T, D>
       ..series = this
@@ -441,14 +437,15 @@ class DoughnutSeriesRenderer<T, D> extends CircularSeriesRenderer<T, D> {
 
   /// To find data label position.
   void _findDataLabelPosition(CircularChartPoint<dynamic> point) {
-    point.midAngle =
-        point.midAngle! > 360 ? point.midAngle! - 360 : point.midAngle!;
+    point.midAngle = point.midAngle! > 360
+        ? point.midAngle! - 360
+        : point.midAngle!;
     point.dataLabelPosition =
         ((point.midAngle! >= -90 && point.midAngle! < 0) ||
-                (point.midAngle! >= 0 && point.midAngle! < 90) ||
-                (point.midAngle! >= 270))
-            ? Position.right
-            : Position.left;
+            (point.midAngle! >= 0 && point.midAngle! < 90) ||
+            (point.midAngle! >= 270))
+        ? Position.right
+        : Position.left;
   }
 }
 
@@ -487,16 +484,14 @@ class DoughnutSegment<T, D> extends ChartSegment {
       series.startAngle,
       series.endAngle,
     );
-    final double startAngle =
-        lerpDouble(
-          _priorEndAngle.isNaN ? angle : _priorStartAngle,
-          _startAngle,
-          animationFactor,
-        )!;
-    final double endAngle =
-        _priorEndAngle.isNaN
-            ? startAngle + degree
-            : lerpDouble(_priorEndAngle, _endAngle, animationFactor)!;
+    final double startAngle = lerpDouble(
+      _priorEndAngle.isNaN ? angle : _priorStartAngle,
+      _startAngle,
+      animationFactor,
+    )!;
+    final double endAngle = _priorEndAngle.isNaN
+        ? startAngle + degree
+        : lerpDouble(_priorEndAngle, _endAngle, animationFactor)!;
     degree = _priorEndAngle.isNaN ? degree : endAngle - startAngle;
 
     // If the startAngle and endAngle value is same, then degree will be 0.
@@ -536,14 +531,14 @@ class DoughnutSegment<T, D> extends ChartSegment {
       );
       final double actualStartAngle =
           (cornerStyle == CornerStyle.startCurve ||
-                  cornerStyle == CornerStyle.bothCurve)
-              ? (startAngle + angleDeviation)
-              : startAngle;
+              cornerStyle == CornerStyle.bothCurve)
+          ? (startAngle + angleDeviation)
+          : startAngle;
       final double actualEndAngle =
           (cornerStyle == CornerStyle.endCurve ||
-                  cornerStyle == CornerStyle.bothCurve)
-              ? (endAngle - angleDeviation)
-              : endAngle;
+              cornerStyle == CornerStyle.bothCurve)
+          ? (endAngle - angleDeviation)
+          : endAngle;
 
       fillPath = calculateRoundedCornerArcPath(
         cornerStyle,
@@ -583,10 +578,9 @@ class DoughnutSegment<T, D> extends ChartSegment {
     );
     final TooltipPosition? tooltipPosition =
         series.parent?.tooltipBehavior?.tooltipPosition;
-    final Offset preferredPos =
-        tooltipPosition == TooltipPosition.pointer
-            ? series.localToGlobal(position ?? location)
-            : series.localToGlobal(location);
+    final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+        ? series.localToGlobal(position ?? location)
+        : series.localToGlobal(location);
     return ChartTooltipInfo<T, D>(
       primaryPosition: preferredPos,
       secondaryPosition: preferredPos,

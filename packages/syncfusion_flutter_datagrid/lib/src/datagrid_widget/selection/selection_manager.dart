@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart' hide DataCell, DataRow;
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart' hide DataCell, DataRow;
 
 import '../../grid_common/row_column_index.dart';
 import '../helper/callbackargs.dart';
@@ -285,28 +285,22 @@ class RowSelectionManager extends SelectionManagerBase {
         currentRecordIndex,
         dataGridConfiguration,
       );
-      final List<DataGridRow> commonItemsList =
-          addedItems
-              .toSet()
-              .where(
-                (DataGridRow record) => removedItems.toSet().contains(record),
-              )
-              .toList();
-      addedItems =
-          addedItems
-              .toSet()
-              .where(
-                (DataGridRow record) => !_selectedRows.toSet().contains(record),
-              )
-              .toList();
-      removedItems =
-          removedItems
-              .toSet()
-              .where(
-                (DataGridRow record) =>
-                    !commonItemsList.toSet().contains(record),
-              )
-              .toList();
+      final List<DataGridRow> commonItemsList = addedItems
+          .toSet()
+          .where((DataGridRow record) => removedItems.toSet().contains(record))
+          .toList();
+      addedItems = addedItems
+          .toSet()
+          .where(
+            (DataGridRow record) => !_selectedRows.toSet().contains(record),
+          )
+          .toList();
+      removedItems = removedItems
+          .toSet()
+          .where(
+            (DataGridRow record) => !commonItemsList.toSet().contains(record),
+          )
+          .toList();
     }
     if (_raiseSelectionChanging(newItems: addedItems, oldItems: removedItems)) {
       _addSelectionForShiftKey(currentRecordIndex, removedItems);
@@ -524,14 +518,13 @@ class RowSelectionManager extends SelectionManagerBase {
     final DataGridRow? selectedRow = _selectedRows.reversed.firstWhereOrNull(
       (row) => effectiveRows(dataGridConfiguration.source).contains(row),
     );
-    final int recordIndex =
-        selectedRow == null
-            ? -1
-            : dataGridConfiguration.source.groupedColumns.isNotEmpty
-            ? dataGridConfiguration.group!.displayElements!.grouped.indexOf(
-              selectedRow,
-            )
-            : effectiveRows(dataGridConfiguration.source).indexOf(selectedRow);
+    final int recordIndex = selectedRow == null
+        ? -1
+        : dataGridConfiguration.source.groupedColumns.isNotEmpty
+        ? dataGridConfiguration.group!.displayElements!.grouped.indexOf(
+            selectedRow,
+          )
+        : effectiveRows(dataGridConfiguration.source).indexOf(selectedRow);
     updateSelectedRow(dataGridConfiguration.controller, selectedRow);
     updateSelectedIndex(dataGridConfiguration.controller, recordIndex);
   }
@@ -629,16 +622,15 @@ class RowSelectionManager extends SelectionManagerBase {
   ) {
     final int rowIndex =
         lastRecord == null && _pressedRowColumnIndex.rowIndex > 0
-            ? _pressedRowColumnIndex.rowIndex
-            : selection_helper.resolveToRowIndex(
-              dataGridConfiguration,
-              lastRecord!,
-            );
+        ? _pressedRowColumnIndex.rowIndex
+        : selection_helper.resolveToRowIndex(
+            dataGridConfiguration,
+            lastRecord!,
+          );
 
-    final int columnIndex =
-        _pressedRowColumnIndex.columnIndex != -1
-            ? _pressedRowColumnIndex.columnIndex
-            : grid_helper.resolveToStartColumnIndex(dataGridConfiguration);
+    final int columnIndex = _pressedRowColumnIndex.columnIndex != -1
+        ? _pressedRowColumnIndex.columnIndex
+        : grid_helper.resolveToStartColumnIndex(dataGridConfiguration);
 
     return RowColumnIndex(rowIndex, columnIndex);
   }
@@ -959,13 +951,11 @@ class RowSelectionManager extends SelectionManagerBase {
     }
 
     _clearSelectedRows(dataGridConfiguration);
-    final List<DataGridRow> visibleRows =
-        newValue
-            .where(
-              (row) =>
-                  effectiveRows(dataGridConfiguration.source).contains(row),
-            )
-            .toList();
+    final List<DataGridRow> visibleRows = newValue
+        .where(
+          (row) => effectiveRows(dataGridConfiguration.source).contains(row),
+        )
+        .toList();
     _selectedRows.addAll(visibleRows);
     dataGridConfiguration.controller.selectedRows.addAll(visibleRows);
     _refreshSelection();
@@ -1019,16 +1009,15 @@ class RowSelectionManager extends SelectionManagerBase {
           return;
         }
 
-        lastRecord =
-            dataGridConfiguration.selectionMode == SelectionMode.single
-                ? selection_helper.getRecord(
+        lastRecord = dataGridConfiguration.selectionMode == SelectionMode.single
+            ? selection_helper.getRecord(
+                dataGridConfiguration,
+                grid_helper.resolveToRecordIndex(
                   dataGridConfiguration,
-                  grid_helper.resolveToRecordIndex(
-                    dataGridConfiguration,
-                    currentRowColumnIndex.rowIndex,
-                  ),
-                )
-                : lastRecord;
+                  currentRowColumnIndex.rowIndex,
+                ),
+              )
+            : lastRecord;
 
         dataGridConfiguration.currentCell._moveCurrentCellTo(
           dataGridConfiguration,
@@ -1647,9 +1636,9 @@ class RowSelectionManager extends SelectionManagerBase {
         if (dataGridConfiguration.source.groupedColumns.isEmpty) {
           firstCellIndex =
               (nextRowIndex == currentCell.rowIndex &&
-                      lastCellIndex == currentCell.columnIndex)
-                  ? currentCell.columnIndex
-                  : firstCellIndex;
+                  lastCellIndex == currentCell.columnIndex)
+              ? currentCell.columnIndex
+              : firstCellIndex;
         }
 
         _processSelectionAndCurrentCell(
@@ -2183,10 +2172,13 @@ class CurrentCellManager {
         dataGridConfiguration.navigationMode == GridNavigationMode.row &&
         dataGridConfiguration.selectionMode == SelectionMode.multiple) {
       if (previousRowColumnIndex != null) {
-        dataGridConfiguration
-            .currentCell
-            ._getDataRow(dataGridConfiguration, previousRowColumnIndex.rowIndex)
-            ?.isDirty = true;
+        dataGridConfiguration.currentCell
+                ._getDataRow(
+                  dataGridConfiguration,
+                  previousRowColumnIndex.rowIndex,
+                )
+                ?.isDirty =
+            true;
       }
 
       if (nextRowColumnIndex != null) {
@@ -2200,15 +2192,15 @@ class CurrentCellManager {
               ? nextRowColumnIndex.columnIndex
               : firstVisibleColumnIndex,
         );
-        dataGridConfiguration
-            .currentCell
-            ._getDataRow(
-              dataGridConfiguration,
-              nextRowColumnIndex.rowIndex >= 0
-                  ? nextRowColumnIndex.rowIndex
-                  : rowIndex,
-            )
-            ?.isDirty = true;
+        dataGridConfiguration.currentCell
+                ._getDataRow(
+                  dataGridConfiguration,
+                  nextRowColumnIndex.rowIndex >= 0
+                      ? nextRowColumnIndex.rowIndex
+                      : rowIndex,
+                )
+                ?.isDirty =
+            true;
       }
     }
   }
@@ -2255,13 +2247,12 @@ class CurrentCellManager {
       // When editing is initiate from the f2 key, we need not to to resolve
       // the editing row column index because its already resolved based on the
       // SfDataGrid.
-      editingRowColumnIndex =
-          needToResolveIndex
-              ? grid_helper.resolveToRowColumnIndex(
-                dataGridConfiguration,
-                editingRowColumnIndex,
-              )
-              : editingRowColumnIndex;
+      editingRowColumnIndex = needToResolveIndex
+          ? grid_helper.resolveToRowColumnIndex(
+              dataGridConfiguration,
+              editingRowColumnIndex,
+            )
+          : editingRowColumnIndex;
 
       if (editingRowColumnIndex.rowIndex.isNegative ||
           editingRowColumnIndex.columnIndex.isNegative ||
@@ -2387,8 +2378,8 @@ class CurrentCellManager {
           },
           child: child,
         );
-        editingDataCell.isEditing =
-            editingDataCell.dataRow!.isEditing = isEditing = true;
+        editingDataCell.isEditing = editingDataCell.dataRow!.isEditing =
+            isEditing = true;
 
         notifyDataGridPropertyChangeListeners(
           dataGridConfiguration.source,
@@ -2626,8 +2617,9 @@ void onRowColumnChanged(
 void removeUnWantedDataGridRows(DataGridConfiguration dataGridConfiguration) {
   final RowSelectionManager rowSelectionManager =
       dataGridConfiguration.rowSelectionManager as RowSelectionManager;
-  final List<DataGridRow> duplicateSelectedRows =
-      rowSelectionManager._selectedRows.toList();
+  final List<DataGridRow> duplicateSelectedRows = rowSelectionManager
+      ._selectedRows
+      .toList();
   for (final DataGridRow selectedRow in duplicateSelectedRows) {
     final int rowIndex = effectiveRows(
       dataGridConfiguration.source,
@@ -2753,8 +2745,9 @@ void handleSelectionFromCheckbox(
           // FLUT-6838-The onSelectionChanged callback is not being called with deselected rows
           // while deselecting through the checkbox column header
           // We have resolved the issue by creating the list instead of the reference.
-          final List<DataGridRow> oldSelectedItems =
-              rowSelectionManager._selectedRows.toList();
+          final List<DataGridRow> oldSelectedItems = rowSelectionManager
+              ._selectedRows
+              .toList();
           if (rowSelectionManager._raiseSelectionChanging(
             newItems: <DataGridRow>[],
             oldItems: oldSelectedItems,
@@ -2790,10 +2783,9 @@ void refreshSelectedRows(DataGridConfiguration dataGridConfiguration) {
   if (dataGridConfiguration.selectionMode != SelectionMode.none &&
       rowSelectionManager._selectedRows.isNotEmpty) {
     // Filter selected rows to include only those that exist in effectiveRows.
-    List<DataGridRow> selectedRows =
-        rowSelectionManager._selectedRows
-            .where(dataGridConfiguration.source.effectiveRows.contains)
-            .toList();
+    List<DataGridRow> selectedRows = rowSelectionManager._selectedRows
+        .where(dataGridConfiguration.source.effectiveRows.contains)
+        .toList();
 
     /// When changing the selection mode to single-row selection after filtering,
     /// we need to retain only the last selected row.

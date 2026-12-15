@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/axis/linear_axis_renderer.dart';
 import '../../linear_gauge/utils/enum.dart';
@@ -11,33 +11,21 @@ import '../../linear_gauge/utils/linear_gauge_helper.dart';
 class RenderLinearBarPointer extends RenderOpacity {
   /// Creates a instance for [RenderLinearBarPointer].
   RenderLinearBarPointer({
-    required double value,
-    required LinearEdgeStyle edgeStyle,
-    ShaderCallback? shaderCallback,
-    required Color color,
-    required Color borderColor,
-    required double borderWidth,
-    required double thickness,
-    required double offset,
-    required LinearElementPosition position,
+    required this._value,
+    required this._edgeStyle,
+    this._shaderCallback,
+    required this._color,
+    required this._borderColor,
+    required this._borderWidth,
+    required this._thickness,
+    required this._offset,
+    required this._position,
     required LinearGaugeOrientation orientation,
-    Animation<double>? pointerAnimation,
-    VoidCallback? onAnimationCompleted,
+    this._pointerAnimation,
+    this._onAnimationCompleted,
     this.animationController,
-    required bool isAxisInversed,
-  }) : _value = value,
-       _edgeStyle = edgeStyle,
-       _shaderCallback = shaderCallback,
-       _color = color,
-       _borderColor = borderColor,
-       _borderWidth = borderWidth,
-       _thickness = thickness,
-       _offset = offset,
-       _position = position,
-       _orientation = orientation,
-       _pointerAnimation = pointerAnimation,
-       _onAnimationCompleted = onAnimationCompleted,
-       _isAxisInversed = isAxisInversed {
+    required this._isAxisInversed,
+  }) : _orientation = orientation {
     _barPaint = Paint();
     _isHorizontal = orientation == LinearGaugeOrientation.horizontal;
     _path = Path();
@@ -306,8 +294,8 @@ class RenderLinearBarPointer extends RenderOpacity {
     double barWidth = 0;
 
     if (axis != null) {
-      barWidth =
-          (axis!.valueToPixel(value) - axis!.valueToPixel(axis!.minimum)).abs();
+      barWidth = (axis!.valueToPixel(value) - axis!.valueToPixel(axis!.minimum))
+          .abs();
     }
 
     Size controlSize;
@@ -345,7 +333,7 @@ class RenderLinearBarPointer extends RenderOpacity {
         offset.dx +
             (isAxisInversed
                 ? (size.width - _oldBarRect.width) -
-                    ((size.width - _oldBarRect.width) * animationValue)
+                      ((size.width - _oldBarRect.width) * animationValue)
                 : 0),
         offset.dy,
         _oldBarRect.width + ((size.width - _oldBarRect.width) * animationValue),
@@ -357,7 +345,7 @@ class RenderLinearBarPointer extends RenderOpacity {
         offset.dy +
             (!isAxisInversed
                 ? (size.height - _oldBarRect.height) -
-                    ((size.height - _oldBarRect.height) * animationValue)
+                      ((size.height - _oldBarRect.height) * animationValue)
                 : 0),
         size.width,
         _oldBarRect.height +

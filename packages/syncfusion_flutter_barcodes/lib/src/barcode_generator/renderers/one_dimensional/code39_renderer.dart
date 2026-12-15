@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../base/symbology_base.dart';
 import '../../one_dimensional/code39_symbology.dart';
 import 'symbology_base_renderer.dart';
@@ -120,15 +121,14 @@ class Code39Renderer extends SymbologyRenderer {
     final Paint paint = getBarPaint(foregroundColor);
     final List<String> code = getCodeValues(value);
     final int barTotalLength = _getTotalLength(code);
-    double left =
-        symbology?.module == null
-            ? offset.dx
-            : getLeftPosition(
-              barTotalLength,
-              symbology?.module,
-              size.width,
-              offset.dx,
-            );
+    double left = symbology?.module == null
+        ? offset.dx
+        : getLeftPosition(
+            barTotalLength,
+            symbology?.module,
+            size.width,
+            offset.dx,
+          );
     final Rect barCodeRect = Rect.fromLTRB(
       offset.dx,
       offset.dy,

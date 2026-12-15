@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../base.dart';
@@ -513,13 +513,13 @@ class BarSegment<T, D> extends ChartSegment with BarSeriesTrackerMixin {
       final TooltipPosition? tooltipPosition =
           series.parent?.tooltipBehavior?.tooltipPosition;
       final Offset posFromRect = segmentRect!.outerRect.topCenter;
-      final Offset preferredPos =
-          tooltipPosition == TooltipPosition.pointer
-              ? position ?? posFromRect
-              : posFromRect;
+      final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+          ? position ?? posFromRect
+          : posFromRect;
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
           preferredPos.translate(0, -markerHeight),
@@ -528,10 +528,9 @@ class BarSegment<T, D> extends ChartSegment with BarSeriesTrackerMixin {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

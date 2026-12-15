@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../radial_gauge/axis/radial_axis_widget.dart';
 import '../../radial_gauge/utils/enum.dart';
@@ -12,27 +12,22 @@ import '../../radial_gauge/utils/radial_callback_args.dart';
 class RenderWidgetPointer extends RenderShiftedBox {
   /// Creates a object for [RenderWidgetPointer].
   RenderWidgetPointer({
-    required double value,
+    required this._value,
     required this.enableDragging,
     this.onValueChanged,
     this.onValueChangeStart,
     this.onValueChangeEnd,
     this.onValueChanging,
-    required GaugeSizeUnit offsetUnit,
-    required double offset,
-    AnimationController? pointerAnimationController,
+    required this._offsetUnit,
+    required this._offset,
+    this._pointerAnimationController,
     this.pointerInterval,
     required this.animationType,
     required this.enableAnimation,
     required this.isRadialGaugeAnimationEnabled,
-    required ValueNotifier<int> repaintNotifier,
+    required this._repaintNotifier,
     RenderBox? child,
-  }) : _value = value,
-       _offsetUnit = offsetUnit,
-       _offset = offset,
-       _pointerAnimationController = pointerAnimationController,
-       _repaintNotifier = repaintNotifier,
-       super(child);
+  }) : super(child);
 
   late double _radian;
   late double _totalOffset;
@@ -235,10 +230,10 @@ class RenderWidgetPointer extends RenderShiftedBox {
   double getPointerAngle() {
     final double currentFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer?.valueToFactor(value) != null)
-            ? axisRenderer!.renderer?.valueToFactor(value) ??
-                axisRenderer!.valueToFactor(value)
-            : axisRenderer!.valueToFactor(value);
+            axisRenderer!.renderer?.valueToFactor(value) != null)
+        ? axisRenderer!.renderer?.valueToFactor(value) ??
+              axisRenderer!.valueToFactor(value)
+        : axisRenderer!.valueToFactor(value);
     return (currentFactor * _sweepAngle) + axisRenderer!.startAngle;
   }
 
@@ -249,10 +244,9 @@ class RenderWidgetPointer extends RenderShiftedBox {
       offsetUnit,
       true,
     );
-    _totalOffset =
-        _actualWidgetOffset < 0
-            ? axisRenderer!.getAxisOffset() + _actualWidgetOffset
-            : (_actualWidgetOffset + axisRenderer!.getAxisOffset());
+    _totalOffset = _actualWidgetOffset < 0
+        ? axisRenderer!.getAxisOffset() + _actualWidgetOffset
+        : (_actualWidgetOffset + axisRenderer!.getAxisOffset());
     if (!axisRenderer!.canScaleToFit) {
       final double x =
           (size.width / 2) +
@@ -359,10 +353,9 @@ class RenderWidgetPointer extends RenderShiftedBox {
 
     if (isRadialGaugeAnimationEnabled) {
       if (_pointerAnimation != null && _isInitialLoading) {
-        _needsShowPointer =
-            axisRenderer!.isInversed
-                ? _pointerAnimation!.value < 1
-                : _pointerAnimation!.value > 0;
+        _needsShowPointer = axisRenderer!.isInversed
+            ? _pointerAnimation!.value < 1
+            : _pointerAnimation!.value > 0;
       } else {
         _needsShowPointer = true;
       }

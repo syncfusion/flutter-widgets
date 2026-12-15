@@ -4,10 +4,10 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import 'common.dart';
@@ -35,8 +35,8 @@ abstract class RenderBaseRangeSlider extends RenderBaseSlider
     required bool showDividers,
     required bool enableTooltip,
     required bool shouldAlwaysShowTooltip,
-    required bool enableIntervalSelection,
-    required SliderDragMode dragMode,
+    required this._enableIntervalSelection,
+    required this._dragMode,
     required LabelPlacement labelPlacement,
     required EdgeLabelPlacement edgeLabelPlacement,
     required NumberFormat numberFormat,
@@ -61,8 +61,6 @@ abstract class RenderBaseRangeSlider extends RenderBaseSlider
     required bool isInversed,
     required DeviceGestureSettings gestureSettings,
   }) : _values = values!,
-       _dragMode = dragMode,
-       _enableIntervalSelection = enableIntervalSelection,
        super(
          min: min,
          max: max,

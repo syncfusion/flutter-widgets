@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/enum.dart';
 import '../utils/helper.dart';
@@ -638,13 +638,12 @@ class PlotBand {
       final double top = rect.top;
       final double width = rect.width;
       final double height = rect.height;
-      final Path path =
-          Path()
-            ..moveTo(left, top)
-            ..lineTo(left + width, top)
-            ..lineTo(left + width, top + height)
-            ..lineTo(left, top + height)
-            ..close();
+      final Path path = Path()
+        ..moveTo(left, top)
+        ..lineTo(left + width, top)
+        ..lineTo(left + width, top + height)
+        ..lineTo(left, top + height)
+        ..close();
       drawDashes(canvas, dashArray, strokePaint, path: path);
     }
   }

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../settings.dart';
 
@@ -576,14 +576,12 @@ class ChatSuggestionSettings extends SuggestionSettings {
         ChatSuggestionSelectionType.single,
     this.runSpacing = 12.0,
     this.spacing = 16.0,
-  }) : itemOverflow =
-           itemOverflow == ChatSuggestionOverflow.scroll
-               ? SuggestionOverflow.scroll
-               : SuggestionOverflow.wrap,
-       selectionType =
-           selectionType == ChatSuggestionSelectionType.multiple
-               ? SuggestionSelectionType.multiple
-               : SuggestionSelectionType.single;
+  }) : itemOverflow = itemOverflow == ChatSuggestionOverflow.scroll
+           ? SuggestionOverflow.scroll
+           : SuggestionOverflow.wrap,
+       selectionType = selectionType == ChatSuggestionSelectionType.multiple
+           ? SuggestionSelectionType.multiple
+           : SuggestionSelectionType.single;
 
   /// Background color of the suggestion area.
   ///

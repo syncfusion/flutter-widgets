@@ -45,8 +45,9 @@ class PageResourceLoader {
       }
       resources =
           xobjects![PdfDictionaryProperties.resources] as PdfDictionary?;
-      final PdfCrossTable? crosstable =
-          PdfPageHelper.getHelper(page).crossTable;
+      final PdfCrossTable? crosstable = PdfPageHelper.getHelper(
+        page,
+      ).crossTable;
       for (final PdfName? objKey in xobjects.items!.keys) {
         final IPdfPrimitive? objValue = xobjects[objKey];
         PdfDictionary? xobjectDictionary;
@@ -165,10 +166,8 @@ class PageResourceLoader {
                 crosstable.items!.remove(referenceHolder.reference!.objNum!);
                 crosstable.objNumbers.remove(referenceHolder.reference);
                 if (crosstable.crossTable != null) {
-                  final ObjectInformation? oi =
-                      crosstable.crossTable![referenceHolder
-                          .reference!
-                          .objNum!];
+                  final ObjectInformation? oi = crosstable
+                      .crossTable![referenceHolder.reference!.objNum!];
                   oi!.obj = null;
                 }
               }
@@ -225,9 +224,9 @@ class PageResourceLoader {
         }
       }
       if (page != null) {
-        final IPdfPrimitive? parentPage =
-            PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-                .parent];
+        final IPdfPrimitive? parentPage = PdfPageHelper.getHelper(
+          page,
+        ).dictionary![PdfDictionaryProperties.parent];
         if (parentPage != null) {
           final IPdfPrimitive? parentRef =
               (parentPage as PdfReferenceHolder).object;

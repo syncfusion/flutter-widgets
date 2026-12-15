@@ -16,8 +16,8 @@ BigInt bigIntFromBytes(List<int>? data, [int? sign]) {
     }
     return result != BigInt.zero
         ? isNegative
-            ? result.toSigned(result.bitLength)
-            : result
+              ? result.toSigned(result.bitLength)
+              : result
         : BigInt.zero;
   } else {
     if (sign == 0) {

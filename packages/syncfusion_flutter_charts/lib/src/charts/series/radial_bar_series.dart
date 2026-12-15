@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../common/callbacks.dart';
@@ -298,20 +298,17 @@ class RadialBarSeriesRenderer<T, D> extends CircularSeriesRenderer<T, D> {
     double degree = yValue / (maximumValue ?? (sumOfY != 0 ? sumOfY : 1));
     degree = degree * fullAngle;
     final double pointEndAngle = pointStartAngle + degree;
-    final double innerRadius =
-        currentInnerRadius =
-            segment.isVisible
-                ? (currentInnerRadius +
-                    ((index == firstVisibleIndex) ? 0 : ringSize) -
-                    (trackBorderWidth / 2) / dataCount)
-                : currentInnerRadius;
-    final double outerRadius =
-        ringSize < segmentGap!
-            ? 0
-            : innerRadius +
-                ringSize -
-                segmentGap! -
-                (trackBorderWidth / 2) / dataCount;
+    final double innerRadius = currentInnerRadius = segment.isVisible
+        ? (currentInnerRadius +
+              ((index == firstVisibleIndex) ? 0 : ringSize) -
+              (trackBorderWidth / 2) / dataCount)
+        : currentInnerRadius;
+    final double outerRadius = ringSize < segmentGap!
+        ? 0
+        : innerRadius +
+              ringSize -
+              segmentGap! -
+              (trackBorderWidth / 2) / dataCount;
 
     segment as RadialBarSegment<T, D>
       ..series = this
@@ -389,10 +386,9 @@ class RadialBarSeriesRenderer<T, D> extends CircularSeriesRenderer<T, D> {
         degree: degree,
         iconBorderColor: trackColor,
         iconBorderWidth: legendIconBorderWidth(),
-        imageProvider:
-            legendIconType == LegendIconType.image
-                ? parent?.legend?.image
-                : null,
+        imageProvider: legendIconType == LegendIconType.image
+            ? parent?.legend?.image
+            : null,
         isToggled: i < segmentsCount && !segmentAt(i).isVisible,
         onTap: handleLegendItemTapped,
         onRender: _handleLegendItemCreated,
@@ -630,10 +626,9 @@ class RadialBarSegment<T, D> extends ChartSegment {
   final Paint trackFillPaint = Paint()..isAntiAlias = true;
 
   /// Stroke paint of the segment track.
-  final Paint trackStrokePaint =
-      Paint()
-        ..isAntiAlias = true
-        ..style = PaintingStyle.stroke;
+  final Paint trackStrokePaint = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke;
 
   @override
   void transformValues() {
@@ -662,10 +657,16 @@ class RadialBarSegment<T, D> extends ChartSegment {
       if (!_priorInnerRadius.isNaN && !_priorOuterRadius.isNaN) {
         // Handles inner and outer radius animation when the legend is toggled.
         if (isVisible) {
-          innerRadius =
-              lerpDouble(_priorInnerRadius, _innerRadius, animationFactor)!;
-          outerRadius =
-              lerpDouble(_priorOuterRadius, _outerRadius, animationFactor)!;
+          innerRadius = lerpDouble(
+            _priorInnerRadius,
+            _innerRadius,
+            animationFactor,
+          )!;
+          outerRadius = lerpDouble(
+            _priorOuterRadius,
+            _outerRadius,
+            animationFactor,
+          )!;
         } else {
           final double halfRadii = (_priorOuterRadius + _priorInnerRadius) / 2;
           endAngle = _priorEndAngle;
@@ -768,15 +769,11 @@ class RadialBarSegment<T, D> extends ChartSegment {
         double shadowWidth = actualRadius * 0.2;
         const double sigmaRadius = 3 * 0.57735 + 0.5;
         shadowWidth = shadowWidth < 3 ? 3 : (shadowWidth > 5 ? 5 : shadowWidth);
-        _shadowPaint =
-            Paint()
-              ..isAntiAlias = true
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = shadowWidth
-              ..maskFilter = const MaskFilter.blur(
-                BlurStyle.normal,
-                sigmaRadius,
-              );
+        _shadowPaint = Paint()
+          ..isAntiAlias = true
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = shadowWidth
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, sigmaRadius);
         _overFilledPaint = Paint()..isAntiAlias = true;
         double newEndAngle = endAngle;
         if (series.cornerStyle == CornerStyle.endCurve ||
@@ -793,12 +790,12 @@ class RadialBarSegment<T, D> extends ChartSegment {
               degreesToRadians(newEndAngle + 22.5),
               degreesToRadians(118.125),
             );
-          overFilledPath =
-              Path()..addArc(
-                Rect.fromCircle(center: midPoint, radius: actualRadius),
-                degreesToRadians(newEndAngle - 20),
-                degreesToRadians(225),
-              );
+          overFilledPath = Path()
+            ..addArc(
+              Rect.fromCircle(center: midPoint, radius: actualRadius),
+              degreesToRadians(newEndAngle - 20),
+              degreesToRadians(225),
+            );
         } else if (series.cornerStyle == CornerStyle.bothFlat ||
             series.cornerStyle == CornerStyle.startCurve) {
           _overFilledPaint!

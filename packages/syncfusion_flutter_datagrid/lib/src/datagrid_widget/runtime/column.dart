@@ -4,7 +4,7 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/localizations.dart';
 
 import '../../grid_common/enums.dart';
@@ -321,8 +321,8 @@ class ColumnSizer {
         dataGridConfiguration.container.columnWidths;
     final LineSizeCollection? lineSizeCollection =
         paddedEditableLineSizeHostBase is LineSizeCollection
-            ? paddedEditableLineSizeHostBase
-            : null;
+        ? paddedEditableLineSizeHostBase
+        : null;
 
     if (lineSizeCollection == null) {
       return;
@@ -369,10 +369,9 @@ class ColumnSizer {
     _autoFillColumn = _getColumnToFill(dataGridConfiguration);
 
     // Hide Hidden columns
-    final List<GridColumn> hiddenColumns =
-        dataGridConfiguration.columns
-            .where((GridColumn column) => !column.visible)
-            .toList();
+    final List<GridColumn> hiddenColumns = dataGridConfiguration.columns
+        .where((GridColumn column) => !column.visible)
+        .toList();
     for (final GridColumn column in hiddenColumns) {
       final int index = grid_helper.resolveToScrollColumnIndex(
         dataGridConfiguration,
@@ -387,10 +386,9 @@ class ColumnSizer {
     }
 
     // Set width based on Column.Width
-    final List<GridColumn> widthColumns =
-        dataGridConfiguration.columns
-            .where((GridColumn column) => column.visible && !column.width.isNaN)
-            .toList();
+    final List<GridColumn> widthColumns = dataGridConfiguration.columns
+        .where((GridColumn column) => column.visible && !column.width.isNaN)
+        .toList();
     for (final GridColumn column in widthColumns) {
       totalColumnSize += _setColumnWidth(
         dataGridConfiguration,
@@ -401,15 +399,14 @@ class ColumnSizer {
     }
 
     // Set width based on fitByCellValue mode
-    final List<GridColumn> fitByCellValueColumns =
-        dataGridConfiguration.columns
-            .where(
-              (GridColumn column) =>
-                  column.visible &&
-                  column.columnWidthMode == ColumnWidthMode.fitByCellValue &&
-                  column.width.isNaN,
-            )
-            .toList();
+    final List<GridColumn> fitByCellValueColumns = dataGridConfiguration.columns
+        .where(
+          (GridColumn column) =>
+              column.visible &&
+              column.columnWidthMode == ColumnWidthMode.fitByCellValue &&
+              column.width.isNaN,
+        )
+        .toList();
     for (final GridColumn column in fitByCellValueColumns) {
       if (column._autoWidth.isNaN) {
         final double columnWidth = _getWidthBasedOnColumn(
@@ -430,15 +427,15 @@ class ColumnSizer {
     }
 
     // Set width based on fitByColumnName mode
-    final List<GridColumn> fitByColumnNameColumns =
-        dataGridConfiguration.columns
-            .where(
-              (GridColumn column) =>
-                  column.visible &&
-                  column.columnWidthMode == ColumnWidthMode.fitByColumnName &&
-                  column.width.isNaN,
-            )
-            .toList();
+    final List<GridColumn> fitByColumnNameColumns = dataGridConfiguration
+        .columns
+        .where(
+          (GridColumn column) =>
+              column.visible &&
+              column.columnWidthMode == ColumnWidthMode.fitByColumnName &&
+              column.width.isNaN,
+        )
+        .toList();
     for (final GridColumn column in fitByColumnNameColumns) {
       totalColumnSize += _getWidthBasedOnColumn(
         dataGridConfiguration,
@@ -449,27 +446,26 @@ class ColumnSizer {
     }
 
     // Set width based on auto and lastColumnFill
-    List<GridColumn> autoColumns =
-        dataGridConfiguration.columns
-            .where(
-              (GridColumn column) =>
-                  column.columnWidthMode == ColumnWidthMode.auto &&
-                  column.visible &&
-                  column.width.isNaN,
-            )
-            .toList();
+    List<GridColumn> autoColumns = dataGridConfiguration.columns
+        .where(
+          (GridColumn column) =>
+              column.columnWidthMode == ColumnWidthMode.auto &&
+              column.visible &&
+              column.width.isNaN,
+        )
+        .toList();
 
     final List<GridColumn> lastColumnFill =
         dataGridConfiguration.shrinkWrapColumns
-            ? <GridColumn>[]
-            : dataGridConfiguration.columns
-                .where(
-                  (GridColumn col) =>
-                      !calculatedColumns.contains(col) &&
-                      col.columnWidthMode == ColumnWidthMode.lastColumnFill &&
-                      !_isLastFillColum(col),
-                )
-                .toList();
+        ? <GridColumn>[]
+        : dataGridConfiguration.columns
+              .where(
+                (GridColumn col) =>
+                    !calculatedColumns.contains(col) &&
+                    col.columnWidthMode == ColumnWidthMode.lastColumnFill &&
+                    !_isLastFillColum(col),
+              )
+              .toList();
 
     autoColumns = (autoColumns + lastColumnFill).toSet().toList();
 
@@ -727,11 +723,11 @@ class ColumnSizer {
             );
         startRowIndex =
             visibleLines.firstBodyVisibleIndex <= visibleLines.length - 1
-                ? grid_helper.resolveToRecordIndex(
-                  dataGridConfiguration,
-                  visibleLines.firstBodyVisibleIndex,
-                )
-                : 0;
+            ? grid_helper.resolveToRecordIndex(
+                dataGridConfiguration,
+                visibleLines.firstBodyVisibleIndex,
+              )
+            : 0;
         endRowIndex = grid_helper.resolveToRecordIndex(
           dataGridConfiguration,
           visibleLines.lastBodyVisibleIndex,
@@ -823,8 +819,8 @@ class ColumnSizer {
     while (columns.isNotEmpty) {
       isRemoved = false;
       removedWidth = 0;
-      final double fillWidth =
-          (totalRemainingFillValue / columns.length).floorToDouble();
+      final double fillWidth = (totalRemainingFillValue / columns.length)
+          .floorToDouble();
       final GridColumn column = columns.first;
       if (column == _autoFillColumn &&
           (column.columnWidthMode == ColumnWidthMode.lastColumnFill ||
@@ -1299,17 +1295,15 @@ class ColumnSizer {
       dataGridConfiguration,
       dataGridConfiguration.columns.indexOf(column),
     );
-    double columnWidth =
-        !column.visible || column.width == 0.0
-            ? dataGridConfiguration.defaultColumnWidth
-            : dataGridConfiguration.container.columnWidths[columnIndex];
+    double columnWidth = !column.visible || column.width == 0.0
+        ? dataGridConfiguration.defaultColumnWidth
+        : dataGridConfiguration.container.columnWidths[columnIndex];
 
-    final double strokeWidth =
-        _getGridLineStrokeWidth(
-          rowIndex: rowIndex,
-          dataGridConfiguration: dataGridConfiguration,
-          column: column,
-        ).width;
+    final double strokeWidth = _getGridLineStrokeWidth(
+      rowIndex: rowIndex,
+      dataGridConfiguration: dataGridConfiguration,
+      column: column,
+    ).width;
 
     final double horizontalPadding = column.autoFitPadding.horizontal;
 
@@ -1365,8 +1359,8 @@ class ColumnSizer {
 
     final GridLinesVisibility gridLinesVisibility =
         rowIndex <= grid_helper.getHeaderIndex(dataGridConfiguration)
-            ? dataGridConfiguration.headerGridLinesVisibility
-            : dataGridConfiguration.gridLinesVisibility;
+        ? dataGridConfiguration.headerGridLinesVisibility
+        : dataGridConfiguration.gridLinesVisibility;
 
     final GridColumn firstVisibleColumn = dataGridConfiguration.columns
         .firstWhere(
@@ -1737,10 +1731,12 @@ class ColumnResizeController {
         cellRight = cellLeft + dataCell.columnSpan;
         lineIndex = _resizingLine!.lineIndex;
 
-        final double origin =
-            isLTR ? _resizingLine!.clippedOrigin : _resizingLine!.corner;
-        final double corner =
-            isLTR ? _resizingLine!.corner : _resizingLine!.clippedOrigin;
+        final double origin = isLTR
+            ? _resizingLine!.clippedOrigin
+            : _resizingLine!.corner;
+        final double corner = isLTR
+            ? _resizingLine!.corner
+            : _resizingLine!.clippedOrigin;
 
         if (canAllowBuffer) {
           if ((cellLeft == lineIndex &&
@@ -1778,10 +1774,12 @@ class ColumnResizeController {
           !(visibleLine.isLastLine &&
               visibleLine.isClippedCorner &&
               visibleLine.isClippedOrigin);
-      final double origin =
-          isLTR ? visibleLine.clippedOrigin : visibleLine.corner;
-      final double corner =
-          isLTR ? visibleLine.corner : visibleLine.clippedOrigin;
+      final double origin = isLTR
+          ? visibleLine.clippedOrigin
+          : visibleLine.corner;
+      final double corner = isLTR
+          ? visibleLine.corner
+          : visibleLine.clippedOrigin;
 
       if (canCheckNearCell) {
         if (_hitTestPrecision! > (corner - x).abs()) {
@@ -1850,10 +1848,9 @@ class ColumnResizeController {
                   scrollController.position.extentAfter == 0))) {
         indicatorLeft = isLTR ? line.corner : line.clippedOrigin;
       } else {
-        indicatorLeft =
-            isLTR
-                ? (line.origin + currentColumnWidth!)
-                : (line.corner + line.scrollOffset - currentColumnWidth!);
+        indicatorLeft = isLTR
+            ? (line.origin + currentColumnWidth!)
+            : (line.corner + line.scrollOffset - currentColumnWidth!);
       }
     }
 
@@ -2073,8 +2070,9 @@ class ColumnResizeController {
         final double currentColumnWidth = _resizingColumnWidth;
 
         // Updates the column width based on drag delta.
-        _resizingColumnWidth +=
-            isLTR ? event.localDelta.dx : -event.localDelta.dx;
+        _resizingColumnWidth += isLTR
+            ? event.localDelta.dx
+            : -event.localDelta.dx;
 
         // To restricts the width of current resizing column from its minimum and
         // maximum width.
@@ -2302,18 +2300,17 @@ class DataGridFilterHelper {
   late DataGridAdvancedFilterHelper advancedFilterHelper;
 
   /// Provides the height of the popup menu tile.
-  double get tileHeight =>
-      _dataGridStateDetails().isDesktop
-          ? _dataGridStateDetails()
-                  .dataGridThemeHelper!
-                  .filterPopupTextStyle!
-                  .fontSize! +
-              26
-          : _dataGridStateDetails()
-                  .dataGridThemeHelper!
-                  .filterPopupTextStyle!
-                  .fontSize! +
-              38;
+  double get tileHeight => _dataGridStateDetails().isDesktop
+      ? _dataGridStateDetails()
+                .dataGridThemeHelper!
+                .filterPopupTextStyle!
+                .fontSize! +
+            26
+      : _dataGridStateDetails()
+                .dataGridThemeHelper!
+                .filterPopupTextStyle!
+                .fontSize! +
+            38;
 
   /// Provides the primary color.
   Color get primaryColor => _dataGridStateDetails().colorScheme!.primary;
@@ -2323,10 +2320,9 @@ class DataGridFilterHelper {
       _dataGridStateDetails().dataGridThemeHelper!.filterPopupTextStyle!;
 
   /// Provides the text style to the disabled tiles.
-  TextStyle get disableTextStyle =>
-      _dataGridStateDetails()
-          .dataGridThemeHelper!
-          .filterPopupDisabledTextStyle!;
+  TextStyle get disableTextStyle => _dataGridStateDetails()
+      .dataGridThemeHelper!
+      .filterPopupDisabledTextStyle!;
 
   /// Apply filter to the effective rows based on `filterConditions`.
   void applyFilter() {
@@ -2339,10 +2335,9 @@ class DataGridFilterHelper {
   void createFilterConditions(bool isCheckboxFilter, GridColumn column) {
     // Creates filter conditions if it's a checkbox filter.
     if (isCheckboxFilter) {
-      _checkedItemsCount =
-          checkboxFilterHelper.items
-              .where((FilterElement element) => element.isSelected)
-              .length;
+      _checkedItemsCount = checkboxFilterHelper.items
+          .where((FilterElement element) => element.isSelected)
+          .length;
       _unCheckedItemsCount =
           checkboxFilterHelper.items.length - _checkedItemsCount;
 
@@ -2376,12 +2371,15 @@ class DataGridFilterHelper {
       final List<FilterCondition> conditions = <FilterCondition>[];
       for (final FilterElement value in checkboxFilterHelper.items) {
         if (value.isSelected == useSelected) {
-          final FilterType filterType =
-              useSelected ? FilterType.equals : FilterType.notEqual;
-          FilterOperator filterOperator =
-              useSelected ? FilterOperator.or : FilterOperator.and;
-          final String? filterValue =
-              value.value == '(Blanks)' ? null : value.value.toString();
+          final FilterType filterType = useSelected
+              ? FilterType.equals
+              : FilterType.notEqual;
+          FilterOperator filterOperator = useSelected
+              ? FilterOperator.or
+              : FilterOperator.and;
+          final String? filterValue = value.value == '(Blanks)'
+              ? null
+              : value.value.toString();
 
           // Sets the first filter condition's filter operator as 'AND' to
           // perform multi-column filtering.
@@ -2555,8 +2553,10 @@ class DataGridFilterHelper {
                     condition.type == FilterType.lessThan ||
                     condition.type == FilterType.lessThanOrEqual) {
                   if (cellValue is String) {
-                    final String filterType =
-                        condition.type.toString().split('.').last;
+                    final String filterType = condition.type
+                        .toString()
+                        .split('.')
+                        .last;
                     throwAssertFailure(
                       "The filter type $filterType can't check with the String type",
                     );
@@ -2648,10 +2648,9 @@ class DataGridFilterHelper {
 
     if (conditions != null && conditions.isNotEmpty) {
       removeFilterConditions(source, columnName);
-      items =
-          source.filterConditions.isEmpty
-              ? source.rows
-              : _getFilterRows(source.rows, source.filterConditions);
+      items = source.filterConditions.isEmpty
+          ? source.rows
+          : _getFilterRows(source.rows, source.filterConditions);
       _previousDataRows = items.toList();
       addFilterConditions(source, columnName, conditions);
     } else {
@@ -2791,10 +2790,9 @@ class DataGridFilterHelper {
     final bool useSelected =
         !(_checkedItemsCount > _unCheckedItemsCount &&
             _unCheckedItemsCount > 0);
-    final List<FilterElement> items =
-        checkboxFilterHelper.filterCheckboxItems
-            .where((FilterElement i) => useSelected)
-            .toList();
+    final List<FilterElement> items = checkboxFilterHelper.filterCheckboxItems
+        .where((FilterElement i) => useSelected)
+        .toList();
     checkboxFilterHelper._previousDataGridSource.addAll(items);
   }
 
@@ -2912,8 +2910,10 @@ class DataGridFilterHelper {
             comparerValue = grid_helper.compareBeginsWith(condition, cellValue);
             break;
           case FilterType.doesNotBeginWith:
-            comparerValue =
-                !grid_helper.compareBeginsWith(condition, cellValue);
+            comparerValue = !grid_helper.compareBeginsWith(
+              condition,
+              cellValue,
+            );
             break;
           case FilterType.endsWith:
             comparerValue = grid_helper.compareEndsWith(condition, cellValue);
@@ -2962,10 +2962,9 @@ class DataGridFilterHelper {
   void _createAdvancedFilterConditions(GridColumn column) {
     final DataGridConfiguration dataGridConfiguration = _dataGridStateDetails();
     final SfLocalizations localizations = dataGridConfiguration.localizations;
-    final FilterOperator filterOperator =
-        advancedFilterHelper.isOrPredicate
-            ? FilterOperator.or
-            : FilterOperator.and;
+    final FilterOperator filterOperator = advancedFilterHelper.isOrPredicate
+        ? FilterOperator.or
+        : FilterOperator.and;
 
     final List<FilterCondition> filterConditions =
         dataGridConfiguration.source.filterConditions[column.columnName] ??
@@ -3144,8 +3143,9 @@ class DataGridCheckboxFilterHelper {
 
   /// Ensures the `selectAll` checkbox state.
   void ensureSelectAllCheckboxState() {
-    final List<FilterElement> unCheckedItems =
-        items.where((FilterElement item) => !item.isSelected).toList();
+    final List<FilterElement> unCheckedItems = items
+        .where((FilterElement item) => !item.isSelected)
+        .toList();
 
     if (unCheckedItems.isEmpty || unCheckedItems.length == items.length) {
       isSelectAllInTriState = false;
@@ -3165,16 +3165,16 @@ class DataGridCheckboxFilterHelper {
     if (searchText.isEmpty) {
       _searchedItems = <FilterElement>[];
       if (_previousDataGridSource.isNotEmpty) {
-        final int checkedCount =
-            _previousDataGridSource
-                .where((FilterElement element) => element.isSelected)
-                .length;
+        final int checkedCount = _previousDataGridSource
+            .where((FilterElement element) => element.isSelected)
+            .length;
         final bool isSelected = checkedCount > 0;
         for (final FilterElement item in filterCheckboxItems) {
           final FilterElement? filterElement = _previousDataGridSource
               .firstWhereOrNull((FilterElement i) => item.value == i.value);
-          item.isSelected =
-              filterElement != null ? filterElement.isSelected : !isSelected;
+          item.isSelected = filterElement != null
+              ? filterElement.isSelected
+              : !isSelected;
         }
       }
       items = filterCheckboxItems;
@@ -3182,15 +3182,14 @@ class DataGridCheckboxFilterHelper {
       return;
     }
 
-    _searchedItems =
-        filterCheckboxItems
-            .where(
-              (FilterElement element) => element.value
-                  .toString()
-                  .toLowerCase()
-                  .contains(searchText.toLowerCase()),
-            )
-            .toList();
+    _searchedItems = filterCheckboxItems
+        .where(
+          (FilterElement element) => element.value
+              .toString()
+              .toLowerCase()
+              .contains(searchText.toLowerCase()),
+        )
+        .toList();
 
     for (final FilterElement element in _searchedItems) {
       element.isSelected = true;
@@ -3405,9 +3404,8 @@ class DataGridAdvancedFilterHelper {
 
   /// Resets the advanced filter values.
   void resetAdvancedFilterValues(DataGridConfiguration dataGridConfiguration) {
-    filterType1 =
-        filterType2 =
-            dataGridConfiguration.localizations.equalsDataGridFilteringLabel;
+    filterType1 = filterType2 =
+        dataGridConfiguration.localizations.equalsDataGridFilteringLabel;
     filterValue1 = filterValue2 = null;
     isCaseSensitive1 = isCaseSensitive2 = false;
     isOrPredicate = true;
@@ -3623,11 +3621,10 @@ class ColumnDragAndDropController {
           ..markDirty()
           ..updateScrollbar();
         autoScrolling = false;
-        columnIndex =
-            getColumnLineInfo(
-              dataGridConfiguration,
-              details.position.dx,
-            )?.lineIndex;
+        columnIndex = getColumnLineInfo(
+          dataGridConfiguration,
+          details.position.dx,
+        )?.lineIndex;
 
         _autoScrollIfNecessary(dataGridConfiguration, details);
 
@@ -3782,17 +3779,14 @@ class ColumnDragAndDropController {
     if (canWrapDraggableView && dragColumnStartIndex != null) {
       offset = event.localPosition;
       dragDelta = dragDelta + event.delta.dx;
-      columnIndex =
-          getColumnLineInfo(
-            dataGridConfiguration,
-            event.position.dx,
-          )?.lineIndex;
-      final int? rowIndex =
-          getRowLineInfo(
-            dataGridConfiguration,
-            event.position.dy -
-                getDataGridOriginPosition(dataGridConfiguration).dy,
-          )?.lineIndex;
+      columnIndex = getColumnLineInfo(
+        dataGridConfiguration,
+        event.position.dx,
+      )?.lineIndex;
+      final int? rowIndex = getRowLineInfo(
+        dataGridConfiguration,
+        event.position.dy - getDataGridOriginPosition(dataGridConfiguration).dy,
+      )?.lineIndex;
 
       if (columnIndex != null && rowIndex != null) {
         final int headerIndex = grid_helper.getHeaderIndex(
@@ -3838,8 +3832,8 @@ class ColumnDragAndDropController {
 
           _isLeftToRightDrag =
               dataGridConfiguration.textDirection == TextDirection.ltr
-                  ? event.delta.dx.sign >= 0
-                  : event.delta.dx.sign <= 0;
+              ? event.delta.dx.sign >= 0
+              : event.delta.dx.sign <= 0;
 
           if (_dragDirectionChangedPosition == null) {
             canDrawRightIndicator = _isLeftToRightDrag;
@@ -3881,17 +3875,14 @@ class ColumnDragAndDropController {
     if (allowColumnDrag &&
         scrollOrigin != null &&
         event.position.dy >= scrollOrigin!.dy) {
-      columnIndex =
-          getColumnLineInfo(
-            dataGridConfiguration,
-            event.position.dx,
-          )?.lineIndex;
-      final int? rowIndex =
-          getRowLineInfo(
-            dataGridConfiguration,
-            event.position.dy -
-                getDataGridOriginPosition(dataGridConfiguration).dy,
-          )?.lineIndex;
+      columnIndex = getColumnLineInfo(
+        dataGridConfiguration,
+        event.position.dx,
+      )?.lineIndex;
+      final int? rowIndex = getRowLineInfo(
+        dataGridConfiguration,
+        event.position.dy - getDataGridOriginPosition(dataGridConfiguration).dy,
+      )?.lineIndex;
 
       final int headerIndex = grid_helper.getHeaderIndex(dataGridConfiguration);
 

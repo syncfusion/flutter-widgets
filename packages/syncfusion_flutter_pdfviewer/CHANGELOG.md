@@ -2,6 +2,68 @@
 
 **Bugs**
 
+* Now, the `SfPdfViewer` widget resolves an issue where a layout exception occurred during route transitions and gesture navigations.
+
+## [35.1.43] - 11/03/2026
+
+* No changes.
+
+## [35.1.42] - 10/27/2026
+
+**Bugs**
+
+* Now, the `SfPdfViewer` widget resolves an issue where read-only AcroForm fields were rendered twice on Android, causing duplicate text display in SfPdfViewer.
+
+## [35.1.41] - 10/20/2026
+
+* No changes.
+
+## [35.1.40+1] - 10/14/2026
+
+* No changes.
+
+## [35.1.40] - 10/13/2026
+
+* No changes.
+
+## [35.1.39] - 10/07/2026
+
+* No changes.
+
+## [35.1.37] - 09/29/2026
+
+* No changes.
+
+## [34.2.9] - 09/22/2026
+
+* No changes.
+
+## [34.2.8] - 09/15/2026
+
+* No changes.
+
+## [34.2.7] - 09/08/2026
+
+**Bugs**
+
+* Now, the `SfPdfViewer` widget resolves an issue where Sticky Note annotations were not rendered in Flutter Web Release builds.
+
+## [34.2.6] - 09/01/2026
+
+* No changes.
+
+## [34.2.5] - 08/25/2026
+
+* No changes.
+
+## [34.2.4] - 08/18/2026
+
+* No changes.
+
+## [34.2.3] - 08/11/2026
+
+**Bugs**
+
 * Now, the `SfPdfViewer` widget provides live zoomLevel updates during pinch gestures, ensuring overlay alignment.
 
 ## [34.2.2] - 08/05/2026

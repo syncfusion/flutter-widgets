@@ -1,8 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:syncfusion_flutter_datagrid/datagrid.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -465,12 +464,12 @@ class DataGridToPdfConverter {
       bottom: 2,
     );
 
-    bool isExportableColumn(GridColumn column) {
-      return !excludeColumns.contains(column.columnName);
-    }
-
     //final List<GridColumn> columns = dataGrid.columns;
-    _columns = dataGrid.columns.where(isExportableColumn).toList();
+    _columns = dataGrid.columns
+        .where(
+          (GridColumn column) => !excludeColumns.contains(column.columnName),
+        )
+        .toList();
 
     //if fit all columns in one page is false then horizontal overflow is true and type is next page
     if (!fitAllColumnsInOnePage) {
@@ -690,12 +689,9 @@ class DataGridToPdfConverter {
       return;
     }
 
-    bool isEqualPosition(GridTableSummaryRow row) {
-      return row.position == position;
-    }
-
-    final List<GridTableSummaryRow> summaryRows =
-        dataGrid.tableSummaryRows.where(isEqualPosition).toList();
+    final List<GridTableSummaryRow> summaryRows = dataGrid.tableSummaryRows
+        .where((GridTableSummaryRow row) => row.position == position)
+        .toList();
 
     if (summaryRows.isEmpty) {
       return;
@@ -866,10 +862,12 @@ class DataGridPdfHeaderFooterExportDetails {
 
 /// Signature for `cellExport` callback which is passed as an argument in
 /// `exportToPdfGrid` and `exportToPdfDocument` methods.
-typedef DataGridCellPdfExportCallback =
-    void Function(DataGridCellPdfExportDetails details);
+typedef DataGridCellPdfExportCallback = void Function(
+  DataGridCellPdfExportDetails details,
+);
 
 /// Signature for `headerFooterExport` callback which is passed as an argument
 /// `exportToPdfGrid` and `exportToPdfDocument` methods.
-typedef DataGridPdfHeaderFooterExportCallback =
-    void Function(DataGridPdfHeaderFooterExportDetails details);
+typedef DataGridPdfHeaderFooterExportCallback = void Function(
+  DataGridPdfHeaderFooterExportDetails details,
+);

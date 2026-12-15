@@ -186,8 +186,8 @@ class CompressorHuffmanTree {
           overflow++;
         }
 
-        lengths[childs[iChildIndex - 1]] =
-            lengths[childs[iChildIndex]] = bitLength;
+        lengths[childs[iChildIndex - 1]] = lengths[childs[iChildIndex]] =
+            bitLength;
       } else {
         final int bitLength = lengths[i];
         _lengthCounts[bitLength - 1]++;

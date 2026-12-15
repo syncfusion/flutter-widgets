@@ -3,8 +3,8 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../common/callbacks.dart';
@@ -294,13 +294,9 @@ class PieSeriesRenderer<T, D> extends CircularSeriesRenderer<T, D> {
     final double degree =
         (yValue.abs() / (sumOfY != 0 ? sumOfY : 1)) * totalAngle;
     final double pointEndAngle = pointStartAngle + degree;
-    final double outerRadius =
-        pointRadii.isNotEmpty
-            ? percentToValue(
-              pointRadii[index],
-              (min(size.width, size.height)) / 2,
-            )!
-            : currentRadius;
+    final double outerRadius = pointRadii.isNotEmpty
+        ? percentToValue(pointRadii[index], (min(size.width, size.height)) / 2)!
+        : currentRadius;
 
     segment as PieSegment<T, D>
       ..series = this
@@ -445,14 +441,15 @@ class PieSeriesRenderer<T, D> extends CircularSeriesRenderer<T, D> {
 
   /// To find data label position.
   void _findDataLabelPosition(CircularChartPoint<dynamic> point) {
-    point.midAngle =
-        point.midAngle! > 360 ? point.midAngle! - 360 : point.midAngle!;
+    point.midAngle = point.midAngle! > 360
+        ? point.midAngle! - 360
+        : point.midAngle!;
     point.dataLabelPosition =
         ((point.midAngle! >= -90 && point.midAngle! < 0) ||
-                (point.midAngle! >= 0 && point.midAngle! < 90) ||
-                (point.midAngle! >= 270))
-            ? Position.right
-            : Position.left;
+            (point.midAngle! >= 0 && point.midAngle! < 90) ||
+            (point.midAngle! >= 270))
+        ? Position.right
+        : Position.left;
   }
 
   @override
@@ -502,16 +499,14 @@ class PieSegment<T, D> extends ChartSegment {
       series.startAngle,
       series.endAngle,
     );
-    final double startAngle =
-        lerpDouble(
-          _priorEndAngle.isNaN ? angle : _priorStartAngle,
-          _startAngle,
-          animationFactor,
-        )!;
-    final double endAngle =
-        _priorEndAngle.isNaN
-            ? startAngle + degree
-            : lerpDouble(_priorEndAngle, _endAngle, animationFactor)!;
+    final double startAngle = lerpDouble(
+      _priorEndAngle.isNaN ? angle : _priorStartAngle,
+      _startAngle,
+      animationFactor,
+    )!;
+    final double endAngle = _priorEndAngle.isNaN
+        ? startAngle + degree
+        : lerpDouble(_priorEndAngle, _endAngle, animationFactor)!;
     degree = _priorEndAngle.isNaN ? degree : endAngle - startAngle;
 
     // If the startAngle and endAngle value is same, then degree will be 0.
@@ -570,10 +565,9 @@ class PieSegment<T, D> extends ChartSegment {
     );
     final TooltipPosition? tooltipPosition =
         series.parent?.tooltipBehavior?.tooltipPosition;
-    final Offset preferredPos =
-        tooltipPosition == TooltipPosition.pointer
-            ? series.localToGlobal(position ?? location)
-            : series.localToGlobal(location);
+    final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+        ? series.localToGlobal(position ?? location)
+        : series.localToGlobal(location);
     return ChartTooltipInfo<T, D>(
       primaryPosition: preferredPos,
       secondaryPosition: preferredPos,

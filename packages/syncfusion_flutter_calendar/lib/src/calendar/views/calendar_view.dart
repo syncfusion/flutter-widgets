@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/core_internal.dart';
 import 'package:syncfusion_flutter_core/localizations.dart';
@@ -710,15 +710,8 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
           : null,
       onLongPressEnd: isNeedDragAndDrop
           ? (LongPressEndDetails details) {
-              // Obtain the RenderBox for this widget to convert global -> local coords.
-              final RenderBox box = context.findRenderObject()! as RenderBox;
-              // Convert the event's global position to the calendar's local coordinate space.
-              // Using details.globalPosition ensures the position accounts for any parent.
-              final Offset localPosition = box.globalToLocal(
-                details.globalPosition,
-              );
               _handleLongPressEnd(
-                localPosition,
+                details.localPosition,
                 isTimelineView,
                 isResourceEnabled,
                 isMonthView,
@@ -1967,12 +1960,6 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
         if (xPosition >= widget.width - timeLabelWidth) {
           xPosition = widget.width - timeLabelWidth - 1;
         }
-        // -1 keeps y within last valid slot (inclusive upper bound)
-        final double maxDayY =
-            timeIntervalHeight * currentState._horizontalLinesCount! - 1;
-        if (yPosition > maxDayY) {
-          yPosition = maxDayY;
-        }
       }
     }
 
@@ -1987,6 +1974,10 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
               (currentState._horizontalLinesCount! *
                   currentState.widget.visibleDates.length)
         : widget.width;
+    final double overAllHeight = isTimelineView || isMonthView
+        ? widget.height
+        : currentState._timeIntervalHeight *
+              currentState._horizontalLinesCount!;
 
     if (isTimelineView &&
         overAllWidth < widget.width &&
@@ -1995,8 +1986,16 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
       xPosition =
           overAllWidth -
           _dragDetails.value.appointmentView!.appointmentRect!.width;
+    } else if (!isTimelineView &&
+        !isMonthView &&
+        overAllHeight < widget.height &&
+        yPosition +
+                _dragDetails.value.appointmentView!.appointmentRect!.height >
+            overAllHeight) {
+      yPosition =
+          overAllHeight -
+          _dragDetails.value.appointmentView!.appointmentRect!.height;
     }
-    // Removed: clamped yPosition caused snap-back at 22:00+
 
     draggingTime = currentState._getDateFromPosition(
       xPosition,
@@ -2165,6 +2164,7 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
       _timer = null;
     }
 
+    final Offset appointmentPosition = details + _dragDifferenceOffset!;
     final _CalendarViewState currentState = _getCurrentViewByVisibleDates()!;
     final double allDayHeight = currentState._isExpanded
         ? _updateCalendarStateDetails.allDayPanelHeight
@@ -2177,14 +2177,10 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
       currentState.widget.visibleDates.length,
       widget.isMobilePlatform,
     );
-
-    final Offset appointmentPosition = _dragDifferenceOffset == null
-        ? details
-        : details + _dragDifferenceOffset!;
     double xPosition = details.dx;
     double yPosition = appointmentPosition.dy;
     if (isTimelineView) {
-      xPosition = appointmentPosition.dx;
+      xPosition = !isMonthView ? appointmentPosition.dx : xPosition;
       yPosition -= viewHeaderHeight + timeLabelWidth;
     } else {
       if (widget.view == CalendarView.month) {
@@ -2210,12 +2206,6 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
         if (xPosition >= widget.width - timeLabelWidth) {
           xPosition = widget.width - timeLabelWidth - 1;
         }
-        // -1 keeps y within last valid slot (inclusive upper bound)
-        final double maxDayY =
-            timeIntervalHeight * currentState._horizontalLinesCount! - 1;
-        if (yPosition > maxDayY) {
-          yPosition = maxDayY;
-        }
       }
     }
 
@@ -2230,6 +2220,10 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
               (currentState._horizontalLinesCount! *
                   currentState.widget.visibleDates.length)
         : widget.width;
+    final double overAllHeight = isTimelineView || isMonthView
+        ? widget.height
+        : currentState._timeIntervalHeight *
+              currentState._horizontalLinesCount!;
 
     if (isTimelineView &&
         overAllWidth < widget.width &&
@@ -2238,8 +2232,16 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
       xPosition =
           overAllWidth -
           _dragDetails.value.appointmentView!.appointmentRect!.width;
+    } else if (!isTimelineView &&
+        !isMonthView &&
+        overAllHeight < widget.height &&
+        yPosition +
+                _dragDetails.value.appointmentView!.appointmentRect!.height >
+            overAllHeight) {
+      yPosition =
+          overAllHeight -
+          _dragDetails.value.appointmentView!.appointmentRect!.height;
     }
-    // Removed: clamped yPosition caused snap-back at 22:00+
 
     final CalendarAppointment? appointment =
         _dragDetails.value.appointmentView!.appointment;
@@ -2810,15 +2812,8 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
     if (_dragDetails.value.appointmentView != null &&
         !widget.isMobilePlatform &&
         isNeedDragAndDrop) {
-      // Convert the event's global position to this widget's local
-      // coordinate space using RenderBox.globalToLocal(details.globalPosition).
-      // This accounts for any parent paint offset and removes the need to rely on
-      // _dragDifferenceOffset for correcting coordinates.
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(details.globalPosition);
-
       _handleLongPressEnd(
-        localPosition,
+        _dragDetails.value.position.value! - _dragDifferenceOffset!,
         isTimelineView,
         isResourceEnabled,
         isMonthView,
@@ -5666,13 +5661,16 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
       );
       return;
     }
-
-    _scrollStartPosition = dragStartDetails.globalPosition.dx;
     switch (widget.calendar.viewNavigationMode) {
       case ViewNavigationMode.none:
         return;
       case ViewNavigationMode.snap:
         widget.removePicker();
+        if (widget.calendar.monthViewSettings.navigationDirection ==
+                MonthNavigationDirection.horizontal ||
+            widget.view != CalendarView.month) {
+          _scrollStartPosition = dragStartDetails.globalPosition.dx;
+        }
 
         // Handled for time line view, to move the previous and
         // next view to it's start and end position accordingly
@@ -5769,12 +5767,8 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
     if (_dragDetails.value.appointmentView != null &&
         !widget.isMobilePlatform &&
         isNeedDragAndDrop) {
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(
-        dragEndDetails.globalPosition,
-      );
       _handleLongPressEnd(
-        localPosition,
+        _dragDetails.value.position.value! - _dragDifferenceOffset!,
         isTimelineView,
         isResourceEnabled,
         isMonthView,
@@ -5951,12 +5945,16 @@ class _CustomCalendarScrollViewState extends State<CustomCalendarScrollView>
       );
       return;
     }
-    _scrollStartPosition = dragStartDetails.globalPosition.dx;
     switch (widget.calendar.viewNavigationMode) {
       case ViewNavigationMode.none:
         return;
       case ViewNavigationMode.snap:
         widget.removePicker();
+        if (widget.calendar.monthViewSettings.navigationDirection ==
+                MonthNavigationDirection.vertical &&
+            !CalendarViewHelper.isTimelineView(widget.view)) {
+          _scrollStartPosition = dragStartDetails.globalPosition.dy;
+        }
     }
   }
 
@@ -7501,10 +7499,8 @@ class _CalendarViewState extends State<_CalendarView>
   }
 
   void _onVerticalStart(DragStartDetails details) {
-    final RenderBox box = context.findRenderObject()! as RenderBox;
-    final Offset localPosition = box.globalToLocal(details.globalPosition);
-    final double xPosition = localPosition.dx;
-    double yPosition = localPosition.dy;
+    final double xPosition = details.localPosition.dx;
+    double yPosition = details.localPosition.dy;
     final double timeLabelWidth = CalendarViewHelper.getTimeLabelWidth(
       widget.calendar.timeSlotViewSettings.timeRulerSize,
       widget.view,
@@ -7556,7 +7552,7 @@ class _CalendarViewState extends State<_CalendarView>
 
       _resizingDetails.value.isAllDayPanel = false;
       yPosition =
-          localPosition.dy -
+          details.localPosition.dy -
           viewHeaderHeight -
           allDayPanelHeight +
           _scrollController!.offset;
@@ -7578,7 +7574,7 @@ class _CalendarViewState extends State<_CalendarView>
       );
       _resizingDetails.value.position.value = Offset(
         appointmentView.appointmentRect!.left,
-        localPosition.dy,
+        details.localPosition.dy,
       );
     }
 
@@ -7621,9 +7617,7 @@ class _CalendarViewState extends State<_CalendarView>
             widget.calendar.viewHeaderHeight,
             widget.view,
           );
-    final RenderBox box = context.findRenderObject()! as RenderBox;
-    final Offset localPosition = box.globalToLocal(details.globalPosition);
-    double yPosition = localPosition.dy;
+    double yPosition = details.localPosition.dy;
     final bool isForwardResize = _mouseCursor == SystemMouseCursors.resizeDown;
     final bool isBackwardResize = _mouseCursor == SystemMouseCursors.resizeUp;
     final double allDayPanelHeight = _isExpanded
@@ -7892,11 +7886,9 @@ class _CalendarViewState extends State<_CalendarView>
             widget.calendar.viewHeaderHeight,
             widget.view,
           );
-    final RenderBox box = context.findRenderObject()! as RenderBox;
-    final Offset localPosition = box.globalToLocal(details.globalPosition);
-    double xPosition = localPosition.dx;
+    double xPosition = details.localPosition.dx;
     CalendarResource? resource;
-    double yPosition = localPosition.dy;
+    double yPosition = details.localPosition.dy;
     final double timeLabelWidth = CalendarViewHelper.getTimeLabelWidth(
       widget.calendar.timeSlotViewSettings.timeRulerSize,
       widget.view,
@@ -7927,7 +7919,7 @@ class _CalendarViewState extends State<_CalendarView>
         return;
       }
 
-      xPosition = localPosition.dx;
+      xPosition = details.localPosition.dx;
       yPosition = appointmentView.appointmentRect!.top + viewHeaderHeight;
       _resizingDetails.value.isAllDayPanel = true;
       _updateMaximumResizingPosition(
@@ -7939,11 +7931,12 @@ class _CalendarViewState extends State<_CalendarView>
       );
     } else if (isTimelineView) {
       yPosition -= viewHeaderHeight + timeLabelWidth;
-      xPosition = _scrollController!.offset + localPosition.dx;
+      xPosition = _scrollController!.offset + details.localPosition.dx;
       if (_isRTL) {
         xPosition =
             _scrollController!.offset +
-            (_scrollController!.position.viewportDimension - localPosition.dx);
+            (_scrollController!.position.viewportDimension -
+                details.localPosition.dx);
         xPosition =
             (_scrollController!.position.viewportDimension +
                 _scrollController!.position.maxScrollExtent) -
@@ -7999,7 +7992,7 @@ class _CalendarViewState extends State<_CalendarView>
     } else if (widget.view == CalendarView.month) {
       _resizingDetails.value.monthRowCount = 0;
       yPosition -= viewHeaderHeight;
-      xPosition = localPosition.dx;
+      xPosition = details.localPosition.dx;
       if (isBackwardResize) {
         xPosition += padding;
       } else if (isForwardResize) {
@@ -8015,7 +8008,7 @@ class _CalendarViewState extends State<_CalendarView>
         return;
       }
 
-      xPosition = localPosition.dx;
+      xPosition = details.localPosition.dx;
       yPosition = appointmentView.appointmentRect!.top + viewHeaderHeight;
 
       _updateMaximumResizingPosition(
@@ -8049,7 +8042,10 @@ class _CalendarViewState extends State<_CalendarView>
           ? _resizingDetails.value.appointmentView!.appointment!.actualStartTime
           : _resizingDetails.value.appointmentView!.appointment!.actualEndTime;
     }
-    _resizingDetails.value.position.value = Offset(localPosition.dx, yPosition);
+    _resizingDetails.value.position.value = Offset(
+      details.localPosition.dx,
+      yPosition,
+    );
     if (CalendarViewHelper.shouldRaiseAppointmentResizeStartCallback(
       widget.calendar.onAppointmentResizeStart,
     )) {
@@ -8079,10 +8075,8 @@ class _CalendarViewState extends State<_CalendarView>
       widget.calendar.timeSlotViewSettings.timeRulerSize,
       widget.view,
     );
-    final RenderBox box = context.findRenderObject()! as RenderBox;
-    final Offset localPosition = box.globalToLocal(details.globalPosition);
     final bool isTimelineView = CalendarViewHelper.isTimelineView(widget.view);
-    double xPosition = localPosition.dx;
+    double xPosition = details.localPosition.dx;
     double yPosition = _resizingDetails.value.position.value!.dy;
     late DateTime resizingTime;
     final double timeIntervalHeight = _getTimeIntervalHeight(
@@ -8122,7 +8116,7 @@ class _CalendarViewState extends State<_CalendarView>
         widget.calendar.viewHeaderHeight,
         widget.view,
       );
-      double resizingPosition = localPosition.dy - viewHeaderHeight;
+      double resizingPosition = details.localPosition.dy - viewHeaderHeight;
       if (resizingPosition < 0) {
         resizingPosition = 0;
       } else if (resizingPosition > widget.height - viewHeaderHeight - 1) {
@@ -10261,20 +10255,13 @@ class _CalendarViewState extends State<_CalendarView>
     final DateTime? previousSelectedDate = _selectionPainter!.selectedDate;
     double xDetails = 0, yDetails = 0;
     bool isTapCallback = false;
-
     if (tapDetails != null) {
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(tapDetails.globalPosition);
       isTapCallback = true;
-      xDetails = localPosition.dx;
-      yDetails = localPosition.dy;
+      xDetails = tapDetails.localPosition.dx;
+      yDetails = tapDetails.localPosition.dy;
     } else if (longPressDetails != null) {
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(
-        longPressDetails.globalPosition,
-      );
-      xDetails = localPosition.dx;
-      yDetails = localPosition.dy;
+      xDetails = longPressDetails.localPosition.dx;
+      yDetails = longPressDetails.localPosition.dy;
     }
 
     final double viewHeaderHeight = CalendarViewHelper.getViewHeaderHeight(
@@ -10603,18 +10590,12 @@ class _CalendarViewState extends State<_CalendarView>
     double xDetails = 0, yDetails = 0;
     bool isTapCallback = false;
     if (tapDetails != null) {
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(tapDetails.globalPosition);
       isTapCallback = true;
-      xDetails = localPosition.dx;
-      yDetails = localPosition.dy;
+      xDetails = tapDetails.localPosition.dx;
+      yDetails = tapDetails.localPosition.dy;
     } else if (longPressDetails != null) {
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(
-        longPressDetails.globalPosition,
-      );
-      xDetails = localPosition.dx;
-      yDetails = localPosition.dy;
+      xDetails = longPressDetails.localPosition.dx;
+      yDetails = longPressDetails.localPosition.dy;
     }
 
     final double viewHeaderHeight = CalendarViewHelper.getViewHeaderHeight(
@@ -11148,18 +11129,12 @@ class _CalendarViewState extends State<_CalendarView>
       widget.calendar.monthViewSettings.numberOfWeeksInView,
     );
     if (tapDetails != null) {
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(tapDetails.globalPosition);
       isTappedCallback = true;
-      xDetails = localPosition.dx;
-      yDetails = localPosition.dy;
+      xDetails = tapDetails.localPosition.dx;
+      yDetails = tapDetails.localPosition.dy;
     } else if (longPressDetails != null) {
-      final RenderBox box = context.findRenderObject()! as RenderBox;
-      final Offset localPosition = box.globalToLocal(
-        longPressDetails.globalPosition,
-      );
-      xDetails = localPosition.dx;
-      yDetails = localPosition.dy;
+      xDetails = longPressDetails.localPosition.dx;
+      yDetails = longPressDetails.localPosition.dy;
     }
     if (!widget.focusNode.hasFocus) {
       widget.focusNode.requestFocus();
@@ -11795,9 +11770,10 @@ class _CalendarViewState extends State<_CalendarView>
 
   //// Handles the on tap callback for view header
   void _handleOnTapForViewHeader(TapUpDetails details, double width) {
-    final RenderBox box = context.findRenderObject()! as RenderBox;
-    final Offset localPosition = box.globalToLocal(details.globalPosition);
-    final DateTime tappedDate = _getTappedViewHeaderDate(localPosition, width)!;
+    final DateTime tappedDate = _getTappedViewHeaderDate(
+      details.localPosition,
+      width,
+    )!;
     _handleViewHeaderTapNavigation(tappedDate);
     if (!CalendarViewHelper.shouldRaiseCalendarTapCallback(
       widget.calendar.onTap,
@@ -11819,9 +11795,10 @@ class _CalendarViewState extends State<_CalendarView>
     LongPressStartDetails details,
     double width,
   ) {
-    final RenderBox box = context.findRenderObject()! as RenderBox;
-    final Offset localPosition = box.globalToLocal(details.globalPosition);
-    final DateTime tappedDate = _getTappedViewHeaderDate(localPosition, width)!;
+    final DateTime tappedDate = _getTappedViewHeaderDate(
+      details.localPosition,
+      width,
+    )!;
     _handleViewHeaderTapNavigation(tappedDate);
     if (!CalendarViewHelper.shouldRaiseCalendarLongPressCallback(
       widget.calendar.onLongPress,
@@ -12986,12 +12963,9 @@ class _CalendarViewState extends State<_CalendarView>
       case CalendarView.week:
       case CalendarView.workWeek:
         {
-          if (y >= _timeIntervalHeight * _horizontalLinesCount!) {
-            y =
-                _timeIntervalHeight * _horizontalLinesCount! -
-                1; // -1 keeps y within last valid slot (inclusive upper bound)
-          }
-          if (x > width || x < 0) {
+          if (y >= _timeIntervalHeight * _horizontalLinesCount! ||
+              x > width ||
+              x < 0) {
             return null;
           }
           cellWidth = width / widget.visibleDates.length;
@@ -14607,10 +14581,9 @@ class _MultiChildContainerRenderObject extends RenderStack {
     this._width,
     this._height,
     this.builder, {
-    CustomPainter? painter,
+    this._painter,
     TextDirection? direction,
-  }) : _painter = painter,
-       super(textDirection: direction);
+  }) : super(textDirection: direction);
 
   final MonthCellBuilder? builder;
 
@@ -15005,9 +14978,6 @@ DateTime? _timeFromPosition(
       while (hour >= endHour) {
         hour = ((hour - endHour) + startHour).toInt();
       }
-    } else if (hour > 23) {
-      // Clamp to last valid hour; DateTime constructor does not accept hour >= 24
-      hour = 23;
     }
     return DateTime(date.year, date.month, date.day, hour, minute);
   }

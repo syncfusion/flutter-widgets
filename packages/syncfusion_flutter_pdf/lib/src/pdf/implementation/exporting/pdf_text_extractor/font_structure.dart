@@ -747,11 +747,11 @@ class FontStructure {
             widthArray = w[i]! as PdfArray;
             for (int j = 0; j < widthArray.count; j++) {
               if (!_containsCmap) {
-                _fontGlyphWidth![index] =
-                    (widthArray[j]! as PdfNumber).value!.toInt();
+                _fontGlyphWidth![index] = (widthArray[j]! as PdfNumber).value!
+                    .toInt();
               } else if (!_fontGlyphWidth!.containsKey(index)) {
-                _fontGlyphWidth![index] =
-                    (widthArray[j]! as PdfNumber).value!.toInt();
+                _fontGlyphWidth![index] = (widthArray[j]! as PdfNumber).value!
+                    .toInt();
               }
               index++;
             }
@@ -767,12 +767,12 @@ class FontStructure {
             widthArray = (w[i]! as PdfReferenceHolder).object as PdfArray?;
             for (int j = 0; j < widthArray!.count; j++) {
               if (!_containsCmap) {
-                _fontGlyphWidth![index] =
-                    (widthArray[j]! as PdfNumber).value!.toInt();
+                _fontGlyphWidth![index] = (widthArray[j]! as PdfNumber).value!
+                    .toInt();
               } else {
                 if (!_fontGlyphWidth!.containsKey(index)) {
-                  _fontGlyphWidth![index] =
-                      (widthArray[j]! as PdfNumber).value!.toInt();
+                  _fontGlyphWidth![index] = (widthArray[j]! as PdfNumber).value!
+                      .toInt();
                 }
               }
               index++;
@@ -792,14 +792,14 @@ class FontStructure {
     int firstChar = 0;
     final PdfDictionary dictionary = fontDictionary;
     if (dictionary.containsKey(PdfDictionaryProperties.dw)) {
-      defaultGlyphWidth =
-          (dictionary[PdfDictionaryProperties.dw]! as PdfNumber).value!
-              .toDouble();
+      defaultGlyphWidth = (dictionary[PdfDictionaryProperties.dw]! as PdfNumber)
+          .value!
+          .toDouble();
     }
     if (dictionary.containsKey(PdfDictionaryProperties.firstChar)) {
-      firstChar =
-          (dictionary[PdfDictionaryProperties.firstChar]! as PdfNumber).value!
-              .toInt();
+      firstChar = (dictionary[PdfDictionaryProperties.firstChar]! as PdfNumber)
+          .value!
+          .toInt();
     }
     _fontGlyphWidth = <int, int>{};
     PdfArray? w;
@@ -863,25 +863,26 @@ class FontStructure {
                   final String mappingString = characterMapTable[index]!;
                   final int entryValue = mappingString.codeUnitAt(0);
                   if (!_fontGlyphWidth!.containsKey(entryValue)) {
-                    _fontGlyphWidth![entryValue] =
-                        (tempW[j]! as PdfNumber).value!.toInt();
+                    _fontGlyphWidth![entryValue] = (tempW[j]! as PdfNumber)
+                        .value!
+                        .toInt();
                   }
                 } else if (differencesDictionary.containsKey(
                   index.toString(),
                 )) {
                   if (!_fontGlyphWidth!.containsKey(index)) {
-                    _fontGlyphWidth![index] =
-                        (tempW[j]! as PdfNumber).value!.toInt();
+                    _fontGlyphWidth![index] = (tempW[j]! as PdfNumber).value!
+                        .toInt();
                   }
                 } else {
                   if (!_fontGlyphWidth!.containsKey(index)) {
-                    _fontGlyphWidth![index] =
-                        (tempW[j]! as PdfNumber).value!.toInt();
+                    _fontGlyphWidth![index] = (tempW[j]! as PdfNumber).value!
+                        .toInt();
                   }
                 }
               } else {
-                _fontGlyphWidth![index] =
-                    (tempW[j]! as PdfNumber).value!.toInt();
+                _fontGlyphWidth![index] = (tempW[j]! as PdfNumber).value!
+                    .toInt();
               }
             }
           } else {
@@ -1531,16 +1532,14 @@ class FontStructure {
                   }
                   endOfTable = i;
                   if (tempStringList.length > 1) {
-                    startRange =
-                        int.parse(
-                          tempStringList[0],
-                          radix: 16,
-                        ).toSigned(64).toDouble();
-                    endRange =
-                        int.parse(
-                          tempStringList[1],
-                          radix: 16,
-                        ).toSigned(64).toDouble();
+                    startRange = int.parse(
+                      tempStringList[0],
+                      radix: 16,
+                    ).toSigned(64).toDouble();
+                    endRange = int.parse(
+                      tempStringList[1],
+                      radix: 16,
+                    ).toSigned(64).toDouble();
                     int t = 0;
                     for (
                       double j = startRange, k = 0;
@@ -1576,16 +1575,14 @@ class FontStructure {
                 } else {
                   tempStringList = getHexCode(tableEntry[i]);
                   if (tempStringList.length == 3) {
-                    startRange =
-                        int.parse(
-                          tempStringList[0],
-                          radix: 16,
-                        ).toSigned(64).toDouble();
-                    endRange =
-                        int.parse(
-                          tempStringList[1],
-                          radix: 16,
-                        ).toSigned(64).toDouble();
+                    startRange = int.parse(
+                      tempStringList[0],
+                      radix: 16,
+                    ).toSigned(64).toDouble();
+                    endRange = int.parse(
+                      tempStringList[1],
+                      radix: 16,
+                    ).toSigned(64).toDouble();
                     String mapValueHex = tempStringList[2];
                     if (tempStringList[2].length > 4) {
                       final String mapFirstHex = mapValueHex.substring(0, 4);
@@ -1731,8 +1728,8 @@ class FontStructure {
                 text = (differences[i]! as PdfName).name;
                 if ((fontType!.name == 'Type1') && (text == '.notdef')) {
                   text = ' ';
-                  differencesDictionary[differenceCount
-                      .toString()] = getLatinCharacter(text);
+                  differencesDictionary[differenceCount.toString()] =
+                      getLatinCharacter(text);
                   differenceCount++;
                 } else {
                   text = getLatinCharacter(text);
@@ -1740,8 +1737,8 @@ class FontStructure {
                   if (!differencesDictionary.containsKey(
                     differenceCount.toString(),
                   )) {
-                    differencesDictionary[differenceCount
-                        .toString()] = getLatinCharacter(text);
+                    differencesDictionary[differenceCount.toString()] =
+                        getLatinCharacter(text);
                   }
                   differenceCount++;
                 }
@@ -2834,10 +2831,9 @@ class FontStructure {
           decodedList.add(listElement);
         }
         final String tempString = encodedText.substring(textStart + 1, textEnd);
-        listElement =
-            isHex
-                ? getHexaDecimalCJKString(tempString)
-                : getLiteralString(tempString);
+        listElement = isHex
+            ? getHexaDecimalCJKString(tempString)
+            : getLiteralString(tempString);
         decodedText += listElement;
         listElement = skipEscapeSequence(listElement);
         if (listElement.isNotEmpty) {

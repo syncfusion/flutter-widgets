@@ -187,7 +187,8 @@ class VisibleLineInfo implements Comparable<VisibleLineInfo> {
   /// Returns a string describing the state of the object.
   @override
   String toString() {
-    final String sb = '''
+    final String sb =
+        '''
             VisibleLineInfo {
             visibleIndex = $_visibleIndex
             lineIndex =  $lineIndex

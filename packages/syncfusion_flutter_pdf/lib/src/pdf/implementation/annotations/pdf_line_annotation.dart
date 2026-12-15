@@ -122,10 +122,9 @@ class PdfLineAnnotation extends PdfAnnotation {
 
   // Properties
   /// Gets the leader line.
-  int get leaderLine =>
-      PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._obtainLeaderLine()
-          : _helper.leaderLine;
+  int get leaderLine => PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
+      ? _helper._obtainLeaderLine()
+      : _helper.leaderLine;
 
   /// Sets the leader line.
   set leaderLine(int value) {
@@ -141,8 +140,8 @@ class PdfLineAnnotation extends PdfAnnotation {
   /// Gets the line points of the annotation.
   List<int> get linePoints =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._obtainLinePoints()
-          : _helper.points;
+      ? _helper._obtainLinePoints()
+      : _helper.points;
 
   /// Sets the line points of the annotation.
   set linePoints(List<int> value) {
@@ -160,8 +159,8 @@ class PdfLineAnnotation extends PdfAnnotation {
   /// Gets the line intent of the annotation.
   PdfLineIntent get lineIntent =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._obtainLineIntent()
-          : _lineIntent;
+      ? _helper._obtainLineIntent()
+      : _lineIntent;
 
   /// Sets the line intent of the annotation.
   set lineIntent(PdfLineIntent value) {
@@ -177,10 +176,9 @@ class PdfLineAnnotation extends PdfAnnotation {
   }
 
   /// Gets the line caption of the annotation.
-  bool get lineCaption =>
-      PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._obtainLineCaption()
-          : _lineCaption;
+  bool get lineCaption => PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
+      ? _helper._obtainLineCaption()
+      : _lineCaption;
 
   /// Sets the line caption of the annotation.
   set lineCaption(bool value) {
@@ -195,8 +193,8 @@ class PdfLineAnnotation extends PdfAnnotation {
   /// Gets the leader line extension.
   int get leaderLineExt =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._obtainLeaderExt()
-          : _leaderLineExt;
+      ? _helper._obtainLeaderExt()
+      : _leaderLineExt;
 
   /// Sets the leader line extension.
   set leaderLineExt(int value) {
@@ -211,8 +209,8 @@ class PdfLineAnnotation extends PdfAnnotation {
   /// Gets the begin line style of the annotation.
   PdfLineEndingStyle get beginLineStyle =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._getLineStyle(0)
-          : _beginLineStyle;
+      ? _helper._getLineStyle(0)
+      : _beginLineStyle;
 
   /// Sets the end line style of the annotation.
   set beginLineStyle(PdfLineEndingStyle value) {
@@ -241,8 +239,8 @@ class PdfLineAnnotation extends PdfAnnotation {
   /// Gets the end line style of the annotation.
   PdfLineEndingStyle get endLineStyle =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._getLineStyle(1)
-          : _endLineStyle;
+      ? _helper._getLineStyle(1)
+      : _endLineStyle;
 
   /// Sets the end line style of the annotation.
   set endLineStyle(PdfLineEndingStyle value) {
@@ -271,8 +269,8 @@ class PdfLineAnnotation extends PdfAnnotation {
   /// Gets the caption type of the annotation.
   PdfLineCaptionType get captionType =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _helper._obtainCaptionType()
-          : _captionType;
+      ? _helper._obtainCaptionType()
+      : _captionType;
 
   /// Sets the caption type of the annotation.
   set captionType(PdfLineCaptionType value) {
@@ -632,8 +630,9 @@ class PdfLineAnnotationHelper extends PdfAnnotationHelper {
     final PdfStringFormat format = PdfStringFormat();
     format.alignment = PdfTextAlignment.center;
     format.lineAlignment = PdfVerticalAlignment.middle;
-    final double lineWidth =
-        mFont.measureString(lineAnnotation.text, format: format).width;
+    final double lineWidth = mFont
+        .measureString(lineAnnotation.text, format: format)
+        .width;
     final List<int> linePoints = _obtainLinePoints();
     if (linePoints.length == 4) {
       final double x1 = linePoints[0].toDouble();
@@ -872,14 +871,13 @@ class PdfLineAnnotationHelper extends PdfAnnotationHelper {
       final bool isContainsMeasure = helper.dictionary!.items!.containsKey(
         PdfName(PdfDictionaryProperties.measure),
       );
-      final double length =
-          caption == 'Top'
-              ? isContainsMeasure
-                  ? 2 * font.height
-                  : font.height
-              : isContainsMeasure
-              ? 3 * (font.height / 2)
-              : font.height / 2;
+      final double length = caption == 'Top'
+          ? isContainsMeasure
+                ? 2 * font.height
+                : font.height
+          : isContainsMeasure
+          ? 3 * (font.height / 2)
+          : font.height / 2;
       captionPosition = helper.getAxisValue(centerPoint, angle + 90, length);
     } else {
       captionPosition = helper.getAxisValue(
@@ -1080,26 +1078,22 @@ class PdfLineAnnotationHelper extends PdfAnnotationHelper {
         }
         bounds =
             PdfAnnotationHelper.getHelper(lineAnnotation).isLoadedAnnotation
-                ? PdfAnnotationHelper.getHelper(
-                  lineAnnotation,
-                ).calculateLineBounds(
-                  lPoints,
-                  lineAnnotation.leaderLineExt,
-                  lineAnnotation.leaderLine,
-                  _obtainLeaderOffset(),
-                  lineStyle,
-                  lineAnnotation.border.width,
-                )
-                : PdfAnnotationHelper.getHelper(
-                  lineAnnotation,
-                ).calculateLineBounds(
-                  lPoints,
-                  lineAnnotation.leaderLineExt,
-                  leaderLine,
-                  0,
-                  lineStyle,
-                  lineAnnotation.border.width,
-                );
+            ? PdfAnnotationHelper.getHelper(lineAnnotation).calculateLineBounds(
+                lPoints,
+                lineAnnotation.leaderLineExt,
+                lineAnnotation.leaderLine,
+                _obtainLeaderOffset(),
+                lineStyle,
+                lineAnnotation.border.width,
+              )
+            : PdfAnnotationHelper.getHelper(lineAnnotation).calculateLineBounds(
+                lPoints,
+                lineAnnotation.leaderLineExt,
+                leaderLine,
+                0,
+                lineStyle,
+                lineAnnotation.border.width,
+              );
         bounds = PdfRectangle(
           bounds.left - 8,
           bounds.top - 8,

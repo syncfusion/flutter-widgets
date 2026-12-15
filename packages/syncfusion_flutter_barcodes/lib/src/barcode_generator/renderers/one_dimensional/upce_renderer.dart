@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../base/symbology_base.dart';
 import '../../utils/helper.dart';
 import 'symbology_base_renderer.dart';
@@ -55,8 +56,10 @@ class UPCERenderer extends SymbologyRenderer {
     if (showValue) {
       singleDigitValues[1] = measureText('0', textStyle).width;
       singleDigitValues[1] = singleDigitValues[1]! + additionalWidth;
-      singleDigitValues[3] =
-          measureText(_encodedValue[_encodedValue.length - 1], textStyle).width;
+      singleDigitValues[3] = measureText(
+        _encodedValue[_encodedValue.length - 1],
+        textStyle,
+      ).width;
       singleDigitValues[3] = singleDigitValues[3]! + additionalWidth;
     } else {
       singleDigitValues[1] = singleDigitValues[3] = 0;
@@ -64,15 +67,14 @@ class UPCERenderer extends SymbologyRenderer {
 
     final double width =
         size.width - (singleDigitValues[1]! + singleDigitValues[3]!);
-    double left =
-        symbology?.module == null
-            ? offset.dx
-            : getLeftPosition(
-              barTotalLength,
-              symbology?.module,
-              width,
-              offset.dx + singleDigitValues[1]!,
-            );
+    double left = symbology?.module == null
+        ? offset.dx
+        : getLeftPosition(
+            barTotalLength,
+            symbology?.module,
+            width,
+            offset.dx + singleDigitValues[1]!,
+          );
     final Rect barCodeRect = Rect.fromLTRB(
       offset.dx,
       offset.dy,
@@ -93,11 +95,10 @@ class UPCERenderer extends SymbologyRenderer {
     for (int i = 0; i < code.length; i++) {
       final String codeValue = code[i];
       final bool hasExtraHeight = getHasExtraHeight(i, code);
-      final double barHeight =
-          hasExtraHeight
-              ? size.height +
-                  (showValue ? (textSize!.height * 0.5) + textSpacing : 0)
-              : size.height;
+      final double barHeight = hasExtraHeight
+          ? size.height +
+                (showValue ? (textSize!.height * 0.5) + textSpacing : 0)
+          : size.height;
       final int codeLength = codeValue.length;
       for (int j = 0; j < codeLength; j++) {
         final bool canDraw = codeValue[j] == '1';
@@ -337,8 +338,9 @@ class UPCERenderer extends SymbologyRenderer {
     final String upceValue = _getUPCValue(value);
     final Map<String, String> structureValue = _getStructure();
     final int actualValue = int.parse(upceValue[upceValue.length - 1]);
-    final String structure =
-        structureValue.entries.elementAt(actualValue).value;
+    final String structure = structureValue.entries
+        .elementAt(actualValue)
+        .value;
     code.add(endDigits);
     code.add(endBars);
     code.add(_encoding(upceValue, value, structure));
