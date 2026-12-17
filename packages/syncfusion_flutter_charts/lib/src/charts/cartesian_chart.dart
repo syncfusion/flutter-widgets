@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/rendering.dart';
-import 'package:material_ui/material_ui.dart' hide Image;
+import 'package:material_ui/material_ui.dart' hide Image, LoadingIndicator;
 import 'package:syncfusion_flutter_core/localizations.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 

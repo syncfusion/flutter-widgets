@@ -200,30 +200,34 @@ class RenderChartArea extends RenderBox
   RenderChartArea() {
     final GestureArenaTeam team = GestureArenaTeam();
 
-    _tapGestureRecognizer = TapGestureRecognizer()
-      ..team = team
-      ..onTapDown = _handleTapDown
-      ..onTapUp = _handleTapUp
-      ..gestureSettings = gestureSettings;
+    _tapGestureRecognizer =
+        TapGestureRecognizer()
+          ..team = team
+          ..onTapDown = _handleTapDown
+          ..onTapUp = _handleTapUp
+          ..gestureSettings = gestureSettings;
 
-    _doubleTapGestureRecognizer = DoubleTapGestureRecognizer()
-      ..onDoubleTapDown = _handleDoubleTapDown
-      ..onDoubleTap = _handleDoubleTap
-      ..onDoubleTapCancel = _handleDoubleTapCancel
-      ..gestureSettings = gestureSettings;
+    _doubleTapGestureRecognizer =
+        DoubleTapGestureRecognizer()
+          ..onDoubleTapDown = _handleDoubleTapDown
+          ..onDoubleTap = _handleDoubleTap
+          ..onDoubleTapCancel = _handleDoubleTapCancel
+          ..gestureSettings = gestureSettings;
 
-    _longPressGestureRecognizer = LongPressGestureRecognizer()
-      ..team = team
-      ..onLongPressStart = _handleLongPressStart
-      ..onLongPressMoveUpdate = _handleLongPressMoveUpdate
-      ..onLongPressEnd = _handleLongPressEnd
-      ..gestureSettings = gestureSettings;
+    _longPressGestureRecognizer =
+        LongPressGestureRecognizer()
+          ..team = team
+          ..onLongPressStart = _handleLongPressStart
+          ..onLongPressMoveUpdate = _handleLongPressMoveUpdate
+          ..onLongPressEnd = _handleLongPressEnd
+          ..gestureSettings = gestureSettings;
 
-    _scaleGestureRecognizer = ScaleGestureRecognizer()
-      ..onStart = _handleScaleStart
-      ..onUpdate = _handleScaleUpdate
-      ..onEnd = _handleScaleEnd
-      ..gestureSettings = gestureSettings;
+    _scaleGestureRecognizer =
+        ScaleGestureRecognizer()
+          ..onStart = _handleScaleStart
+          ..onUpdate = _handleScaleUpdate
+          ..onEnd = _handleScaleEnd
+          ..gestureSettings = gestureSettings;
   }
 
   void _initializeDragGestureRecognizers() {
@@ -265,19 +269,23 @@ class RenderChartArea extends RenderBox
     final GestureArenaTeam team = GestureArenaTeam();
     final bool canHandleHorizontalDrag = canHandleXYDrag || canHandleXDrag;
     final bool canHandleVerticalDrag = canHandleXYDrag || canHandleYDrag;
-    _horizontalDragGestureRecognizer = HorizontalDragGestureRecognizer()
-      ..team = team
-      ..onStart = canHandleHorizontalDrag ? _handleHorizontalDragStart : null
-      ..onUpdate = canHandleHorizontalDrag ? _handleHorizontalDragUpdate : null
-      ..onEnd = canHandleHorizontalDrag ? _handleHorizontalDragEnd : null
-      ..gestureSettings = gestureSettings;
+    _horizontalDragGestureRecognizer =
+        HorizontalDragGestureRecognizer()
+          ..team = team
+          ..onStart =
+              canHandleHorizontalDrag ? _handleHorizontalDragStart : null
+          ..onUpdate =
+              canHandleHorizontalDrag ? _handleHorizontalDragUpdate : null
+          ..onEnd = canHandleHorizontalDrag ? _handleHorizontalDragEnd : null
+          ..gestureSettings = gestureSettings;
 
-    _verticalDragGestureRecognizer = VerticalDragGestureRecognizer()
-      ..team = team
-      ..onStart = canHandleVerticalDrag ? _handleVerticalDragStart : null
-      ..onUpdate = canHandleVerticalDrag ? _handleVerticalDragUpdate : null
-      ..onEnd = canHandleVerticalDrag ? _handleVerticalDragEnd : null
-      ..gestureSettings = gestureSettings;
+    _verticalDragGestureRecognizer =
+        VerticalDragGestureRecognizer()
+          ..team = team
+          ..onStart = canHandleVerticalDrag ? _handleVerticalDragStart : null
+          ..onUpdate = canHandleVerticalDrag ? _handleVerticalDragUpdate : null
+          ..onEnd = canHandleVerticalDrag ? _handleVerticalDragEnd : null
+          ..gestureSettings = gestureSettings;
   }
 
   GlobalKey? legendKey;
@@ -1696,10 +1704,10 @@ class RenderCartesianChartPlotArea extends RenderChartPlotArea {
                 final String groupName = stacked.groupName;
                 final int size =
                     sbsDetails!.isNotEmpty &&
-                        groupingKeys.isNotEmpty &&
-                        groupingKeys.containsKey(groupName)
-                    ? sbsDetails![groupingKeys[groupName]]!.length
-                    : 0;
+                            groupingKeys.isNotEmpty &&
+                            groupingKeys.containsKey(groupName)
+                        ? sbsDetails![groupingKeys[groupName]]!.length
+                        : 0;
                 bool isSameType = false;
                 StackingSeriesMixin? previous;
                 if (size > 0) {
@@ -1839,9 +1847,8 @@ class RenderCartesianChartPlotArea extends RenderChartPlotArea {
             sbs.sbsInfo = DoubleRange(0, 1);
           }
 
-          final int seriesCount = sbs.xAxis != null
-              ? sbs.xAxis!.sbsSeriesCount
-              : 0;
+          final int seriesCount =
+              sbs.xAxis != null ? sbs.xAxis!.sbsSeriesCount : 0;
           if ((sbs as ClusterSeriesMixin)._clusterIndex == 0) {
             startPosition =
                 -_primaryAxisAdjacentDataPointsMinDiff * (totalWidth / 2);
@@ -2035,11 +2042,14 @@ class RenderCartesianAxes extends RenderBox
         >,
         ChartAreaUpdateMixin {
   RenderCartesianAxes({
-    required this._vsync,
-    required this._enableAxisAnimation,
-    required this._isTransposed,
-    required this._chartThemeData,
-  });
+    required TickerProvider vsync,
+    required bool enableAxisAnimation,
+    required bool isTransposed,
+    required SfChartThemeData chartThemeData,
+  }) : _vsync = vsync,
+       _enableAxisAnimation = enableAxisAnimation,
+       _isTransposed = isTransposed,
+       _chartThemeData = chartThemeData;
   RenderBehaviorArea? behaviorArea;
   BoxConstraints? _plotAreaConstraints;
   Offset plotAreaOffset = Offset.zero;
@@ -2545,9 +2555,8 @@ class RenderCartesianAxes extends RenderBox
   }) {
     RenderChartAxis? child = firstChild;
     while (child != null) {
-      child.renderType = onSeries
-          ? AxisRender.overPlotBand
-          : AxisRender.underPlotBand;
+      child.renderType =
+          onSeries ? AxisRender.overPlotBand : AxisRender.underPlotBand;
       context.paintChild(
         child,
         (child.parentData! as BoxParentData).offset + offset,
@@ -3334,10 +3343,8 @@ class RenderCircularAnnotationArea extends RenderStack
       );
       final Offset offset = Offset(angle.dx, angle.dy);
       final double width = percentToValue(annotations![index].width, minSize)!;
-      final double height = percentToValue(
-        annotations![index].height,
-        minSize,
-      )!;
+      final double height =
+          percentToValue(annotations![index].height, minSize)!;
 
       if (height > 0 && width > 0) {
         final BoxConstraints childConstraints = BoxConstraints(
@@ -3521,9 +3528,10 @@ class RenderLoadingIndicator extends RenderProxyBox
 
   void _handlePlotAreaSwipe(Velocity swipeVelocity) {
     final double minsSwipeVelocity = _isDesktop ? 0.0 : 240.0;
-    final double velocity = isTransposed
-        ? swipeVelocity.pixelsPerSecond.dy
-        : swipeVelocity.pixelsPerSecond.dx;
+    final double velocity =
+        isTransposed
+            ? swipeVelocity.pixelsPerSecond.dy
+            : swipeVelocity.pixelsPerSecond.dx;
     if (velocity.abs() < minsSwipeVelocity) {
       _startPosition = Offset.zero;
       _endPosition = Offset.zero;
@@ -3532,27 +3540,30 @@ class RenderLoadingIndicator extends RenderProxyBox
 
     ChartSwipeDirection direction;
     if (isTransposed) {
-      direction = _isDesktop
-          ? _endPosition.dy > _startPosition.dy
-                ? ChartSwipeDirection.end
-                : ChartSwipeDirection.start
-          : velocity > 0
-          ? ChartSwipeDirection.start
-          : ChartSwipeDirection.end;
+      direction =
+          _isDesktop
+              ? _endPosition.dy > _startPosition.dy
+                  ? ChartSwipeDirection.end
+                  : ChartSwipeDirection.start
+              : velocity > 0
+              ? ChartSwipeDirection.start
+              : ChartSwipeDirection.end;
     } else {
-      direction = _isDesktop
-          ? _endPosition.dx > _startPosition.dx
-                ? ChartSwipeDirection.start
-                : ChartSwipeDirection.end
-          : velocity > 0
-          ? ChartSwipeDirection.start
-          : ChartSwipeDirection.end;
+      direction =
+          _isDesktop
+              ? _endPosition.dx > _startPosition.dx
+                  ? ChartSwipeDirection.start
+                  : ChartSwipeDirection.end
+              : velocity > 0
+              ? ChartSwipeDirection.start
+              : ChartSwipeDirection.end;
     }
 
     if (isInversed) {
-      direction = direction == ChartSwipeDirection.start
-          ? ChartSwipeDirection.end
-          : ChartSwipeDirection.start;
+      direction =
+          direction == ChartSwipeDirection.start
+              ? ChartSwipeDirection.end
+              : ChartSwipeDirection.start;
     }
 
     final bool verticallyDragging =
@@ -3570,11 +3581,8 @@ class RenderLoadingIndicator extends RenderProxyBox
     _endPosition = Offset.zero;
 
     bool buildLoadMoreIndicator = false;
-    final List<RenderChartAxis> axes = (parent! as RenderBehaviorArea)
-        .cartesianAxes!
-        .axes
-        .values
-        .toList();
+    final List<RenderChartAxis> axes =
+        (parent! as RenderBehaviorArea).cartesianAxes!.axes.values.toList();
 
     for (int axisIndex = 0; axisIndex < axes.length; axisIndex++) {
       final RenderChartAxis axis = axes[axisIndex];
