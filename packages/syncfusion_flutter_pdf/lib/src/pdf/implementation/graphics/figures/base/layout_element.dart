@@ -50,13 +50,15 @@ abstract class PdfLayoutElement {
     if (page != null) {
       final PdfLayoutParams param = PdfLayoutParams();
       param.page = page;
-      param.bounds =
-          bounds != null ? PdfRectangle.fromRect(bounds) : PdfRectangle.empty;
+      param.bounds = bounds != null
+          ? PdfRectangle.fromRect(bounds)
+          : PdfRectangle.empty;
       param.format = (format != null) ? format : PdfLayoutFormat();
       return _helper.layout(param);
     } else if (graphics != null) {
-      final PdfRectangle rectangle =
-          bounds != null ? PdfRectangle.fromRect(bounds) : PdfRectangle.empty;
+      final PdfRectangle rectangle = bounds != null
+          ? PdfRectangle.fromRect(bounds)
+          : PdfRectangle.empty;
       if (rectangle.x != 0 || rectangle.y != 0) {
         final PdfGraphicsState gState = graphics.save();
         graphics.translateTransform(rectangle.x, rectangle.y);

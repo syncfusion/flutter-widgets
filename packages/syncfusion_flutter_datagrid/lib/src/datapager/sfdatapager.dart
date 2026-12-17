@@ -4,8 +4,8 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/localizations.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -578,12 +578,11 @@ class SfDataPagerState extends State<SfDataPager> {
     /// Set page count in DataGridSource.
     _setPageCountInDataGridSource(widget.pageCount);
     _defaultPagerDimension = Size(300.0, _getDefaultDimensionHeight());
-    _scrollController =
-        ScrollController()..addListener(_handleScrollPositionChanged);
+    _scrollController = ScrollController()
+      ..addListener(_handleScrollPositionChanged);
     _itemGenerator = _DataPagerItemGenerator();
-    _controller =
-        widget.controller ?? DataPagerController()
-          ..addListener(_handleDataPagerControlPropertyChanged);
+    _controller = widget.controller ?? DataPagerController()
+      ..addListener(_handleDataPagerControlPropertyChanged);
     _addDelegateListener();
   }
 
@@ -986,14 +985,13 @@ class SfDataPagerState extends State<SfDataPager> {
         iconData,
         key: ValueKey<String>(type),
         size: 20,
-        color:
-            visible
-                ? colorScheme.brightness == Brightness.light
-                    ? _dataPagerThemeHelper!.disabledItemTextStyle!.color
+        color: visible
+            ? colorScheme.brightness == Brightness.light
+                  ? _dataPagerThemeHelper!.disabledItemTextStyle!.color
                         ?.withValues(alpha: 0.54)
-                    : _dataPagerThemeHelper!.disabledItemTextStyle!.color
+                  : _dataPagerThemeHelper!.disabledItemTextStyle!.color
                         ?.withValues(alpha: 0.65)
-                : _dataPagerThemeHelper!.disabledItemTextStyle!.color,
+            : _dataPagerThemeHelper!.disabledItemTextStyle!.color,
       );
     }
 
@@ -1117,8 +1115,8 @@ class SfDataPagerState extends State<SfDataPager> {
     );
     final int startIndex =
         _scrollController!.offset <= _scrollController!.position.minScrollExtent
-            ? 0
-            : _scrollController!.offset ~/ buttonSize;
+        ? 0
+        : _scrollController!.offset ~/ buttonSize;
 
     // Issue:
     //
@@ -1157,14 +1155,13 @@ class SfDataPagerState extends State<SfDataPager> {
           widget.itemWidth,
         );
 
-        double xPos =
-            widget.direction == Axis.horizontal
-                ? _isRTL
-                    ? _scrollViewExtent -
+        double xPos = widget.direction == Axis.horizontal
+            ? _isRTL
+                  ? _scrollViewExtent -
                         (element.index * buttonSize) -
                         buttonSize
-                    : element.index * buttonSize
-                : 0.0;
+                  : element.index * buttonSize
+            : 0.0;
 
         //  In vertical direction, If navigationItemWidth>itemWidth,
         //  the items will  align from starting position in order of aligning at the center
@@ -1177,10 +1174,9 @@ class SfDataPagerState extends State<SfDataPager> {
           );
         }
 
-        double yPos =
-            widget.direction == Axis.vertical
-                ? element.index * buttonSize
-                : 0.0;
+        double yPos = widget.direction == Axis.vertical
+            ? element.index * buttonSize
+            : 0.0;
 
         //  In horizontal direction, If navigationItemHeight>itemHeight,
         //  the items will  align from starting position in order of aligning at the center
@@ -1229,21 +1225,20 @@ class SfDataPagerState extends State<SfDataPager> {
     void setBorder() {
       border =
           _dataPagerThemeHelper!.itemBorderWidth != null &&
-                  _dataPagerThemeHelper!.itemBorderWidth! > 0.0
-              ? Border.all(
-                width: _dataPagerThemeHelper!.itemBorderWidth!,
-                color: _dataPagerThemeHelper!.itemBorderColor!,
-              )
-              : Border.all(width: 0.0, color: colorScheme.transparent);
+              _dataPagerThemeHelper!.itemBorderWidth! > 0.0
+          ? Border.all(
+              width: _dataPagerThemeHelper!.itemBorderWidth!,
+              color: _dataPagerThemeHelper!.itemBorderColor!,
+            )
+          : Border.all(width: 0.0, color: colorScheme.transparent);
     }
 
     if (pagerItem == null) {
       if (element == null) {
         visible = !_isNavigatorItemVisible(type!);
-        itemColor =
-            visible
-                ? _dataPagerThemeHelper!.itemColor!
-                : _dataPagerThemeHelper!.disabledItemColor!;
+        itemColor = visible
+            ? _dataPagerThemeHelper!.itemColor!
+            : _dataPagerThemeHelper!.disabledItemColor!;
 
         pagerItem = Semantics(
           label: '$type Page',
@@ -1253,19 +1248,17 @@ class SfDataPagerState extends State<SfDataPager> {
       } else {
         final bool isSelected = _checkIsSelectedIndex(element.index);
 
-        itemColor =
-            isSelected
-                ? _dataPagerThemeHelper!.selectedItemColor!
-                : _dataPagerThemeHelper!.itemColor!;
+        itemColor = isSelected
+            ? _dataPagerThemeHelper!.selectedItemColor!
+            : _dataPagerThemeHelper!.itemColor!;
 
         final int index = _resolveToItemIndexInView(element.index);
         pagerItem = Text(
           index.toString(),
           key: element.key,
-          style:
-              isSelected
-                  ? _dataPagerThemeHelper!.selectedItemTextStyle
-                  : _dataPagerThemeHelper!.itemTextStyle,
+          style: isSelected
+              ? _dataPagerThemeHelper!.selectedItemTextStyle
+              : _dataPagerThemeHelper!.itemTextStyle,
         );
         pagerItemKey = element.key;
       }
@@ -1285,16 +1278,14 @@ class SfDataPagerState extends State<SfDataPager> {
 
       if (element == null) {
         visible = !_isNavigatorItemVisible(type!);
-        itemColor =
-            visible
-                ? _dataPagerThemeHelper!.itemColor!
-                : _dataPagerThemeHelper!.disabledItemColor!;
+        itemColor = visible
+            ? _dataPagerThemeHelper!.itemColor!
+            : _dataPagerThemeHelper!.disabledItemColor!;
       } else {
         final bool isSelected = _checkIsSelectedIndex(element.index);
-        itemColor =
-            isSelected
-                ? _dataPagerThemeHelper!.selectedItemColor!
-                : _dataPagerThemeHelper!.itemColor!;
+        itemColor = isSelected
+            ? _dataPagerThemeHelper!.selectedItemColor!
+            : _dataPagerThemeHelper!.itemColor!;
       }
     }
 
@@ -1323,18 +1314,18 @@ class SfDataPagerState extends State<SfDataPager> {
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               key: pagerItemKey,
-              mouseCursor:
-                  visible
-                      ? WidgetStateMouseCursor.clickable
-                      : SystemMouseCursors.basic,
-              splashColor:
-                  visible ? colorScheme.splashColor : colorScheme.transparent,
-              hoverColor:
-                  visible ? colorScheme.hoverColor : colorScheme.transparent,
-              highlightColor:
-                  visible
-                      ? colorScheme.highlightColor
-                      : colorScheme.transparent,
+              mouseCursor: visible
+                  ? WidgetStateMouseCursor.clickable
+                  : SystemMouseCursors.basic,
+              splashColor: visible
+                  ? colorScheme.splashColor
+                  : colorScheme.transparent,
+              hoverColor: visible
+                  ? colorScheme.hoverColor
+                  : colorScheme.transparent,
+              highlightColor: visible
+                  ? colorScheme.highlightColor
+                  : colorScheme.transparent,
               onTap: () {
                 if (element != null) {
                   if (element.index == _currentPageIndex) {
@@ -1408,14 +1399,13 @@ class SfDataPagerState extends State<SfDataPager> {
     }
 
     //Set headerExtent
-    _headerExtent =
-        children.isEmpty
-            ? 0.0
-            : children.length *
-                _getButtonSize(
-                  widget.navigationItemHeight,
-                  widget.navigationItemWidth,
-                );
+    _headerExtent = children.isEmpty
+        ? 0.0
+        : children.length *
+              _getButtonSize(
+                widget.navigationItemHeight,
+                widget.navigationItemWidth,
+              );
 
     return children.isEmpty ? null : _getChildrenBasedOnDirection(children);
   }
@@ -1423,8 +1413,8 @@ class SfDataPagerState extends State<SfDataPager> {
   // dropdown
   Widget? _buildDropDownWidget() {
     if (widget.onRowsPerPageChanged != null) {
-      final List<Widget> availableRowsPerPage =
-          widget.availableRowsPerPage.map<DropdownMenuItem<int>>((int? value) {
+      final List<Widget> availableRowsPerPage = widget.availableRowsPerPage
+          .map<DropdownMenuItem<int>>((int? value) {
             return DropdownMenuItem<int>(
               value: value,
               child: Text(
@@ -1433,16 +1423,16 @@ class SfDataPagerState extends State<SfDataPager> {
                 textAlign: _isRTL ? TextAlign.right : TextAlign.left,
               ),
             );
-          }).toList();
+          })
+          .toList();
       return Padding(
         padding: const EdgeInsets.fromLTRB(0, 0, 16, 0),
         child: Container(
           width: _dropdownSize.width,
           height: _dropdownSize.height,
-          padding:
-              !_isRTL
-                  ? const EdgeInsets.fromLTRB(16, 8, 7, 8)
-                  : const EdgeInsets.fromLTRB(7, 8, 16, 8),
+          padding: !_isRTL
+              ? const EdgeInsets.fromLTRB(16, 8, 7, 8)
+              : const EdgeInsets.fromLTRB(7, 8, 16, 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(3.0),
             border: Border.all(
@@ -1518,14 +1508,13 @@ class SfDataPagerState extends State<SfDataPager> {
     }
 
     //Set footerExtent
-    _footerExtent =
-        children.isEmpty
-            ? 0.0
-            : children.length *
-                _getButtonSize(
-                  widget.navigationItemHeight,
-                  widget.navigationItemWidth,
-                );
+    _footerExtent = children.isEmpty
+        ? 0.0
+        : children.length *
+              _getButtonSize(
+                widget.navigationItemHeight,
+                widget.navigationItemWidth,
+              );
 
     return children.isEmpty ? null : _getChildrenBasedOnDirection(children);
   }
@@ -1553,15 +1542,13 @@ class SfDataPagerState extends State<SfDataPager> {
     // Need to remove once it fixed
     final double preScrollViewPortSize = _scrollViewPortSize;
 
-    _scrollViewPortSize =
-        visibleItemsSize <= 0
-            ? size - _headerExtent - _footerExtent
-            : widget.visibleItemsCount * buttonSize;
+    _scrollViewPortSize = visibleItemsSize <= 0
+        ? size - _headerExtent - _footerExtent
+        : widget.visibleItemsCount * buttonSize;
 
-    _scrollViewPortSize =
-        _scrollViewExtent <= _scrollViewPortSize
-            ? _scrollViewExtent
-            : _scrollViewPortSize;
+    _scrollViewPortSize = _scrollViewExtent <= _scrollViewPortSize
+        ? _scrollViewExtent
+        : _scrollViewPortSize;
 
     // Reset the scroll offset
     // Case: VisibleItemsCount get fit into the view on orientation changed
@@ -1582,14 +1569,12 @@ class SfDataPagerState extends State<SfDataPager> {
     final Widget child = _buildScrollView();
 
     return Container(
-      width:
-          widget.direction == Axis.horizontal
-              ? _scrollViewPortSize
-              : _defaultPagerDimension.height,
-      height:
-          widget.direction == Axis.horizontal
-              ? _defaultPagerDimension.height
-              : _scrollViewPortSize,
+      width: widget.direction == Axis.horizontal
+          ? _scrollViewPortSize
+          : _defaultPagerDimension.height,
+      height: widget.direction == Axis.horizontal
+          ? _defaultPagerDimension.height
+          : _scrollViewPortSize,
       clipBehavior: Clip.antiAlias,
       decoration: const BoxDecoration(color: Colors.transparent),
       child: child,
@@ -1748,10 +1733,9 @@ class SfDataPagerState extends State<SfDataPager> {
 
     // DataPager
     final BoxConstraints dataPagerConstraint = BoxConstraints(
-      maxWidth:
-          canEnablePagerLabel
-              ? _getTotalDataPagerWidth(constraint) - getRowsPerPageLabelWidth()
-              : _getTotalDataPagerWidth(constraint),
+      maxWidth: canEnablePagerLabel
+          ? _getTotalDataPagerWidth(constraint) - getRowsPerPageLabelWidth()
+          : _getTotalDataPagerWidth(constraint),
       maxHeight: _getTotalDataPagerHeight(constraint),
     );
 
@@ -1770,24 +1754,22 @@ class SfDataPagerState extends State<SfDataPager> {
       width: dataPagerConstraint.maxWidth,
       height: dataPagerConstraint.maxHeight,
       child: Align(
-        alignment:
-            _isRTL
-                ? canEnablePagerLabel
-                    ? Alignment.centerRight
-                    : Alignment.center
-                : canEnablePagerLabel
-                ? Alignment.centerLeft
-                : Alignment.center,
+        alignment: _isRTL
+            ? canEnablePagerLabel
+                  ? Alignment.centerRight
+                  : Alignment.center
+            : canEnablePagerLabel
+            ? Alignment.centerLeft
+            : Alignment.center,
         child: SizedBox(
           width: _getDataPagerWidth(
             canEnableDataPagerLabel: canEnablePagerLabel,
             isDropDown: isDropDown,
           ),
           height: _getDataPagerHeight(),
-          child:
-              dataPagerLabel != null && isDropDown
-                  ? Row(children: <Widget>[pager, dataPagerLabel])
-                  : pager,
+          child: dataPagerLabel != null && isDropDown
+              ? Row(children: <Widget>[pager, dataPagerLabel])
+              : pager,
         ),
       ),
     );
@@ -1850,10 +1832,9 @@ class SfDataPagerState extends State<SfDataPager> {
       }
 
       if (oldWidget.availableRowsPerPage != widget.availableRowsPerPage) {
-        _rowsPerPage =
-            widget.availableRowsPerPage.contains(_rowsPerPage)
-                ? _rowsPerPage
-                : widget.availableRowsPerPage[0];
+        _rowsPerPage = widget.availableRowsPerPage.contains(_rowsPerPage)
+            ? _rowsPerPage
+            : widget.availableRowsPerPage[0];
       }
       if (isDataPagerControllerChanged) {
         if (oldWidget.pageCount != widget.pageCount) {
@@ -1863,9 +1844,8 @@ class SfDataPagerState extends State<SfDataPager> {
         oldWidget.controller!.removeListener(
           _handleDataPagerControlPropertyChanged,
         );
-        _controller =
-            widget.controller ?? _controller!
-              ..addListener(_handleDataPagerControlPropertyChanged);
+        _controller = widget.controller ?? _controller!
+          ..addListener(_handleDataPagerControlPropertyChanged);
       }
 
       if (_previousScreenSize != null) {
@@ -1906,16 +1886,16 @@ class SfDataPagerState extends State<SfDataPager> {
             _isDirty = false;
             return constraint.maxWidth >= _kMobileViewWidthOnWeb
                 ? SizedBox(
-                  width: _getTotalDataPagerWidth(constraint),
-                  height: _getTotalDataPagerHeight(constraint),
-                  child: _getChildrenBasedOnDirection(children),
-                )
-                : SizedBox(
-                  child: SingleChildScrollView(
-                    scrollDirection: widget.direction,
+                    width: _getTotalDataPagerWidth(constraint),
+                    height: _getTotalDataPagerHeight(constraint),
                     child: _getChildrenBasedOnDirection(children),
-                  ),
-                );
+                  )
+                : SizedBox(
+                    child: SingleChildScrollView(
+                      scrollDirection: widget.direction,
+                      child: _getChildrenBasedOnDirection(children),
+                    ),
+                  );
           } else {
             final Widget dataPager = _buildDataPager(constraint);
             _isDirty = false;
@@ -2081,8 +2061,7 @@ class _DataPagerItemRenderObject extends SingleChildRenderObjectWidget {
 }
 
 class _DataPagerItemRenderBox extends RenderProxyBox {
-  _DataPagerItemRenderBox({required this.element, required bool isDirty})
-    : _isDirty = isDirty;
+  _DataPagerItemRenderBox({required this.element, required this._isDirty});
 
   _ScrollableDataPagerItem element;
 
@@ -2149,9 +2128,10 @@ class _DataPagerItemPanelRenderBox extends RenderBox
           _DataPagerItemPanelParentData
         >,
         DebugOverflowIndicatorMixin {
-  _DataPagerItemPanelRenderBox({required Size viewSize, required bool isDirty})
-    : _isDirty = isDirty,
-      _viewSize = viewSize;
+  _DataPagerItemPanelRenderBox({
+    required this._viewSize,
+    required this._isDirty,
+  });
 
   bool get isDirty => _isDirty;
   bool _isDirty = false;

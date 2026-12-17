@@ -12,6 +12,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.7.0
   syncfusion_flutter_charts: 
     path: ../
 

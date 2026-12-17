@@ -120,8 +120,9 @@ class PdfUriAnnotation extends PdfActionLinkAnnotation {
 
   String? _getUriText() {
     String? uriText = '';
-    final PdfDictionary tempDictionary =
-        PdfAnnotationHelper.getHelper(this).dictionary!;
+    final PdfDictionary tempDictionary = PdfAnnotationHelper.getHelper(
+      this,
+    ).dictionary!;
     if (tempDictionary.containsKey(PdfDictionaryProperties.a)) {
       final PdfDictionary? dictionary =
           PdfCrossTable.dereference(tempDictionary[PdfDictionaryProperties.a])

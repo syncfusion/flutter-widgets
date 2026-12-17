@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../base/symbology_base.dart';
 import '../renderers/one_dimensional/symbology_base_renderer.dart';
 
@@ -81,24 +82,16 @@ class SfBarcodeGeneratorRenderObjectWidget extends LeafRenderObjectWidget {
 class _RenderBarcode extends RenderBox {
   /// Creates the RenderBarcode
   _RenderBarcode({
-    required String value,
-    required Symbology symbology,
-    required SymbologyRenderer symbologyRenderer,
-    required Color foregroundColor,
-    required bool showText,
-    required double textSpacing,
-    required TextStyle textStyle,
-    Size? textSize,
-    required TextAlign textAlign,
-  }) : _value = value,
-       _symbology = symbology,
-       _symbologyRenderer = symbologyRenderer,
-       _foregroundColor = foregroundColor,
-       _showText = showText,
-       _textSpacing = textSpacing,
-       _textStyle = textStyle,
-       _textSize = textSize,
-       _textAlign = textAlign;
+    required this._value,
+    required this._symbology,
+    required this._symbologyRenderer,
+    required this._foregroundColor,
+    required this._showText,
+    required this._textSpacing,
+    required this._textStyle,
+    this._textSize,
+    required this._textAlign,
+  });
 
   /// Represents the barcode value
   String _value;

@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../maps.dart';
 import '../controller/map_controller.dart';
@@ -196,15 +196,15 @@ class _ToolbarItemState extends State<_ToolbarItem> {
           boxShadow: <BoxShadow>[
             BoxShadow(
               color: const Color.fromARGB(61, 0, 0, 0),
-              blurRadius:
-                  _isHovered ? _hoveredShadowRadius : _defaultShadowRadius,
+              blurRadius: _isHovered
+                  ? _hoveredShadowRadius
+                  : _defaultShadowRadius,
               offset: const Offset(0.0, 2.0),
             ),
           ],
-          color:
-              _isLightTheme
-                  ? const Color.fromARGB(255, 250, 250, 250)
-                  : const Color.fromARGB(255, 66, 66, 66),
+          color: _isLightTheme
+              ? const Color.fromARGB(255, 250, 250, 250)
+              : const Color.fromARGB(255, 66, 66, 66),
         ),
         child: Container(
           height: _toolbarItemSize.height,
@@ -219,24 +219,23 @@ class _ToolbarItemState extends State<_ToolbarItem> {
             highlightColor: Colors.transparent,
             hoverColor: Colors.transparent,
             splashColor: Colors.transparent,
-            disabledColor:
-                _isLightTheme
-                    ? const Color.fromRGBO(0, 0, 0, 0.24)
-                    : const Color.fromRGBO(255, 255, 255, 0.24),
+            disabledColor: _isLightTheme
+                ? const Color.fromRGBO(0, 0, 0, 0.24)
+                : const Color.fromRGBO(255, 255, 255, 0.24),
             icon: Icon(widget.iconData),
             color:
                 widget.zoomPanBehavior.toolbarSettings.iconColor ??
                 (_isLightTheme
                     ? const Color.fromRGBO(0, 0, 0, 0.54)
                     : const Color.fromRGBO(255, 255, 255, 0.54)),
-            onPressed:
-                _enabled
-                    ? () {
-                      _handlePointerUp();
-                    }
-                    : null,
-            mouseCursor:
-                _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+            onPressed: _enabled
+                ? () {
+                    _handlePointerUp();
+                  }
+                : null,
+            mouseCursor: _enabled
+                ? SystemMouseCursors.click
+                : SystemMouseCursors.basic,
             tooltip: widget.tooltipText,
           ),
         ),
@@ -247,13 +246,13 @@ class _ToolbarItemState extends State<_ToolbarItem> {
   Color _getIconBackgroundColor() {
     return _isHovered
         ? widget.zoomPanBehavior.toolbarSettings.itemHoverColor ??
-            (_isLightTheme
-                ? const Color.fromRGBO(0, 0, 0, 0.08)
-                : const Color.fromRGBO(255, 255, 255, 0.12))
+              (_isLightTheme
+                  ? const Color.fromRGBO(0, 0, 0, 0.08)
+                  : const Color.fromRGBO(255, 255, 255, 0.12))
         : widget.zoomPanBehavior.toolbarSettings.itemBackgroundColor ??
-            (_isLightTheme
-                ? const Color.fromRGBO(250, 250, 250, 1)
-                : const Color.fromRGBO(66, 66, 66, 1));
+              (_isLightTheme
+                  ? const Color.fromRGBO(250, 250, 250, 1)
+                  : const Color.fromRGBO(66, 66, 66, 1));
   }
 
   void _handlePointerUp() {

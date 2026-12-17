@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../assist_view/theme.dart';
@@ -621,10 +621,9 @@ class _SfAIAssistViewState extends State<SfAIAssistView> {
 
   void _updateThemeData(BuildContext context) {
     _themeData = Theme.of(context);
-    _defaultThemeData =
-        _themeData.useMaterial3
-            ? AIAssistViewM3ThemeData(context)
-            : AIAssistViewM2ThemeData(context);
+    _defaultThemeData = _themeData.useMaterial3
+        ? AIAssistViewM3ThemeData(context)
+        : AIAssistViewM2ThemeData(context);
     _userDefinedThemeData = SfAIAssistViewTheme.of(context);
     final TextStyle contentBaseTextStyle = _themeData.textTheme.bodyMedium!
         .copyWith(color: _themeData.colorScheme.onSurface);
@@ -747,8 +746,9 @@ class _SfAIAssistViewState extends State<SfAIAssistView> {
     final TextStyle baseTextStyle = _themeData.textTheme.bodyMedium!.copyWith(
       color: _themeData.colorScheme.onSurface,
     );
-    final TextStyle defaultTextStyle =
-        _defaultThemeData.suggestionItemTextStyle!.resolve(states)!;
+    final TextStyle defaultTextStyle = _defaultThemeData
+        .suggestionItemTextStyle!
+        .resolve(states)!;
     if (_userDefinedThemeData.suggestionItemTextStyle != null) {
       userTextStyle = _userDefinedThemeData.suggestionItemTextStyle?.resolve(
         states,

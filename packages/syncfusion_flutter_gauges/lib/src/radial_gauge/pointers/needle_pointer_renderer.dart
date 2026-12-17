@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis_widget.dart';
@@ -17,45 +17,31 @@ import '../../radial_gauge/utils/radial_callback_args.dart';
 class RenderNeedlePointer extends RenderBox {
   /// Creates a object for [RenderNeedlePointer].
   RenderNeedlePointer({
-    required double value,
+    required this._value,
     required this.enableDragging,
     this.onValueChanged,
     this.onValueChangeStart,
     this.onValueChangeEnd,
     this.onValueChanging,
-    required KnobStyle knobStyle,
-    TailStyle? tailStyle,
-    Gradient? gradient,
-    required double needleLength,
-    required GaugeSizeUnit lengthUnit,
-    required double needleStartWidth,
-    required double needleEndWidth,
-    NeedlePointerRenderer? needlePointerRenderer,
-    Color? needleColor,
-    AnimationController? pointerAnimationController,
+    required this._knobStyle,
+    this._tailStyle,
+    this._gradient,
+    required this._needleLength,
+    required this._lengthUnit,
+    required this._needleStartWidth,
+    required this._needleEndWidth,
+    this._needlePointerRenderer,
+    this._needleColor,
+    this._pointerAnimationController,
     this.pointerInterval,
     required this.animationType,
     required this.enableAnimation,
     required this.isRadialGaugeAnimationEnabled,
-    required ValueNotifier<int> repaintNotifier,
-    required ThemeData themeData,
-    required SfColorScheme colorScheme,
-    required SfGaugeThemeData gaugeThemeData,
-  }) : _value = value,
-       _knobStyle = knobStyle,
-       _tailStyle = tailStyle,
-       _gradient = gradient,
-       _needleLength = needleLength,
-       _lengthUnit = lengthUnit,
-       _needleStartWidth = needleStartWidth,
-       _needleEndWidth = needleEndWidth,
-       _needleColor = needleColor,
-       _repaintNotifier = repaintNotifier,
-       _pointerAnimationController = pointerAnimationController,
-       _needlePointerRenderer = needlePointerRenderer,
-       _themeData = themeData,
-       _colorScheme = colorScheme,
-       _gaugeThemeData = gaugeThemeData;
+    required this._repaintNotifier,
+    required this._themeData,
+    required this._colorScheme,
+    required this._gaugeThemeData,
+  });
 
   double _actualTailLength = 0;
   late double _actualNeedleLength;
@@ -486,10 +472,10 @@ class RenderNeedlePointer extends RenderBox {
     );
     final double currentFactor =
         (axisRenderer!.renderer != null &&
-                axisRenderer!.renderer!.valueToFactor(value) != null)
-            ? axisRenderer!.renderer!.valueToFactor(value) ??
-                axisRenderer!.valueToFactor(value)
-            : axisRenderer!.valueToFactor(value);
+            axisRenderer!.renderer!.valueToFactor(value) != null)
+        ? axisRenderer!.renderer!.valueToFactor(value) ??
+              axisRenderer!.valueToFactor(value)
+        : axisRenderer!.valueToFactor(value);
     _angle = (currentFactor * _sweepAngle) + axisRenderer!.startAngle;
     _radian = getDegreeToRadian(_angle);
     _centerPoint = _axisCenter;
@@ -605,13 +591,12 @@ class RenderNeedlePointer extends RenderBox {
 
   /// To render the needle of the pointer
   void _renderNeedle(Canvas canvas, double pointerRadian) {
-    final Paint paint =
-        Paint()
-          ..color =
-              needleColor ??
-              _gaugeThemeData.needleColor ??
-              colorScheme.onSurface[255]!
-          ..style = PaintingStyle.fill;
+    final Paint paint = Paint()
+      ..color =
+          needleColor ??
+          _gaugeThemeData.needleColor ??
+          colorScheme.onSurface[255]!
+      ..style = PaintingStyle.fill;
 
     final Path path = Path();
     path.moveTo(_startLeftX, _startLeftY);
@@ -644,12 +629,11 @@ class RenderNeedlePointer extends RenderBox {
     canvas.translate(_centerPoint.dx, _centerPoint.dy);
     canvas.rotate(pointerRadian);
 
-    final Paint tailPaint =
-        Paint()
-          ..color =
-              tailStyle!.color ??
-              _gaugeThemeData.tailColor ??
-              colorScheme.onSurface[255]!;
+    final Paint tailPaint = Paint()
+      ..color =
+          tailStyle!.color ??
+          _gaugeThemeData.tailColor ??
+          colorScheme.onSurface[255]!;
 
     if (tailStyle!.gradient != null) {
       tailPaint.shader = tailStyle!.gradient!.createShader(
@@ -660,11 +644,10 @@ class RenderNeedlePointer extends RenderBox {
     canvas.drawPath(tailPath, tailPaint);
 
     if (tailStyle!.borderWidth > 0) {
-      final Paint tailStrokePaint =
-          Paint()
-            ..color = tailStyle!.borderColor ?? _gaugeThemeData.tailBorderColor
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = tailStyle!.borderWidth;
+      final Paint tailStrokePaint = Paint()
+        ..color = tailStyle!.borderColor ?? _gaugeThemeData.tailBorderColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = tailStyle!.borderWidth;
 
       canvas.drawPath(tailPath, tailStrokePaint);
     }
@@ -675,12 +658,11 @@ class RenderNeedlePointer extends RenderBox {
   /// To render the cap of needle
   void _renderCap(Canvas canvas, SfGaugeThemeData gaugeThemeData) {
     if (_actualCapRadius > 0) {
-      final Paint knobPaint =
-          Paint()
-            ..color =
-                knobStyle.color ??
-                gaugeThemeData.knobColor ??
-                colorScheme.onSurface[255]!;
+      final Paint knobPaint = Paint()
+        ..color =
+            knobStyle.color ??
+            gaugeThemeData.knobColor ??
+            colorScheme.onSurface[255]!;
 
       canvas.drawCircle(_axisCenter, _actualCapRadius, knobPaint);
 
@@ -690,11 +672,10 @@ class RenderNeedlePointer extends RenderBox {
           knobStyle.sizeUnit,
           false,
         );
-        final Paint strokePaint =
-            Paint()
-              ..color = knobStyle.borderColor ?? gaugeThemeData.knobBorderColor
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = actualBorderWidth;
+        final Paint strokePaint = Paint()
+          ..color = knobStyle.borderColor ?? gaugeThemeData.knobBorderColor
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = actualBorderWidth;
 
         canvas.drawCircle(_centerPoint, _actualCapRadius, strokePaint);
       }
@@ -718,10 +699,9 @@ class RenderNeedlePointer extends RenderBox {
 
     if (isRadialGaugeAnimationEnabled) {
       if (_pointerAnimation != null && _isInitialLoading) {
-        needsShowPointer =
-            axisRenderer!.isInversed
-                ? _pointerAnimation!.value < 1
-                : _pointerAnimation!.value > 0;
+        needsShowPointer = axisRenderer!.isInversed
+            ? _pointerAnimation!.value < 1
+            : _pointerAnimation!.value > 0;
       } else {
         needsShowPointer = true;
       }

@@ -210,17 +210,15 @@ class FieldPainter {
           if (extraBorder) {
             borderWidth *= 2;
           }
-          double xPosition =
-              extraBorder
-                  ? 2.0 * paintParams.borderWidth!
-                  : paintParams.borderWidth!.toDouble();
+          double xPosition = extraBorder
+              ? 2.0 * paintParams.borderWidth!
+              : paintParams.borderWidth!.toDouble();
           xPosition = max(xPosition, 1);
           final double xOffset = min(borderWidth, xPosition);
 
-          size =
-              (paintParams.bounds!.width > paintParams.bounds!.height)
-                  ? paintParams.bounds!.height
-                  : paintParams.bounds!.width;
+          size = (paintParams.bounds!.width > paintParams.bounds!.height)
+              ? paintParams.bounds!.height
+              : paintParams.bounds!.width;
 
           final double fontSize = size - 2 * xOffset;
 
@@ -621,16 +619,15 @@ class FieldPainter {
       final bool padding =
           params.style == PdfBorderStyle.inset ||
           params.style == PdfBorderStyle.beveled;
-      final Offset point =
-          padding
-              ? Offset(
-                2 * doubleBorderWidth,
-                (index + 2) * borderWidth + font.size * index,
-              )
-              : Offset(
-                doubleBorderWidth,
-                (index + 1) * borderWidth + font.size * index,
-              );
+      final Offset point = padding
+          ? Offset(
+              2 * doubleBorderWidth,
+              (index + 2) * borderWidth + font.size * index,
+            )
+          : Offset(
+              doubleBorderWidth,
+              (index + 1) * borderWidth + font.size * index,
+            );
       PdfBrush? brush = params.foreBrush;
       double width = params.bounds!.width - doubleBorderWidth;
       final Rect rectangle = Rect.fromLTWH(
@@ -691,9 +688,9 @@ class FieldPainter {
     }
     final int multiplier =
         params.style == PdfBorderStyle.beveled ||
-                params.style == PdfBorderStyle.inset
-            ? 2
-            : 1;
+            params.style == PdfBorderStyle.inset
+        ? 2
+        : 1;
     Rect rectangle = Rect.fromLTWH(
       params.bounds!.left + (2 * multiplier) * params.borderWidth!,
       params.bounds!.top + (2 * multiplier) * params.borderWidth!,
@@ -702,8 +699,9 @@ class FieldPainter {
     );
     // Calculate position of the text.
     if (multiline) {
-      final double tempHeight =
-          format.lineSpacing == 0 ? font.height : format.lineSpacing;
+      final double tempHeight = format.lineSpacing == 0
+          ? font.height
+          : format.lineSpacing;
       final bool subScript =
           format.subSuperscript == PdfSubSuperscript.subscript;
       final double ascent = PdfFontHelper.getHelper(
@@ -712,10 +710,9 @@ class FieldPainter {
       final double descent = PdfFontHelper.getHelper(
         font,
       ).metrics!.getDescent(format);
-      final double shift =
-          subScript
-              ? tempHeight - (font.height + descent)
-              : tempHeight - ascent;
+      final double shift = subScript
+          ? tempHeight - (font.height + descent)
+          : tempHeight - ascent;
       if (rectangle.left == 0 && rectangle.top == 0) {
         rectangle = Rect.fromLTWH(
           rectangle.left,

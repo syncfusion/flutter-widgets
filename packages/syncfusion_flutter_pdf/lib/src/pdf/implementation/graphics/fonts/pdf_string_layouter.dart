@@ -88,14 +88,12 @@ class PdfStringLayouter {
   double? _getLineIndent(bool firstLine) {
     double? lineIndent = 0;
     if (_format != null) {
-      lineIndent =
-          firstLine
-              ? PdfStringFormatHelper.getHelper(_format!).firstLineIndent
-              : _format!.paragraphIndent;
-      lineIndent =
-          (_size.width > 0)
-              ? (_size.width <= lineIndent ? _size.width : lineIndent)
-              : lineIndent;
+      lineIndent = firstLine
+          ? PdfStringFormatHelper.getHelper(_format!).firstLineIndent
+          : _format!.paragraphIndent;
+      lineIndent = (_size.width > 0)
+          ? (_size.width <= lineIndent ? _size.width : lineIndent)
+          : lineIndent;
     }
     return lineIndent;
   }

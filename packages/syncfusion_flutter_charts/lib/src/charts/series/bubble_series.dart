@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -553,10 +553,9 @@ class BubbleSegment<T, D> extends ChartSegment {
         primaryPosition: series.localToGlobal(segmentRect!.topCenter),
         secondaryPosition: series.localToGlobal(segmentRect!.bottomCenter),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![currentSegmentIndex],
         point: chartPoint,
         series: series.widget,
@@ -625,8 +624,8 @@ class BubbleSegment<T, D> extends ChartSegment {
     paint = getStrokePaint();
     final double strokeWidth = paint.strokeWidth;
     if (paint.color != Colors.transparent && strokeWidth > 0) {
-      final Path strokePath =
-          Path()..addOval(paintRect.deflate(strokeWidth / 2));
+      final Path strokePath = Path()
+        ..addOval(paintRect.deflate(strokeWidth / 2));
       drawDashes(canvas, series.dashArray, paint, path: strokePath);
     }
   }

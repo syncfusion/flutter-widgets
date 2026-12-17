@@ -4,11 +4,11 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 // ignore: unused_import
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import 'common.dart';
@@ -236,9 +236,8 @@ class SfSlider extends StatefulWidget {
     this.tooltipShape = const SfRectangularTooltipShape(),
     this.thumbIcon,
 
-    SliderTooltipPosition tooltipPosition = SliderTooltipPosition.left,
+    SliderTooltipPosition this._tooltipPosition = SliderTooltipPosition.left,
   }) : _sliderType = SliderType.vertical,
-       _tooltipPosition = tooltipPosition,
        assert(tooltipShape is! SfPaddleTooltipShape),
        assert(min != max),
        assert(interval == null || interval > 0),
@@ -1972,7 +1971,7 @@ class _RenderSlider extends RenderBaseSlider implements MouseTrackerAnnotation {
     required dynamic min,
     required dynamic max,
     required dynamic value,
-    required ValueChanged<dynamic>? onChanged,
+    required this._onChanged,
     required this.onChangeStart,
     required this.onChangeEnd,
     required double? interval,
@@ -1994,7 +1993,7 @@ class _RenderSlider extends RenderBaseSlider implements MouseTrackerAnnotation {
     required LabelFormatterCallback labelFormatterCallback,
     required SliderLabelCreatedCallback onLabelCreated,
     required TooltipTextFormatterCallback tooltipTextFormatterCallback,
-    required SfSliderSemanticFormatterCallback? semanticFormatterCallback,
+    required this._semanticFormatterCallback,
     required SfTrackShape trackShape,
     required SfDividerShape dividerShape,
     required SfOverlayShape overlayShape,
@@ -2007,14 +2006,10 @@ class _RenderSlider extends RenderBaseSlider implements MouseTrackerAnnotation {
     required SliderTooltipPosition? tooltipPosition,
     required TextDirection textDirection,
     required MediaQueryData mediaQueryData,
-    required _SfSliderState state,
+    required this._state,
     required DeviceGestureSettings gestureSettings,
-    required bool hasFocus,
-  }) : _state = state,
-       _value = value,
-       _semanticFormatterCallback = semanticFormatterCallback,
-       _onChanged = onChanged,
-       _hasFocus = hasFocus,
+    required this._hasFocus,
+  }) : _value = value,
        super(
          min: min,
          max: max,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -536,12 +536,12 @@ class HistogramSegment<T, D> extends ChartSegment with BarSeriesTrackerMixin {
       final int digits = tooltipBehavior.decimalPlaces;
       final TooltipPosition tooltipPosition = tooltipBehavior.tooltipPosition;
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
-      final Offset preferredPos =
-          tooltipPosition == TooltipPosition.pointer
-              ? position ?? segmentRect!.outerRect.topCenter
-              : segmentRect!.outerRect.topCenter;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
+      final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+          ? position ?? segmentRect!.outerRect.topCenter
+          : segmentRect!.outerRect.topCenter;
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
           preferredPos.translate(0, -markerHeight),
@@ -550,10 +550,9 @@ class HistogramSegment<T, D> extends ChartSegment with BarSeriesTrackerMixin {
           preferredPos.translate(0, markerHeight),
         ),
         text: _tooltipTextFormat(chartPoint, digits),
-        header:
-            tooltipBehavior.shared
-                ? _tooltipText(series.tooltipHeaderText(chartPoint), digits)
-                : series.name,
+        header: tooltipBehavior.shared
+            ? _tooltipText(series.tooltipHeaderText(chartPoint), digits)
+            : series.name,
         data:
             series.dataSource![pointIndex >= dataSourceLength
                 ? dataSourceLength - 1

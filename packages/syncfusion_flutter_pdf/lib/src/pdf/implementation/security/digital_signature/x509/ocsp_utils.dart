@@ -406,8 +406,8 @@ class CertificateUtililty {
       }
       final RevocationPointList list = RevocationPointList();
       final RevocationPointList distributionList = list.getCrlPointList(obj);
-      final List<RevocationDistribution> distributionLists =
-          distributionList.getDistributionPoints();
+      final List<RevocationDistribution> distributionLists = distributionList
+          .getDistributionPoints();
       for (final RevocationDistribution entry in distributionLists) {
         final RevocationDistributionType? distributionPointName =
             entry.distributionPoint;
@@ -853,10 +853,9 @@ Future<List<int>?> fetchData(
     if (data != null) {
       request.bodyBytes = data;
     }
-    final http.StreamedResponse response =
-        await ((timeOutDuration != null)
-            ? client.send(request).timeout(timeOutDuration)
-            : client.send(request));
+    final http.StreamedResponse response = await ((timeOutDuration != null)
+        ? client.send(request).timeout(timeOutDuration)
+        : client.send(request));
     final List<int> responseBytes = await response.stream.toBytes();
     return (response.statusCode == 200) ? responseBytes : null;
   } catch (e) {

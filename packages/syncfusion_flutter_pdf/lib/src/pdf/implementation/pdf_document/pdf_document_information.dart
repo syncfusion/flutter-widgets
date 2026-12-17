@@ -101,10 +101,10 @@ class PdfDocumentInformation implements IPdfWrapper {
   String get title {
     if (_helper._dictionary!.containsKey(PdfDictionaryProperties.title) &&
         _helper._dictionary![PdfDictionaryProperties.title] is PdfString) {
-      return _title = (_helper._dictionary![PdfDictionaryProperties.title]!
-              as PdfString)
-          .value!
-          .replaceAll('\u0000', '');
+      return _title =
+          (_helper._dictionary![PdfDictionaryProperties.title]! as PdfString)
+              .value!
+              .replaceAll('\u0000', '');
     }
     return _title = '';
   }
@@ -238,9 +238,8 @@ class PdfDocumentInformation implements IPdfWrapper {
           _helper._catalog!.document!.documentInformation,
         )._dictionary!.remove(PdfDictionaryProperties.modificationDate);
         PdfDocumentInformationHelper.getHelper(
-              _helper._catalog!.document!.documentInformation,
-            ).isRemoveModifyDate =
-            true;
+          _helper._catalog!.document!.documentInformation,
+        ).isRemoveModifyDate = true;
         _helper._xmp = XmpMetadata(
           _helper._catalog!.document!.documentInformation,
         );

@@ -3,8 +3,8 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -1364,8 +1364,8 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
     if (value) {
       effectiveLabelIntersectAction =
           labelIntersectAction == AxisLabelIntersectAction.none
-              ? AxisLabelIntersectAction.none
-              : AxisLabelIntersectAction.hide;
+          ? AxisLabelIntersectAction.none
+          : AxisLabelIntersectAction.hide;
       if (_renderer is! _VerticalAxisRenderer) {
         _renderer = _VerticalAxisRenderer(this);
       }
@@ -1531,8 +1531,8 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
       if (isVertical) {
         effectiveLabelIntersectAction =
             labelIntersectAction == AxisLabelIntersectAction.none
-                ? AxisLabelIntersectAction.none
-                : AxisLabelIntersectAction.hide;
+            ? AxisLabelIntersectAction.none
+            : AxisLabelIntersectAction.hide;
       } else {
         effectiveLabelIntersectAction = labelIntersectAction;
       }
@@ -1996,10 +1996,9 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
       assert(_renderer != null);
       newSize = _renderer!._preferredSize(availableSize);
     } else {
-      newSize =
-          isVertical
-              ? Size(0, availableSize.height)
-              : Size(availableSize.width, 0);
+      newSize = isVertical
+          ? Size(0, availableSize.height)
+          : Size(availableSize.width, 0);
     }
     final Size constraintsSize = constraints.biggest;
     size = Size(
@@ -2343,19 +2342,17 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
     ChartRangePadding padding = ChartRangePadding.auto;
     if (rangePadding == ChartRangePadding.auto) {
       if (isVertical) {
-        padding =
-            !isTransposed
-                ? (_dependentIsStacked100
-                    ? ChartRangePadding.round
-                    : ChartRangePadding.normal)
-                : ChartRangePadding.none;
+        padding = !isTransposed
+            ? (_dependentIsStacked100
+                  ? ChartRangePadding.round
+                  : ChartRangePadding.normal)
+            : ChartRangePadding.none;
       } else {
-        padding =
-            isTransposed
-                ? (_dependentIsStacked100
-                    ? ChartRangePadding.round
-                    : ChartRangePadding.normal)
-                : ChartRangePadding.none;
+        padding = isTransposed
+            ? (_dependentIsStacked100
+                  ? ChartRangePadding.round
+                  : ChartRangePadding.normal)
+            : ChartRangePadding.none;
       }
     } else {
       padding = rangePadding;
@@ -2410,27 +2407,24 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
         minimum = (minimum - interval) - _remainder(minimum, interval);
       }
     } else {
-      minimum =
-          range.minimum < ((5.0 / 6.0) * range.maximum)
-              ? 0
-              : (range.minimum - (range.maximum - range.minimum) / 2);
+      minimum = range.minimum < ((5.0 / 6.0) * range.maximum)
+          ? 0
+          : (range.minimum - (range.maximum - range.minimum) / 2);
       if (minimum % interval > 0) {
         minimum -= minimum % interval;
       }
     }
-    num maximum =
-        (range.maximum > 0)
-            ? (range.maximum + (range.maximum - start) / 20)
-            : (range.maximum - (range.maximum - start) / 20);
+    num maximum = (range.maximum > 0)
+        ? (range.maximum + (range.maximum - start) / 20)
+        : (range.maximum - (range.maximum - start) / 20);
     remaining = interval - (maximum % interval);
     if ((0.365 * interval) >= remaining) {
       maximum += interval;
     }
     if (maximum % interval > 0) {
-      maximum =
-          range.maximum > 0
-              ? (maximum + interval) - (maximum % interval)
-              : (maximum + interval) + (maximum % interval);
+      maximum = range.maximum > 0
+          ? (maximum + interval) - (maximum % interval)
+          : (maximum + interval) + (maximum % interval);
     }
     range.minimum = minimum;
     range.maximum = maximum;
@@ -2441,8 +2435,9 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
 
   num _remainder(num minimum, num interval) {
     if (minimum.isNegative) {
-      final num min =
-          num.tryParse(minimum.toString().replaceAll(RegExp('-'), ''))!;
+      final num min = num.tryParse(
+        minimum.toString().replaceAll(RegExp('-'), ''),
+      )!;
       return num.tryParse('-${min % interval}')!;
     } else {
       return minimum % interval;
@@ -2498,8 +2493,9 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
     }
 
     final List<num> divisions = <num>[10, 5, 2, 1];
-    final num minimumInterval =
-        niceInterval == 0 ? 0 : pow(10, (log(niceInterval) / log(10)).floor());
+    final num minimumInterval = niceInterval == 0
+        ? 0
+        : pow(10, (log(niceInterval) / log(10)).floor());
     for (int i = 0; i < divisions.length; i++) {
       final num interval = divisions[i];
       final num currentInterval = minimumInterval * interval;
@@ -2988,15 +2984,13 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
       final AxisLabel source = visibleLabels[i];
       if (_isIntersect(current, source)) {
         labelIndex.add(source._rowIndex);
-        current._rowIndex =
-            current._rowIndex > source._rowIndex
-                ? current._rowIndex
-                : source._rowIndex + 1;
+        current._rowIndex = current._rowIndex > source._rowIndex
+            ? current._rowIndex
+            : source._rowIndex + 1;
       } else {
-        current._rowIndex =
-            labelIndex.contains(source._rowIndex)
-                ? current._rowIndex
-                : source._rowIndex;
+        current._rowIndex = labelIndex.contains(source._rowIndex)
+            ? current._rowIndex
+            : source._rowIndex;
       }
     }
   }
@@ -3105,8 +3099,9 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
         return position;
 
       case EdgeLabelPlacement.shift:
-        final double shiftSize =
-            isVertical ? label.labelSize.height / 2 : label.labelSize.width / 2;
+        final double shiftSize = isVertical
+            ? label.labelSize.height / 2
+            : label.labelSize.width / 2;
         return position - shiftSize < 0 ? 0.0 : position;
     }
   }
@@ -3206,14 +3201,12 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
       for (int i = 0; i < length; i++) {
         final PlotBand plotBand = plotBands[i];
         if (plotBand.isVisible) {
-          final num min =
-              plotBand.start != null
-                  ? actualValue(plotBand.start)
-                  : visibleRange!.minimum;
-          num max =
-              plotBand.end != null
-                  ? actualValue(plotBand.end)
-                  : visibleRange!.maximum;
+          final num min = plotBand.start != null
+              ? actualValue(plotBand.start)
+              : visibleRange!.minimum;
+          num max = plotBand.end != null
+              ? actualValue(plotBand.end)
+              : visibleRange!.maximum;
 
           num extent;
           if (plotBand.isRepeatable) {
@@ -3268,14 +3261,13 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
       final Rect frame = bounds(plotBand, current, end);
       addPlotBand(frame, plotBand);
     }
-    current =
-        plotBand.size != null
-            ? plotBandExtent(
-              plotBand,
-              current,
-              plotBand.isRepeatable ? plotBand.repeatEvery : end,
-            )
-            : end;
+    current = plotBand.size != null
+        ? plotBandExtent(
+            plotBand,
+            current,
+            plotBand.isRepeatable ? plotBand.repeatEvery : end,
+          )
+        : end;
     return current;
   }
 
@@ -3324,7 +3316,7 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
           associatedAxis!.actualValue(
             associateStart is num
                 ? (associatedAxis! as RenderDateTimeCategoryAxis)
-                    .indexToDateTime(associateStart as int)
+                      .indexToDateTime(associateStart as int)
                 : associateStart,
           ),
         );
@@ -3334,8 +3326,8 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
           associatedAxis!.actualValue(
             associateStart is String
                 ? (associatedAxis! as RenderCategoryAxis).labels.indexOf(
-                  associateStart,
-                )
+                    associateStart,
+                  )
                 : associateStart,
           ),
         );
@@ -3365,18 +3357,17 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
           associatedAxis!.actualValue(
             associateEnd is num
                 ? (associatedAxis! as RenderDateTimeCategoryAxis)
-                    .indexToDateTime(associateEnd as int)
+                      .indexToDateTime(associateEnd as int)
                 : associateEnd,
           ),
         );
       } else if (associatedAxis is RenderCategoryAxis) {
         final dynamic associateEnd = plotBand.associatedAxisEnd;
-        final num index =
-            associateEnd is String
-                ? (associatedAxis! as RenderCategoryAxis).labels.indexOf(
-                  associateEnd,
-                )
-                : associateEnd;
+        final num index = associateEnd is String
+            ? (associatedAxis! as RenderCategoryAxis).labels.indexOf(
+                associateEnd,
+              )
+            : associateEnd;
         bottom = associatedAxis!.pointToPixel(
           associatedAxis!.actualValue(
             index != -1 ? index : associatedAxis!.actualRange!.maximum,
@@ -3417,7 +3408,7 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
           associatedAxis!.actualValue(
             associateStart is num
                 ? (associatedAxis! as RenderDateTimeCategoryAxis)
-                    .indexToDateTime(associateStart as int)
+                      .indexToDateTime(associateStart as int)
                 : associateStart,
           ),
         );
@@ -3427,8 +3418,8 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
           associatedAxis!.actualValue(
             associateStart is String
                 ? (associatedAxis! as RenderCategoryAxis).labels.indexOf(
-                  associateStart,
-                )
+                    associateStart,
+                  )
                 : associateStart,
           ),
         );
@@ -3458,18 +3449,17 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
           associatedAxis!.actualValue(
             associateEnd is num
                 ? (associatedAxis! as RenderDateTimeCategoryAxis)
-                    .indexToDateTime(associateEnd as int)
+                      .indexToDateTime(associateEnd as int)
                 : associateEnd,
           ),
         );
       } else if (associatedAxis is RenderCategoryAxis) {
         final dynamic associateEnd = plotBand.associatedAxisEnd;
-        final num index =
-            associateEnd is String
-                ? (associatedAxis! as RenderCategoryAxis).labels.indexOf(
-                  associateEnd,
-                )
-                : associateEnd;
+        final num index = associateEnd is String
+            ? (associatedAxis! as RenderCategoryAxis).labels.indexOf(
+                associateEnd,
+              )
+            : associateEnd;
         right = associatedAxis!.pointToPixel(
           associatedAxis!.actualValue(
             index != -1 ? index : associatedAxis!.actualRange!.maximum,
@@ -3574,10 +3564,9 @@ abstract class RenderChartAxis extends RenderBox with ChartAreaUpdateMixin {
       for (final AxisLabel label in visibleLabels) {
         if (label.region != null && label.region!.contains(localPosition)) {
           if (parent!.onAxisLabelTapped != null) {
-            final AxisLabelTapArgs args =
-                AxisLabelTapArgs(widget, name)
-                  ..text = label.text
-                  ..value = label.value;
+            final AxisLabelTapArgs args = AxisLabelTapArgs(widget, name)
+              ..text = label.text
+              ..value = label.value;
             parent!.onAxisLabelTapped!(args);
           }
           if (hasTrimmedAxisLabel && label.trimmedText != null) {
@@ -3963,12 +3952,11 @@ class _HorizontalGridLineRenderer extends _GridLineRenderer {
     if (axis.associatedAxis != null &&
         color != Colors.transparent &&
         width > 0) {
-      final Paint paint =
-          Paint()
-            ..isAntiAlias = true
-            ..color = color
-            ..strokeWidth = width
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..isAntiAlias = true
+        ..color = color
+        ..strokeWidth = width
+        ..style = PaintingStyle.stroke;
 
       final RenderChartAxis associatedAxis = axis.associatedAxis!;
       num minimum = associatedAxis.visibleRange!.minimum;
@@ -4043,12 +4031,11 @@ class _VerticalGridLineRenderer extends _GridLineRenderer {
     if (axis.associatedAxis != null &&
         color != Colors.transparent &&
         width > 0) {
-      final Paint paint =
-          Paint()
-            ..isAntiAlias = true
-            ..color = color
-            ..strokeWidth = width
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..isAntiAlias = true
+        ..color = color
+        ..strokeWidth = width
+        ..style = PaintingStyle.stroke;
 
       final RenderChartAxis associatedAxis = axis.associatedAxis!;
       num minimum = associatedAxis.visibleRange!.minimum;
@@ -4170,12 +4157,11 @@ abstract class _PlotBandRenderer {
         if (axisPlotBand.borderWidth > 0 &&
             axisPlotBand.borderColor != Colors.transparent) {
           strokePaint
-            ..color =
-                axisPlotBand.opacity < 1.0
-                    ? axisPlotBand.borderColor.withValues(
-                      alpha: axisPlotBand.opacity,
-                    )
-                    : axisPlotBand.borderColor
+            ..color = axisPlotBand.opacity < 1.0
+                ? axisPlotBand.borderColor.withValues(
+                    alpha: axisPlotBand.opacity,
+                  )
+                : axisPlotBand.borderColor
             ..strokeWidth = axisPlotBand.borderWidth
             ..style = PaintingStyle.stroke;
         }
@@ -4630,14 +4616,13 @@ abstract class _AxisRenderer {
     if (axis.parentData == null) {
       return;
     }
-    final Rect clipRect =
-        axis.tickPosition == TickPosition.inside
-            ? axis.parent!.plotAreaBounds
-            : (axis.parentData! as CartesianAxesParentData).offset & axis.size;
+    final Rect clipRect = axis.tickPosition == TickPosition.inside
+        ? axis.parent!.plotAreaBounds
+        : (axis.parentData! as CartesianAxesParentData).offset & axis.size;
     final Rect extendedClipRect = clipRect.inflate(
       max(axis.majorTickLines.size, axis.minorTickLines.size) / 2,
     );
-    // HACK: If the ouput renders in html web renderer, y axis labels, ticks
+    // If the ouput renders in html web renderer, y axis labels, ticks
     // and axis line hide. To avoid this y axis hide, we called canvas save
     // two times.
     context.canvas.save();
@@ -4645,7 +4630,7 @@ abstract class _AxisRenderer {
     context.canvas.clipRect(extendedClipRect);
     _drawMajorTicks(context, offset + _majorTickOffset);
     _drawMinorTicks(context, offset + _minorTickOffset);
-    // HACK: If the ouput renders in html web renderer, y axis labels, ticks
+    // If the ouput renders in html web renderer, y axis labels, ticks
     // and axis line hide. To avoid this y axis hide, we called canvas restore
     // two times.
     context.canvas.restore();
@@ -4764,12 +4749,11 @@ class _HorizontalAxisRenderer extends _AxisRenderer {
 
   @override
   void _drawAxisLine(PaintingContext context, Offset offset) {
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color = (axis.axisLine.color ?? axis.chartThemeData!.axisLineColor)!
-          ..strokeWidth = axis.axisLine.width
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color = (axis.axisLine.color ?? axis.chartThemeData!.axisLineColor)!
+      ..strokeWidth = axis.axisLine.width
+      ..style = PaintingStyle.stroke;
     if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
       drawDashes(
         context.canvas,
@@ -4783,14 +4767,13 @@ class _HorizontalAxisRenderer extends _AxisRenderer {
 
   @override
   void _drawMajorTicks(PaintingContext context, Offset offset) {
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color =
-              (axis.majorTickLines.color ??
-                  axis.chartThemeData!.majorTickLineColor)!
-          ..strokeWidth = axis.majorTickLines.width
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color =
+          (axis.majorTickLines.color ??
+          axis.chartThemeData!.majorTickLineColor)!
+      ..strokeWidth = axis.majorTickLines.width
+      ..style = PaintingStyle.stroke;
     if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
       for (final double position in axis.majorTickPositions) {
         final Offset start = offset.translate(position, 0.0);
@@ -4802,14 +4785,13 @@ class _HorizontalAxisRenderer extends _AxisRenderer {
 
   @override
   void _drawMinorTicks(PaintingContext context, Offset offset) {
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color =
-              (axis.minorTickLines.color ??
-                  axis.chartThemeData!.minorTickLineColor)!
-          ..strokeWidth = axis.minorTickLines.width
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color =
+          (axis.minorTickLines.color ??
+          axis.chartThemeData!.minorTickLineColor)!
+      ..strokeWidth = axis.minorTickLines.width
+      ..style = PaintingStyle.stroke;
     if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
       for (final double position in axis.minorTickPositions) {
         final Offset start = offset.translate(position, 0.0);
@@ -4914,12 +4896,11 @@ class _HorizontalAxisRenderer extends _AxisRenderer {
     if (effectiveBorderColor != Colors.transparent &&
         axis.borderWidth > 0 &&
         axis.borderPositions.isNotEmpty) {
-      final Paint paint =
-          Paint()
-            ..isAntiAlias = true
-            ..color = effectiveBorderColor
-            ..strokeWidth = axis.borderWidth
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..isAntiAlias = true
+        ..color = effectiveBorderColor
+        ..strokeWidth = axis.borderWidth
+        ..style = PaintingStyle.stroke;
       final double axisLeft = axis.paintBounds.left;
       final double axisRight = axis.paintBounds.right;
       final List<double> positions = axis.borderPositions;
@@ -4950,16 +4931,14 @@ class _HorizontalAxisRenderer extends _AxisRenderer {
     if (length > 0) {
       final MultiLevelBorderType borderType =
           axis.multiLevelLabelStyle.borderType;
-      final Paint paint =
-          Paint()
-            ..color =
-                (axis.multiLevelLabelStyle.borderColor ??
-                    axis.chartThemeData!.axisLineColor)!
-            ..strokeWidth =
-                axis.multiLevelLabelStyle.borderWidth != 0
-                    ? axis.multiLevelLabelStyle.borderWidth
-                    : axis.axisLine.width
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..color =
+            (axis.multiLevelLabelStyle.borderColor ??
+            axis.chartThemeData!.axisLineColor)!
+        ..strokeWidth = axis.multiLevelLabelStyle.borderWidth != 0
+            ? axis.multiLevelLabelStyle.borderWidth
+            : axis.axisLine.width
+        ..style = PaintingStyle.stroke;
 
       double top = offset.dy;
       int level = _multilevelLabelSizes.keys.first;
@@ -5082,12 +5061,11 @@ class _VerticalAxisRenderer extends _AxisRenderer {
 
   @override
   void _drawAxisLine(PaintingContext context, Offset offset) {
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color = (axis.axisLine.color ?? axis.chartThemeData!.axisLineColor)!
-          ..strokeWidth = axis.axisLine.width
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color = (axis.axisLine.color ?? axis.chartThemeData!.axisLineColor)!
+      ..strokeWidth = axis.axisLine.width
+      ..style = PaintingStyle.stroke;
     if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
       drawDashes(
         context.canvas,
@@ -5101,14 +5079,13 @@ class _VerticalAxisRenderer extends _AxisRenderer {
 
   @override
   void _drawMajorTicks(PaintingContext context, Offset offset) {
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color =
-              (axis.majorTickLines.color ??
-                  axis.chartThemeData!.majorTickLineColor)!
-          ..strokeWidth = axis.majorTickLines.width
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color =
+          (axis.majorTickLines.color ??
+          axis.chartThemeData!.majorTickLineColor)!
+      ..strokeWidth = axis.majorTickLines.width
+      ..style = PaintingStyle.stroke;
     if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
       for (final double position in axis.majorTickPositions) {
         final Offset start = offset.translate(0.0, position);
@@ -5120,14 +5097,13 @@ class _VerticalAxisRenderer extends _AxisRenderer {
 
   @override
   void _drawMinorTicks(PaintingContext context, Offset offset) {
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color =
-              (axis.minorTickLines.color ??
-                  axis.chartThemeData!.minorTickLineColor)!
-          ..strokeWidth = axis.minorTickLines.width
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color =
+          (axis.minorTickLines.color ??
+          axis.chartThemeData!.minorTickLineColor)!
+      ..strokeWidth = axis.minorTickLines.width
+      ..style = PaintingStyle.stroke;
     if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
       for (final double position in axis.minorTickPositions) {
         final Offset start = offset.translate(0.0, position);
@@ -5222,12 +5198,11 @@ class _VerticalAxisRenderer extends _AxisRenderer {
     if (effectiveBorderColor != Colors.transparent &&
         axis.borderWidth > 0 &&
         axis.borderPositions.isNotEmpty) {
-      final Paint paint =
-          Paint()
-            ..isAntiAlias = true
-            ..color = effectiveBorderColor
-            ..strokeWidth = axis.borderWidth
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..isAntiAlias = true
+        ..color = effectiveBorderColor
+        ..strokeWidth = axis.borderWidth
+        ..style = PaintingStyle.stroke;
       final double axisTop = axis.paintBounds.top;
       final double axisBottom = axis.paintBounds.bottom;
       final List<double> positions = axis.borderPositions;
@@ -5258,16 +5233,14 @@ class _VerticalAxisRenderer extends _AxisRenderer {
     if (length > 0) {
       final MultiLevelBorderType borderType =
           axis.multiLevelLabelStyle.borderType;
-      final Paint paint =
-          Paint()
-            ..color =
-                (axis.multiLevelLabelStyle.borderColor ??
-                    axis.chartThemeData!.axisLineColor)!
-            ..strokeWidth =
-                axis.multiLevelLabelStyle.borderWidth != 0
-                    ? axis.multiLevelLabelStyle.borderWidth
-                    : axis.axisLine.width
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..color =
+            (axis.multiLevelLabelStyle.borderColor ??
+            axis.chartThemeData!.axisLineColor)!
+        ..strokeWidth = axis.multiLevelLabelStyle.borderWidth != 0
+            ? axis.multiLevelLabelStyle.borderWidth
+            : axis.axisLine.width
+        ..style = PaintingStyle.stroke;
 
       double left = offset.dx;
       int level = _multilevelLabelSizes.keys.first;
@@ -5383,17 +5356,16 @@ abstract class _MultilevelLabelBorderShape {
     if (axis.parentData == null) {
       return;
     }
-    final Rect clipRect =
-        axis.labelPosition == ChartDataLabelPosition.inside
-            ? axis.parent!.plotAreaBounds
-            : (axis.parentData! as CartesianAxesParentData).offset & axis.size;
+    final Rect clipRect = axis.labelPosition == ChartDataLabelPosition.inside
+        ? axis.parent!.plotAreaBounds
+        : (axis.parentData! as CartesianAxesParentData).offset & axis.size;
     final Rect extendedClipRect = clipRect.inflate(borderPaint.strokeWidth / 2);
     context.canvas.save();
     context.canvas.clipRect(extendedClipRect);
     final bool invertElementsOrder =
         axis.labelPosition == ChartDataLabelPosition.inside
-            ? !axis.invertElementsOrder
-            : axis.invertElementsOrder;
+        ? !axis.invertElementsOrder
+        : axis.invertElementsOrder;
     switch (type) {
       case MultiLevelBorderType.rectangle:
         _drawRectangleBorder(context, bounds, labelPainter, borderPaint);
@@ -6543,10 +6515,9 @@ abstract class ChartAxisController {
   double get previousZoomPosition => _previousZoomPosition;
   double _previousZoomPosition = 0.0;
 
-  double get zoomFactor =>
-      _zoomFactorTween != null && axis._animation != null
-          ? _zoomFactorTween!.evaluate(axis._animation!)
-          : _zoomFactor;
+  double get zoomFactor => _zoomFactorTween != null && axis._animation != null
+      ? _zoomFactorTween!.evaluate(axis._animation!)
+      : _zoomFactor;
   double _zoomFactor = 1.0;
   set zoomFactor(double value) {
     _zoomFactor = value;
@@ -6559,8 +6530,8 @@ abstract class ChartAxisController {
 
   double get zoomPosition =>
       _zoomPositionTween != null && axis._animation != null
-          ? _zoomPositionTween!.evaluate(axis._animation!)
-          : _zoomPosition;
+      ? _zoomPositionTween!.evaluate(axis._animation!)
+      : _zoomPosition;
   double _zoomPosition = 0.0;
   set zoomPosition(double value) {
     _zoomPosition = value;

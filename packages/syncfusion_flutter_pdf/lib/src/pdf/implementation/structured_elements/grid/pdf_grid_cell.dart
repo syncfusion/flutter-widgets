@@ -327,8 +327,9 @@ class PdfGridCell {
     if (value > 1) {
       _rowSpan = value;
       PdfGridRowHelper.getHelper(_helper.row!).rowSpanExists = true;
-      PdfGridHelper.getHelper(PdfGridRowHelper.getHelper(_helper.row!).grid)
-          .hasRowSpan = true;
+      PdfGridHelper.getHelper(
+        PdfGridRowHelper.getHelper(_helper.row!).grid,
+      ).hasRowSpan = true;
     }
   }
 
@@ -398,8 +399,9 @@ class PdfGridCell {
     }
     if (value > 1) {
       _columnSpan = value;
-      PdfGridHelper.getHelper(PdfGridRowHelper.getHelper(_helper.row!).grid)
-          .hasColumnSpan = true;
+      PdfGridHelper.getHelper(
+        PdfGridRowHelper.getHelper(_helper.row!).grid,
+      ).hasColumnSpan = true;
     }
   }
 
@@ -659,8 +661,9 @@ class PdfGridCell {
       throw ArgumentError.value(value, 'value', 'value cannot be null');
     }
     if (_value is PdfGrid) {
-      PdfGridHelper.getHelper(PdfGridRowHelper.getHelper(_helper.row!).grid)
-          .isSingleGrid = false;
+      PdfGridHelper.getHelper(
+        PdfGridRowHelper.getHelper(_helper.row!).grid,
+      ).isSingleGrid = false;
       PdfGridHelper.getHelper(_value as PdfGrid).parentCell = this;
       PdfGridHelper.getHelper(_value as PdfGrid).isChildGrid = true;
       for (int i = 0; i < _value.rows.count; i++) {
@@ -730,9 +733,9 @@ class PdfGridCell {
       if (!_helper.finished) {
         temp =
             (_helper.remainingString != null &&
-                    _helper.remainingString!.isNotEmpty)
-                ? _helper.remainingString
-                : value as String;
+                _helper.remainingString!.isNotEmpty)
+            ? _helper.remainingString
+            : value as String;
       }
       final PdfStringLayoutResult result = layouter.layout(
         temp!,
@@ -749,11 +752,11 @@ class PdfGridCell {
         (style.cellPadding != null
             ? (style.cellPadding!.left + style.cellPadding!.right)
             : (PdfGridRowHelper.getHelper(
-                  _helper.row!,
-                ).grid.style.cellPadding.left +
-                PdfGridRowHelper.getHelper(
-                  _helper.row!,
-                ).grid.style.cellPadding.right));
+                    _helper.row!,
+                  ).grid.style.cellPadding.left +
+                  PdfGridRowHelper.getHelper(
+                    _helper.row!,
+                  ).grid.style.cellPadding.right));
   }
 
   double _getColumnWidth() {
@@ -810,11 +813,11 @@ class PdfGridCellHelper {
         _calculateWidth()! -
         (base.style.cellPadding == null
             ? (PdfGridRowHelper.getHelper(row!).grid.style.cellPadding.right +
-                PdfGridRowHelper.getHelper(row!).grid.style.cellPadding.left)
+                  PdfGridRowHelper.getHelper(row!).grid.style.cellPadding.left)
             : (base.style.cellPadding!.right +
-                base.style.cellPadding!.left +
-                base.style.borders.left.width +
-                base.style.borders.right.width));
+                  base.style.cellPadding!.left +
+                  base.style.borders.left.width +
+                  base.style.borders.right.width));
     base._outerCellWidth = width;
     double height = 0;
     final PdfStringLayouter layouter = PdfStringLayouter();
@@ -822,10 +825,9 @@ class PdfGridCellHelper {
       final PdfTextElement element = base.value as PdfTextElement;
       String? temp = element.text;
       if (!finished) {
-        temp =
-            (remainingString != null && remainingString!.isNotEmpty)
-                ? remainingString
-                : base.value as String;
+        temp = (remainingString != null && remainingString!.isNotEmpty)
+            ? remainingString
+            : base.value as String;
       }
       final PdfStringLayoutResult result = layouter.layout(
         temp!,
@@ -841,10 +843,9 @@ class PdfGridCellHelper {
     } else if (base.value is String || remainingString is String) {
       String? currentValue = base.value as String;
       if (!finished) {
-        currentValue =
-            (remainingString != null && remainingString!.isNotEmpty)
-                ? remainingString
-                : base.value as String;
+        currentValue = (remainingString != null && remainingString!.isNotEmpty)
+            ? remainingString
+            : base.value as String;
       }
       final PdfStringLayoutResult result = layouter.layout(
         currentValue!,
@@ -863,11 +864,10 @@ class PdfGridCellHelper {
       final PdfImage img = base._value as PdfImage;
       height = img.height / (96 / 72);
     }
-    height +=
-        base.style.cellPadding == null
-            ? (PdfGridRowHelper.getHelper(row!).grid.style.cellPadding.top +
-                PdfGridRowHelper.getHelper(row!).grid.style.cellPadding.bottom)
-            : (base.style.cellPadding!.top + base.style.cellPadding!.bottom);
+    height += base.style.cellPadding == null
+        ? (PdfGridRowHelper.getHelper(row!).grid.style.cellPadding.top +
+              PdfGridRowHelper.getHelper(row!).grid.style.cellPadding.bottom)
+        : (base.style.cellPadding!.top + base.style.cellPadding!.bottom);
     height += PdfGridRowHelper.getHelper(row!).grid.style.cellSpacing;
     return height;
   }
@@ -877,8 +877,9 @@ class PdfGridCellHelper {
     final int columnSpan = base.columnSpan;
     double width = 0;
     for (int i = 0; i < columnSpan; i++) {
-      width +=
-          PdfGridRowHelper.getHelper(row!).grid.columns[cellIndex + i].width;
+      width += PdfGridRowHelper.getHelper(
+        row!,
+      ).grid.columns[cellIndex + i].width;
     }
     if (base._parent != null &&
         PdfGridRowHelper.getHelper(
@@ -894,10 +895,9 @@ class PdfGridCellHelper {
             ).getWidth())) {
       width = 0;
       for (int j = 0; j < base._parent!.columnSpan; j++) {
-        width +=
-            PdfGridRowHelper.getHelper(
-              PdfGridCellHelper.getHelper(base._parent!).row!,
-            ).grid.columns[j].width;
+        width += PdfGridRowHelper.getHelper(
+          PdfGridCellHelper.getHelper(base._parent!).row!,
+        ).grid.columns[j].width;
       }
       width = width / row!.cells.count;
     } else if (base._parent != null &&
@@ -1104,10 +1104,9 @@ class PdfGridCellHelper {
             PdfGridRowHelper.getHelper(row!).grid,
           ).layoutFormat !=
           null) {
-        format =
-            PdfGridHelper.getHelper(
-              PdfGridRowHelper.getHelper(row!).grid,
-            ).layoutFormat;
+        format = PdfGridHelper.getHelper(
+          PdfGridRowHelper.getHelper(row!).grid,
+        ).layoutFormat;
       } else {
         format.layoutType = PdfLayoutType.paginate;
       }
@@ -1233,10 +1232,9 @@ class PdfGridCellHelper {
             base.style.borders.right.width;
       }
       if (finished) {
-        temp =
-            remainingString != null && remainingString!.isEmpty
-                ? remainingString
-                : base.value as String;
+        temp = remainingString != null && remainingString!.isEmpty
+            ? remainingString
+            : base.value as String;
         graphics.drawString(
           temp!,
           font,
@@ -1284,8 +1282,9 @@ class PdfGridCellHelper {
         );
       } else if (PdfGridRowHelper.getHelper(row!).grid.style.cellPadding !=
           PdfPaddings(left: 0, right: 0, top: 0, bottom: 0)) {
-        final PdfPaddings padding =
-            PdfGridRowHelper.getHelper(row!).grid.style.cellPadding;
+        final PdfPaddings padding = PdfGridRowHelper.getHelper(
+          row!,
+        ).grid.style.cellPadding;
         bounds = PdfRectangle(
           bounds.x + padding.left,
           bounds.y + padding.top,
@@ -1342,8 +1341,9 @@ class PdfGridCellHelper {
           imgWidth = bounds.width;
           imgHeight = imgHeight / ratio;
         }
-        final PdfPage graphicsPage =
-            PdfGraphicsHelper.getHelper(graphics).page!;
+        final PdfPage graphicsPage = PdfGraphicsHelper.getHelper(
+          graphics,
+        ).page!;
         final PdfGraphicsState st = graphicsPage.graphics.save();
         graphicsPage.graphics.setClip(
           bounds: bounds.rect,
@@ -1402,11 +1402,10 @@ class PdfGridCellHelper {
               ).grid.rows[0].cells.count ==
               1)) {
         PdfGridCellHelper.getHelper(
-              PdfGridRowHelper.getHelper(
-                PdfGridCellHelper.getHelper(c).row!,
-              ).grid.rows[0].cells[0],
-            ).present =
-            true;
+          PdfGridRowHelper.getHelper(
+            PdfGridCellHelper.getHelper(c).row!,
+          ).grid.rows[0].cells[0],
+        ).present = true;
       } else {
         for (
           int rowIndex = 0;
@@ -1416,10 +1415,9 @@ class PdfGridCellHelper {
               ).grid.rows.count;
           rowIndex++
         ) {
-          final PdfGridRow r =
-              PdfGridRowHelper.getHelper(
-                PdfGridCellHelper.getHelper(c).row!,
-              ).grid.rows[rowIndex];
+          final PdfGridRow r = PdfGridRowHelper.getHelper(
+            PdfGridCellHelper.getHelper(c).row!,
+          ).grid.rows[rowIndex];
           if (r == PdfGridCellHelper.getHelper(c).row) {
             for (int cellIndex = 0; cellIndex < row!.cells.count; cellIndex++) {
               final PdfGridCell cell = row!.cells[cellIndex];
@@ -1447,8 +1445,9 @@ class PdfGridCellHelper {
         rect.x = bounds.x;
       }
     }
-    PdfGrid pdfGrid =
-        PdfGridRowHelper.getHelper(PdfGridCellHelper.getHelper(c).row!).grid;
+    PdfGrid pdfGrid = PdfGridRowHelper.getHelper(
+      PdfGridCellHelper.getHelper(c).row!,
+    ).grid;
     for (int i = 0; i < pdfGrid.rows.count; i++) {
       for (int j = 0; j < pdfGrid.rows[i].cells.count; j++) {
         if (PdfGridCellHelper.getHelper(pdfGrid.rows[i].cells[j]).present ==
@@ -1538,8 +1537,9 @@ class PdfGridCellHelper {
         );
       } else if (PdfGridRowHelper.getHelper(row!).grid.style.cellPadding !=
           PdfPaddings(left: 0, right: 0, top: 0, bottom: 0)) {
-        final PdfPaddings padding =
-            PdfGridRowHelper.getHelper(row!).grid.style.cellPadding;
+        final PdfPaddings padding = PdfGridRowHelper.getHelper(
+          row!,
+        ).grid.style.cellPadding;
         bounds = PdfRectangle(
           bounds.x + padding.left,
           bounds.y + padding.top,
@@ -1610,8 +1610,9 @@ class PdfGridCellHelper {
 
   PdfRectangle _adjustOuterLayoutArea(PdfRectangle bounds, PdfGraphics? g) {
     bool isHeader = false;
-    final double cellSpacing =
-        PdfGridRowHelper.getHelper(row!).grid.style.cellSpacing;
+    final double cellSpacing = PdfGridRowHelper.getHelper(
+      row!,
+    ).grid.style.cellSpacing;
     if (cellSpacing > 0) {
       bounds = PdfRectangle(
         bounds.x + cellSpacing,
@@ -1648,13 +1649,13 @@ class PdfGridCellHelper {
           double width;
           final double compWidth =
               PdfGridHelper.getHelper(
-                        PdfGridRowHelper.getHelper(row!).grid,
-                      ).size.width <
-                      g!.clientSize.width
-                  ? PdfGridHelper.getHelper(
                     PdfGridRowHelper.getHelper(row!).grid,
-                  ).size.width
-                  : g.clientSize.width;
+                  ).size.width <
+                  g!.clientSize.width
+              ? PdfGridHelper.getHelper(
+                  PdfGridRowHelper.getHelper(row!).grid,
+                ).size.width
+              : g.clientSize.width;
           if (PdfGridHelper.getHelper(
                 PdfGridRowHelper.getHelper(row!).grid,
               ).size.width >
@@ -1699,15 +1700,15 @@ class PdfGridCellHelper {
         ) {
           if (isHeader
               ? PdfGridCellHelper.getHelper(
-                PdfGridRowHelper.getHelper(
-                  row!,
-                ).grid.headers[j].cells[currentColIndex],
-              ).isCellMergeContinue
+                  PdfGridRowHelper.getHelper(
+                    row!,
+                  ).grid.headers[j].cells[currentColIndex],
+                ).isCellMergeContinue
               : PdfGridCellHelper.getHelper(
-                PdfGridRowHelper.getHelper(
-                  row!,
-                ).grid.rows[j].cells[currentColIndex],
-              ).isCellMergeContinue) {
+                  PdfGridRowHelper.getHelper(
+                    row!,
+                  ).grid.rows[j].cells[currentColIndex],
+                ).isCellMergeContinue) {
             span++;
           } else {
             break;
@@ -1718,8 +1719,9 @@ class PdfGridCellHelper {
       double max = 0;
       if (isHeader) {
         for (int i = currentRowIndex; i < currentRowIndex + span; i++) {
-          totalHeight +=
-              PdfGridRowHelper.getHelper(row!).grid.headers[i].height;
+          totalHeight += PdfGridRowHelper.getHelper(
+            row!,
+          ).grid.headers[i].height;
         }
         totalHeight -= PdfGridRowHelper.getHelper(row!).grid.style.cellSpacing;
         bounds.height = totalHeight;
@@ -1729,16 +1731,15 @@ class PdfGridCellHelper {
             PdfGridRowHelper.getHelper(row!).grid.rows[i],
           ).isRowSpanRowHeightSet) {
             PdfGridRowHelper.getHelper(
-                  PdfGridRowHelper.getHelper(row!).grid.rows[i],
-                ).isRowHeightSet =
-                false;
+              PdfGridRowHelper.getHelper(row!).grid.rows[i],
+            ).isRowHeightSet = false;
           }
-          totalHeight +=
-              isHeader
-                  ? PdfGridRowHelper.getHelper(row!).grid.headers[i].height
-                  : PdfGridRowHelper.getHelper(row!).grid.rows[i].height;
-          final PdfGridRow gridRow =
-              PdfGridRowHelper.getHelper(row!).grid.rows[i];
+          totalHeight += isHeader
+              ? PdfGridRowHelper.getHelper(row!).grid.headers[i].height
+              : PdfGridRowHelper.getHelper(row!).grid.rows[i].height;
+          final PdfGridRow gridRow = PdfGridRowHelper.getHelper(
+            row!,
+          ).grid.rows[i];
           final int rowIndex = PdfGridRowCollectionHelper.indexOf(
             PdfGridRowHelper.getHelper(row!).grid.rows,
             gridRow,
@@ -1757,19 +1758,18 @@ class PdfGridCellHelper {
                     PdfGridRowHelper.getHelper(row!).grid.rows[j],
                   ).isRowSpanRowHeightSet) {
                     PdfGridRowHelper.getHelper(
-                          PdfGridRowHelper.getHelper(row!).grid.rows[j],
-                        ).isRowHeightSet =
-                        false;
+                      PdfGridRowHelper.getHelper(row!).grid.rows[j],
+                    ).isRowHeightSet = false;
                   }
-                  tempHeight +=
-                      PdfGridRowHelper.getHelper(row!).grid.rows[j].height;
+                  tempHeight += PdfGridRowHelper.getHelper(
+                    row!,
+                  ).grid.rows[j].height;
                   if (!PdfGridRowHelper.getHelper(
                     PdfGridRowHelper.getHelper(row!).grid.rows[j],
                   ).isRowSpanRowHeightSet) {
                     PdfGridRowHelper.getHelper(
-                          PdfGridRowHelper.getHelper(row!).grid.rows[j],
-                        ).isRowHeightSet =
-                        true;
+                      PdfGridRowHelper.getHelper(row!).grid.rows[j],
+                    ).isRowHeightSet = true;
                   }
                 }
                 if (cell.height > tempHeight) {
@@ -1781,12 +1781,10 @@ class PdfGridCellHelper {
                     }
                     final int index = gridRow.cells.indexOf(cell);
                     PdfGridCellHelper.getHelper(
-                          PdfGridRowHelper.getHelper(row!)
-                              .grid
-                              .rows[(rowIndex + cell.rowSpan) - 1]
-                              .cells[index],
-                        ).rowSpanRemainingHeight =
-                        max;
+                      PdfGridRowHelper.getHelper(
+                        row!,
+                      ).grid.rows[(rowIndex + cell.rowSpan) - 1].cells[index],
+                    ).rowSpanRemainingHeight = max;
                     base._tempRowSpanRemainingHeight =
                         PdfGridCellHelper.getHelper(
                           PdfGridRowHelper.getHelper(row!)
@@ -1803,9 +1801,8 @@ class PdfGridCellHelper {
             PdfGridRowHelper.getHelper(row!).grid.rows[i],
           ).isRowSpanRowHeightSet) {
             PdfGridRowHelper.getHelper(
-                  PdfGridRowHelper.getHelper(row!).grid.rows[i],
-                ).isRowHeightSet =
-                true;
+              PdfGridRowHelper.getHelper(row!).grid.rows[i],
+            ).isRowHeightSet = true;
           }
         }
         final int cellIndex = row!.cells.indexOf(base);
@@ -1817,11 +1814,10 @@ class PdfGridCellHelper {
               ).grid.rows[(currentRowIndex + span) - 1],
             ).isRowHeightSet)) {
           PdfGridCellHelper.getHelper(
-                PdfGridRowHelper.getHelper(
-                  row!,
-                ).grid.rows[(currentRowIndex + span) - 1].cells[cellIndex],
-              ).rowSpanRemainingHeight =
-              row!.cells[cellIndex].height - totalHeight;
+            PdfGridRowHelper.getHelper(
+              row!,
+            ).grid.rows[(currentRowIndex + span) - 1].cells[cellIndex],
+          ).rowSpanRemainingHeight = row!.cells[cellIndex].height - totalHeight;
           totalHeight = row!.cells[cellIndex].height;
           bounds.height = totalHeight;
         } else {

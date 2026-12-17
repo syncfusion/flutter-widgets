@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/axis/linear_axis_renderer.dart';
 import '../../linear_gauge/axis/linear_axis_track_style.dart';
@@ -537,14 +537,12 @@ class _SfLinearGaugeState extends State<SfLinearGauge>
   }
 
   void _updateOldList() {
-    _oldBarPointerList =
-        (widget.barPointers != null)
-            ? List<LinearBarPointer>.from(widget.barPointers!)
-            : null;
-    _oldMarkerPointerList =
-        (widget.markerPointers != null)
-            ? List<LinearMarkerPointer>.from(widget.markerPointers!)
-            : null;
+    _oldBarPointerList = (widget.barPointers != null)
+        ? List<LinearBarPointer>.from(widget.barPointers!)
+        : null;
+    _oldMarkerPointerList = (widget.markerPointers != null)
+        ? List<LinearMarkerPointer>.from(widget.markerPointers!)
+        : null;
   }
 
   bool _isEqualLists(List<dynamic>? a, List<dynamic>? b) {

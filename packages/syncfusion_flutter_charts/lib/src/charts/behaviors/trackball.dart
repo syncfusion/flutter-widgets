@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart' hide Image;
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -626,8 +626,9 @@ class TrackballBehavior extends ChartBehavior {
     if (immediately) {
       hide();
     } else if (!shouldAlwaysShow) {
-      final int hideDelayDuration =
-          hideDelay > 0 ? hideDelay.toInt() : doubleTapHideDelay;
+      final int hideDelayDuration = hideDelay > 0
+          ? hideDelay.toInt()
+          : doubleTapHideDelay;
       _trackballHideTimer?.cancel();
       _trackballHideTimer = Timer(
         Duration(milliseconds: hideDelayDuration),
@@ -883,18 +884,18 @@ class TrackballBehavior extends ChartBehavior {
       if (tooltipDisplayMode != TrackballDisplayMode.groupAllPoints) {
         isTranposed
             ? chartPointInfo.sort(
-              (ChartPointInfo a, ChartPointInfo b) =>
-                  a.xPosition!.compareTo(b.xPosition!),
-            )
+                (ChartPointInfo a, ChartPointInfo b) =>
+                    a.xPosition!.compareTo(b.xPosition!),
+              )
             : tooltipDisplayMode == TrackballDisplayMode.floatAllPoints
             ? chartPointInfo.sort(
-              (ChartPointInfo a, ChartPointInfo b) =>
-                  a.yPosition!.compareTo(b.yPosition!),
-            )
+                (ChartPointInfo a, ChartPointInfo b) =>
+                    a.yPosition!.compareTo(b.yPosition!),
+              )
             : chartPointInfo.sort(
-              (ChartPointInfo a, ChartPointInfo b) =>
-                  b.yPosition!.compareTo(a.yPosition!),
-            );
+                (ChartPointInfo a, ChartPointInfo b) =>
+                    b.yPosition!.compareTo(a.yPosition!),
+              );
       }
     }
   }
@@ -1083,14 +1084,13 @@ class TrackballBehavior extends ChartBehavior {
         final ChartPointInfo nextPoint = chartPointInfo[i];
         final double nextX = nextPoint.xPosition!;
         final double nextY = nextPoint.yPosition!;
-        final bool isXYPositioned =
-            !_isTransposed
-                ? (((pointInfo!.yPosition! - touchYPos).abs() >
-                        (nextY - touchYPos).abs()) &&
-                    pointInfo.xPosition! == nextX)
-                : (((pointInfo!.xPosition! - touchXPos).abs() >
-                        (nextX - touchXPos).abs()) &&
-                    pointInfo.yPosition! == nextY);
+        final bool isXYPositioned = !_isTransposed
+            ? (((pointInfo!.yPosition! - touchYPos).abs() >
+                      (nextY - touchYPos).abs()) &&
+                  pointInfo.xPosition! == nextX)
+            : (((pointInfo!.xPosition! - touchXPos).abs() >
+                      (nextX - touchXPos).abs()) &&
+                  pointInfo.yPosition! == nextY);
         if (isXYPositioned) {
           pointInfo = chartPointInfo[i];
         }
@@ -1198,11 +1198,11 @@ class TrackballBehavior extends ChartBehavior {
       borderRadius = borderRadius > 15 ? 15 : borderRadius;
       final double padding =
           (markerAutoVisibility
-                  ? series is IndicatorRenderer ||
-                      (series != null && series.markerSettings.isVisible)
-                  : markerIsVisible)
-              ? (markerSettings!.width / 2) + defaultTrackballPadding
-              : defaultTrackballPadding;
+              ? series is IndicatorRenderer ||
+                    (series != null && series.markerSettings.isVisible)
+              : markerIsVisible)
+          ? (markerSettings!.width / 2) + defaultTrackballPadding
+          : defaultTrackballPadding;
 
       _computeNearestTooltip(
         pointInfo,
@@ -1261,10 +1261,9 @@ class TrackballBehavior extends ChartBehavior {
       arrowLength,
       arrowWidth,
     );
-    final Path nearestTooltipPath =
-        Path()
-          ..addRRect(tooltipRRect)
-          ..addPath(nosePath, Offset.zero);
+    final Path nearestTooltipPath = Path()
+      ..addRRect(tooltipRRect)
+      ..addPath(nosePath, Offset.zero);
     _tooltipPaths.add(nearestTooltipPath);
 
     if (tooltipSettings.canShowMarker) {
@@ -1315,19 +1314,19 @@ class TrackballBehavior extends ChartBehavior {
       borderRadius = borderRadius > 15 ? 15 : borderRadius;
       final double padding =
           (markerAutoVisibility
-                  ? series is IndicatorRenderer ||
-                      (series != null && series.markerSettings.isVisible)
-                  : markerIsVisible)
-              ? (markerSettings!.width / 2) + defaultTrackballPadding
-              : defaultTrackballPadding;
+              ? series is IndicatorRenderer ||
+                    (series != null && series.markerSettings.isVisible)
+              : markerIsVisible)
+          ? (markerSettings!.width / 2) + defaultTrackballPadding
+          : defaultTrackballPadding;
 
       final num tooltipTop = floatTooltipPosition.tooltipTop[i];
       final num tooltipBottom = floatTooltipPosition.tooltipBottom[i];
       if (_isTransposed
           ? tooltipTop >= _plotAreaBounds.left &&
-              tooltipBottom <= _plotAreaBounds.right
+                tooltipBottom <= _plotAreaBounds.right
           : tooltipTop >= _plotAreaBounds.top &&
-              tooltipBottom <= _plotAreaBounds.bottom) {
+                tooltipBottom <= _plotAreaBounds.bottom) {
         _computeFloatAllPointTooltip(
           i,
           pointInfo,
@@ -1392,10 +1391,9 @@ class TrackballBehavior extends ChartBehavior {
       arrowLength,
       arrowWidth,
     );
-    final Path nearestTooltipPath =
-        Path()
-          ..addRRect(tooltipRRect)
-          ..addPath(nosePath, Offset.zero);
+    final Path nearestTooltipPath = Path()
+      ..addRRect(tooltipRRect)
+      ..addPath(nosePath, Offset.zero);
     _tooltipPaths.add(nearestTooltipPath);
 
     if (tooltipSettings.canShowMarker) {
@@ -1454,9 +1452,9 @@ class TrackballBehavior extends ChartBehavior {
         tooltipBottom.add(
           _isTransposed
               ? (closeX + tooltipPaddingForFloatPoint + (width / 2)) +
-                  (tooltipSettings.canShowMarker
-                      ? trackballTooltipMarkerSize
-                      : 0)
+                    (tooltipSettings.canShowMarker
+                        ? trackballTooltipMarkerSize
+                        : 0)
               : closeY + tooltipPaddingForFloatPoint + height / 2,
         );
         if (series != null && series.xAxis != null) {
@@ -1739,11 +1737,11 @@ class TrackballBehavior extends ChartBehavior {
     borderRadius = borderRadius > 15 ? 15 : borderRadius;
     final double padding =
         (markerAutoVisibility
-                ? series is IndicatorRenderer ||
-                    (series != null && series.markerSettings.isVisible)
-                : markerIsVisible)
-            ? (markerSettings!.width / 2) + defaultTrackballPadding
-            : defaultTrackballPadding;
+            ? series is IndicatorRenderer ||
+                  (series != null && series.markerSettings.isVisible)
+            : markerIsVisible)
+        ? (markerSettings!.width / 2) + defaultTrackballPadding
+        : defaultTrackballPadding;
 
     final Rect tooltipRect = _tooltipRect(xPosition, yPosition, width, height);
     final double labelRectWidth = tooltipRect.width;
@@ -1856,14 +1854,12 @@ class TrackballBehavior extends ChartBehavior {
 
     final double rectLeftWithPadding = tooltipRRect.left + padding;
     final double rectRightWithPadding = tooltipRRect.right - padding;
-    final double markerX =
-        isRtl
-            ? rectRightWithPadding - halfMarkerSize
-            : rectLeftWithPadding + halfMarkerSize;
-    final double x =
-        isRtl
-            ? rectRightWithPadding - markerSize
-            : rectLeftWithPadding + markerSize;
+    final double markerX = isRtl
+        ? rectRightWithPadding - halfMarkerSize
+        : rectLeftWithPadding + halfMarkerSize;
+    final double x = isRtl
+        ? rectRightWithPadding - markerSize
+        : rectLeftWithPadding + markerSize;
     final double y = tooltipRRect.top + defaultTrackballPadding;
     final int length = chartPointInfo.length;
     for (int i = 0; i < length; i++) {
@@ -2074,29 +2070,25 @@ class TrackballBehavior extends ChartBehavior {
         if (!isRtl) {
           if (xPos + rectWidth + padding + arrowLength >
               _plotAreaBounds.right) {
-            xPos =
-                isGroupMode
-                    ? xPos - rectWidth - groupAllPadding
-                    : xPos - rectWidth - padding - arrowLength;
+            xPos = isGroupMode
+                ? xPos - rectWidth - groupAllPadding
+                : xPos - rectWidth - padding - arrowLength;
             _isLeft = true;
           } else {
-            xPos =
-                isGroupMode
-                    ? xPosition + groupAllPadding
-                    : xPosition + padding + arrowLength;
+            xPos = isGroupMode
+                ? xPosition + groupAllPadding
+                : xPosition + padding + arrowLength;
             _isLeft = false;
             _isRight = true;
           }
         } else {
-          xPos =
-              isGroupMode
-                  ? xPos - rectWidth - groupAllPadding
-                  : xPos - rectWidth - padding - arrowLength;
+          xPos = isGroupMode
+              ? xPos - rectWidth - groupAllPadding
+              : xPos - rectWidth - padding - arrowLength;
           if (xPos < _plotAreaBounds.left) {
-            xPos =
-                isGroupMode
-                    ? xPosition + groupAllPadding
-                    : xPosition + padding + arrowLength;
+            xPos = isGroupMode
+                ? xPosition + groupAllPadding
+                : xPosition + padding + arrowLength;
             _isRight = true;
           } else {
             _isLeft = true;
@@ -2132,31 +2124,27 @@ class TrackballBehavior extends ChartBehavior {
                   ? (xPos + (rectWidth / 2) + groupAllPadding)
                   : xPos + rectWidth + padding + arrowLength) >
               _plotAreaBounds.right) {
-            xPos =
-                isGroupMode
-                    ? (xPos - (rectWidth / 2) - groupAllPadding)
-                    : xPos - rectWidth - padding - arrowLength;
+            xPos = isGroupMode
+                ? (xPos - (rectWidth / 2) - groupAllPadding)
+                : xPos - rectWidth - padding - arrowLength;
             _isLeft = true;
           } else {
-            xPos =
-                isGroupMode
-                    ? xPosition + groupAllPadding
-                    : xPosition + padding + arrowLength;
+            xPos = isGroupMode
+                ? xPosition + groupAllPadding
+                : xPosition + padding + arrowLength;
             _isRight = true;
           }
         } else {
           if (xPosition - rectWidth - padding - arrowLength >
               _plotAreaBounds.left) {
-            xPos =
-                isGroupMode
-                    ? (xPos - (rectWidth / 2) - groupAllPadding)
-                    : xPos - rectWidth - padding - arrowLength;
+            xPos = isGroupMode
+                ? (xPos - (rectWidth / 2) - groupAllPadding)
+                : xPos - rectWidth - padding - arrowLength;
             _isLeft = true;
           } else {
-            xPos =
-                isGroupMode
-                    ? xPosition + groupAllPadding
-                    : xPosition + padding + arrowLength;
+            xPos = isGroupMode
+                ? xPosition + groupAllPadding
+                : xPosition + padding + arrowLength;
             _isRight = true;
           }
         }
@@ -2313,16 +2301,15 @@ class TrackballBehavior extends ChartBehavior {
 
   void _computeTooltipMarkers(ChartPointInfo pointInfo, Offset markerPosition) {
     final Color color = pointInfo.color!;
-    final ChartMarker marker =
-        ChartMarker()
-          ..x = markerPosition.dx
-          ..y = markerPosition.dy
-          ..index = pointInfo.dataPointIndex!
-          ..height = tooltipMarkerSize
-          ..width = tooltipMarkerSize
-          ..borderColor = color
-          ..borderWidth = 1
-          ..color = color;
+    final ChartMarker marker = ChartMarker()
+      ..x = markerPosition.dx
+      ..y = markerPosition.dy
+      ..index = pointInfo.dataPointIndex!
+      ..height = tooltipMarkerSize
+      ..width = tooltipMarkerSize
+      ..borderColor = color
+      ..borderWidth = 1
+      ..color = color;
     if (markerSettings != null) {
       marker.merge(
         borderColor: markerSettings!.borderColor ?? color,
@@ -2364,20 +2351,18 @@ class TrackballBehavior extends ChartBehavior {
     final Color themeFillColor = themeData.colorScheme.surface;
     for (final ChartPointInfo pointInfo in chartPointInfo) {
       final dynamic series = pointInfo.series;
-      final bool isVisible =
-          markerAutoVisibility
-              ? series is IndicatorRenderer ||
-                  (series != null && series.markerSettings.isVisible)
-              : markerIsVisible;
+      final bool isVisible = markerAutoVisibility
+          ? series is IndicatorRenderer ||
+                (series != null && series.markerSettings.isVisible)
+          : markerIsVisible;
       if (isVisible) {
         final Color color = pointInfo.color!;
-        final ChartMarker marker =
-            ChartMarker()
-              ..x = pointInfo.markerXPos!
-              ..y = pointInfo.markerYPos!
-              ..index = pointInfo.dataPointIndex!
-              ..borderColor = color
-              ..color = themeFillColor;
+        final ChartMarker marker = ChartMarker()
+          ..x = pointInfo.markerXPos!
+          ..y = pointInfo.markerYPos!
+          ..index = pointInfo.dataPointIndex!
+          ..borderColor = color
+          ..color = themeFillColor;
         if (markerSettings != null) {
           marker.merge(
             borderColor: markerSettings!.borderColor ?? color,
@@ -2410,10 +2395,9 @@ class TrackballBehavior extends ChartBehavior {
     final double markerSize = canShowMarker ? trackballTooltipMarkerSize : 0;
     final double padding = canShowMarker ? 0 : defaultTrackballPadding;
     final double markerSizeWithPadding = defaultTrackballPadding + markerSize;
-    final double x =
-        isRtl
-            ? tooltipRRect.right - markerSizeWithPadding - padding
-            : tooltipRRect.left + markerSizeWithPadding + padding;
+    final double x = isRtl
+        ? tooltipRRect.right - markerSizeWithPadding - padding
+        : tooltipRRect.left + markerSizeWithPadding + padding;
     final double y = tooltipRRect.top + defaultTrackballPadding;
     if (tooltipSettings.format != null) {
       _computeFormatTooltipLabels(x, y, text, textStyle, isRtl);
@@ -2456,10 +2440,9 @@ class TrackballBehavior extends ChartBehavior {
         if (lastColonIndex != -1) {
           final String leftText = '${label.substring(0, lastColonIndex)}:';
           final Size leftSize = measureText(leftText, textStyle);
-          final String rightText =
-              isRtl
-                  ? ' ${label.substring(lastColonIndex + 1)}'
-                  : label.substring(lastColonIndex + 1);
+          final String rightText = isRtl
+              ? ' ${label.substring(lastColonIndex + 1)}'
+              : label.substring(lastColonIndex + 1);
           final Size rightSize = measureText(rightText, textStyle);
           eachTextHeight += isRtl ? rightSize.height : leftSize.height;
           if (isRtl) {
@@ -2568,8 +2551,9 @@ class TrackballBehavior extends ChartBehavior {
                 continue;
               }
 
-              final TextStyle currentStyle =
-                  j == partsStart ? boldStyle : textStyle;
+              final TextStyle currentStyle = j == partsStart
+                  ? boldStyle
+                  : textStyle;
               final Size textSize = measureText(part, currentStyle);
               dx -= textSize.width;
               _tooltipLabels.add(
@@ -2642,12 +2626,11 @@ class TrackballBehavior extends ChartBehavior {
     ThemeData themeData,
   ) {
     if (chartPointInfo.isNotEmpty && lineType != TrackballLineType.none) {
-      final Paint paint =
-          Paint()
-            ..isAntiAlias = true
-            ..color = (lineColor ?? chartThemeData.crosshairLineColor)!
-            ..strokeWidth = lineWidth
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..isAntiAlias = true
+        ..color = (lineColor ?? chartThemeData.crosshairLineColor)!
+        ..strokeWidth = lineWidth
+        ..style = PaintingStyle.stroke;
 
       _drawLine(
         context,
@@ -2705,18 +2688,16 @@ class TrackballBehavior extends ChartBehavior {
       if (_tooltipPaths.isNotEmpty) {
         final Color themeBackgroundColor =
             chartThemeData.crosshairBackgroundColor!;
-        final Paint fillPaint =
-            Paint()
-              ..color = tooltipSettings.color ?? themeBackgroundColor
-              ..isAntiAlias = true
-              ..style = PaintingStyle.fill;
-        final Paint strokePaint =
-            Paint()
-              ..color = tooltipSettings.borderColor ?? themeBackgroundColor
-              ..strokeWidth = tooltipSettings.borderWidth
-              ..strokeCap = StrokeCap.butt
-              ..isAntiAlias = true
-              ..style = PaintingStyle.stroke;
+        final Paint fillPaint = Paint()
+          ..color = tooltipSettings.color ?? themeBackgroundColor
+          ..isAntiAlias = true
+          ..style = PaintingStyle.fill;
+        final Paint strokePaint = Paint()
+          ..color = tooltipSettings.borderColor ?? themeBackgroundColor
+          ..strokeWidth = tooltipSettings.borderWidth
+          ..strokeCap = StrokeCap.butt
+          ..isAntiAlias = true
+          ..style = PaintingStyle.stroke;
         final int length = _tooltipPaths.length;
         for (int i = 0; i < length; i++) {
           final Path path = _tooltipPaths[i];
@@ -2766,14 +2747,12 @@ class TrackballBehavior extends ChartBehavior {
     List<ChartMarker> markers,
   ) {
     if (markers.isNotEmpty) {
-      final Paint fillPaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.fill;
-      final Paint strokePaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.stroke;
+      final Paint fillPaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.fill;
+      final Paint strokePaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke;
       for (final ChartMarker marker in markers) {
         fillPaint
           ..color = marker.color!
@@ -3034,10 +3013,12 @@ class TrackballBuilderRenderBox extends RenderShiftedBox {
       child!.layout(constraints, parentUsesSize: true);
       if (child!.parentData is BoxParentData) {
         childParentData = child!.parentData! as BoxParentData;
-        final double markerHalfWidth =
-            isTrackballMarkerEnabled ? markerSettings.width / 2 : 0;
-        final double markerHalfHeight =
-            isTrackballMarkerEnabled ? markerSettings.height / 2 : 0;
+        final double markerHalfWidth = isTrackballMarkerEnabled
+            ? markerSettings.width / 2
+            : 0;
+        final double markerHalfHeight = isTrackballMarkerEnabled
+            ? markerSettings.height / 2
+            : 0;
         final double templateFullWidth = child!.size.width;
         final double templateFullHeight = child!.size.height;
         final double templateHalfWidth = templateFullWidth / 2;
@@ -3100,14 +3081,12 @@ class TrackballBuilderRenderBox extends RenderShiftedBox {
           }
 
           if (isNearestPoint) {
-            left =
-                isTransposed
-                    ? xPos + templateHalfWidth
-                    : xPos + padding + markerHalfWidth;
-            top =
-                isTransposed
-                    ? yPos + padding + markerHalfWidth
-                    : yPos - templateHalfHeight;
+            left = isTransposed
+                ? xPos + templateHalfWidth
+                : xPos + padding + markerHalfWidth;
+            top = isTransposed
+                ? yPos + padding + markerHalfWidth
+                : yPos - templateHalfHeight;
           } else {
             left =
                 (isTransposed
@@ -3379,24 +3358,21 @@ class TrackballBuilderRenderBox extends RenderShiftedBox {
       final Color chartThemeBackgroundColor =
           chartThemeData.crosshairBackgroundColor!;
       final ChartPointInfo pointInfo = chartPointInfo![index!];
-      final Color color =
-          pointInfo.series is IndicatorRenderer
-              ? pointInfo.color
-              : (pointInfo.series!.color) ?? chartThemeBackgroundColor;
+      final Color color = pointInfo.series is IndicatorRenderer
+          ? pointInfo.color
+          : (pointInfo.series!.color) ?? chartThemeBackgroundColor;
       final InteractiveTooltip tooltipSettings =
           trackballBehavior.tooltipSettings;
-      final Paint fillPaint =
-          Paint()
-            ..color = tooltipSettings.color ?? color
-            ..isAntiAlias = true
-            ..style = PaintingStyle.fill;
-      final Paint strokePaint =
-          Paint()
-            ..color = tooltipSettings.borderColor ?? color
-            ..strokeWidth = tooltipSettings.borderWidth
-            ..strokeCap = StrokeCap.butt
-            ..isAntiAlias = true
-            ..style = PaintingStyle.stroke;
+      final Paint fillPaint = Paint()
+        ..color = tooltipSettings.color ?? color
+        ..isAntiAlias = true
+        ..style = PaintingStyle.fill;
+      final Paint strokePaint = Paint()
+        ..color = tooltipSettings.borderColor ?? color
+        ..strokeWidth = tooltipSettings.borderWidth
+        ..strokeCap = StrokeCap.butt
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke;
 
       if (trackballTemplateRect!.left > plotAreaBounds.left &&
           trackballTemplateRect!.right < plotAreaBounds.right) {

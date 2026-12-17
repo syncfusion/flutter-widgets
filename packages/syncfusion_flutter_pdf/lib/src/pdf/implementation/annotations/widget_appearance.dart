@@ -35,13 +35,13 @@ class WidgetAppearance implements IPdfWrapper {
       _borderColor = value;
       PdfColorHelper.getHelper(value).alpha == 0
           ? dictionary!.setProperty(
-            PdfDictionaryProperties.bc,
-            PdfArray(<int>[]),
-          )
+              PdfDictionaryProperties.bc,
+              PdfArray(<int>[]),
+            )
           : dictionary!.setProperty(
-            PdfDictionaryProperties.bc,
-            PdfColorHelper.toArray(_borderColor),
-          );
+              PdfDictionaryProperties.bc,
+              PdfColorHelper.toArray(_borderColor),
+            );
     }
   }
 

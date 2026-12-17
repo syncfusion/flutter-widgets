@@ -1,7 +1,7 @@
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../base.dart';
@@ -319,10 +319,9 @@ class _CircularDataLabelContainerState<T, D>
           if (widget.builder != null) {
             callback = _dataLabelFromBuilder;
           } else {
-            callback =
-                widget.mapper != null
-                    ? _dataLabelFromMapper
-                    : _defaultDataLabel;
+            callback = widget.mapper != null
+                ? _dataLabelFromMapper
+                : _defaultDataLabel;
           }
           void Function(CircularChartDataLabelPositioned child) add;
           if (widget.builder != null) {
@@ -458,10 +457,9 @@ class RenderCircularDataLabelStack<T, D> extends RenderChartElementStack {
         return;
       }
 
-      final String text =
-          childCount > 0
-              ? ''
-              : (labels!.elementAt(selectedIndex).child as DataLabelText).text;
+      final String text = childCount > 0
+          ? ''
+          : (labels!.elementAt(selectedIndex).child as DataLabelText).text;
       series!.parent!.onDataLabelTapped!(
         DataLabelTapDetails(
           series!.index,
@@ -476,8 +474,9 @@ class RenderCircularDataLabelStack<T, D> extends RenderChartElementStack {
       if (selectedIndex == -1) {
         return;
       }
-      final CircularChartPoint<dynamic> point =
-          labels!.elementAt(selectedIndex).point!;
+      final CircularChartPoint<dynamic> point = labels!
+          .elementAt(selectedIndex)
+          .point!;
       if (point.isVisible &&
           point.trimmedText != null &&
           point.text != point.trimmedText) {
@@ -493,8 +492,9 @@ class RenderCircularDataLabelStack<T, D> extends RenderChartElementStack {
       if (selectedIndex == -1) {
         return;
       }
-      final CircularChartPoint<dynamic> point =
-          labels!.elementAt(selectedIndex).point!;
+      final CircularChartPoint<dynamic> point = labels!
+          .elementAt(selectedIndex)
+          .point!;
       if (point.isVisible &&
           point.trimmedText != null &&
           point.text != point.trimmedText) {
@@ -669,11 +669,10 @@ class RenderCircularDataLabelStack<T, D> extends RenderChartElementStack {
       }
     } else if (labels != null) {
       final Paint fillPaint = Paint();
-      final Paint strokePaint =
-          Paint()
-            ..color = settings.borderColor
-            ..strokeWidth = settings.borderWidth
-            ..style = PaintingStyle.stroke;
+      final Paint strokePaint = Paint()
+        ..color = settings.borderColor
+        ..strokeWidth = settings.borderWidth
+        ..style = PaintingStyle.stroke;
       for (final CircularChartDataLabelPositioned label in labels!) {
         final DataLabelText details = label.child as DataLabelText;
         fillPaint.color = details.color;

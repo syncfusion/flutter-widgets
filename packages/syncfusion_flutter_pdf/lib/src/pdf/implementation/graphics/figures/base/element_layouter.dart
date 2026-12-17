@@ -50,11 +50,11 @@ abstract class ElementLayouter {
     return param.format!._boundsSet
         ? PdfRectangle.fromRect(param.format!.paginateBounds)
         : PdfRectangle(
-          param.bounds!.x,
-          0,
-          param.bounds!.width,
-          param.bounds!.height,
-        );
+            param.bounds!.x,
+            0,
+            param.bounds!.width,
+            param.bounds!.height,
+          );
   }
 }
 

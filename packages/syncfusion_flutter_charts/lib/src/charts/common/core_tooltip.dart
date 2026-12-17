@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'element_widget.dart';
 
@@ -355,10 +355,9 @@ class _CoreTooltipRenderBox extends RenderProxyBox {
   final _RectangularShape _tooltipShape = const _RectangularShape();
 
   final Paint _fillPaint = Paint()..isAntiAlias = true;
-  final Paint _strokePaint =
-      Paint()
-        ..isAntiAlias = true
-        ..style = PaintingStyle.stroke;
+  final Paint _strokePaint = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke;
 
   Offset? _localPrimaryPosition;
   Offset? _localSecondaryPosition;
@@ -577,10 +576,9 @@ class _CoreTooltipRenderBox extends RenderProxyBox {
     final Rect surfaceBounds = _localEdgeBounds ?? paintBounds;
     child?.layout(constraints, parentUsesSize: true);
     _effectivePreferTooltipOnTop ??= _canPreferTooltipOnTop(surfaceBounds);
-    _nosePosition =
-        _effectivePreferTooltipOnTop!
-            ? _localPrimaryPosition?.translate(0.0, -_noseGap)
-            : _localSecondaryPosition?.translate(0.0, _noseGap);
+    _nosePosition = _effectivePreferTooltipOnTop!
+        ? _localPrimaryPosition?.translate(0.0, -_noseGap)
+        : _localSecondaryPosition?.translate(0.0, _noseGap);
     _validateNosePosition();
 
     _path = _tooltipShape.outerPath(
@@ -758,36 +756,30 @@ class _RectangularShape {
     double tooltipTriangleOffsetY = tooltipStartPoint - triangleHeight;
 
     final double endGlobal = surfaceBounds.right - innerPadding;
-    double rightLineWidth =
-        position.dx + halfTooltipWidth > endGlobal
-            ? endGlobal - position.dx
-            : halfTooltipWidth;
+    double rightLineWidth = position.dx + halfTooltipWidth > endGlobal
+        ? endGlobal - position.dx
+        : halfTooltipWidth;
     final double leftLineWidth =
         position.dx - halfTooltipWidth < surfaceBounds.left + innerPadding
-            ? position.dx - surfaceBounds.left - innerPadding
-            : tooltipWidth - rightLineWidth;
-    rightLineWidth =
-        leftLineWidth < halfTooltipWidth
-            ? halfTooltipWidth - leftLineWidth + rightLineWidth
-            : rightLineWidth;
+        ? position.dx - surfaceBounds.left - innerPadding
+        : tooltipWidth - rightLineWidth;
+    rightLineWidth = leftLineWidth < halfTooltipWidth
+        ? halfTooltipWidth - leftLineWidth + rightLineWidth
+        : rightLineWidth;
 
-    double moveNosePoint =
-        leftLineWidth < tooltipWidth * 0.1
-            ? tooltipWidth * 0.1 - leftLineWidth
-            : 0.0;
-    moveNosePoint =
-        rightLineWidth < tooltipWidth * 0.1
-            ? -(tooltipWidth * 0.1 - rightLineWidth)
-            : moveNosePoint;
+    double moveNosePoint = leftLineWidth < tooltipWidth * 0.1
+        ? tooltipWidth * 0.1 - leftLineWidth
+        : 0.0;
+    moveNosePoint = rightLineWidth < tooltipWidth * 0.1
+        ? -(tooltipWidth * 0.1 - rightLineWidth)
+        : moveNosePoint;
 
-    double shiftText =
-        leftLineWidth > rightLineWidth
-            ? -(halfTooltipWidth - rightLineWidth)
-            : 0.0;
-    shiftText =
-        leftLineWidth < rightLineWidth
-            ? (halfTooltipWidth - leftLineWidth)
-            : shiftText;
+    double shiftText = leftLineWidth > rightLineWidth
+        ? -(halfTooltipWidth - rightLineWidth)
+        : 0.0;
+    shiftText = leftLineWidth < rightLineWidth
+        ? (halfTooltipWidth - leftLineWidth)
+        : shiftText;
 
     rightLineWidth = rightLineWidth + elevation;
     if (!preferTooltipOnTop) {

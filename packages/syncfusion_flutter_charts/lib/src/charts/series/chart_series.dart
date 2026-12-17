@@ -4,8 +4,8 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart' hide Image;
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -1356,8 +1356,8 @@ abstract class ChartSeriesRenderer<T, D> extends RenderBox
 
     final double defaultElementAnimationValue =
         (animationDuration == 0 || animationType == AnimationType.none)
-            ? 1.0
-            : 0.0;
+        ? 1.0
+        : 0.0;
 
     curveStart = curveEnd;
     curveEnd = curveStart + markerDuration;
@@ -1856,10 +1856,9 @@ abstract class ChartSeriesRenderer<T, D> extends RenderBox
     double strokeWidth;
     final Color effColor = effectiveColor(segment.currentSegmentIndex);
     if (segment.isEmpty) {
-      color =
-          (isLineType && emptyPointSettings.mode == EmptyPointMode.zero)
-              ? fillColor ?? effColor
-              : emptyPointSettings.color;
+      color = (isLineType && emptyPointSettings.mode == EmptyPointMode.zero)
+          ? fillColor ?? effColor
+          : emptyPointSettings.color;
       // The purpose of isLineType is to set a default border color for
       // both line-type series and financial-type series.
       strokeColor = isLineType ? color : emptyPointSettings.borderColor;
@@ -2289,8 +2288,9 @@ abstract class ChartSeriesRenderer<T, D> extends RenderBox
   bool isEmpty(int segmentIndex) {
     // Handle sortedIndex for finding the empty point segment,
     // when segment rearrange with sorting.
-    segmentIndex =
-        sortedIndexes.isNotEmpty ? sortedIndexes[segmentIndex] : segmentIndex;
+    segmentIndex = sortedIndexes.isNotEmpty
+        ? sortedIndexes[segmentIndex]
+        : segmentIndex;
     int start = 0;
     int end = emptyPointIndexes.length - 1;
     while (start <= end) {
@@ -2367,12 +2367,9 @@ abstract class ChartSeriesRenderer<T, D> extends RenderBox
           final List<int>? base =
               parent?.selectionController.selectedDataPoints[index];
           if (base != null) {
-            final List<int> result =
-                base
-                    .where(
-                      (element) => !effectiveSelectedIndexes.contains(element),
-                    )
-                    .toList();
+            final List<int> result = base
+                .where((element) => !effectiveSelectedIndexes.contains(element))
+                .toList();
             final int length = result.length;
             for (int i = 0; i < length; i++) {
               _updateSelectionToController(
@@ -2627,11 +2624,10 @@ abstract class ChartSegment {
   final Paint fillPaint = Paint()..isAntiAlias = true;
 
   /// Stroke paint of the segment.
-  final Paint strokePaint =
-      Paint()
-        ..isAntiAlias = true
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round;
+  final Paint strokePaint = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
 
   /// Animation factor value.
   double animationFactor = 0.0;
@@ -3329,23 +3325,23 @@ abstract class CartesianSeries<T, D> extends ChartSeries<T, D> {
       case SeriesSlot.dataLabel:
         return dataLabelSettings.isVisible
             ? CartesianDataLabelContainer<T, D>(
-              series: this,
-              dataSource: dataSource!,
-              mapper: dataLabelMapper,
-              builder: dataLabelSettings.builder,
-              settings: dataLabelSettings,
-              positions: positions,
-            )
+                series: this,
+                dataSource: dataSource!,
+                mapper: dataLabelMapper,
+                builder: dataLabelSettings.builder,
+                settings: dataLabelSettings,
+                positions: positions,
+              )
             : null;
 
       case SeriesSlot.marker:
         return markerSettings.isVisible
             // TODO(VijayakumarM): Check bang operator.
             ? MarkerContainer<T, D>(
-              series: this,
-              dataSource: dataSource!,
-              settings: markerSettings,
-            )
+                series: this,
+                dataSource: dataSource!,
+                settings: markerSettings,
+              )
             : null;
 
       case SeriesSlot.trendline:
@@ -3546,14 +3542,12 @@ abstract class CartesianSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
         pointIndex: 0,
         isToggled: _isToggled(),
         shader: legendIconShader(),
-        overlayMarkerType:
-            markerSettings.isVisible
-                ? toShapeMarkerType(markerSettings.shape)
-                : null,
-        imageProvider:
-            legendIconType == LegendIconType.image
-                ? parent?.legend?.image
-                : null,
+        overlayMarkerType: markerSettings.isVisible
+            ? toShapeMarkerType(markerSettings.shape)
+            : null,
+        imageProvider: legendIconType == LegendIconType.image
+            ? parent?.legend?.image
+            : null,
         onTap: handleLegendItemTapped,
         onRender: _handleLegendItemCreated,
       );
@@ -4118,33 +4112,29 @@ abstract class CartesianSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
       case ChartDataLabelAlignment.outer:
       case ChartDataLabelAlignment.top:
         if (isTransposed) {
-          translationX =
-              y.isNegative
-                  ? -(markerWidthWithPadding + size.width + margin.horizontal)
-                  : markerWidthWithPadding;
+          translationX = y.isNegative
+              ? -(markerWidthWithPadding + size.width + margin.horizontal)
+              : markerWidthWithPadding;
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              y.isNegative
-                  ? markerHeightWithPadding
-                  : -(markerHeightWithPadding + size.height + margin.vertical);
+          translationY = y.isNegative
+              ? markerHeightWithPadding
+              : -(markerHeightWithPadding + size.height + margin.vertical);
         }
         return translateTransform(current.x!, y, translationX, translationY);
 
       case ChartDataLabelAlignment.bottom:
         if (isTransposed) {
-          translationX =
-              y.isNegative
-                  ? markerWidthWithPadding
-                  : -(markerWidthWithPadding + size.width + margin.horizontal);
+          translationX = y.isNegative
+              ? markerWidthWithPadding
+              : -(markerWidthWithPadding + size.width + margin.horizontal);
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              y.isNegative
-                  ? -(markerHeightWithPadding + size.height + margin.vertical)
-                  : markerHeightWithPadding;
+          translationY = y.isNegative
+              ? -(markerHeightWithPadding + size.height + margin.vertical)
+              : markerHeightWithPadding;
         }
         return translateTransform(current.x!, y, translationX, translationY);
 
@@ -5546,8 +5536,8 @@ mixin SbsSeriesMixin<T, D> on CartesianSeriesRenderer<T, D> {
       }
       final num seriesMin =
           (xAxis is RenderDateTimeAxis && xRange.minimum == xRange.maximum)
-              ? minimumInSeconds!
-              : xRange.minimum;
+          ? minimumInSeconds!
+          : xRange.minimum;
       final num minVal = xValues[0] - seriesMin;
       if (minVal != 0) {
         minDelta = min(minDelta, minVal);
@@ -5642,8 +5632,8 @@ mixin SbsSeriesMixin<T, D> on CartesianSeriesRenderer<T, D> {
   ) {
     return alignment == ChartDataLabelAlignment.auto
         ? this is StackedSeriesRenderer
-            ? ChartDataLabelAlignment.top
-            : ChartDataLabelAlignment.outer
+              ? ChartDataLabelAlignment.top
+              : ChartDataLabelAlignment.outer
         : alignment;
   }
 
@@ -5729,33 +5719,29 @@ mixin SbsSeriesMixin<T, D> on CartesianSeriesRenderer<T, D> {
       case ChartDataLabelAlignment.outer:
       case ChartDataLabelAlignment.bottom:
         if (isTransposed) {
-          translationX =
-              isNegative
-                  ? -(dataLabelPadding + size.width + margin.horizontal)
-                  : dataLabelPadding;
+          translationX = isNegative
+              ? -(dataLabelPadding + size.width + margin.horizontal)
+              : dataLabelPadding;
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              isNegative
-                  ? dataLabelPadding
-                  : -(dataLabelPadding + size.height + margin.vertical);
+          translationY = isNegative
+              ? dataLabelPadding
+              : -(dataLabelPadding + size.height + margin.vertical);
         }
         return translateTransform(x, y, translationX, translationY);
 
       case ChartDataLabelAlignment.top:
         if (isTransposed) {
-          translationX =
-              isNegative
-                  ? dataLabelPadding
-                  : -(dataLabelPadding + size.width + margin.horizontal);
+          translationX = isNegative
+              ? dataLabelPadding
+              : -(dataLabelPadding + size.width + margin.horizontal);
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              isNegative
-                  ? -(dataLabelPadding + size.height + margin.vertical)
-                  : dataLabelPadding;
+          translationY = isNegative
+              ? -(dataLabelPadding + size.height + margin.vertical)
+              : dataLabelPadding;
         }
         return translateTransform(x, y, translationX, translationY);
 
@@ -5904,10 +5890,9 @@ mixin BarSeriesTrackerMixin on ChartSegment {
   final Paint trackerFillPaint = Paint()..isAntiAlias = true;
 
   /// Stroke paint of the tracker segment.
-  final Paint trackerStrokePaint =
-      Paint()
-        ..isAntiAlias = true
-        ..style = PaintingStyle.stroke;
+  final Paint trackerStrokePaint = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke;
 
   RRect? _trackerRect;
 
@@ -6794,8 +6779,9 @@ abstract class StackedSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
       final bool isContainsStackedArea100 = seriesType.contains(
         'stackedarea100',
       );
-      final String groupName =
-          isContainsStackedArea100 ? 'stackedareagroup' : current.groupName;
+      final String groupName = isContainsStackedArea100
+          ? 'stackedareagroup'
+          : current.groupName;
 
       _StackingInfo? stackingInfo;
       if (percentageInfo == null) {
@@ -8600,12 +8586,12 @@ abstract class CircularSeries<T, D> extends ChartSeries<T, D> {
       case SeriesSlot.dataLabel:
         return dataLabelSettings.isVisible
             ? CircularDataLabelContainer<T, D>(
-              series: this,
-              dataSource: dataSource!,
-              mapper: dataLabelMapper,
-              builder: dataLabelSettings.builder,
-              settings: dataLabelSettings,
-            )
+                series: this,
+                dataSource: dataSource!,
+                mapper: dataLabelMapper,
+                builder: dataLabelSettings.builder,
+                settings: dataLabelSettings,
+              )
             : null;
 
       case SeriesSlot.marker:
@@ -9307,8 +9293,9 @@ abstract class CircularSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
       if (_segments.isNotEmpty && i < _segments.length) {
         isVisible = _segments[i].isVisible;
       }
-      firstVisibleIndex =
-          firstVisibleIndex == -1 && isVisible ? i : firstVisibleIndex;
+      firstVisibleIndex = firstVisibleIndex == -1 && isVisible
+          ? i
+          : firstVisibleIndex;
       final num yValue = isVisible ? circularYValues[i] : 0;
       length += isVisible ? 1 : 0;
       if (!yValue.isNaN) {
@@ -9319,10 +9306,9 @@ abstract class CircularSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
     final int startDegree = _calculateAngle(startAngle);
     int endDegree = _calculateAngle(endAngle);
     endDegree = startDegree == endDegree ? startDegree + 360 : endDegree;
-    totalAngle =
-        startDegree > endDegree
-            ? (startDegree - 360).abs() + endDegree
-            : (startDegree - endDegree).abs();
+    totalAngle = startDegree > endDegree
+        ? (startDegree - 360).abs() + endDegree
+        : (startDegree - endDegree).abs();
 
     pointStartAngle = startDegree.toDouble();
     currentRadius = percentToValue(radius, (min(size.width, size.height)) / 2)!;
@@ -9362,10 +9348,9 @@ abstract class CircularSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
         series: this,
         seriesIndex: index,
         pointIndex: i,
-        imageProvider:
-            legendIconType == LegendIconType.image
-                ? parent?.legend?.image
-                : null,
+        imageProvider: legendIconType == LegendIconType.image
+            ? parent?.legend?.image
+            : null,
         isToggled: i < segmentsCount && !segmentAt(i).isVisible,
         onTap: handleLegendItemTapped,
         onRender: _handleLegendItemCreated,
@@ -9486,10 +9471,9 @@ abstract class CircularSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
     final int pointIndex = current.dataPointIndex;
     Offset labelLocation;
     const int labelPadding = 2;
-    TextStyle dataLabelStyle =
-        parent!.themeData!.textTheme.bodySmall!
-          ..merge(chartThemeData!.dataLabelTextStyle)
-          ..merge(dataLabelSettings.textStyle);
+    TextStyle dataLabelStyle = parent!.themeData!.textTheme.bodySmall!
+      ..merge(chartThemeData!.dataLabelTextStyle)
+      ..merge(dataLabelSettings.textStyle);
     final CircularChartPoint<dynamic> point = current.point!;
     if (point.isExplode) {
       point.center = calculateExplodingCenter(
@@ -9823,10 +9807,9 @@ abstract class CircularSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
     canvas.drawPath(
       connectorPath,
       Paint()
-        ..color =
-            line.width <= 0
-                ? Colors.transparent
-                : line.color ?? segments[index].fillPaint.color
+        ..color = line.width <= 0
+            ? Colors.transparent
+            : line.color ?? segments[index].fillPaint.color
         ..strokeWidth = line.width
         ..style = PaintingStyle.stroke,
     );
@@ -10721,10 +10704,9 @@ abstract class HistogramSeriesRendererBase<T, D>
     }
 
     for (int i = 0; i < yLength;) {
-      final num count =
-          _yRawValues
-              .where((num y) => y >= minValue && y < (minValue + binWidth))
-              .length;
+      final num count = _yRawValues
+          .where((num y) => y >= minValue && y < (minValue + binWidth))
+          .length;
       if (count >= 0) {
         _histogramYValues.add(count);
         final num x = minValue + binWidth / 2;
@@ -10813,19 +10795,18 @@ abstract class HistogramSeriesRendererBase<T, D>
         isTransposed: isTransposed,
       );
       context.canvas.clipRect(clip);
-      final Paint strokePaint =
-          Paint()
-            ..color = curveColor
-            ..strokeWidth = curveWidth
-            ..style = PaintingStyle.stroke;
+      final Paint strokePaint = Paint()
+        ..color = curveColor
+        ..strokeWidth = curveWidth
+        ..style = PaintingStyle.stroke;
       curveDashArray == null
           ? context.canvas.drawPath(_distributionPath, strokePaint)
           : drawDashes(
-            context.canvas,
-            curveDashArray,
-            strokePaint,
-            path: _distributionPath,
-          );
+              context.canvas,
+              curveDashArray,
+              strokePaint,
+              path: _distributionPath,
+            );
     }
     context.canvas.restore();
     paintMarkers(context, offset);

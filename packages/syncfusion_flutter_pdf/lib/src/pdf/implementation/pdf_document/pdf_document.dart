@@ -435,8 +435,8 @@ class PdfDocument {
             _helper.catalog,
             conformance: _helper.conformanceLevel,
           );
-          _helper.crossTable.trailer![PdfDictionaryProperties
-              .info] = PdfReferenceHolder(_documentInfo);
+          _helper.crossTable.trailer![PdfDictionaryProperties.info] =
+              PdfReferenceHolder(_documentInfo);
         }
         // Read document's info dictionary if present.
         _readDocumentInfo();
@@ -445,8 +445,8 @@ class PdfDocument {
           _helper.catalog,
           conformance: _helper.conformanceLevel,
         );
-        _helper.crossTable.trailer![PdfDictionaryProperties
-            .info] = PdfReferenceHolder(_documentInfo);
+        _helper.crossTable.trailer![PdfDictionaryProperties.info] =
+            PdfReferenceHolder(_documentInfo);
       }
     }
     return _documentInfo!;
@@ -522,12 +522,12 @@ class PdfDocument {
                       ).crossTable!.document!.pages.count;
                   i++
                 ) {
-                  final PdfPage page =
-                      PdfFormHelper.getHelper(
-                        _form!,
-                      ).crossTable!.document!.pages[i];
-                  widgetReference ??=
-                      PdfPageHelper.getHelper(page).getWidgetReferences();
+                  final PdfPage page = PdfFormHelper.getHelper(
+                    _form!,
+                  ).crossTable!.document!.pages[i];
+                  widgetReference ??= PdfPageHelper.getHelper(
+                    page,
+                  ).getWidgetReferences();
                   if (widgetReference.isNotEmpty) {
                     PdfPageHelper.getHelper(
                       page,
@@ -639,9 +639,9 @@ class PdfDocument {
           if (PdfSecurityHelper.getHelper(
             _helper._security!,
           ).encryptor.userPassword.isEmpty) {
-            PdfSecurityHelper.getHelper(_helper._security!)
-                .encryptor
-                .encryptOnlyAttachment = false;
+            PdfSecurityHelper.getHelper(
+              _helper._security!,
+            ).encryptor.encryptOnlyAttachment = false;
           }
         }
       }
@@ -665,8 +665,8 @@ class PdfDocument {
           _helper.crossTable.pdfDocumentCatalog,
         );
         _helper.crossTable.document = this;
-        _helper.crossTable.trailer![PdfDictionaryProperties
-            .info] = PdfReferenceHolder(documentInformation);
+        _helper.crossTable.trailer![PdfDictionaryProperties.info] =
+            PdfReferenceHolder(documentInformation);
       }
       _appendDocument(writer);
     } else {
@@ -687,7 +687,9 @@ class PdfDocument {
             ).dictionary!.items!.containsKey(fileRelationShip)) {
               PdfFileSpecificationBaseHelper.getHelper(
                 attachments[i],
-              ).dictionary!.items![fileRelationShip] = PdfName('Alternative');
+              ).dictionary!.items![fileRelationShip] = PdfName(
+                'Alternative',
+              );
             }
             fileAttachmentAssociationArray.add(
               PdfReferenceHolder(
@@ -782,9 +784,9 @@ class PdfDocument {
           if (PdfSecurityHelper.getHelper(
             _helper._security!,
           ).encryptor.userPassword.isEmpty) {
-            PdfSecurityHelper.getHelper(_helper._security!)
-                .encryptor
-                .encryptOnlyAttachment = false;
+            PdfSecurityHelper.getHelper(
+              _helper._security!,
+            ).encryptor.encryptOnlyAttachment = false;
           }
         }
       }
@@ -809,8 +811,8 @@ class PdfDocument {
           _helper.crossTable.pdfDocumentCatalog,
         );
         _helper.crossTable.document = this;
-        _helper.crossTable.trailer![PdfDictionaryProperties
-            .info] = PdfReferenceHolder(documentInformation);
+        _helper.crossTable.trailer![PdfDictionaryProperties.info] =
+            PdfReferenceHolder(documentInformation);
       }
       await _appendDocumentAsync(writer);
     } else {
@@ -831,7 +833,9 @@ class PdfDocument {
             ).dictionary!.items!.containsKey(fileRelationShip)) {
               PdfFileSpecificationBaseHelper.getHelper(
                 attachments[i],
-              ).dictionary!.items![fileRelationShip] = PdfName('Alternative');
+              ).dictionary!.items![fileRelationShip] = PdfName(
+                'Alternative',
+              );
             }
             fileAttachmentAssociationArray.add(
               PdfReferenceHolder(
@@ -1107,8 +1111,9 @@ class PdfDocument {
       this,
       _helper.crossTable.documentCatalog,
     );
-    final int index =
-        _helper.objects.lookFor(_helper.crossTable.documentCatalog!)!;
+    final int index = _helper.objects.lookFor(
+      _helper.crossTable.documentCatalog!,
+    )!;
     _helper.objects.reregisterReference(index, catalog);
     catalog.position = -1;
     return catalog;
@@ -1141,10 +1146,9 @@ class PdfDocument {
   }
 
   PdfPageCollection _getPageCollection() {
-    _pages ??=
-        _helper.isLoadedDocument
-            ? PdfPageCollectionHelper.fromCrossTable(this, _helper.crossTable)
-            : PdfPageCollectionHelper.load(this);
+    _pages ??= _helper.isLoadedDocument
+        ? PdfPageCollectionHelper.fromCrossTable(this, _helper.crossTable)
+        : PdfPageCollectionHelper.load(this);
     return _pages!;
   }
 
@@ -1621,10 +1625,9 @@ class PdfDocumentHelper {
             final PdfDestination? dest = (current as PdfBookmark).destination;
             if (dest != null) {
               final PdfPage page = dest.page;
-              List<dynamic>? list =
-                  _bookmarkHashTable!.containsKey(page)
-                      ? _bookmarkHashTable![page] as List<dynamic>?
-                      : null;
+              List<dynamic>? list = _bookmarkHashTable!.containsKey(page)
+                  ? _bookmarkHashTable![page] as List<dynamic>?
+                  : null;
               if (list == null) {
                 list = <dynamic>[];
                 _bookmarkHashTable![page] = list;

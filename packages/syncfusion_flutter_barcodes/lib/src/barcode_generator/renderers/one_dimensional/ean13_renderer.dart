@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../base/symbology_base.dart';
 import '../../utils/helper.dart';
 import 'symbology_base_renderer.dart';
@@ -63,20 +64,20 @@ class EAN13Renderer extends SymbologyRenderer {
     final Paint paint = getBarPaint(foregroundColor);
     final List<String> code = _getCodeValues();
     final int barTotalLength = _getTotalLength(code);
-    singleDigitValues[1] =
-        showValue ? measureText(_encodedValue[0], textStyle).width : 0;
+    singleDigitValues[1] = showValue
+        ? measureText(_encodedValue[0], textStyle).width
+        : 0;
     const int additionalWidth = 2;
     singleDigitValues[1] = singleDigitValues[1]! + additionalWidth;
     final double width = size.width - singleDigitValues[1]!;
-    double left =
-        symbology?.module == null
-            ? offset.dx + singleDigitValues[1]!
-            : getLeftPosition(
-              barTotalLength,
-              symbology?.module,
-              width,
-              offset.dx + singleDigitValues[1]!,
-            );
+    double left = symbology?.module == null
+        ? offset.dx + singleDigitValues[1]!
+        : getLeftPosition(
+            barTotalLength,
+            symbology?.module,
+            width,
+            offset.dx + singleDigitValues[1]!,
+          );
     final Rect barCodeRect = Rect.fromLTRB(
       offset.dx,
       offset.dy,
@@ -99,13 +100,12 @@ class EAN13Renderer extends SymbologyRenderer {
       final String codeValue = code[i];
       final bool hasExtraHeight = getHasExtraHeight(i, code);
       final double additionalHeight = i == 2 ? 0.4 : 0.5;
-      final double barHeight =
-          hasExtraHeight
-              ? size.height +
-                  (showValue
-                      ? (textSize!.height * additionalHeight) + textSpacing
-                      : 0)
-              : size.height;
+      final double barHeight = hasExtraHeight
+          ? size.height +
+                (showValue
+                    ? (textSize!.height * additionalHeight) + textSpacing
+                    : 0)
+          : size.height;
       final int codeLength = codeValue.length;
       for (int j = 0; j < codeLength; j++) {
         // Draw the barcode when the current code value is 1
@@ -156,8 +156,9 @@ class EAN13Renderer extends SymbologyRenderer {
     const String endBar = '101';
     const String middleBar = '01010';
     final Map<String, String> structureValue = _getStructure();
-    final String structure =
-        structureValue.entries.elementAt(int.parse(_encodedValue[0])).value;
+    final String structure = structureValue.entries
+        .elementAt(int.parse(_encodedValue[0]))
+        .value;
     final List<String> code = <String>[];
     code.add(endBar);
     String leftString = _encodedValue.substring(1, 7);

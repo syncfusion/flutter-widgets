@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart' hide Image;
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -474,8 +474,9 @@ class CrosshairBehavior extends ChartBehavior {
     if (immediately) {
       hide();
     } else if (!shouldAlwaysShow) {
-      final int hideDelayDuration =
-          hideDelay > 0 ? hideDelay.toInt() : doubleTapHideDelay;
+      final int hideDelayDuration = hideDelay > 0
+          ? hideDelay.toInt()
+          : doubleTapHideDelay;
       _crosshairHideTimer?.cancel();
       _crosshairHideTimer = Timer(
         Duration(milliseconds: hideDelayDuration),
@@ -597,19 +598,18 @@ class CrosshairBehavior extends ChartBehavior {
       Radius.circular(borderRadius),
     );
 
-    final Path tooltipAndArrowPath =
-        Path()
-          ..addRRect(tooltipRRect)
-          ..addPath(
-            _tooltipArrowHeadPath(
-              tooltipPosition,
-              tooltipRRect,
-              position,
-              arrowLength,
-              arrowWidth,
-            ),
-            Offset.zero,
-          );
+    final Path tooltipAndArrowPath = Path()
+      ..addRRect(tooltipRRect)
+      ..addPath(
+        _tooltipArrowHeadPath(
+          tooltipPosition,
+          tooltipRRect,
+          position,
+          arrowLength,
+          arrowWidth,
+        ),
+        Offset.zero,
+      );
 
     _horizontalPaths.add(tooltipAndArrowPath);
     _horizontalLabels.add(label);
@@ -648,19 +648,18 @@ class CrosshairBehavior extends ChartBehavior {
       Radius.circular(borderRadius),
     );
 
-    final Path tooltipAndArrowPath =
-        Path()
-          ..addRRect(tooltipRRect)
-          ..addPath(
-            _tooltipArrowHeadPath(
-              tooltipPosition,
-              tooltipRRect,
-              position,
-              arrowLength,
-              arrowWidth,
-            ),
-            Offset.zero,
-          );
+    final Path tooltipAndArrowPath = Path()
+      ..addRRect(tooltipRRect)
+      ..addPath(
+        _tooltipArrowHeadPath(
+          tooltipPosition,
+          tooltipRRect,
+          position,
+          arrowLength,
+          arrowWidth,
+        ),
+        Offset.zero,
+      );
 
     _verticalPaths.add(tooltipAndArrowPath);
     _verticalLabels.add(label);
@@ -907,8 +906,8 @@ class CrosshairBehavior extends ChartBehavior {
       final int labelsLength = labels.length;
       return labels[(index.round() >= labelsLength
                   ? (index.round() > labelsLength
-                      ? labelsLength - 1
-                      : index - 1)
+                        ? labelsLength - 1
+                        : index - 1)
                   : index)
               .round()]
           .toString();
@@ -919,13 +918,14 @@ class CrosshairBehavior extends ChartBehavior {
       final int milliseconds =
           labels[(index.round() >= labelsLength
                   ? (index.round() > labelsLength
-                      ? labelsLength - 1
-                      : index - 1)
+                        ? labelsLength - 1
+                        : index - 1)
                   : index)
               .round()];
       final num interval = axis.visibleRange!.minimum.ceil();
-      final num previousInterval =
-          labels.isNotEmpty ? labels[labelsLength - 1] : interval;
+      final num previousInterval = labels.isNotEmpty
+          ? labels[labelsLength - 1]
+          : interval;
       final DateFormat dateFormat =
           axis.dateFormat ??
           dateTimeCategoryAxisLabelFormat(
@@ -939,10 +939,9 @@ class CrosshairBehavior extends ChartBehavior {
     } else if (axis is RenderDateTimeAxis) {
       final num interval = axis.visibleRange!.minimum.ceil();
       final List<AxisLabel> visibleLabels = axis.visibleLabels;
-      final num previousInterval =
-          visibleLabels.isNotEmpty
-              ? visibleLabels[visibleLabels.length - 1].value
-              : interval;
+      final num previousInterval = visibleLabels.isNotEmpty
+          ? visibleLabels[visibleLabels.length - 1].value
+          : interval;
       final DateFormat dateFormat =
           axis.dateFormat ??
           dateTimeAxisLabelFormat(
@@ -978,8 +977,8 @@ class CrosshairBehavior extends ChartBehavior {
       final String? label =
           axis.labels[(index.round() >= labelsLength
                   ? (index.round() > labelsLength
-                      ? labelsLength - 1
-                      : index - 1)
+                        ? labelsLength - 1
+                        : index - 1)
                   : index)
               .round()];
       return axis.labels.indexOf(label);
@@ -1031,12 +1030,11 @@ class CrosshairBehavior extends ChartBehavior {
       crosshairLineColor = crosshairEventArgs.lineColor;
     }
 
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..color = crosshairLineColor
-          ..strokeWidth = lineWidth
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..color = crosshairLineColor
+      ..strokeWidth = lineWidth
+      ..style = PaintingStyle.stroke;
 
     switch (lineType) {
       case CrosshairLineType.both:
@@ -1116,14 +1114,12 @@ class CrosshairBehavior extends ChartBehavior {
     if (_horizontalPaths.isNotEmpty &&
         _horizontalLabels.isNotEmpty &&
         _horizontalLabelPositions.isNotEmpty) {
-      final Paint fillPaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.fill;
-      final Paint strokePaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.stroke;
+      final Paint fillPaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.fill;
+      final Paint strokePaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke;
 
       RenderChartAxis? child = cartesianAxes.firstChild;
       int index = 0;
@@ -1168,14 +1164,12 @@ class CrosshairBehavior extends ChartBehavior {
     if (_verticalPaths.isNotEmpty &&
         _verticalLabels.isNotEmpty &&
         _verticalLabelPositions.isNotEmpty) {
-      final Paint fillPaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.fill;
-      final Paint strokePaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.stroke;
+      final Paint fillPaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.fill;
+      final Paint strokePaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke;
 
       RenderChartAxis? child = cartesianAxes.firstChild;
       int index = 0;

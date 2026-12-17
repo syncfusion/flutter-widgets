@@ -2,7 +2,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../axis/axis.dart';
@@ -608,8 +608,8 @@ class SplineSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
   @override
   ShapeMarkerType effectiveLegendIconType() =>
       dashArray != null && !dashArray!.every((double value) => value <= 0)
-          ? ShapeMarkerType.splineSeriesWithDashArray
-          : ShapeMarkerType.splineSeries;
+      ? ShapeMarkerType.splineSeriesWithDashArray
+      : ShapeMarkerType.splineSeries;
 
   @override
   double legendIconBorderWidth() {
@@ -696,14 +696,20 @@ class SplineSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -807,13 +813,13 @@ class SplineSegment<T, D> extends ChartSegment {
     }
 
     pointDistance = series.markerSettings.width / 2;
-    final int nearestPointIndex =
-        position == null ? 0 : _nearestPointIndex(points, position);
+    final int nearestPointIndex = position == null
+        ? 0
+        : _nearestPointIndex(points, position);
     if (nearestPointIndex != -1) {
-      pointIndex ??=
-          (position == null || nearestPointIndex == 0
-              ? currentSegmentIndex
-              : currentSegmentIndex + 1);
+      pointIndex ??= (position == null || nearestPointIndex == 0
+          ? currentSegmentIndex
+          : currentSegmentIndex + 1);
       CartesianChartPoint<D> chartPoint = _chartPoint(pointIndex);
       List<Color?> markerColors = <Color?>[fillPaint.color];
       if (chartPoint.y != null && chartPoint.y!.isNaN) {
@@ -822,8 +828,9 @@ class SplineSegment<T, D> extends ChartSegment {
         markerColors = <Color?>[series.segments[pointIndex].fillPaint.color];
       }
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = points[nearestPointIndex];
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -833,10 +840,9 @@ class SplineSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,
@@ -898,27 +904,31 @@ class SplineSegment<T, D> extends ChartSegment {
       animationFactor,
     );
     final Offset? end = Offset.lerp(_oldPoints[1], points[1], animationFactor);
-    final double controlX1 =
-        lerpDouble(_oldStartControlX, startControlX, animationFactor)!;
-    final double controlY1 =
-        lerpDouble(_oldStartControlY, startControlY, animationFactor)!;
-    final double controlX2 =
-        lerpDouble(_oldEndControlX, endControlX, animationFactor)!;
-    final double controlY2 =
-        lerpDouble(_oldEndControlY, endControlY, animationFactor)!;
+    final double controlX1 = lerpDouble(
+      _oldStartControlX,
+      startControlX,
+      animationFactor,
+    )!;
+    final double controlY1 = lerpDouble(
+      _oldStartControlY,
+      startControlY,
+      animationFactor,
+    )!;
+    final double controlX2 = lerpDouble(
+      _oldEndControlX,
+      endControlX,
+      animationFactor,
+    )!;
+    final double controlY2 = lerpDouble(
+      _oldEndControlY,
+      endControlY,
+      animationFactor,
+    )!;
 
     if (start != null && end != null) {
-      final Path path =
-          Path()
-            ..moveTo(start.dx, start.dy)
-            ..cubicTo(
-              controlX1,
-              controlY1,
-              controlX2,
-              controlY2,
-              end.dx,
-              end.dy,
-            );
+      final Path path = Path()
+        ..moveTo(start.dx, start.dy)
+        ..cubicTo(controlX1, controlY1, controlX2, controlY2, end.dx, end.dy);
       final Paint paint = getStrokePaint();
       if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
         drawDashes(canvas, series.dashArray, paint, path: path);
@@ -1282,50 +1292,44 @@ class SplineAreaSegment<T, D> extends ChartSegment {
       final int newPointsLength = _highPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
       } else if (oldPointsLength < newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
         _oldHighPoints.addAll(_highPoints.sublist(oldPointsLength));
         _oldLowPoints.addAll(_lowPoints.sublist(oldPointsLength));
       } else {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
         _oldHighPoints.removeRange(newPointsLength, oldPointsLength);
         _oldLowPoints.removeRange(newPointsLength, oldPointsLength);
@@ -1335,33 +1339,29 @@ class SplineAreaSegment<T, D> extends ChartSegment {
       final int newControlPointsLength = _startControlHighPoints.length;
       if (oldControlPointsLength == newControlPointsLength) {
         for (int i = 0; i < oldControlPointsLength; i++) {
-          _oldStartControlHighPoints[i] =
-              _oldStartControlHighPoints[i].lerp(
-                _startControlHighPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldEndControlHighPoints[i] =
-              _oldEndControlHighPoints[i].lerp(
-                _endControlHighPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldStartControlHighPoints[i] = _oldStartControlHighPoints[i].lerp(
+            _startControlHighPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldEndControlHighPoints[i] = _oldEndControlHighPoints[i].lerp(
+            _endControlHighPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
       } else if (oldControlPointsLength < newControlPointsLength) {
         for (int i = 0; i < oldControlPointsLength; i++) {
-          _oldStartControlHighPoints[i] =
-              _oldStartControlHighPoints[i].lerp(
-                _startControlHighPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldEndControlHighPoints[i] =
-              _oldEndControlHighPoints[i].lerp(
-                _endControlHighPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldStartControlHighPoints[i] = _oldStartControlHighPoints[i].lerp(
+            _startControlHighPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldEndControlHighPoints[i] = _oldEndControlHighPoints[i].lerp(
+            _endControlHighPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
         _oldStartControlHighPoints.addAll(
           _startControlHighPoints.sublist(oldControlPointsLength),
@@ -1371,18 +1371,16 @@ class SplineAreaSegment<T, D> extends ChartSegment {
         );
       } else {
         for (int i = 0; i < newControlPointsLength; i++) {
-          _oldStartControlHighPoints[i] =
-              _oldStartControlHighPoints[i].lerp(
-                _startControlHighPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
-          _oldEndControlHighPoints[i] =
-              _oldEndControlHighPoints[i].lerp(
-                _endControlHighPoints[i],
-                segmentAnimationFactor,
-                bottom,
-              )!;
+          _oldStartControlHighPoints[i] = _oldStartControlHighPoints[i].lerp(
+            _startControlHighPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
+          _oldEndControlHighPoints[i] = _oldEndControlHighPoints[i].lerp(
+            _endControlHighPoints[i],
+            segmentAnimationFactor,
+            bottom,
+          )!;
         }
         _oldStartControlHighPoints.removeRange(
           newControlPointsLength,
@@ -1810,8 +1808,9 @@ class SplineAreaSegment<T, D> extends ChartSegment {
       final double dx = series.pointToPixelX(x, y);
       final double dy = series.pointToPixelY(x, y);
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = Offset(dx, dy);
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -1821,10 +1820,9 @@ class SplineAreaSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,
@@ -2143,18 +2141,18 @@ class SplineRangeAreaSeriesRenderer<T, D> extends RangeSeriesRendererBase<T, D>
     _isHigh = true;
     for (int i = 0; i < 2; i++) {
       final num x1 = xValues[index];
-      final num y1 =
-          _isHigh ? nonEmptyHighValues[index] : nonEmptyLowValues[index];
+      final num y1 = _isHigh
+          ? nonEmptyHighValues[index]
+          : nonEmptyLowValues[index];
       num x2 = double.nan;
       num y2 = double.nan;
 
       final int nextIndex = index + 1;
       if (nextIndex < dataCount) {
         x2 = xValues[nextIndex];
-        y2 =
-            _isHigh
-                ? nonEmptyHighValues[nextIndex]
-                : nonEmptyLowValues[nextIndex];
+        y2 = _isHigh
+            ? nonEmptyHighValues[nextIndex]
+            : nonEmptyLowValues[nextIndex];
       }
 
       _buildSplineAreaSegment(
@@ -2338,50 +2336,44 @@ class SplineRangeAreaSegment<T, D> extends ChartSegment {
       final int newPointsLength = _highPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                _highPoints[i].dy,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                _lowPoints[i].dy,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            _highPoints[i].dy,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            _lowPoints[i].dy,
+          )!;
         }
       } else if (oldPointsLength < newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                _highPoints[i].dy,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                _lowPoints[i].dy,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            _highPoints[i].dy,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            _lowPoints[i].dy,
+          )!;
         }
         _oldHighPoints.addAll(_highPoints.sublist(oldPointsLength));
         _oldLowPoints.addAll(_lowPoints.sublist(oldPointsLength));
       } else {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                _highPoints[i].dy,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                _lowPoints[i].dy,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            _highPoints[i].dy,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            _lowPoints[i].dy,
+          )!;
         }
         _oldHighPoints.removeRange(newPointsLength, oldPointsLength);
         _oldLowPoints.removeRange(newPointsLength, oldPointsLength);
@@ -2391,58 +2383,50 @@ class SplineRangeAreaSegment<T, D> extends ChartSegment {
       final int newControlPointsLength = _startControlHighPoints.length;
       if (oldControlPointsLength == newControlPointsLength) {
         for (int i = 0; i < oldControlPointsLength; i++) {
-          _oldStartControlHighPoints[i] =
-              _oldStartControlHighPoints[i].lerp(
-                _startControlHighPoints[i],
-                segmentAnimationFactor,
-                _startControlHighPoints[i].dy,
-              )!;
-          _oldEndControlHighPoints[i] =
-              _oldEndControlHighPoints[i].lerp(
-                _endControlHighPoints[i],
-                segmentAnimationFactor,
-                _oldEndControlHighPoints[i].dy,
-              )!;
+          _oldStartControlHighPoints[i] = _oldStartControlHighPoints[i].lerp(
+            _startControlHighPoints[i],
+            segmentAnimationFactor,
+            _startControlHighPoints[i].dy,
+          )!;
+          _oldEndControlHighPoints[i] = _oldEndControlHighPoints[i].lerp(
+            _endControlHighPoints[i],
+            segmentAnimationFactor,
+            _oldEndControlHighPoints[i].dy,
+          )!;
 
-          _oldStartControlLowPoints[i] =
-              _oldStartControlLowPoints[i].lerp(
-                _startControlLowPoints[i],
-                segmentAnimationFactor,
-                _startControlLowPoints[i].dy,
-              )!;
-          _oldEndControlLowPoints[i] =
-              _oldEndControlLowPoints[i].lerp(
-                _endControlLowPoints[i],
-                segmentAnimationFactor,
-                _oldEndControlLowPoints[i].dy,
-              )!;
+          _oldStartControlLowPoints[i] = _oldStartControlLowPoints[i].lerp(
+            _startControlLowPoints[i],
+            segmentAnimationFactor,
+            _startControlLowPoints[i].dy,
+          )!;
+          _oldEndControlLowPoints[i] = _oldEndControlLowPoints[i].lerp(
+            _endControlLowPoints[i],
+            segmentAnimationFactor,
+            _oldEndControlLowPoints[i].dy,
+          )!;
         }
       } else if (oldControlPointsLength < newControlPointsLength) {
         for (int i = 0; i < oldControlPointsLength; i++) {
-          _oldStartControlHighPoints[i] =
-              _oldStartControlHighPoints[i].lerp(
-                _startControlHighPoints[i],
-                segmentAnimationFactor,
-                _startControlHighPoints[i].dy,
-              )!;
-          _oldEndControlHighPoints[i] =
-              _oldEndControlHighPoints[i].lerp(
-                _endControlHighPoints[i],
-                segmentAnimationFactor,
-                _oldEndControlHighPoints[i].dy,
-              )!;
-          _oldStartControlLowPoints[i] =
-              _oldStartControlLowPoints[i].lerp(
-                _startControlLowPoints[i],
-                segmentAnimationFactor,
-                _startControlLowPoints[i].dy,
-              )!;
-          _oldEndControlLowPoints[i] =
-              _oldEndControlLowPoints[i].lerp(
-                _endControlLowPoints[i],
-                segmentAnimationFactor,
-                _oldEndControlLowPoints[i].dy,
-              )!;
+          _oldStartControlHighPoints[i] = _oldStartControlHighPoints[i].lerp(
+            _startControlHighPoints[i],
+            segmentAnimationFactor,
+            _startControlHighPoints[i].dy,
+          )!;
+          _oldEndControlHighPoints[i] = _oldEndControlHighPoints[i].lerp(
+            _endControlHighPoints[i],
+            segmentAnimationFactor,
+            _oldEndControlHighPoints[i].dy,
+          )!;
+          _oldStartControlLowPoints[i] = _oldStartControlLowPoints[i].lerp(
+            _startControlLowPoints[i],
+            segmentAnimationFactor,
+            _startControlLowPoints[i].dy,
+          )!;
+          _oldEndControlLowPoints[i] = _oldEndControlLowPoints[i].lerp(
+            _endControlLowPoints[i],
+            segmentAnimationFactor,
+            _oldEndControlLowPoints[i].dy,
+          )!;
         }
         _oldStartControlHighPoints.addAll(
           _startControlHighPoints.sublist(oldControlPointsLength),
@@ -2458,31 +2442,27 @@ class SplineRangeAreaSegment<T, D> extends ChartSegment {
         );
       } else {
         for (int i = 0; i < newControlPointsLength; i++) {
-          _oldStartControlHighPoints[i] =
-              _oldStartControlHighPoints[i].lerp(
-                _startControlHighPoints[i],
-                segmentAnimationFactor,
-                _startControlHighPoints[i].dy,
-              )!;
-          _oldEndControlHighPoints[i] =
-              _oldEndControlHighPoints[i].lerp(
-                _endControlHighPoints[i],
-                segmentAnimationFactor,
-                _oldEndControlHighPoints[i].dy,
-              )!;
+          _oldStartControlHighPoints[i] = _oldStartControlHighPoints[i].lerp(
+            _startControlHighPoints[i],
+            segmentAnimationFactor,
+            _startControlHighPoints[i].dy,
+          )!;
+          _oldEndControlHighPoints[i] = _oldEndControlHighPoints[i].lerp(
+            _endControlHighPoints[i],
+            segmentAnimationFactor,
+            _oldEndControlHighPoints[i].dy,
+          )!;
 
-          _oldStartControlLowPoints[i] =
-              _oldStartControlLowPoints[i].lerp(
-                _startControlLowPoints[i],
-                segmentAnimationFactor,
-                _startControlLowPoints[i].dy,
-              )!;
-          _oldEndControlLowPoints[i] =
-              _oldEndControlLowPoints[i].lerp(
-                _endControlLowPoints[i],
-                segmentAnimationFactor,
-                _oldEndControlLowPoints[i].dy,
-              )!;
+          _oldStartControlLowPoints[i] = _oldStartControlLowPoints[i].lerp(
+            _startControlLowPoints[i],
+            segmentAnimationFactor,
+            _startControlLowPoints[i].dy,
+          )!;
+          _oldEndControlLowPoints[i] = _oldEndControlLowPoints[i].lerp(
+            _endControlLowPoints[i],
+            segmentAnimationFactor,
+            _oldEndControlLowPoints[i].dy,
+          )!;
         }
         _oldStartControlHighPoints.removeRange(
           newControlPointsLength,
@@ -2928,8 +2908,9 @@ class SplineRangeAreaSegment<T, D> extends ChartSegment {
       final double dx = series.pointToPixelX(x, high);
       final double dy = series.pointToPixelY(x, high);
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = Offset(dx, dy);
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -2939,10 +2920,9 @@ class SplineRangeAreaSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

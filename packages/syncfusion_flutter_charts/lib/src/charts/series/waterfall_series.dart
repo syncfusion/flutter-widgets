@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../base.dart';
@@ -558,12 +558,11 @@ class WaterfallSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
     bool isTotalSum = false;
     final bool? Function(T data, int index) intermediateSum =
         intermediateSumPredicate != null
-            ? _intermediateSumPredicateMapper
-            : _defaultSumPredicate;
-    final bool? Function(T data, int index) totalSum =
-        totalSumPredicate != null
-            ? _totalSumPredicateMapper
-            : _defaultSumPredicate;
+        ? _intermediateSumPredicateMapper
+        : _defaultSumPredicate;
+    final bool? Function(T data, int index) totalSum = totalSumPredicate != null
+        ? _totalSumPredicateMapper
+        : _defaultSumPredicate;
 
     for (int i = 0; i < dataCount; i++) {
       final T current = dataSource![i];
@@ -677,7 +676,7 @@ class WaterfallSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
     segment.connectorLineStrokePaint
       ..color =
           (connectorLineSettings.color ??
-              chartThemeData!.waterfallConnectorLineColor)!
+          chartThemeData!.waterfallConnectorLineColor)!
       ..strokeWidth = connectorLineSettings.width;
   }
 
@@ -705,49 +704,43 @@ class WaterfallSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
       case ChartDataLabelAlignment.auto:
       case ChartDataLabelAlignment.outer:
         if (isTransposed) {
-          translationX =
-              isNegative
-                  ? -(dataLabelPadding + size.width + margin.horizontal)
-                  : dataLabelPadding;
+          translationX = isNegative
+              ? -(dataLabelPadding + size.width + margin.horizontal)
+              : dataLabelPadding;
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              isNegative
-                  ? 0
-                  : -(dataLabelPadding + size.height + margin.vertical);
+          translationY = isNegative
+              ? 0
+              : -(dataLabelPadding + size.height + margin.vertical);
         }
         return translateTransform(x, y, translationX, translationY);
 
       case ChartDataLabelAlignment.bottom:
         if (isTransposed) {
-          translationX =
-              isNegative
-                  ? -(dataLabelPadding + size.width + margin.horizontal)
-                  : dataLabelPadding;
+          translationX = isNegative
+              ? -(dataLabelPadding + size.width + margin.horizontal)
+              : dataLabelPadding;
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              isNegative
-                  ? dataLabelPadding
-                  : -(dataLabelPadding + size.height + margin.vertical);
+          translationY = isNegative
+              ? dataLabelPadding
+              : -(dataLabelPadding + size.height + margin.vertical);
         }
         return translateTransform(x, y, translationX, translationY);
 
       case ChartDataLabelAlignment.top:
         if (isTransposed) {
-          translationX =
-              isNegative
-                  ? 0
-                  : -(dataLabelPadding + size.width + margin.horizontal);
+          translationX = isNegative
+              ? 0
+              : -(dataLabelPadding + size.width + margin.horizontal);
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              isNegative
-                  ? -(dataLabelPadding + size.height + margin.vertical)
-                  : dataLabelPadding;
+          translationY = isNegative
+              ? -(dataLabelPadding + size.height + margin.vertical)
+              : dataLabelPadding;
         }
         return translateTransform(x, y, translationX, translationY);
 
@@ -781,11 +774,10 @@ class WaterfallSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
 /// Gets the path and color from the `series`.
 class WaterfallSegment<T, D> extends ChartSegment {
   late WaterfallSeriesRenderer<T, D> series;
-  final Paint connectorLineStrokePaint =
-      Paint()
-        ..isAntiAlias = true
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round;
+  final Paint connectorLineStrokePaint = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
 
   late num x;
   late num top;
@@ -895,12 +887,12 @@ class WaterfallSegment<T, D> extends ChartSegment {
       final TooltipPosition? tooltipPosition =
           series.parent?.tooltipBehavior?.tooltipPosition;
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
-      final Offset preferredPos =
-          tooltipPosition == TooltipPosition.pointer
-              ? position ?? segmentRect!.outerRect.topCenter
-              : segmentRect!.outerRect.topCenter;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
+      final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+          ? position ?? segmentRect!.outerRect.topCenter
+          : segmentRect!.outerRect.topCenter;
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
           preferredPos.translate(0, -markerHeight),
@@ -909,10 +901,9 @@ class WaterfallSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

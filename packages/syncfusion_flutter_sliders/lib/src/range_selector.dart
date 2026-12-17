@@ -3,10 +3,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -2384,7 +2384,7 @@ class _RenderRangeSelector extends RenderBaseRangeSlider {
     required double? interval,
     required double? stepSize,
     required SliderStepDuration? stepDuration,
-    required int deferUpdateDelay,
+    required this._deferUpdateDelay,
     required int minorTicksPerInterval,
     required bool showTicks,
     required bool showLabels,
@@ -2393,7 +2393,7 @@ class _RenderRangeSelector extends RenderBaseRangeSlider {
     required bool shouldAlwaysShowTooltip,
     required bool isInversed,
     required bool enableIntervalSelection,
-    required bool deferUpdate,
+    required this._deferUpdate,
     required SliderDragMode dragMode,
     required LabelPlacement labelPlacement,
     required EdgeLabelPlacement edgeLabelPlacement,
@@ -2404,7 +2404,7 @@ class _RenderRangeSelector extends RenderBaseRangeSlider {
     required LabelFormatterCallback labelFormatterCallback,
     required RangeSelectorLabelCreatedCallback onLabelCreated,
     required TooltipTextFormatterCallback tooltipTextFormatterCallback,
-    required RangeSelectorSemanticFormatterCallback? semanticFormatterCallback,
+    required this._semanticFormatterCallback,
     required SfTrackShape trackShape,
     required SfDividerShape dividerShape,
     required SfOverlayShape overlayShape,
@@ -2415,14 +2415,9 @@ class _RenderRangeSelector extends RenderBaseRangeSlider {
     required SfRangeSelectorThemeData rangeSelectorThemeData,
     required TextDirection textDirection,
     required MediaQueryData mediaQueryData,
-    required _SfRangeSelectorState state,
+    required this._state,
     required DeviceGestureSettings gestureSettings,
-  }) : _state = state,
-       _isEnabled = enabled,
-       _deferUpdateDelay = deferUpdateDelay,
-       _deferUpdate = deferUpdate,
-
-       _semanticFormatterCallback = semanticFormatterCallback,
+  }) : _isEnabled = enabled,
        super(
          min: min,
          max: max,

@@ -286,18 +286,25 @@ class PdfColor {
     final double red = (c * (_maxColourChannelValue - black)) + black;
     final double green = (m * (_maxColourChannelValue - black)) + black;
     final double blue = (y * (_maxColourChannelValue - black)) + black;
-    _red = (_maxColourChannelValue -
-            (_maxColourChannelValue <= red ? _maxColourChannelValue : red))
-        .toInt()
-        .toUnsigned(8);
-    _green = (_maxColourChannelValue -
-            (_maxColourChannelValue <= green ? _maxColourChannelValue : green))
-        .toInt()
-        .toUnsigned(8);
-    _blue = (_maxColourChannelValue -
-            (_maxColourChannelValue <= blue ? _maxColourChannelValue : blue))
-        .toInt()
-        .toUnsigned(8);
+    _red =
+        (_maxColourChannelValue -
+                (_maxColourChannelValue <= red ? _maxColourChannelValue : red))
+            .toInt()
+            .toUnsigned(8);
+    _green =
+        (_maxColourChannelValue -
+                (_maxColourChannelValue <= green
+                    ? _maxColourChannelValue
+                    : green))
+            .toInt()
+            .toUnsigned(8);
+    _blue =
+        (_maxColourChannelValue -
+                (_maxColourChannelValue <= blue
+                    ? _maxColourChannelValue
+                    : blue))
+            .toInt()
+            .toUnsigned(8);
   }
 
   /// Gets minimum from RGB color values.

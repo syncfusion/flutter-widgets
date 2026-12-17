@@ -1,7 +1,10 @@
 /// internal method
 String decodeBigEndian(List<int>? bytes, [int offset = 0, int? length]) {
-  final List<int> codeUnits =
-      UtfbeDecoder(bytes, offset, length).decodeRemaining();
+  final List<int> codeUnits = UtfbeDecoder(
+    bytes,
+    offset,
+    length,
+  ).decodeRemaining();
   final List<int> result = _convertCodeUnitsToCodePoints(codeUnits);
   return String.fromCharCodes(result);
 }

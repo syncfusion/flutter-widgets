@@ -13,3 +13,5 @@ dependencies:
   path_provider: ^2.0.5
   open_file: ^3.0.3
   syncfusion_flutter_xlsio: ^30.1.41
+  material_ui: ^1.8.0
+  cupertino_ui: ^1.1.4

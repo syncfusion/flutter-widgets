@@ -4,8 +4,8 @@ import 'dart:ui' as ui;
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart' hide Image;
 import 'package:syncfusion_flutter_core/core.dart' as shape_helper;
 import 'package:syncfusion_flutter_core/core.dart';
 
@@ -481,15 +481,14 @@ class LegendLayoutState extends State<LegendLayout> {
 
   @override
   Widget build(BuildContext context) {
-    final Widget? legend =
-        widget.showLegend
-            ? CustomLayoutBuilder(
-              key: _legendKey,
-              builder: (BuildContext context, BoxConstraints constraints) {
-                return _buildLegend();
-              },
-            )
-            : null;
+    final Widget? legend = widget.showLegend
+        ? CustomLayoutBuilder(
+            key: _legendKey,
+            builder: (BuildContext context, BoxConstraints constraints) {
+              return _buildLegend();
+            },
+          )
+        : null;
 
     return _LegendLayoutHandler(
       onTouchDown: widget.onTouchDown,
@@ -692,7 +691,6 @@ class _RenderLegendLayoutHandler extends RenderBox
        _legendWidthFactor = legendWidthFactor,
        _legendHeightFactor = legendHeightFactor,
        _legendFloatingOffset = legendFloatingOffset,
-       _isLegendFloating = legendFloatingOffset != null,
        _legendPosition = legendPosition,
        _legendAlignment = legendAlignment,
        _legendTitleAlignment = legendTitleAlignment,
@@ -700,7 +698,8 @@ class _RenderLegendLayoutHandler extends RenderBox
        _backgroundColor = backgroundColor,
        _borderColor = borderColor,
        _borderWidth = borderWidth,
-       _isResponsive = isResponsive {
+       _isResponsive = isResponsive,
+       _isLegendFloating = legendFloatingOffset != null {
     _fetchImage();
   }
 
@@ -881,8 +880,9 @@ class _RenderLegendLayoutHandler extends RenderBox
 
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
-    final Iterable<_LegendSlot> slots =
-        _isLegendFloating ? _LegendSlot.values : _LegendSlot.values.reversed;
+    final Iterable<_LegendSlot> slots = _isLegendFloating
+        ? _LegendSlot.values
+        : _LegendSlot.values.reversed;
     for (final _LegendSlot slot in slots) {
       final RenderBox? child = childForSlot(slot);
       if (child != null) {
@@ -912,10 +912,12 @@ class _RenderLegendLayoutHandler extends RenderBox
       return;
     }
 
-    final double desiredWidth =
-        constraints.maxWidth.isInfinite ? 300 : constraints.maxWidth;
-    final double desiredHeight =
-        constraints.maxHeight.isInfinite ? 300 : constraints.maxHeight;
+    final double desiredWidth = constraints.maxWidth.isInfinite
+        ? 300
+        : constraints.maxWidth;
+    final double desiredHeight = constraints.maxHeight.isInfinite
+        ? 300
+        : constraints.maxHeight;
     final double availableWidth = desiredWidth - padding.horizontal;
     final double availableHeight = desiredHeight - padding.vertical;
 
@@ -963,10 +965,9 @@ class _RenderLegendLayoutHandler extends RenderBox
       );
     }
 
-    final double gap =
-        _isLegendFloating || legendSize.isEmpty
-            ? 0
-            : _spaceBetweenLegendAndPlotArea;
+    final double gap = _isLegendFloating || legendSize.isEmpty
+        ? 0
+        : _spaceBetweenLegendAndPlotArea;
     late BoxConstraints plotAreaConstraints;
     if (_isLegendFloating) {
       plotAreaConstraints = BoxConstraints(
@@ -1024,10 +1025,9 @@ class _RenderLegendLayoutHandler extends RenderBox
     double availableWidth,
     double availableHeight,
   ) {
-    final double gap =
-        _isLegendFloating || legendSize.isEmpty
-            ? 0
-            : _spaceBetweenLegendAndPlotArea;
+    final double gap = _isLegendFloating || legendSize.isEmpty
+        ? 0
+        : _spaceBetweenLegendAndPlotArea;
     final BoxParentData plotAreaParentData =
         plotArea!.parentData! as BoxParentData;
     if (_legendNeedsPaint) {
@@ -1088,10 +1088,9 @@ class _RenderLegendLayoutHandler extends RenderBox
 
         //Edge detection for legend.
         Offset legendOffset = legendParentData.offset;
-        Offset legendTitleOffset =
-            legendTitleParentData != null
-                ? legendTitleParentData.offset
-                : Offset.zero;
+        Offset legendTitleOffset = legendTitleParentData != null
+            ? legendTitleParentData.offset
+            : Offset.zero;
         final Offset parentOffset = plotAreaParentData.offset;
         if (legendOffset.dx < parentOffset.dx) {
           legendOffset = Offset(parentOffset.dx, legendOffset.dy);
@@ -1136,8 +1135,9 @@ class _RenderLegendLayoutHandler extends RenderBox
         legendParentData.offset = alignmentForLegend.alongOffset(
           legendAreaSize - legendSize as Offset,
         );
-        final Size legendPortionFromAvailableSize =
-            _isLegendFloating ? Size.zero : legendSize;
+        final Size legendPortionFromAvailableSize = _isLegendFloating
+            ? Size.zero
+            : legendSize;
         switch (legendPosition) {
           case LegendPosition.left:
             legendParentData.offset += padding.topLeft;
@@ -1471,10 +1471,9 @@ class _VectorLegendState extends State<_VectorLegend> {
     if (widget.enableToggling) {
       toggledColor = widget.toggledIconColor ?? widget.toggledItemColor;
       if (toggledColor == null || toggledColor == Colors.transparent) {
-        toggledColor =
-            Theme.of(context).brightness == Brightness.light
-                ? const Color.fromRGBO(230, 230, 230, 1)
-                : const Color.fromRGBO(66, 66, 66, 1);
+        toggledColor = Theme.of(context).brightness == Brightness.light
+            ? const Color.fromRGBO(230, 230, 230, 1)
+            : const Color.fromRGBO(66, 66, 66, 1);
       }
     }
 
@@ -1598,9 +1597,9 @@ class _VectorLegendState extends State<_VectorLegend> {
       case LegendScrollbarVisibility.auto:
         final double scrollbarThickness =
             defaultTargetPlatform == TargetPlatform.iOS ||
-                    defaultTargetPlatform == TargetPlatform.android
-                ? 4.0
-                : 5.0;
+                defaultTargetPlatform == TargetPlatform.android
+            ? 4.0
+            : 5.0;
         current = Scrollbar(
           controller: _controller,
           thickness: scrollbarThickness,
@@ -1816,12 +1815,12 @@ class _IconTextState extends State<_IconText>
 
     final Color begin =
         widget.details.shader == null && widget.details.imageProvider == null
-            ? widget.details.iconColor
-            : Colors.transparent;
+        ? widget.details.iconColor
+        : Colors.transparent;
     final Color? borderColorBegin =
         widget.details.shader == null && widget.details.imageProvider == null
-            ? widget.details.iconBorderColor ?? widget.iconBorderColor
-            : Colors.transparent;
+        ? widget.details.iconBorderColor ?? widget.iconBorderColor
+        : Colors.transparent;
     _iconColorTween = ColorTween(begin: begin, end: widget.toggledColor);
     _iconBorderColorTween = ColorTween(
       begin: borderColorBegin,
@@ -1844,18 +1843,18 @@ class _IconTextState extends State<_IconText>
         widget.details.shader != oldWidget.details.shader) {
       _iconColorTween.begin =
           widget.details.shader == null && widget.details.imageProvider == null
-              ? widget.details.iconColor
-              : Colors.transparent;
+          ? widget.details.iconColor
+          : Colors.transparent;
     }
 
     if (widget.details.iconBorderColor != oldWidget.details.iconBorderColor ||
         widget.details.shader != oldWidget.details.shader) {
       _iconBorderColorTween.begin =
           widget.details.shader == null && widget.details.imageProvider == null
-              ? widget.details.iconBorderColor ??
-                  widget.iconBorderColor ??
-                  Colors.transparent
-              : Colors.transparent;
+          ? widget.details.iconBorderColor ??
+                widget.iconBorderColor ??
+                Colors.transparent
+          : Colors.transparent;
     }
 
     if (widget.toggledColor != null &&
@@ -1943,12 +1942,11 @@ class _IconTextState extends State<_IconText>
                 Text(
                   details.text,
                   style: widget.textStyle.copyWith(
-                    color:
-                        widget.textStyle.foreground == null
-                            ? widget.textStyle.color!.withValues(
-                              alpha: _opacityTween.evaluate(_toggleAnimation),
-                            )
-                            : widget.textStyle.foreground!.color,
+                    color: widget.textStyle.foreground == null
+                        ? widget.textStyle.color!.withValues(
+                            alpha: _opacityTween.evaluate(_toggleAnimation),
+                          )
+                        : widget.textStyle.foreground!.color,
                   ),
                 ),
               ],

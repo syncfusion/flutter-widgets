@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart' hide Image;
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart' hide Image, LoadingIndicator;
 import 'package:syncfusion_flutter_core/localizations.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -1393,23 +1393,22 @@ class SfCartesianChartState extends State<SfCartesianChart>
         trackballBehavior.builder != null &&
         chartPointInfo.isNotEmpty) {
       _trackballBuilder = Stack(
-        children:
-            List<Widget>.generate(details.length, (int index) {
-              final ChartPointInfo info = chartPointInfo[index];
-              final Widget builder = trackballBehavior.builder!.call(
-                context,
-                details[index],
-              );
-              return TrackballBuilderRenderObjectWidget(
-                index: index,
-                xPos: info.xPosition!,
-                yPos: info.yPosition!,
-                builder: builder,
-                chartPointInfo: chartPointInfo,
-                trackballBehavior: trackballBehavior,
-                child: builder,
-              );
-            }).toList(),
+        children: List<Widget>.generate(details.length, (int index) {
+          final ChartPointInfo info = chartPointInfo[index];
+          final Widget builder = trackballBehavior.builder!.call(
+            context,
+            details[index],
+          );
+          return TrackballBuilderRenderObjectWidget(
+            index: index,
+            xPos: info.xPosition!,
+            yPos: info.yPosition!,
+            builder: builder,
+            chartPointInfo: chartPointInfo,
+            trackballBehavior: trackballBehavior,
+            child: builder,
+          );
+        }).toList(),
       );
     }
     final RenderObjectElement? trackballBuilderElement =
@@ -1417,8 +1416,8 @@ class SfCartesianChartState extends State<SfCartesianChart>
     if (trackballBuilderElement != null &&
         trackballBuilderElement.mounted &&
         trackballBuilderElement.renderObject.attached) {
-      final RenderObject? renderObject =
-          trackballBuilderElement.findRenderObject();
+      final RenderObject? renderObject = trackballBuilderElement
+          .findRenderObject();
       if (renderObject != null &&
           renderObject.attached &&
           renderObject is CustomRenderConstrainedLayoutBuilder) {
@@ -1518,8 +1517,9 @@ class SfCartesianChartState extends State<SfCartesianChart>
       legendWrapDirection: orientation,
       legendTitle: buildLegendTitle(_chartThemeData, widget.legend),
       legendOverflowMode: effectiveOverflowMode(widget.legend),
-      legendItemBuilder:
-          widget.legend.legendItemBuilder != null ? _buildLegendItem : null,
+      legendItemBuilder: widget.legend.legendItemBuilder != null
+          ? _buildLegendItem
+          : null,
       legendFloatingOffset: widget.legend.offset,
       toggledTextOpacity: 0.2,
       child: CartesianChartArea(
@@ -1632,12 +1632,10 @@ class SfCartesianChartState extends State<SfCartesianChart>
                   opacity: 1.0,
                   child: CustomLayoutBuilder(
                     key: _trackballBuilderKey,
-                    builder: (
-                      BuildContext context,
-                      BoxConstraints constraints,
-                    ) {
-                      return _trackballBuilder ?? const SizedBox(height: 0);
-                    },
+                    builder:
+                        (BuildContext context, BoxConstraints constraints) {
+                          return _trackballBuilder ?? const SizedBox(height: 0);
+                        },
                   ),
                 ),
               if (widget.loadMoreIndicatorBuilder != null ||
@@ -1658,7 +1656,7 @@ class SfCartesianChartState extends State<SfCartesianChart>
                   borderWidth: widget.tooltipBehavior!.borderWidth,
                   color:
                       (widget.tooltipBehavior!.color ??
-                          _chartThemeData.tooltipColor)!,
+                      _chartThemeData.tooltipColor)!,
                   showDuration: widget.tooltipBehavior!.duration.toInt(),
                   shadowColor: widget.tooltipBehavior!.shadowColor,
                   elevation: widget.tooltipBehavior!.elevation,

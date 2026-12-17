@@ -49,10 +49,9 @@ class PdfNamedDestinationCollection implements IPdfWrapper {
         }
       }
     }
-    PdfDocumentHelper.getHelper(_crossTable.document!).catalog.beginSave = (
-      Object sender,
-      SavePdfPrimitiveArgs? ars,
-    ) {
+    PdfDocumentHelper.getHelper(
+      _crossTable.document!,
+    ).catalog.beginSave = (Object sender, SavePdfPrimitiveArgs? ars) {
       for (final PdfNamedDestination values in _namedCollections) {
         _namedDestination.add(PdfString(values.title));
         _namedDestination.add(PdfReferenceHolder(values));

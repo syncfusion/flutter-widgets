@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../axis/axis.dart';
@@ -666,15 +666,13 @@ abstract class IndicatorRenderer<T, D> extends RenderBox
   ChartLegendRenderCallback? onLegendItemRender;
   ChartIndicatorRenderCallback? onRenderDetailsUpdate;
 
-  final Paint _fillPaint =
-      Paint()
-        ..isAntiAlias = true
-        ..style = PaintingStyle.fill;
-  final Paint _strokePaint =
-      Paint()
-        ..isAntiAlias = true
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round;
+  final Paint _fillPaint = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.fill;
+  final Paint _strokePaint = Paint()
+    ..isAntiAlias = true
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
 
   @override
   bool get isRepaintBoundary => true;

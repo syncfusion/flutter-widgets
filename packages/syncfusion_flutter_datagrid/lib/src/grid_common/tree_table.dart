@@ -1586,8 +1586,8 @@ class TreeTable extends TreeTableBase {
   ) {
     final TreeTableNodeBase? sisterNode =
         referenceEquals(leafsParent.left, node)
-            ? leafsParent.right
-            : leafsParent.left;
+        ? leafsParent.right
+        : leafsParent.left;
 
     return sisterNode!;
   }
@@ -3029,10 +3029,9 @@ class TreeTableWithCounter extends TreeTableWithSummary {
         final TreeTableBranchBase branch = next as TreeTableBranchBase;
         final TreeTableCounterNodeBase left =
             branch.left! as TreeTableCounterNodeBase;
-        next =
-            !left.getCounterTotal()!.isEmpty(cookie)
-                ? branch.left
-                : branch.right;
+        next = !left.getCounterTotal()!.isEmpty(cookie)
+            ? branch.left
+            : branch.right;
       }
     }
 
@@ -3095,10 +3094,9 @@ class TreeTableWithCounter extends TreeTableWithSummary {
         final TreeTableBranchBase branch = next as TreeTableBranchBase;
         final TreeTableCounterNodeBase right =
             branch.right! as TreeTableCounterNodeBase;
-        next =
-            !right.getCounterTotal()!.isEmpty(cookie)
-                ? branch.right
-                : branch.left;
+        next = !right.getCounterTotal()!.isEmpty(cookie)
+            ? branch.right
+            : branch.left;
       }
     }
 

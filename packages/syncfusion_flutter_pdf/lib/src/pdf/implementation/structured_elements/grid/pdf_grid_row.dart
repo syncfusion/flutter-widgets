@@ -291,8 +291,9 @@ class PdfGridRow {
       final PdfGridCell cell = _helper.cells![i];
       if (PdfGridCellHelper.getHelper(cell).rowSpanRemainingHeight >
           rowSpanRemainingHeight) {
-        rowSpanRemainingHeight =
-            PdfGridCellHelper.getHelper(cell).rowSpanRemainingHeight;
+        rowSpanRemainingHeight = PdfGridCellHelper.getHelper(
+          cell,
+        ).rowSpanRemainingHeight;
       }
       if (PdfGridCellHelper.getHelper(cell).isRowMergeContinue) {
         continue;

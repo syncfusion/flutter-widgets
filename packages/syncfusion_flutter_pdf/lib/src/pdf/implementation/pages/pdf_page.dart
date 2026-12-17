@@ -345,8 +345,8 @@ class PdfPage implements IPdfWrapper {
     return _helper.isLoadedPage
         ? size
         : PdfSectionHelper.getHelper(
-          _helper.section!,
-        ).getActualBounds(this, true).size.size;
+            _helper.section!,
+          ).getActualBounds(this, true).size.size;
   }
 
   /// Creates a template from the page content.
@@ -440,10 +440,9 @@ class PdfPage implements IPdfWrapper {
         IPdfPrimitive? parentPrimitive = parent[PdfDictionaryProperties.parent];
         if (parentPrimitive != null) {
           parentPrimitive = PdfCrossTable.dereference(parentPrimitive);
-          parent =
-              parentPrimitive != null && parentPrimitive is PdfDictionary
-                  ? parentPrimitive
-                  : null;
+          parent = parentPrimitive != null && parentPrimitive is PdfDictionary
+              ? parentPrimitive
+              : null;
         } else {
           parent = null;
         }
@@ -600,10 +599,9 @@ class PdfPageHelper {
       );
       if (cBox != null && cBox is PdfArray) {
         final double width = (cBox[2]! as PdfNumber).value!.toDouble();
-        final double height =
-            (cBox[3]! as PdfNumber).value != 0
-                ? (cBox[3]! as PdfNumber).value!.toDouble()
-                : (cBox[1]! as PdfNumber).value!.toDouble();
+        final double height = (cBox[3]! as PdfNumber).value != 0
+            ? (cBox[3]! as PdfNumber).value!.toDouble()
+            : (cBox[1]! as PdfNumber).value!.toDouble();
         final double x = (cBox[0]! as PdfNumber).value!.toDouble();
         final double y = (cBox[1]! as PdfNumber).value!.toDouble();
         _cBox = _calculateBounds(x, y, width, height);
@@ -621,10 +619,9 @@ class PdfPageHelper {
       );
       if (mBox != null && mBox is PdfArray) {
         final double width = (mBox[2]! as PdfNumber).value!.toDouble();
-        final double height =
-            (mBox[3]! as PdfNumber).value != 0
-                ? (mBox[3]! as PdfNumber).value!.toDouble()
-                : (mBox[1]! as PdfNumber).value!.toDouble();
+        final double height = (mBox[3]! as PdfNumber).value != 0
+            ? (mBox[3]! as PdfNumber).value!.toDouble()
+            : (mBox[1]! as PdfNumber).value!.toDouble();
         final double x = (mBox[0]! as PdfNumber).value!.toDouble();
         final double y = (mBox[1]! as PdfNumber).value!.toDouble();
         _mBox = _calculateBounds(x, y, width, height);
@@ -840,10 +837,8 @@ class PdfPageHelper {
               ).crossTable.encryptor!.encryptAttachmentOnly!) {
             if (annotDictionary != null &&
                 annotDictionary.containsKey(PdfDictionaryProperties.subtype)) {
-              final IPdfPrimitive? primitive =
-                  annotDictionary.items![PdfName(
-                    PdfDictionaryProperties.subtype,
-                  )];
+              final IPdfPrimitive? primitive = annotDictionary
+                  .items![PdfName(PdfDictionaryProperties.subtype)];
               if (primitive is PdfName &&
                   primitive.name == 'FileAttachment' &&
                   annotDictionary.containsKey(PdfDictionaryProperties.fs)) {
@@ -969,8 +964,9 @@ class PdfPageHelper {
                 if (widgetDictionary == null) {
                   PdfFormHelper.getHelper(document!.form).widgetDictionary =
                       <String?, List<PdfDictionary>>{};
-                  widgetDictionary =
-                      PdfFormHelper.getHelper(document!.form).widgetDictionary;
+                  widgetDictionary = PdfFormHelper.getHelper(
+                    document!.form,
+                  ).widgetDictionary;
                 }
                 if (annotDictionary.containsKey(PdfDictionaryProperties.t)) {
                   final String? fieldName =
@@ -1066,10 +1062,9 @@ class PdfPageHelper {
   }
 
   PdfTemplate _getContent() {
-    final List<int> combinedData =
-        PdfPageLayerCollectionHelper.getHelper(
-          base.layers,
-        ).combineContent(false)!;
+    final List<int> combinedData = PdfPageLayerCollectionHelper.getHelper(
+      base.layers,
+    ).combineContent(false)!;
     final PdfDictionary? resources =
         PdfCrossTable.dereference(
               dictionary![PdfDictionaryProperties.resources],

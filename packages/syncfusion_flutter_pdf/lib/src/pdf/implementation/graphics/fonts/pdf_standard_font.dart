@@ -4,6 +4,7 @@ import '../../primitives/pdf_dictionary.dart';
 import '../../primitives/pdf_name.dart';
 import 'enums.dart';
 import 'pdf_font.dart';
+import 'pdf_font_metrics.dart';
 import 'pdf_standard_font_metrics_factory.dart';
 import 'pdf_string_format.dart';
 
@@ -446,7 +447,9 @@ class PdfStandardFontHelper {
     if (code >= 256 && _windowsMapTable!.contains(charCode)) {
       code = _windowsMapTable!.indexOf(charCode);
     }
-    if (PdfFontHelper.standardFontNames.contains(base.name)) {
+    final PdfFontMetrics? metrics = PdfFontHelper.getHelper(base).metrics;
+    if (PdfFontHelper.standardFontNames.contains(metrics!.name) ||
+        metrics.usesStandardWidthOffset) {
       code = code - PdfStandardFont._charOffset;
     }
     code = (code >= 0 && code != 128) ? code : 0;

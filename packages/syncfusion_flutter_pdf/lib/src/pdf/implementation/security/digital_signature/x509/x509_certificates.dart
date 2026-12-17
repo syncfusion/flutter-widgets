@@ -200,10 +200,9 @@ class X509Certificate extends X509ExtensionBase {
     try {
       final Asn1Octet? str = getExtension(DerObjectID('2.5.29.15'));
       if (str != null) {
-        final DerBitString bits =
-            DerBitString.getDetBitString(
-              Asn1Stream(PdfStreamReader(str.getOctets())).readAsn1(),
-            )!;
+        final DerBitString bits = DerBitString.getDetBitString(
+          Asn1Stream(PdfStreamReader(str.getOctets())).readAsn1(),
+        )!;
         final List<int> bytes = bits.getBytes()!;
         final int length = (bytes.length * 8) - bits.extra!;
         _keyUsage = List<bool>.generate(
@@ -256,8 +255,9 @@ class X509Certificate extends X509ExtensionBase {
     final DerObjectID algOid = algID.id!;
     if (algOid.id == PkcsObjectId.rsaEncryption.id ||
         algOid.id == X509Objects.idEARsa.id) {
-      final RsaPublicKey pubKey =
-          RsaPublicKey.getPublicKey(keyInfo.getPublicKey())!;
+      final RsaPublicKey pubKey = RsaPublicKey.getPublicKey(
+        keyInfo.getPublicKey(),
+      )!;
       result = RsaKeyParam(false, pubKey.modulus, pubKey.publicExponent);
     } else {
       throw ArgumentError.value(
@@ -654,8 +654,10 @@ class X509CertificateParser {
       if (seq.count > 1 && seq[0] is DerObjectID) {
         if ((seq[0]! as DerObjectID).id == PkcsObjectId.signedData.id) {
           if (seq.count >= 2) {
-            final Asn1Sequence signedSequence =
-                Asn1Sequence.getSequence(seq[1] as Asn1Tag?, true)!;
+            final Asn1Sequence signedSequence = Asn1Sequence.getSequence(
+              seq[1] as Asn1Tag?,
+              true,
+            )!;
             bool isContinue = true;
             // ignore: avoid_function_literals_in_foreach_calls
             signedSequence.objects!.forEach((dynamic o) {
@@ -697,8 +699,10 @@ class X509CertificateParser {
       if (seq.count > 1 && seq[0] is DerObjectID) {
         if ((seq[0]! as DerObjectID).id == PkcsObjectId.signedData.id) {
           if (seq.count >= 2) {
-            final Asn1Sequence signedSequence =
-                Asn1Sequence.getSequence(seq[1] as Asn1Tag?, true)!;
+            final Asn1Sequence signedSequence = Asn1Sequence.getSequence(
+              seq[1] as Asn1Tag?,
+              true,
+            )!;
             bool isContinue = true;
             // ignore: avoid_function_literals_in_foreach_calls
             signedSequence.objects!.forEach((dynamic o) {

@@ -89,10 +89,10 @@ class PdfStream extends PdfDictionary {
   List<int>? _compressContent(PdfDocument? document) {
     final List<int>? data =
         (crossTable != null &&
-                crossTable!.encryptor != null &&
-                crossTable!.encryptor!.encryptAttachmentOnly!)
-            ? this.data
-            : dataStream;
+            crossTable!.encryptor != null &&
+            crossTable!.encryptor!.encryptAttachmentOnly!)
+        ? this.data
+        : dataStream;
     if (compress! && document!.compressionLevel != PdfCompressionLevel.none) {
       final List<int> outputStream = <int>[];
       final CompressedStreamWriter compressedWriter = CompressedStreamWriter(
@@ -114,10 +114,10 @@ class PdfStream extends PdfDictionary {
   List<int>? _compressStream() {
     final List<int>? streamData =
         (crossTable != null &&
-                crossTable!.encryptor != null &&
-                crossTable!.encryptor!.encryptAttachmentOnly!)
-            ? data
-            : dataStream;
+            crossTable!.encryptor != null &&
+            crossTable!.encryptor!.encryptAttachmentOnly!)
+        ? data
+        : dataStream;
     final List<int> outputStream = <int>[];
     if (streamData != null && streamData.isNotEmpty) {
       CompressedStreamWriter(
@@ -559,8 +559,9 @@ class PdfStream extends PdfDictionary {
 
   List<int>? _encryptContent(List<int>? data, IPdfWriter writer) {
     final PdfDocument doc = writer.document!;
-    final PdfEncryptor encryptor =
-        PdfSecurityHelper.getHelper(doc.security).encryptor;
+    final PdfEncryptor encryptor = PdfSecurityHelper.getHelper(
+      doc.security,
+    ).encryptor;
     if (encryptor.encrypt && !blockEncryption) {
       data = encryptor.encryptData(
         PdfDocumentHelper.getHelper(doc).currentSavingObject!.objNum,

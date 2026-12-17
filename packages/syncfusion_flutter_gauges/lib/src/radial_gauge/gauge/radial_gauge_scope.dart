@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Radial gauge scope class.
 class RadialGaugeScope extends InheritedWidget {
@@ -21,10 +21,9 @@ class RadialGaugeScope extends InheritedWidget {
   static RadialGaugeScope of(BuildContext context) {
     late RadialGaugeScope scope;
 
-    final Widget widget =
-        context
-            .getElementForInheritedWidgetOfExactType<RadialGaugeScope>()!
-            .widget;
+    final Widget widget = context
+        .getElementForInheritedWidgetOfExactType<RadialGaugeScope>()!
+        .widget;
 
     if (widget is RadialGaugeScope) {
       scope = widget;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis_scope.dart';
@@ -514,9 +514,8 @@ class NeedlePointer extends LeafRenderObjectWidget implements GaugePointer {
     final ThemeData themeData = Theme.of(context);
     final SfColorScheme colorScheme = SfTheme.colorScheme(context);
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
 
     NeedlePointerRenderer? needlePointerRenderer;
     if (onCreatePointerRenderer != null) {
@@ -562,9 +561,8 @@ class NeedlePointer extends LeafRenderObjectWidget implements GaugePointer {
     final SfColorScheme colorScheme = SfTheme.colorScheme(context);
     final ThemeData themeData = Theme.of(context);
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
     NeedlePointerRenderer? needlePointerRenderer;
     if (onCreatePointerRenderer != null) {
       needlePointerRenderer = onCreatePointerRenderer!();

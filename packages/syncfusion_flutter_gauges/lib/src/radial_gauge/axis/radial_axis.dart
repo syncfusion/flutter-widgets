@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' show NumberFormat;
+import 'package:material_ui/material_ui.dart';
 
 import '../../radial_gauge/annotation/gauge_annotation.dart';
 import '../../radial_gauge/axis/radial_axis_parent_widget.dart';
@@ -876,8 +876,8 @@ class _RadialAxisState extends State<RadialAxis> with TickerProviderStateMixin {
 
   @override
   void didUpdateWidget(covariant RadialAxis oldWidget) {
-    final bool isAnimationEnabled =
-        RadialGaugeScope.of(context).enableLoadingAnimation;
+    final bool isAnimationEnabled = RadialGaugeScope.of(context)
+        .enableLoadingAnimation;
     if (isAnimationEnabled != _enableAnimation ||
         !_isEqualLists(widget.pointers, _oldPointerList)) {
       _updateOldList();
@@ -888,10 +888,9 @@ class _RadialAxisState extends State<RadialAxis> with TickerProviderStateMixin {
   }
 
   void _updateOldList() {
-    _oldPointerList =
-        (widget.pointers != null)
-            ? List<GaugePointer>.from(widget.pointers!)
-            : null;
+    _oldPointerList = (widget.pointers != null)
+        ? List<GaugePointer>.from(widget.pointers!)
+        : null;
   }
 
   bool _isEqualLists(List<dynamic>? a, List<dynamic>? b) {
@@ -917,8 +916,8 @@ class _RadialAxisState extends State<RadialAxis> with TickerProviderStateMixin {
   /// Initialize the animations.
   void _initializeAnimations() {
     _enableAnimation = RadialGaugeScope.of(context).enableLoadingAnimation;
-    final int animationDuration =
-        RadialGaugeScope.of(context).animationDuration;
+    final int animationDuration = RadialGaugeScope.of(context)
+        .animationDuration;
     _isPointerAnimationStarted = false;
     _disposeAnimationControllers();
     if (_enableAnimation) {

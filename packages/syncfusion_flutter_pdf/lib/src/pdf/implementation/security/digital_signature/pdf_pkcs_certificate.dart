@@ -140,8 +140,8 @@ class PdfPKCSCertificate {
                         }
                         if (algorithmId.id ==
                             PkcsObjectId.pkcs9AtFriendlyName.id) {
-                          localIdentifier =
-                              (attribute! as DerBmpString).getString();
+                          localIdentifier = (attribute! as DerBmpString)
+                              .getString();
                           _keys.setValue(localIdentifier!, key);
                         } else if (algorithmId.id ==
                             PkcsObjectId.pkcs9AtLocalKeyID.id) {
@@ -179,8 +179,9 @@ class PdfPKCSCertificate {
               'Invalid length of the sequence',
             );
           }
-          final int version =
-              (sequence1[0]! as DerInteger).value.toSigned(32).toInt();
+          final int version = (sequence1[0]! as DerInteger).value
+              .toSigned(32)
+              .toInt();
           if (version != 0) {
             throw ArgumentError.value(
               version,
@@ -215,12 +216,11 @@ class PdfPKCSCertificate {
                   EncryptedPrivateKey.getEncryptedPrivateKeyInformation(
                     subSequenceCollection.value,
                   );
-              final KeyInformation privateInformation =
-                  createPrivateKeyInfo(
-                    password,
-                    isInvalidPassword,
-                    encryptedPrivateKeyInformation,
-                  )!;
+              final KeyInformation privateInformation = createPrivateKeyInfo(
+                password,
+                isInvalidPassword,
+                encryptedPrivateKeyInformation,
+              )!;
               RsaPrivateKeyParam? rsaParameter;
               if (privateInformation._algorithms!.id!.id ==
                       PkcsObjectId.rsaEncryption.id ||
@@ -352,8 +352,8 @@ class PdfPKCSCertificate {
       final Asn1Sequence asn1Sequence = asn1Collection.value! as Asn1Sequence;
       final Asn1 certValue = Asn1Tag.getTag(asn1Sequence[1])!.getObject()!;
       final List<int>? octets = (certValue as Asn1Octet).getOctets();
-      final X509Certificate certificate =
-          X509CertificateParser().readCertificate(PdfStreamReader(octets))!;
+      final X509Certificate certificate = X509CertificateParser()
+          .readCertificate(PdfStreamReader(octets))!;
       final Map<dynamic, dynamic> attributes = <dynamic, dynamic>{};
       Asn1Octet? localId;
       String? key;
@@ -536,17 +536,15 @@ class PdfPKCSCertificate {
       }
       if (id != null) {
         if (_keyCertificates.containsKey(id)) {
-          certificates =
-              _keyCertificates[id] is X509Certificates
-                  ? _keyCertificates[id]
-                  : null;
+          certificates = _keyCertificates[id] is X509Certificates
+              ? _keyCertificates[id]
+              : null;
         }
       } else {
         if (_keyCertificates.containsKey(key)) {
-          certificates =
-              _keyCertificates[key] is X509Certificates
-                  ? _keyCertificates[key]
-                  : null;
+          certificates = _keyCertificates[key] is X509Certificates
+              ? _keyCertificates[key]
+              : null;
         }
       }
       return certificates as X509Certificates?;
@@ -565,17 +563,15 @@ class PdfPKCSCertificate {
       }
       if (id != null) {
         if (_keyCertificates.containsKey(id)) {
-          certificates =
-              _keyCertificates[id] is X509Certificates
-                  ? _keyCertificates[id]
-                  : null;
+          certificates = _keyCertificates[id] is X509Certificates
+              ? _keyCertificates[id]
+              : null;
         }
       } else {
         if (_keyCertificates.containsKey(key)) {
-          certificates =
-              _keyCertificates[key] is X509Certificates
-                  ? _keyCertificates[key]
-                  : null;
+          certificates = _keyCertificates[key] is X509Certificates
+              ? _keyCertificates[key]
+              : null;
         }
       }
       return certificates as X509Certificates?;
@@ -614,8 +610,8 @@ class PdfPKCSCertificate {
           final X509Name? issuer = x509Certificate.c!.issuer;
           final X509Name? subject = x509Certificate.c!.subject;
           if (!(issuer == subject)) {
-            final List<_CertificateIdentifier> keys =
-                _chainCertificates.keys.toList();
+            final List<_CertificateIdentifier> keys = _chainCertificates.keys
+                .toList();
             // ignore: avoid_function_literals_in_foreach_calls
             keys.forEach((_CertificateIdentifier certId) {
               X509Certificates? x509CertEntry;
@@ -639,8 +635,8 @@ class PdfPKCSCertificate {
           certificateList.add(certificates);
           certificates =
               nextCertificate != null && nextCertificate != certificates
-                  ? nextCertificate
-                  : null;
+              ? nextCertificate
+              : null;
         }
       }
       return List<X509Certificates>.generate(
@@ -684,8 +680,8 @@ class PdfPKCSCertificate {
             final X509Name? issuer = x509Certificate.c!.issuer;
             final X509Name? subject = x509Certificate.c!.subject;
             if (!(issuer == subject)) {
-              final List<_CertificateIdentifier> keys =
-                  _chainCertificates.keys.toList();
+              final List<_CertificateIdentifier> keys = _chainCertificates.keys
+                  .toList();
               // ignore: avoid_function_literals_in_foreach_calls
               keys.forEach((_CertificateIdentifier certId) {
                 X509Certificates? x509CertEntry;
@@ -709,8 +705,8 @@ class PdfPKCSCertificate {
             certificateList.add(certificates);
             certificates =
                 nextCertificate != null && nextCertificate != certificates
-                    ? nextCertificate
-                    : null;
+                ? nextCertificate
+                : null;
           }
         }
         x509Certificates = List<X509Certificates>.generate(
@@ -796,10 +792,9 @@ class _CertificateTable {
 
 class _CertificateIdentifier {
   _CertificateIdentifier({CipherParameter? pubKey, List<int>? id}) {
-    this.id =
-        pubKey != null
-            ? PdfPKCSCertificate.createSubjectKeyID(pubKey)._bytes
-            : id;
+    this.id = pubKey != null
+        ? PdfPKCSCertificate.createSubjectKeyID(pubKey)._bytes
+        : id;
   }
   //Fields
   List<int>? id;
@@ -1079,17 +1074,18 @@ class _PasswordUtility {
     final List<int> keyBytes = kParam.keys;
     for (int i = 0; i < keyBytes.length; i++) {
       final int value = keyBytes[i];
-      keyBytes[i] = ((value & 0xfe) |
-              ((((value >> 1) ^
-                          (value >> 2) ^
-                          (value >> 3) ^
-                          (value >> 4) ^
-                          (value >> 5) ^
-                          (value >> 6) ^
-                          (value >> 7)) ^
-                      0x01) &
-                  0x01))
-          .toUnsigned(8);
+      keyBytes[i] =
+          ((value & 0xfe) |
+                  ((((value >> 1) ^
+                              (value >> 2) ^
+                              (value >> 3) ^
+                              (value >> 4) ^
+                              (value >> 5) ^
+                              (value >> 6) ^
+                              (value >> 7)) ^
+                          0x01) &
+                      0x01))
+              .toUnsigned(8);
     }
     return KeyParameter(Uint8List.fromList(keyBytes));
   }
@@ -1743,10 +1739,12 @@ class _CipherUtils {
           break;
         }
       }
-      final String modeName =
-          digitIngex >= 0 ? mode.substring(0, digitIngex) : mode;
-      final _CipherMode cipherMode =
-          modeName == '' ? _CipherMode.none : getCipherMode(modeName);
+      final String modeName = digitIngex >= 0
+          ? mode.substring(0, digitIngex)
+          : mode;
+      final _CipherMode cipherMode = modeName == ''
+          ? _CipherMode.none
+          : getCipherMode(modeName);
       switch (cipherMode) {
         case _CipherMode.ecb:
         case _CipherMode.none:
@@ -2802,16 +2800,18 @@ class _DataEncryption extends ICipher {
       int value1, value2;
       value1 = newKeys[i];
       value2 = newKeys[i + 1];
-      newKeys[i] = (((value1 & 0x00fc0000) << 6).toUnsigned(32) |
-              ((value1 & 0x00000fc0) << 10).toUnsigned(32) |
-              ((value2 & 0x00fc0000).toUnsigned(32) >> 10) |
-              ((value2 & 0x00000fc0).toUnsigned(32) >> 6))
-          .toSigned(32);
-      newKeys[i + 1] = (((value1 & 0x0003f000) << 12).toUnsigned(32) |
-              ((value1 & 0x0000003f) << 16).toUnsigned(32) |
-              ((value2 & 0x0003f000).toUnsigned(32) >> 4) |
-              (value2 & 0x0000003f).toUnsigned(32))
-          .toSigned(32);
+      newKeys[i] =
+          (((value1 & 0x00fc0000) << 6).toUnsigned(32) |
+                  ((value1 & 0x00000fc0) << 10).toUnsigned(32) |
+                  ((value2 & 0x00fc0000).toUnsigned(32) >> 10) |
+                  ((value2 & 0x00000fc0).toUnsigned(32) >> 6))
+              .toSigned(32);
+      newKeys[i + 1] =
+          (((value1 & 0x0003f000) << 12).toUnsigned(32) |
+                  ((value1 & 0x0000003f) << 16).toUnsigned(32) |
+                  ((value2 & 0x0003f000).toUnsigned(32) >> 4) |
+                  (value2 & 0x0000003f).toUnsigned(32))
+              .toSigned(32);
     }
     return newKeys;
   }
@@ -3491,10 +3491,9 @@ class KeyInformation extends Asn1Encode {
         _algorithms = Algorithms.getAlgorithms(objects[1]);
         final dynamic privateKeyValue = objects[2];
         try {
-          _privateKey =
-              Asn1Stream(
-                PdfStreamReader(privateKeyValue.getOctets()),
-              ).readAsn1();
+          _privateKey = Asn1Stream(
+            PdfStreamReader(privateKeyValue.getOctets()),
+          ).readAsn1();
         } catch (e) {
           throw ArgumentError.value(sequence, 'sequence', 'Invalid sequence');
         }
@@ -3645,10 +3644,9 @@ class CertificateIdentity {
     );
     try {
       final String algorithm = algorithms.id!.id!;
-      final X509Name? issuerName =
-          SingnedCertificate.getCertificate(
-            Asn1.fromByteArray(issuerCert.getTbsCertificate()!),
-          )!.subject;
+      final X509Name? issuerName = SingnedCertificate.getCertificate(
+        Asn1.fromByteArray(issuerCert.getTbsCertificate()!),
+      )!.subject;
       MessageDigestFinder utilities = MessageDigestFinder();
       final List<int> issuerNameHash = utilities.getDigest(
         algorithm,

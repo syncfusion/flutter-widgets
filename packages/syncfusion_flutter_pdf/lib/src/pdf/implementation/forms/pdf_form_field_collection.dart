@@ -185,15 +185,15 @@ class PdfFormFieldCollectionHelper extends PdfObjectCollectionHelper {
       if (isLoaded) {
         array =
             PdfFormHelper.getHelper(
-                  form!,
-                ).dictionary!.containsKey(PdfDictionaryProperties.fields)
-                ? PdfFormHelper.getHelper(form!).crossTable!.getObject(
-                      PdfFormHelper.getHelper(
-                        form!,
-                      ).dictionary![PdfDictionaryProperties.fields],
-                    )
-                    as PdfArray?
-                : PdfArray();
+              form!,
+            ).dictionary!.containsKey(PdfDictionaryProperties.fields)
+            ? PdfFormHelper.getHelper(form!).crossTable!.getObject(
+                    PdfFormHelper.getHelper(
+                      form!,
+                    ).dictionary![PdfDictionaryProperties.fields],
+                  )
+                  as PdfArray?
+            : PdfArray();
         if (PdfFieldHelper.getHelper(field).dictionary!.items!.containsKey(
           PdfName(PdfDictionaryProperties.parent),
         )) {
@@ -279,16 +279,17 @@ class PdfFormFieldCollectionHelper extends PdfObjectCollectionHelper {
               PdfAnnotationHelper.getHelper(oldFieldHelper.widget!).dictionary =
                   oldFieldDic;
             } else {
-              dic =
-                  PdfAnnotationHelper.getHelper(fieldHelper.widget!).dictionary;
-              oldFieldDic =
-                  PdfAnnotationHelper.getHelper(
-                    oldFieldHelper.widget!,
-                  ).dictionary;
+              dic = PdfAnnotationHelper.getHelper(
+                fieldHelper.widget!,
+              ).dictionary;
+              oldFieldDic = PdfAnnotationHelper.getHelper(
+                oldFieldHelper.widget!,
+              ).dictionary;
             }
             if (isLoaded) {
-              final PdfCrossTable? crossTable =
-                  PdfFormHelper.getHelper(form!).crossTable;
+              final PdfCrossTable? crossTable = PdfFormHelper.getHelper(
+                form!,
+              ).crossTable;
               final PdfDictionary? cloneIprimitive =
                   dic?.cloneObject(crossTable!) as PdfDictionary?;
               dic = cloneIprimitive;
@@ -360,10 +361,9 @@ class PdfFormFieldCollectionHelper extends PdfObjectCollectionHelper {
             return formFieldCollection.count - 1;
           } else if (!isLoaded && field is PdfSignatureField) {
             final PdfSignatureField currentField = field;
-            final PdfDictionary dictionary =
-                PdfAnnotationHelper.getHelper(
-                  PdfFieldHelper.getHelper(currentField).widget!,
-                ).dictionary!;
+            final PdfDictionary dictionary = PdfAnnotationHelper.getHelper(
+              PdfFieldHelper.getHelper(currentField).widget!,
+            ).dictionary!;
             if (dictionary.containsKey(PdfDictionaryProperties.parent)) {
               dictionary.remove(PdfDictionaryProperties.parent);
             }
@@ -373,18 +373,16 @@ class PdfFormFieldCollectionHelper extends PdfObjectCollectionHelper {
             if (PdfFieldHelper.getHelper(
               oldField,
             ).dictionary!.containsKey(PdfDictionaryProperties.kids)) {
-              oldKids =
-                  PdfFieldHelper.getHelper(oldField).dictionary!.items![PdfName(
-                    PdfDictionaryProperties.kids,
-                  )];
+              oldKids = PdfFieldHelper.getHelper(
+                oldField,
+              ).dictionary!.items![PdfName(PdfDictionaryProperties.kids)];
             }
             if (PdfFieldHelper.getHelper(
               field,
             ).dictionary!.containsKey(PdfDictionaryProperties.kids)) {
-              newKids =
-                  PdfFieldHelper.getHelper(field).dictionary!.items![PdfName(
-                    PdfDictionaryProperties.kids,
-                  )];
+              newKids = PdfFieldHelper.getHelper(
+                field,
+              ).dictionary!.items![PdfName(PdfDictionaryProperties.kids)];
             }
             if (newKids != null && newKids is PdfArray) {
               if (oldKids == null || oldKids is! PdfArray) {
@@ -401,8 +399,9 @@ class PdfFormFieldCollectionHelper extends PdfObjectCollectionHelper {
             PdfFieldHelper.getHelper(
               oldField,
             ).dictionary!.setProperty(PdfDictionaryProperties.kids, oldKids);
-            PdfSignatureFieldHelper.getHelper(currentField)
-                .skipKidsCertificate = true;
+            PdfSignatureFieldHelper.getHelper(
+              currentField,
+            ).skipKidsCertificate = true;
             if (!field.page!.annotations.contains(
               PdfFieldHelper.getHelper(currentField).widget!,
             )) {
@@ -488,9 +487,9 @@ class PdfFormFieldCollectionHelper extends PdfObjectCollectionHelper {
     index != null
         ? dictionary = PdfFormHelper.getHelper(form!).terminalFields[index]
         : ArgumentError.checkNotNull(
-          dictionary,
-          'method cannot be initialized without parameters',
-        );
+            dictionary,
+            'method cannot be initialized without parameters',
+          );
     final PdfCrossTable? crossTable = PdfFormHelper.getHelper(form!).crossTable;
     PdfField? field;
     final PdfName? name =

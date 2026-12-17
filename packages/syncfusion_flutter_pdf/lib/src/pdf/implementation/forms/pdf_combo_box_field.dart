@@ -175,9 +175,9 @@ class PdfComboBoxFieldHelper extends PdfListFieldHelper {
             PdfConformanceLevel.none) {
       final int multiplier =
           params.style == PdfBorderStyle.beveled ||
-                  params.style == PdfBorderStyle.inset
-              ? 2
-              : 1;
+              params.style == PdfBorderStyle.inset
+          ? 2
+          : 1;
       final Rect rectangle = Rect.fromLTWH(
         params.bounds!.left + (2 * multiplier) * params.borderWidth!,
         params.bounds!.top + (2 * multiplier) * params.borderWidth!,
@@ -309,10 +309,9 @@ class PdfComboBoxFieldHelper extends PdfListFieldHelper {
         final bool padding =
             parameters.style == PdfBorderStyle.inset ||
             parameters.style == PdfBorderStyle.beveled;
-        final Offset point =
-            padding
-                ? Offset(2 * doubleBorderWidth, 2 * borderWidth)
-                : Offset(doubleBorderWidth, borderWidth);
+        final Offset point = padding
+            ? Offset(2 * doubleBorderWidth, 2 * borderWidth)
+            : Offset(doubleBorderWidth, borderWidth);
         final double width = parameters.bounds!.width - doubleBorderWidth;
         final Rect itemTextBound = Rect.fromLTWH(
           point.dx,
@@ -424,20 +423,20 @@ class PdfComboBoxFieldHelper extends PdfListFieldHelper {
       final PdfFont sfont = PdfStandardFont(family, 12);
       double max = sfont.measureString(comboBoxField.items[0].text).width;
       for (int i = 1; i < comboBoxField.items.count; ++i) {
-        final double value =
-            sfont.measureString(comboBoxField.items[i].text).width;
+        final double value = sfont
+            .measureString(comboBoxField.items[i].text)
+            .width;
         max = (max > value) ? max : value;
         widths.add(max);
       }
     }
     widths.sort();
-    double s =
-        widths.isNotEmpty
-            ? ((12 *
-                    (comboBoxField.bounds.size.width -
-                        4 * comboBoxField.borderWidth)) /
-                widths[widths.length - 1])
-            : 12;
+    double s = widths.isNotEmpty
+        ? ((12 *
+                  (comboBoxField.bounds.size.width -
+                      4 * comboBoxField.borderWidth)) /
+              widths[widths.length - 1])
+        : 12;
     if (comboBoxField.selectedIndex != -1) {
       final PdfFont font = PdfStandardFont(family, s);
       final String text = comboBoxField.selectedValue;

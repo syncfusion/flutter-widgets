@@ -218,9 +218,8 @@ class CrossTable {
         number.value = number.value! + _whiteSpace;
         _isStructureAltered = true;
       }
-      position =
-          (trailerObj[PdfDictionaryProperties.prev]! as PdfNumber).value!
-              .toInt();
+      position = (trailerObj[PdfDictionaryProperties.prev]! as PdfNumber).value!
+          .toInt();
       final PdfReader tokenReader = PdfReader(_reader!.streamReader.data);
       tokenReader.position = position;
       String? token = tokenReader.getNextToken();
@@ -518,8 +517,9 @@ class CrossTable {
     int position = 0;
     int index = 0;
     do {
-      final int length =
-          _data.length - position < 1024 ? (_data.length - position) : 1024;
+      final int length = _data.length - position < 1024
+          ? (_data.length - position)
+          : 1024;
       final String header = String.fromCharCodes(
         _data.sublist(position, length),
       );

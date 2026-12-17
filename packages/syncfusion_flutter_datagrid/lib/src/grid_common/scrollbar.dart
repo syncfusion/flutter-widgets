@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'event_args.dart';
 
@@ -19,18 +19,13 @@ typedef PropertyChangedCallback =
 class ScrollBarBase extends ChangeNotifier {
   ///
   ScrollBarBase({
-    required bool enabled,
-    required double maximum,
-    required double minimum,
-    required double largeChange,
-    required double smallChange,
-    required double value,
-  }) : _enabled = enabled,
-       _maximum = maximum,
-       _minimum = minimum,
-       _largeChange = largeChange,
-       _smallChange = smallChange,
-       _value = value;
+    required this._enabled,
+    required this._maximum,
+    required this._minimum,
+    required this._largeChange,
+    required this._smallChange,
+    required this._value,
+  });
 
   ///  Gets a value indicating whether the scroll bar is enabled or not.
   ///

@@ -218,10 +218,9 @@ class PdfTextMarkupAnnotationHelper extends PdfAnnotationHelper {
   }
 
   /// Gets text markup annotation Type.
-  PdfTextMarkupAnnotationType get textMarkupAnnotationType =>
-      isLoadedAnnotation
-          ? _obtainTextMarkupAnnotationType()
-          : _textMarkupAnnotationType!;
+  PdfTextMarkupAnnotationType get textMarkupAnnotationType => isLoadedAnnotation
+      ? _obtainTextMarkupAnnotationType()
+      : _textMarkupAnnotationType!;
 
   /// Sets text markup annotation Type.
   set textMarkupAnnotationType(PdfTextMarkupAnnotationType value) {
@@ -305,22 +304,22 @@ class PdfTextMarkupAnnotationHelper extends PdfAnnotationHelper {
       double x, y, width, height;
       if (points != null && points is PdfArray) {
         for (int i = 0; i < (points.count / 8).round(); i++) {
-          final double q1 =
-              (points[0 + (i * 8)]! as PdfNumber).value!.toDouble();
-          final double q2 =
-              (points[1 + (i * 8)]! as PdfNumber).value!.toDouble();
-          final double q3 =
-              (points[2 + (i * 8)]! as PdfNumber).value!.toDouble();
-          final double q4 =
-              (points[3 + (i * 8)]! as PdfNumber).value!.toDouble();
-          final double q5 =
-              (points[4 + (i * 8)]! as PdfNumber).value!.toDouble();
-          final double q6 =
-              (points[5 + (i * 8)]! as PdfNumber).value!.toDouble();
-          final double q7 =
-              (points[6 + (i * 8)]! as PdfNumber).value!.toDouble();
-          final double q8 =
-              (points[7 + (i * 8)]! as PdfNumber).value!.toDouble();
+          final double q1 = (points[0 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
+          final double q2 = (points[1 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
+          final double q3 = (points[2 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
+          final double q4 = (points[3 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
+          final double q5 = (points[4 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
+          final double q6 = (points[5 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
+          final double q7 = (points[6 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
+          final double q8 = (points[7 + (i * 8)]! as PdfNumber).value!
+              .toDouble();
           x = q5 - q1;
           y = q6 - q2;
           height = sqrt((x * x) + (y * y));
@@ -460,10 +459,10 @@ class PdfTextMarkupAnnotationHelper extends PdfAnnotationHelper {
                 );
                 int j = 0;
                 for (int k = 0; k < mQuadPoints.count;) {
-                  final double x1 =
-                      (mQuadPoints[k]! as PdfNumber).value!.toDouble();
-                  final double y1 =
-                      (mQuadPoints[k + 1]! as PdfNumber).value!.toDouble();
+                  final double x1 = (mQuadPoints[k]! as PdfNumber).value!
+                      .toDouble();
+                  final double y1 = (mQuadPoints[k + 1]! as PdfNumber).value!
+                      .toDouble();
                   quadPoints[j] = Offset(x1, y1);
                   k = k + 2;
                   j++;

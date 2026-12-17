@@ -130,14 +130,12 @@ List<int> getSpannedCellStartAndEndIndex({
     }
   }
 
-  bool hasExcludeColumn(int index) {
-    return index < columnIndex;
-  }
-
   if (firstColumnIndex > startColumnIndex) {
     // Updates the first and last column index if any exclude column exists
     // before the `firstColumnIndex`.
-    excludeColumnsCount = excludeColumnIndexes.where(hasExcludeColumn).length;
+    excludeColumnsCount = excludeColumnIndexes
+        .where((int index) => index < columnIndex)
+        .length;
 
     firstColumnIndex = max(
       startColumnIndex,
@@ -149,13 +147,13 @@ List<int> getSpannedCellStartAndEndIndex({
     );
   }
 
-  bool hasExcludeColumnInSpannedCell(int index) {
-    return index >= columnIndex && index <= columnIndex + columnSpan;
-  }
-
   // To remove the in-between excluded columns from the `lastColumnIndex`.
-  excludeColumnsCount =
-      excludeColumnIndexes.where(hasExcludeColumnInSpannedCell).length;
+  excludeColumnsCount = excludeColumnIndexes
+      .where(
+        (int index) =>
+            index >= columnIndex && index <= columnIndex + columnSpan,
+      )
+      .length;
   lastColumnIndex -= excludeColumnsCount;
 
   return <int>[firstColumnIndex, lastColumnIndex];
@@ -190,12 +188,9 @@ int getSummaryColumnIndex(
     return -1;
   }
 
-  bool hasExportableColumn(GridColumn column) {
-    return !excludeColumns.contains(column.columnName);
-  }
-
-  final List<GridColumn> visibleColumns =
-      columns.where(hasExportableColumn).toList();
+  final List<GridColumn> visibleColumns = columns
+      .where((GridColumn column) => !excludeColumns.contains(column.columnName))
+      .toList();
   final GridColumn? column = visibleColumns.firstWhereOrNull(
     (GridColumn element) => element.columnName == columnName,
   );

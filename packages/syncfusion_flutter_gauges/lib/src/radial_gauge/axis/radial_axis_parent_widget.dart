@@ -11,10 +11,9 @@ import 'package:flutter/gestures.dart'
         PointerHoverEvent,
         TapGestureRecognizer,
         VerticalDragGestureRecognizer;
-
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../radial_gauge/annotation/gauge_annotation_renderer.dart';
 import '../../radial_gauge/axis/radial_axis_widget.dart';
@@ -116,23 +115,21 @@ class RenderRadialAxisParent extends RenderBox
   /// top left corners.
   RenderRadialAxisParent({required DeviceGestureSettings gestureSettings})
     : _gestureArenaTeam = GestureArenaTeam() {
-    _verticalDragGestureRecognizer =
-        VerticalDragGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..onStart = _handleDragStart
-          ..onUpdate = _handleDragUpdate
-          ..onEnd = _handleDragEnd
-          ..gestureSettings = gestureSettings
-          ..dragStartBehavior = DragStartBehavior.start;
+    _verticalDragGestureRecognizer = VerticalDragGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..onStart = _handleDragStart
+      ..onUpdate = _handleDragUpdate
+      ..onEnd = _handleDragEnd
+      ..gestureSettings = gestureSettings
+      ..dragStartBehavior = DragStartBehavior.start;
 
-    _horizontalDragGestureRecognizer =
-        HorizontalDragGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..onStart = _handleDragStart
-          ..onUpdate = _handleDragUpdate
-          ..onEnd = _handleDragEnd
-          ..gestureSettings = gestureSettings
-          ..dragStartBehavior = DragStartBehavior.start;
+    _horizontalDragGestureRecognizer = HorizontalDragGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..onStart = _handleDragStart
+      ..onUpdate = _handleDragUpdate
+      ..onEnd = _handleDragEnd
+      ..gestureSettings = gestureSettings
+      ..dragStartBehavior = DragStartBehavior.start;
 
     _tapGestureRecognizer = TapGestureRecognizer()..onTapUp = _handleTapUP;
 
@@ -273,15 +270,14 @@ class RenderRadialAxisParent extends RenderBox
 
   void _updateElements() {
     // ignore: always_specify_types
-    _axisElements =
-        [
-          _ranges,
-          _annotations,
-          _markerPointers,
-          _widgetPointers,
-          _rangePointers,
-          _needlePointers,
-        ].expand((List<RenderBox> x) => x).toList();
+    _axisElements = [
+      _ranges,
+      _annotations,
+      _markerPointers,
+      _widgetPointers,
+      _rangePointers,
+      _needlePointers,
+    ].expand((List<RenderBox> x) => x).toList();
 
     for (int i = 0; i < _axisElements.length; i++) {
       _axisElements[i].axisRenderer = axis;
@@ -312,14 +308,12 @@ class RenderRadialAxisParent extends RenderBox
 
   @override
   void performLayout() {
-    final double actualHeight =
-        constraints.hasBoundedHeight
-            ? constraints.maxHeight
-            : kDefaultRadialGaugeSize;
-    final double actualWidth =
-        constraints.hasBoundedWidth
-            ? constraints.maxWidth
-            : kDefaultRadialGaugeSize;
+    final double actualHeight = constraints.hasBoundedHeight
+        ? constraints.maxHeight
+        : kDefaultRadialGaugeSize;
+    final double actualWidth = constraints.hasBoundedWidth
+        ? constraints.maxWidth
+        : kDefaultRadialGaugeSize;
 
     if (axis != null) {
       axis!.layout(
@@ -501,14 +495,12 @@ class RenderRadialAxisParent extends RenderBox
 
   /// Method to update the drag value.
   void _updateDragValue(double x, double y, dynamic pointer) {
-    final double actualCenterX =
-        axis!.canScaleToFit
-            ? axis!.getAxisCenter().dx
-            : size.width * axis!.centerX;
-    final double actualCenterY =
-        axis!.canScaleToFit
-            ? axis!.getAxisCenter().dy
-            : size.height * axis!.centerY;
+    final double actualCenterX = axis!.canScaleToFit
+        ? axis!.getAxisCenter().dx
+        : size.width * axis!.centerX;
+    final double actualCenterY = axis!.canScaleToFit
+        ? axis!.getAxisCenter().dy
+        : size.height * axis!.centerY;
     double angle =
         math.atan2(y - actualCenterY, x - actualCenterX) * (180 / math.pi) +
         360;

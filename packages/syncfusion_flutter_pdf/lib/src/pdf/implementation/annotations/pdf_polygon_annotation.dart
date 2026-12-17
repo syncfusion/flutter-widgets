@@ -95,8 +95,9 @@ class PdfPolygonAnnotation extends PdfAnnotation {
   List<int> get polygonPoints {
     if (_helper.isLoadedAnnotation) {
       final List<int> points = <int>[];
-      final PdfDictionary dictionary =
-          PdfAnnotationHelper.getHelper(this).dictionary!;
+      final PdfDictionary dictionary = PdfAnnotationHelper.getHelper(
+        this,
+      ).dictionary!;
       if (dictionary.containsKey(PdfDictionaryProperties.vertices)) {
         final PdfArray? linePoints =
             dictionary[PdfDictionaryProperties.vertices] as PdfArray?;
@@ -260,10 +261,9 @@ class PdfPolygonAnnotationHelper extends PdfAnnotationHelper {
         final PdfTemplate template = annotation.appearance.normal;
         PdfTemplateHelper.getHelper(template).writeTransformation = false;
         final PdfGraphics? graphics = template.graphics;
-        final PdfBrush? backBrushColor =
-            annotation.innerColor.isEmpty
-                ? null
-                : PdfSolidBrush(annotation.innerColor);
+        final PdfBrush? backBrushColor = annotation.innerColor.isEmpty
+            ? null
+            : PdfSolidBrush(annotation.innerColor);
         PdfPen? borderPenColor;
         if (annotation.border.width > 0 &&
             PdfColorHelper.getHelper(annotation.color).alpha != 0) {
@@ -298,10 +298,9 @@ class PdfPolygonAnnotationHelper extends PdfAnnotationHelper {
           width: annotation.border.width,
         );
       }
-      final PdfBrush? backBrushColor =
-          annotation.innerColor.isEmpty
-              ? null
-              : PdfSolidBrush(annotation.innerColor);
+      final PdfBrush? backBrushColor = annotation.innerColor.isEmpty
+          ? null
+          : PdfSolidBrush(annotation.innerColor);
       annotation.page!.graphics.drawPolygon(
         _getLinePoints()!,
         pen: borderPenColor,
@@ -555,10 +554,9 @@ class PdfPolygonAnnotationHelper extends PdfAnnotationHelper {
           annotation.color,
           width: annotation.border.width,
         );
-        final PdfBrush? backgroundBrush =
-            annotation.innerColor.isEmpty
-                ? null
-                : PdfSolidBrush(annotation.innerColor);
+        final PdfBrush? backgroundBrush = annotation.innerColor.isEmpty
+            ? null
+            : PdfSolidBrush(annotation.innerColor);
         if (annotation.opacity < 1) {
           state = annotation.page!.graphics.save();
           annotation.page!.graphics.setTransparency(annotation.opacity);
@@ -644,21 +642,21 @@ class PdfPolygonAnnotationHelper extends PdfAnnotationHelper {
           if (helper.flatten) {
             PdfPageHelper.getHelper(annotation.page!).isLoadedPage
                 ? points.add(
-                  Offset(pointsValue[j], pageHeight - pointsValue[j + 1]),
-                )
+                    Offset(pointsValue[j], pageHeight - pointsValue[j + 1]),
+                  )
                 : points.add(
-                  Offset(
-                    pointsValue[j] -
-                        PdfPageHelper.getHelper(
-                          annotation.page!,
-                        ).section!.pageSettings.margins.left,
-                    pageHeight -
-                        pointsValue[j + 1] -
-                        PdfPageHelper.getHelper(
-                          annotation.page!,
-                        ).section!.pageSettings.margins.right,
-                  ),
-                );
+                    Offset(
+                      pointsValue[j] -
+                          PdfPageHelper.getHelper(
+                            annotation.page!,
+                          ).section!.pageSettings.margins.left,
+                      pageHeight -
+                          pointsValue[j + 1] -
+                          PdfPageHelper.getHelper(
+                            annotation.page!,
+                          ).section!.pageSettings.margins.right,
+                    ),
+                  );
           } else {
             points.add(Offset(pointsValue[j], -pointsValue[j + 1]));
           }

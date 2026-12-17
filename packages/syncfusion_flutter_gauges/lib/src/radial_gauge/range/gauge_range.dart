@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis_scope.dart';
@@ -40,8 +40,8 @@ class GaugeRange extends LeafRenderObjectWidget {
     this.rangeOffset = 0,
     this.label,
     GaugeTextStyle? labelStyle,
-  }) : startWidth =
-           startWidth = startWidth ?? (label != null ? startWidth : 10),
+  }) : startWidth = startWidth =
+           startWidth ?? (label != null ? startWidth : 10),
        endWidth = endWidth = endWidth ?? (label != null ? endWidth : 10),
        labelStyle = labelStyle ?? const GaugeTextStyle(),
        assert(
@@ -288,9 +288,8 @@ class GaugeRange extends LeafRenderObjectWidget {
   RenderObject createRenderObject(BuildContext context) {
     final SfGaugeThemeData gaugeTheme = SfGaugeTheme.of(context)!;
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
 
     return RenderGaugeRange(
       startValue: startValue.clamp(ancestor.minimum, ancestor.maximum),
@@ -313,9 +312,8 @@ class GaugeRange extends LeafRenderObjectWidget {
   void updateRenderObject(BuildContext context, RenderGaugeRange renderObject) {
     final SfGaugeThemeData gaugeTheme = SfGaugeTheme.of(context)!;
     final RadialAxisScope radialAxisScope = RadialAxisScope.of(context);
-    final RadialAxisInheritedWidget ancestor =
-        context
-            .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
+    final RadialAxisInheritedWidget ancestor = context
+        .dependOnInheritedWidgetOfExactType<RadialAxisInheritedWidget>()!;
 
     renderObject
       ..startValue = startValue.clamp(ancestor.minimum, ancestor.maximum)

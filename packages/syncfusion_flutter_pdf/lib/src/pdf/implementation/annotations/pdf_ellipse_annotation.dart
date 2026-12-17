@@ -386,8 +386,9 @@ class PdfEllipseAnnotationHelper extends PdfAnnotationHelper {
     PdfRectangle rectangle,
     double borderWidth,
   ) {
-    final PdfDictionary dictionary =
-        PdfAnnotationHelper.getHelper(annotation).dictionary!;
+    final PdfDictionary dictionary = PdfAnnotationHelper.getHelper(
+      annotation,
+    ).dictionary!;
     if (dictionary.containsKey(PdfDictionaryProperties.bs)) {
       final PdfDictionary? bSDictionary =
           PdfCrossTable.dereference(dictionary[PdfDictionaryProperties.bs])

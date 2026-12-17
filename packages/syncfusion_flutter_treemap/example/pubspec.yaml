@@ -3,7 +3,7 @@ description: This project demonstrates how to use Syncfusion Flutter Treemap wid
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.7.0
+  sdk: ^3.12.0
 
 flutter:
   uses-material-design: true
@@ -14,6 +14,7 @@ dependencies:
   syncfusion_flutter_treemap:
     path: ../
 
+  material_ui: ^1.7.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

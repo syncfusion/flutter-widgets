@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../base.dart';
@@ -212,33 +212,29 @@ class StackedBar100SeriesRenderer<T, D> extends StackedSeriesRenderer<T, D>
       case ChartDataLabelAlignment.outer:
       case ChartDataLabelAlignment.bottom:
         if (isTransposed) {
-          translationX =
-              isNegative
-                  ? -(dataLabelPadding + size.width + margin.horizontal)
-                  : dataLabelPadding;
+          translationX = isNegative
+              ? -(dataLabelPadding + size.width + margin.horizontal)
+              : dataLabelPadding;
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              isNegative
-                  ? dataLabelPadding
-                  : -(dataLabelPadding + size.height + margin.vertical);
+          translationY = isNegative
+              ? dataLabelPadding
+              : -(dataLabelPadding + size.height + margin.vertical);
         }
         return translateTransform(x, y, translationX, translationY);
 
       case ChartDataLabelAlignment.top:
         if (isTransposed) {
-          translationX =
-              isNegative
-                  ? dataLabelPadding
-                  : -(dataLabelPadding + size.width + margin.horizontal);
+          translationX = isNegative
+              ? dataLabelPadding
+              : -(dataLabelPadding + size.width + margin.horizontal);
           translationY = -margin.top;
         } else {
           translationX = -margin.left;
-          translationY =
-              isNegative
-                  ? -(dataLabelPadding + size.height + margin.vertical)
-                  : dataLabelPadding;
+          translationY = isNegative
+              ? -(dataLabelPadding + size.height + margin.vertical)
+              : dataLabelPadding;
         }
         return translateTransform(x, y, translationX, translationY);
 
@@ -378,12 +374,12 @@ class StackedBar100Segment<T, D> extends ChartSegment {
       final TooltipPosition? tooltipPosition =
           series.parent?.tooltipBehavior?.tooltipPosition;
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
-      final Offset preferredPos =
-          tooltipPosition == TooltipPosition.pointer
-              ? position ?? segmentRect!.outerRect.topCenter
-              : segmentRect!.outerRect.topCenter;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
+      final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+          ? position ?? segmentRect!.outerRect.topCenter
+          : segmentRect!.outerRect.topCenter;
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
           preferredPos.translate(0, -markerHeight),
@@ -392,10 +388,9 @@ class StackedBar100Segment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

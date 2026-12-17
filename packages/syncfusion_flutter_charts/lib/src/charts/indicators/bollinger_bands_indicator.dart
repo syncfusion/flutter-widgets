@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../behaviors/trackball.dart';
 import '../common/callbacks.dart';
@@ -50,14 +50,12 @@ class BollingerBandIndicator<T, D> extends TechnicalIndicator<T, D> {
     this.bandColor = const Color(0x409e9e9e),
     super.onRenderDetailsUpdate,
   }) : super(
-         xValueMapper:
-             xValueMapper != null && dataSource != null
-                 ? (int index) => xValueMapper(dataSource[index], index)
-                 : null,
-         closeValueMapper:
-             closeValueMapper != null && dataSource != null
-                 ? (int index) => closeValueMapper(dataSource[index], index)
-                 : null,
+         xValueMapper: xValueMapper != null && dataSource != null
+             ? (int index) => xValueMapper(dataSource[index], index)
+             : null,
+         closeValueMapper: closeValueMapper != null && dataSource != null
+             ? (int index) => closeValueMapper(dataSource[index], index)
+             : null,
        );
 
   /// Standard deviation value of the bollinger band.
@@ -489,25 +487,21 @@ class BollingerIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
           if (j + 1 == length) {
             for (int k = 0; k < length - 1; k++) {
               midBands[k] = smaPoints[j];
-              lowBands[k] =
-                  lowerBand.isNaN || lowerBand.isInfinite
-                      ? smaPoints[j]
-                      : lowerBand;
-              upperBands[k] =
-                  upperBand.isNaN || upperBand.isInfinite
-                      ? smaPoints[j]
-                      : upperBand;
+              lowBands[k] = lowerBand.isNaN || lowerBand.isInfinite
+                  ? smaPoints[j]
+                  : lowerBand;
+              upperBands[k] = upperBand.isNaN || upperBand.isInfinite
+                  ? smaPoints[j]
+                  : upperBand;
             }
           }
           midBands[j] = smaPoints[j];
-          lowBands[j] =
-              lowerBand.isNaN || lowerBand.isInfinite
-                  ? smaPoints[j]
-                  : lowerBand;
-          upperBands[j] =
-              upperBand.isNaN || upperBand.isInfinite
-                  ? smaPoints[j]
-                  : upperBand;
+          lowBands[j] = lowerBand.isNaN || lowerBand.isInfinite
+              ? smaPoints[j]
+              : lowerBand;
+          upperBands[j] = upperBand.isNaN || upperBand.isInfinite
+              ? smaPoints[j]
+              : upperBand;
         } else {
           if (j < period - 1) {
             smaPoints[j] = sma;
@@ -824,12 +818,11 @@ class BollingerIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
     return CartesianChartPoint<D>(
       x: xRawValues[pointIndex + period - 1],
       xValue: xValues[pointIndex + period - 1],
-      y:
-          type == 'bollinger'
-              ? _signalLineActualValues[pointIndex].dy
-              : type == 'upper'
-              ? _upperLineActualValues[pointIndex].dy
-              : _lowerLineActualValues[pointIndex].dy,
+      y: type == 'bollinger'
+          ? _signalLineActualValues[pointIndex].dy
+          : type == 'upper'
+          ? _upperLineActualValues[pointIndex].dy
+          : _lowerLineActualValues[pointIndex].dy,
     );
   }
 

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../axis/datetime_axis.dart';
 import '../common/callbacks.dart';
@@ -524,23 +524,19 @@ class ErrorBarSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
         sumOfX += xValues[i];
       }
 
-      verticalMean =
-          (mode == RenderingMode.horizontal)
-              ? verticalMean
-              : sumOfY / dataCount;
-      horizontalMean =
-          (mode == RenderingMode.vertical)
-              ? horizontalMean
-              : sumOfX / dataCount;
+      verticalMean = (mode == RenderingMode.horizontal)
+          ? verticalMean
+          : sumOfY / dataCount;
+      horizontalMean = (mode == RenderingMode.vertical)
+          ? horizontalMean
+          : sumOfX / dataCount;
       for (int i = 0; i < dataCount; i++) {
-        sumOfY =
-            (mode == RenderingMode.horizontal)
-                ? sumOfY
-                : sumOfY + pow(yValues[i] - verticalMean!, 2);
-        sumOfX =
-            (mode == RenderingMode.vertical)
-                ? sumOfX
-                : sumOfX + pow(xValues[i] - horizontalMean!, 2);
+        sumOfY = (mode == RenderingMode.horizontal)
+            ? sumOfY
+            : sumOfY + pow(yValues[i] - verticalMean!, 2);
+        sumOfX = (mode == RenderingMode.vertical)
+            ? sumOfX
+            : sumOfX + pow(xValues[i] - horizontalMean!, 2);
       }
 
       verticalSquareRoot = sqrt(sumOfY / (dataCount - 1));
@@ -625,10 +621,12 @@ class ErrorBarSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
     ErrorValues? errorValues;
 
     if (type != ErrorBarType.custom) {
-      errorY =
-          (mode == RenderingMode.horizontal) ? errorY : verticalErrorValue!;
-      errorX =
-          (mode == RenderingMode.vertical) ? errorX : horizontalErrorValue!;
+      errorY = (mode == RenderingMode.horizontal)
+          ? errorY
+          : verticalErrorValue!;
+      errorX = (mode == RenderingMode.vertical)
+          ? errorX
+          : horizontalErrorValue!;
       errorValues = ErrorValues(errorX: errorX, errorY: errorY);
 
       if (type == ErrorBarType.standardError) {
@@ -636,33 +634,27 @@ class ErrorBarSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
       } else if (type == ErrorBarType.standardDeviation) {
         errorValues = _calculateStandardDeviationValues(errorValues, mean!);
       } else if (type == ErrorBarType.percentage) {
-        errorY =
-            (mode == RenderingMode.horizontal)
-                ? errorY
-                : (errorY / 100) * actualYValue;
-        errorX =
-            (mode == RenderingMode.vertical)
-                ? errorX
-                : (errorX / 100) * actualXValue;
+        errorY = (mode == RenderingMode.horizontal)
+            ? errorY
+            : (errorY / 100) * actualYValue;
+        errorX = (mode == RenderingMode.vertical)
+            ? errorX
+            : (errorX / 100) * actualXValue;
         errorValues = ErrorValues(errorX: errorX, errorY: errorY);
       }
     } else if (type == ErrorBarType.custom) {
-      errorY =
-          (mode == RenderingMode.horizontal)
-              ? errorY
-              : verticalPositiveErrorValue!;
-      customNegativeErrorY =
-          (mode == RenderingMode.horizontal)
-              ? customNegativeErrorY
-              : verticalNegativeErrorValue!;
-      errorX =
-          (mode == RenderingMode.vertical)
-              ? errorX
-              : horizontalPositiveErrorValue!;
-      customNegativeErrorX =
-          (mode == RenderingMode.vertical)
-              ? customNegativeErrorX
-              : horizontalNegativeErrorValue!;
+      errorY = (mode == RenderingMode.horizontal)
+          ? errorY
+          : verticalPositiveErrorValue!;
+      customNegativeErrorY = (mode == RenderingMode.horizontal)
+          ? customNegativeErrorY
+          : verticalNegativeErrorValue!;
+      errorX = (mode == RenderingMode.vertical)
+          ? errorX
+          : horizontalPositiveErrorValue!;
+      customNegativeErrorX = (mode == RenderingMode.vertical)
+          ? customNegativeErrorX
+          : horizontalNegativeErrorValue!;
       errorValues = ErrorValues(
         errorX: errorX,
         errorY: errorY,
@@ -691,14 +683,12 @@ class ErrorBarSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
     ErrorBarMean mean,
   ) {
     num errorY = errorValues.errorY!, errorX = errorValues.errorX!;
-    errorY =
-        (mode == RenderingMode.horizontal)
-            ? errorY
-            : errorY * (mean.verticalSquareRoot! + mean.verticalMean!);
-    errorX =
-        (mode == RenderingMode.vertical)
-            ? errorX
-            : errorX * (mean.horizontalSquareRoot! + mean.horizontalMean!);
+    errorY = (mode == RenderingMode.horizontal)
+        ? errorY
+        : errorY * (mean.verticalSquareRoot! + mean.verticalMean!);
+    errorX = (mode == RenderingMode.vertical)
+        ? errorX
+        : errorX * (mean.horizontalSquareRoot! + mean.horizontalMean!);
     return ErrorValues(errorX: errorX, errorY: errorY);
   }
 
@@ -915,14 +905,20 @@ class ErrorBarSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -1020,14 +1016,13 @@ class ErrorBarSegment<T, D> extends ChartSegment {
 
         double animatingPoint;
         if (verticalPositiveX != null && verticalPositiveY != null) {
-          animatingPoint =
-              isTransposedChart
-                  ? _errorBarMidPointX +
-                      ((verticalPositiveX - _errorBarMidPointX) *
-                          _effectiveAnimationFactor)
-                  : _errorBarMidPointY -
-                      ((_errorBarMidPointY - verticalPositiveY) *
-                          _effectiveAnimationFactor);
+          animatingPoint = isTransposedChart
+              ? _errorBarMidPointX +
+                    ((verticalPositiveX - _errorBarMidPointX) *
+                        _effectiveAnimationFactor)
+              : _errorBarMidPointY -
+                    ((_errorBarMidPointY - verticalPositiveY) *
+                        _effectiveAnimationFactor);
 
           _capPointValue =
               animatingPoint -
@@ -1045,14 +1040,13 @@ class ErrorBarSegment<T, D> extends ChartSegment {
           );
         }
         if (verticalNegativeX != null && verticalNegativeY != null) {
-          animatingPoint =
-              isTransposedChart
-                  ? _errorBarMidPointX +
-                      ((verticalNegativeX - _errorBarMidPointX) *
-                          _effectiveAnimationFactor)
-                  : _errorBarMidPointY +
-                      ((verticalNegativeY - _errorBarMidPointY) *
-                          _effectiveAnimationFactor);
+          animatingPoint = isTransposedChart
+              ? _errorBarMidPointX +
+                    ((verticalNegativeX - _errorBarMidPointX) *
+                        _effectiveAnimationFactor)
+              : _errorBarMidPointY +
+                    ((verticalNegativeY - _errorBarMidPointY) *
+                        _effectiveAnimationFactor);
 
           _capPointValue =
               animatingPoint +
@@ -1068,14 +1062,13 @@ class ErrorBarSegment<T, D> extends ChartSegment {
           );
         }
         if (horizontalPositiveX != null && horizontalPositiveY != null) {
-          animatingPoint =
-              isTransposedChart
-                  ? _errorBarMidPointY -
-                      ((_errorBarMidPointY - horizontalPositiveY) *
-                          _effectiveAnimationFactor)
-                  : _errorBarMidPointX +
-                      ((horizontalPositiveX - _errorBarMidPointX) *
-                          _effectiveAnimationFactor);
+          animatingPoint = isTransposedChart
+              ? _errorBarMidPointY -
+                    ((_errorBarMidPointY - horizontalPositiveY) *
+                        _effectiveAnimationFactor)
+              : _errorBarMidPointX +
+                    ((horizontalPositiveX - _errorBarMidPointX) *
+                        _effectiveAnimationFactor);
 
           _capPointValue =
               animatingPoint +
@@ -1093,14 +1086,13 @@ class ErrorBarSegment<T, D> extends ChartSegment {
           );
         }
         if (horizontalNegativeX != null && horizontalNegativeY != null) {
-          animatingPoint =
-              isTransposedChart
-                  ? _errorBarMidPointY +
-                      ((horizontalNegativeY - _errorBarMidPointY) *
-                          _effectiveAnimationFactor)
-                  : _errorBarMidPointX -
-                      ((_errorBarMidPointX - horizontalNegativeX) *
-                          _effectiveAnimationFactor);
+          animatingPoint = isTransposedChart
+              ? _errorBarMidPointY +
+                    ((horizontalNegativeY - _errorBarMidPointY) *
+                        _effectiveAnimationFactor)
+              : _errorBarMidPointX -
+                    ((_errorBarMidPointX - horizontalNegativeX) *
+                        _effectiveAnimationFactor);
 
           _capPointValue =
               animatingPoint -

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart' show DataMarkerType;
 
 import '../axis/axis.dart';
@@ -351,8 +351,9 @@ class _MarkerContainerState<T, D> extends State<MarkerContainer<T, D>>
 
     final Color themeFillColor = Theme.of(context).colorScheme.surface;
     final ChartMarker base = widget.settings._create();
-    final double sbsValue =
-        sbsInfo != null ? (sbsInfo!.maximum + sbsInfo!.minimum) / 2 : 0.0;
+    final double sbsValue = sbsInfo != null
+        ? (sbsInfo!.maximum + sbsInfo!.minimum) / 2
+        : 0.0;
     final int start = renderer!.visibleIndexes[0];
     final int end = renderer!.visibleIndexes[1];
     final int yLength = yLists?.length ?? 0;
@@ -368,8 +369,9 @@ class _MarkerContainerState<T, D> extends State<MarkerContainer<T, D>>
 
     final Color themeFillColor = Theme.of(context).colorScheme.surface;
     final ChartMarker base = widget.settings._create();
-    final double sbsValue =
-        sbsInfo != null ? (sbsInfo!.maximum + sbsInfo!.minimum) / 2 : 0.0;
+    final double sbsValue = sbsInfo != null
+        ? (sbsInfo!.maximum + sbsInfo!.minimum) / 2
+        : 0.0;
     final int yLength = yLists?.length ?? 0;
     for (final int index in renderer!.visibleIndexes) {
       _updateDetails(index, base, sbsValue, yLength, themeFillColor);
@@ -576,14 +578,12 @@ class _RenderMarkerStack<T, D> extends RenderChartElementStack {
       return;
     }
 
-    final Paint fillPaint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.fill;
-    final Paint strokePaint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
+    final Paint fillPaint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.fill;
+    final Paint strokePaint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
     for (final ChartMarker marker in markers) {
       if (marker.position.isNaN) {
         continue;

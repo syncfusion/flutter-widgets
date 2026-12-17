@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../behaviors/trackball.dart';
 import '../common/callbacks.dart';
@@ -54,14 +54,12 @@ class MacdIndicator<T, D> extends TechnicalIndicator<T, D> {
     this.histogramNegativeColor = Colors.red,
     super.onRenderDetailsUpdate,
   }) : super(
-         xValueMapper:
-             xValueMapper != null && dataSource != null
-                 ? (int index) => xValueMapper(dataSource[index], index)
-                 : null,
-         closeValueMapper:
-             closeValueMapper != null && dataSource != null
-                 ? (int index) => closeValueMapper(dataSource[index], index)
-                 : null,
+         xValueMapper: xValueMapper != null && dataSource != null
+             ? (int index) => xValueMapper(dataSource[index], index)
+             : null,
+         closeValueMapper: closeValueMapper != null && dataSource != null
+             ? (int index) => closeValueMapper(dataSource[index], index)
+             : null,
        );
 
   /// Period determines the start point for the rendering of
@@ -776,10 +774,9 @@ class MacdIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
             name: trackballHistogramText,
             header: tooltipHeaderText(histogramPoint),
             text: trackballText(histogramPoint, trackballHistogramText),
-            color:
-                histogramPoint.y!.isNegative
-                    ? histogramNegativeColor
-                    : histogramPositiveColor,
+            color: histogramPoint.y!.isNegative
+                ? histogramNegativeColor
+                : histogramPositiveColor,
           ),
         );
       }
@@ -828,29 +825,25 @@ class MacdIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
 
   CartesianChartPoint<D> _chartPoint(int pointIndex, String type) {
     return CartesianChartPoint<D>(
-      x:
-          type == 'macd'
-              ? xRawValues[pointIndex +
-                  (signalLinePoints.length - xRawValues.length).abs()]
-              : type == 'macdLine'
-              ? xRawValues[pointIndex +
-                  (_macdPoints.length - xRawValues.length).abs()]
-              : xRawValues[pointIndex +
-                  (_histogramActualValues.length - xRawValues.length).abs()],
-      xValue:
-          type == 'macd'
-              ? xValues[pointIndex +
-                  (signalLinePoints.length - xValues.length).abs()]
-              : type == 'macdLine'
-              ? xValues[pointIndex +
-                  (_macdPoints.length - xValues.length).abs()]
-              : _histogramActualValues[pointIndex].dx,
-      y:
-          type == 'macd'
-              ? _signalLineActualValues[pointIndex].dy
-              : type == 'macdLine'
-              ? _macdLineActualValues[pointIndex].dy
-              : _histogramActualValues[pointIndex].dy,
+      x: type == 'macd'
+          ? xRawValues[pointIndex +
+                (signalLinePoints.length - xRawValues.length).abs()]
+          : type == 'macdLine'
+          ? xRawValues[pointIndex +
+                (_macdPoints.length - xRawValues.length).abs()]
+          : xRawValues[pointIndex +
+                (_histogramActualValues.length - xRawValues.length).abs()],
+      xValue: type == 'macd'
+          ? xValues[pointIndex +
+                (signalLinePoints.length - xValues.length).abs()]
+          : type == 'macdLine'
+          ? xValues[pointIndex + (_macdPoints.length - xValues.length).abs()]
+          : _histogramActualValues[pointIndex].dx,
+      y: type == 'macd'
+          ? _signalLineActualValues[pointIndex].dy
+          : type == 'macdLine'
+          ? _macdLineActualValues[pointIndex].dy
+          : _histogramActualValues[pointIndex].dy,
     );
   }
 
@@ -964,12 +957,11 @@ class MacdIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
 
     if (macdType == MacdType.both || macdType == MacdType.line) {
       if (_macdPoints.isNotEmpty) {
-        final Paint paint =
-            Paint()
-              ..isAntiAlias = true
-              ..color = macdLineColor
-              ..strokeWidth = macdLineWidth
-              ..style = PaintingStyle.stroke;
+        final Paint paint = Paint()
+          ..isAntiAlias = true
+          ..color = macdLineColor
+          ..strokeWidth = macdLineWidth
+          ..style = PaintingStyle.stroke;
         if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
           _macdPath.reset();
           length = _macdPoints.length;

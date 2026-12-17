@@ -2,9 +2,9 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide DataCell, DataRow;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart' hide DataCell, DataRow;
 
 import '../../grid_common/line_size_host.dart';
 import '../../grid_common/scroll_axis.dart';
@@ -176,8 +176,8 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
   }
 
   void _ensureItems(bool needToRefresh) {
-    final VisibleLinesCollection visibleRows =
-        _container.scrollRows.getVisibleLines();
+    final VisibleLinesCollection visibleRows = _container.scrollRows
+        .getVisibleLines();
     final VisibleLinesCollection visibleColumns = grid_helper.getVisibleLines(
       widget.dataGridStateDetails(),
     );
@@ -246,9 +246,8 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
       return Scrollbar(
         controller: controller,
         thumbVisibility: dataGridConfiguration.isScrollbarAlwaysShown,
-        notificationPredicate:
-            (ScrollNotification notification) =>
-                handleNotificationPredicate(notification, axis),
+        notificationPredicate: (ScrollNotification notification) =>
+            handleNotificationPredicate(notification, axis),
         child: child,
       );
     }
@@ -275,10 +274,9 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
         showScrollbar: dataGridConfiguration.showHorizontalScrollbar,
         child: SingleChildScrollView(
           controller: _verticalController,
-          physics:
-              dataGridConfiguration.isSwipingApplied
-                  ? const NeverScrollableScrollPhysics()
-                  : dataGridConfiguration.verticalScrollPhysics,
+          physics: dataGridConfiguration.isSwipingApplied
+              ? const NeverScrollableScrollPhysics()
+              : dataGridConfiguration.verticalScrollPhysics,
           child: ConstrainedBox(
             // FLUT-6553-BoxConstraints has a negative minimum height exception has been thrown.
             // we need to set height as 0 if it's negative value
@@ -288,41 +286,39 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
             child: SingleChildScrollView(
               controller: _horizontalController,
               scrollDirection: Axis.horizontal,
-              physics:
-                  dataGridConfiguration.isSwipingApplied
-                      ? const NeverScrollableScrollPhysics()
-                      : dataGridConfiguration.horizontalScrollPhysics,
+              physics: dataGridConfiguration.isSwipingApplied
+                  ? const NeverScrollableScrollPhysics()
+                  : dataGridConfiguration.horizontalScrollPhysics,
               child: ConstrainedBox(
                 // FLUT-6553-BoxConstraints has a negative minimum width exception has been thrown.
                 // we need to set width as 0 if it's negative value
                 constraints: BoxConstraints(
                   minWidth: max(0, min(_width, extentWidth)),
                 ),
-                child:
-                    _canShowPlaceHolder()
-                        ? SizedBox(
-                          width: extentWidth,
-                          child: Transform.translate(
-                            offset: Offset(_container.horizontalOffset, 0),
-                            child: Align(
-                              alignment: Alignment.topLeft,
-                              child: SizedBox(
-                                height: scrollViewHeight,
-                                width: min(_width, extentWidth),
-                                child: dataGridConfiguration.placeholder,
-                              ),
+                child: _canShowPlaceHolder()
+                    ? SizedBox(
+                        width: extentWidth,
+                        child: Transform.translate(
+                          offset: Offset(_container.horizontalOffset, 0),
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: SizedBox(
+                              height: scrollViewHeight,
+                              width: min(_width, extentWidth),
+                              child: dataGridConfiguration.placeholder,
                             ),
                           ),
-                        )
-                        : _VisualContainer(
-                          key: const ValueKey<String>(
-                            'SfDataGrid-VisualContainer',
-                          ),
-                          isDirty: _container.isDirty,
-                          rowGenerator: rowGenerator,
-                          containerSize: containerSize,
-                          dataGridStateDetails: widget.dataGridStateDetails,
                         ),
+                      )
+                    : _VisualContainer(
+                        key: const ValueKey<String>(
+                          'SfDataGrid-VisualContainer',
+                        ),
+                        isDirty: _container.isDirty,
+                        rowGenerator: rowGenerator,
+                        containerSize: containerSize,
+                        dataGridStateDetails: widget.dataGridStateDetails,
+                      ),
               ),
             ),
           ),
@@ -356,14 +352,13 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
   void _addScrollView(BuildContext context, List<Widget> children) {
     final DataGridConfiguration dataGridConfiguration = _dataGridConfiguration;
     final double extentWidth = _container.extentWidth;
-    final double headerRowsHeight =
-        _container.scrollRows
-            .rangeToRegionPoints(
-              0,
-              grid_helper.getHeaderIndex(dataGridConfiguration),
-              true,
-            )[1]
-            .length;
+    final double headerRowsHeight = _container.scrollRows
+        .rangeToRegionPoints(
+          0,
+          grid_helper.getHeaderIndex(dataGridConfiguration),
+          true,
+        )[1]
+        .length;
     final double extentHeight = _container.extentHeight - headerRowsHeight;
     final double scrollViewHeight = _height - headerRowsHeight;
 
@@ -406,8 +401,8 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
 
     final double containerWidth =
         _canDisableHorizontalScrolling(dataGridConfiguration)
-            ? _width
-            : max(_width, _container.extentWidth);
+        ? _width
+        : max(_width, _container.extentWidth);
 
     List<Widget> buildHeaderRows() {
       final List<Widget> headerRows = <Widget>[];
@@ -539,19 +534,17 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
         // Ignores the `hitTest` of the indicator to resolved the update of the
         // cursor visibility when hovering the column resizing indicator.
         child: IgnorePointer(
-          child:
-              _dataGridConfiguration.isDesktop
-                  ? Container(
-                    width:
-                        dataGridThemeHelper!.columnResizeIndicatorStrokeWidth,
-                    height: _container.extentHeight - top,
-                    color: dataGridThemeHelper.columnResizeIndicatorColor,
-                  )
-                  : _getResizingCursor(
-                    _dataGridConfiguration,
-                    dataGridThemeHelper!,
-                    top,
-                  ),
+          child: _dataGridConfiguration.isDesktop
+              ? Container(
+                  width: dataGridThemeHelper!.columnResizeIndicatorStrokeWidth,
+                  height: _container.extentHeight - top,
+                  color: dataGridThemeHelper.columnResizeIndicatorColor,
+                )
+              : _getResizingCursor(
+                  _dataGridConfiguration,
+                  dataGridThemeHelper!,
+                  top,
+                ),
         ),
       );
       children.add(indicator);
@@ -581,8 +574,8 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
         if (loadMoreView != null) {
           final Alignment loadMoreAlignment =
               dataGridConfiguration.textDirection == TextDirection.ltr
-                  ? Alignment.bottomLeft
-                  : Alignment.bottomRight;
+              ? Alignment.bottomLeft
+              : Alignment.bottomRight;
 
           children.add(
             Positioned(
@@ -683,12 +676,12 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
     // extent width and height is smaller than the view size.
     final double remainingViewPortHeight =
         (dataGridConfiguration.container.extentHeight < _height)
-            ? _height - dataGridConfiguration.container.extentHeight
-            : 0.0;
+        ? _height - dataGridConfiguration.container.extentHeight
+        : 0.0;
     final double remainingViewPortWidth =
         (dataGridConfiguration.container.extentWidth < _width)
-            ? _width - dataGridConfiguration.container.extentWidth
-            : 0.0;
+        ? _width - dataGridConfiguration.container.extentWidth
+        : 0.0;
 
     final DataRowBase? columnHeaderRow = dataGridConfiguration
         .container
@@ -757,10 +750,9 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
         start: left,
         bottom: remainingViewPortHeight,
         axis: Axis.horizontal,
-        margin:
-            dataGridConfiguration.textDirection == TextDirection.rtl
-                ? EdgeInsets.only(left: margin)
-                : EdgeInsets.only(right: margin),
+        margin: dataGridConfiguration.textDirection == TextDirection.rtl
+            ? EdgeInsets.only(left: margin)
+            : EdgeInsets.only(right: margin),
       );
     }
 
@@ -805,10 +797,9 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
         bottom: remainingViewPortHeight,
         end: right + remainingViewPortWidth,
         axis: Axis.horizontal,
-        margin:
-            dataGridConfiguration.textDirection == TextDirection.rtl
-                ? EdgeInsets.only(right: margin)
-                : EdgeInsets.only(left: margin),
+        margin: dataGridConfiguration.textDirection == TextDirection.rtl
+            ? EdgeInsets.only(right: margin)
+            : EdgeInsets.only(left: margin),
       );
     }
 
@@ -1231,16 +1222,14 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
         _updateColumnSizer();
       }
 
-      _height =
-          _dataGridConfiguration.viewHeight =
-              _dataGridConfiguration.shrinkWrapRows
-                  ? (_container.scrollRows as PixelScrollAxis).totalExtent
-                  : widget.height;
-      _width =
-          _dataGridConfiguration.viewWidth =
-              _dataGridConfiguration.shrinkWrapColumns
-                  ? (_container.scrollColumns as PixelScrollAxis).totalExtent
-                  : widget.width;
+      _height = _dataGridConfiguration.viewHeight =
+          _dataGridConfiguration.shrinkWrapRows
+          ? (_container.scrollRows as PixelScrollAxis).totalExtent
+          : widget.height;
+      _width = _dataGridConfiguration.viewWidth =
+          _dataGridConfiguration.shrinkWrapColumns
+          ? (_container.scrollColumns as PixelScrollAxis).totalExtent
+          : widget.width;
 
       _updateAxis();
 
@@ -1266,9 +1255,8 @@ class _ScrollViewWidgetState extends State<ScrollViewWidget> {
       // FLUT-6545 if shrinkWrapRows is true, we need to the set the DataGrid maximum height
       // based on the row value set in the onQueryRowHeight callback
       if (_dataGridConfiguration.shrinkWrapRows) {
-        _height =
-            _dataGridConfiguration.viewHeight =
-                (_container.scrollRows as PixelScrollAxis).totalExtent;
+        _height = _dataGridConfiguration.viewHeight =
+            (_container.scrollRows as PixelScrollAxis).totalExtent;
         _updateAxis();
       }
     }
@@ -1519,8 +1507,8 @@ class _VisualContainer extends StatefulWidget {
 
 class _VisualContainerState extends State<_VisualContainer> {
   void _addSwipeBackgroundWidget(List<Widget> children) {
-    final DataGridConfiguration dataGridConfiguration =
-        widget.dataGridStateDetails();
+    final DataGridConfiguration dataGridConfiguration = widget
+        .dataGridStateDetails();
     if (dataGridConfiguration.allowSwiping &&
         dataGridConfiguration.swipingOffset.abs() > 0.0) {
       final DataRowBase? swipeRow = widget.rowGenerator.items
@@ -1552,23 +1540,23 @@ class _VisualContainerState extends State<_VisualContainer> {
         switch (swipeDirection) {
           case DataGridRowSwipeDirection.startToEnd:
             if (dataGridConfiguration.startSwipeActionsBuilder != null) {
-              final Widget? startSwipeWidget = dataGridConfiguration
-                  .startSwipeActionsBuilder!(
-                context,
-                swipeRow.dataGridRow!,
-                rowIndex,
-              );
+              final Widget? startSwipeWidget =
+                  dataGridConfiguration.startSwipeActionsBuilder!(
+                    context,
+                    swipeRow.dataGridRow!,
+                    rowIndex,
+                  );
               children.add(startSwipeWidget ?? Container());
             }
             break;
           case DataGridRowSwipeDirection.endToStart:
             if (dataGridConfiguration.endSwipeActionsBuilder != null) {
-              final Widget? endSwipeWidget = dataGridConfiguration
-                  .endSwipeActionsBuilder!(
-                context,
-                swipeRow.dataGridRow!,
-                rowIndex,
-              );
+              final Widget? endSwipeWidget =
+                  dataGridConfiguration.endSwipeActionsBuilder!(
+                    context,
+                    swipeRow.dataGridRow!,
+                    rowIndex,
+                  );
               children.add(endSwipeWidget ?? Container());
             }
             break;
@@ -1969,11 +1957,12 @@ class VisualContainerHelper {
 
     final int footerStart =
         visibleRows.length > visibleRows.firstFooterVisibleIndex &&
-                scrollRows.footerLineCount > 0
-            ? visibleRows[visibleRows.firstFooterVisibleIndex].lineIndex
-            : -1;
-    final int footerEnd =
-        scrollRows.footerLineCount > 0 ? scrollRows.lineCount - 1 : -1;
+            scrollRows.footerLineCount > 0
+        ? visibleRows[visibleRows.firstFooterVisibleIndex].lineIndex
+        : -1;
+    final int footerEnd = scrollRows.footerLineCount > 0
+        ? scrollRows.lineCount - 1
+        : -1;
 
     rowHeightHelper(footerStart, footerEnd, RowRegion.footer);
 
@@ -2314,10 +2303,9 @@ class VisualContainerHelper {
       rowsCount =
           dataGridConfiguration.group?.displayElements?.grouped.length ?? 0;
     } else {
-      rowsCount =
-          effectiveRows(dataGridConfiguration.source).isNotEmpty
-              ? effectiveRows(dataGridConfiguration.source).length
-              : 0;
+      rowsCount = effectiveRows(dataGridConfiguration.source).isNotEmpty
+          ? effectiveRows(dataGridConfiguration.source).length
+          : 0;
     }
     rowsCount += dataGridConfiguration.headerLineCount;
 
@@ -2345,13 +2333,12 @@ class VisualContainerHelper {
     // We need to consider the indent column along with the frozen columns count.
     // So, we have added the 1 to the frozen columns count.
     // We should consider the frozen columns count when the [SfDataGrid.frozenColumnsCount] is greater than 0.
-    final int frozenColumnCount =
-        dataGridConfiguration.frozenColumnsCount > 0
-            ? grid_helper.resolveToScrollColumnIndex(
-              dataGridConfiguration,
-              dataGridConfiguration.frozenColumnsCount,
-            )
-            : 0;
+    final int frozenColumnCount = dataGridConfiguration.frozenColumnsCount > 0
+        ? grid_helper.resolveToScrollColumnIndex(
+            dataGridConfiguration,
+            dataGridConfiguration.frozenColumnsCount,
+          )
+        : 0;
     if (frozenColumnCount > 0 && columnCount >= frozenColumnCount) {
       frozenColumns = frozenColumnCount;
     } else {
@@ -2376,11 +2363,11 @@ class VisualContainerHelper {
 
     frozenRows =
         (frozenRowCount > 0 &&
-                rowCount >= frozenRowCount &&
-                dataGridConfiguration.frozenRowsCount <=
-                    resolveEffectiveRowCount(dataGridConfiguration))
-            ? headerLineCount + dataGridConfiguration.frozenRowsCount
-            : headerLineCount;
+            rowCount >= frozenRowCount &&
+            dataGridConfiguration.frozenRowsCount <=
+                resolveEffectiveRowCount(dataGridConfiguration))
+        ? headerLineCount + dataGridConfiguration.frozenRowsCount
+        : headerLineCount;
 
     final int footerFrozenRowsCount =
         dataGridConfiguration.footerFrozenRowsCount;
@@ -2416,8 +2403,9 @@ class VisualContainerHelper {
           return;
         }
 
-        dataRow.dataGridRow =
-            effectiveRows(dataGridConfiguration.source)[resolvedRowIndex];
+        dataRow.dataGridRow = effectiveRows(
+          dataGridConfiguration.source,
+        )[resolvedRowIndex];
         dataRow.dataGridRowAdapter = grid_helper.getDataGridRowAdapter(
           dataGridConfiguration,
           dataRow.dataGridRow!,
@@ -2578,8 +2566,8 @@ class RowHeightManager {
 
   /// Resets the ranges of rows in the `SfDataGrid`.
   void reset() {
-    header.start =
-        header.end = body.start = body.end = footer.start = footer.end = -1;
+    header.start = header.end = body.start = body.end = footer.start =
+        footer.end = -1;
   }
 
   /// Resets the body range in the `SfDataGrid`.

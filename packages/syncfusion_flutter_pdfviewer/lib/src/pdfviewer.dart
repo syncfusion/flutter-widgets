@@ -7,8 +7,8 @@ import 'package:async/async.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/localizations.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 import 'package:syncfusion_flutter_pdf/pdf.dart';
@@ -128,7 +128,7 @@ typedef PdfAnnotationCallback = void Function(Annotation annotation);
 class SfPdfViewer extends StatefulWidget {
   /// Creates a widget that displays a PDF document from various sources.
   ///
-  /// The [source] parameter is required and can be one of the following:
+  /// The [_source] parameter is required and can be one of the following:
   /// * [AssetPDFSource]: For PDFs stored in the app's assets
   /// * [URLPDFSource]: For PDFs accessed via a network URL
   /// * [FilePDFSource]: For PDFs stored as files on the device
@@ -150,7 +150,7 @@ class SfPdfViewer extends StatefulWidget {
   /// ```
   SfPdfViewer({
     /// The source of the PDF document to be displayed.
-    required PDFSource source,
+    required this._source,
     Key? key,
     this.canShowScrollHead = true,
     this.pageSpacing = 4,
@@ -196,8 +196,7 @@ class SfPdfViewer extends StatefulWidget {
     this.canShowHyperlinkDialog = true,
     this.enableHyperlinkNavigation = true,
     this.canShowTextSelectionMenu = true,
-  }) : _source = source,
-       assert(pageSpacing >= 0),
+  }) : assert(pageSpacing >= 0),
        assert(!maxZoomLevel.isNaN),
        assert(maxZoomLevel >= 1),
        super(key: key);
@@ -1670,7 +1669,7 @@ class SfPdfViewerState extends State<SfPdfViewer> with WidgetsBindingObserver {
   void _retrieveFormFieldsDetails() {
     for (int i = 0; i < _document!.form.fields.count; i++) {
       final PdfField field = _document!.form.fields[i];
-      if (_isAndroid && _isTablet && field.readOnly) {
+      if (_isAndroid && field.readOnly) {
         continue;
       }
 
@@ -3572,6 +3571,7 @@ class SfPdfViewerState extends State<SfPdfViewer> with WidgetsBindingObserver {
       children: <Widget>[
         _getEmptyContainer(),
         LinearProgressIndicator(
+          value: 0,
           valueColor: AlwaysStoppedAnimation<Color>(
             _pdfViewerThemeData!.progressBarColor ??
                 _effectiveThemeData!.progressBarColor ??
@@ -3681,7 +3681,11 @@ class SfPdfViewerState extends State<SfPdfViewer> with WidgetsBindingObserver {
                               _pdfViewerController.zoomLevel);
                     }
                   }
-                  _viewportGlobalRect = _getViewportGlobalRect();
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (mounted) {
+                      _viewportGlobalRect = _getViewportGlobalRect();
+                    }
+                  });
                   Widget child;
                   final List<Widget> children = List<Widget>.generate(
                     _pdfViewerController.pageCount,

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -117,8 +117,8 @@ class StepLineSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
   @override
   ShapeMarkerType effectiveLegendIconType() =>
       dashArray != null && !dashArray!.every((double value) => value <= 0)
-          ? ShapeMarkerType.stepLineSeriesWithDashArray
-          : ShapeMarkerType.stepLineSeries;
+      ? ShapeMarkerType.stepLineSeriesWithDashArray
+      : ShapeMarkerType.stepLineSeries;
 
   @override
   double legendIconBorderWidth() {
@@ -186,14 +186,20 @@ class StepLineSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -273,13 +279,13 @@ class StepLineSegment<T, D> extends ChartSegment {
 
     final List<Offset> linePoints = <Offset>[points.first, points.last];
     pointDistance = series.markerSettings.width / 2;
-    final int nearestPointIndex =
-        position == null ? 0 : _nearestPointIndex(linePoints, position);
+    final int nearestPointIndex = position == null
+        ? 0
+        : _nearestPointIndex(linePoints, position);
     if (nearestPointIndex != -1) {
-      pointIndex ??=
-          (position == null || nearestPointIndex == 0
-              ? currentSegmentIndex
-              : currentSegmentIndex + 1);
+      pointIndex ??= (position == null || nearestPointIndex == 0
+          ? currentSegmentIndex
+          : currentSegmentIndex + 1);
       CartesianChartPoint<D> chartPoint = _chartPoint(pointIndex);
       List<Color?> markerColors = <Color?>[fillPaint.color];
       if (chartPoint.y != null && chartPoint.y!.isNaN) {
@@ -288,8 +294,9 @@ class StepLineSegment<T, D> extends ChartSegment {
         markerColors = <Color?>[series.segments[pointIndex].fillPaint.color];
       }
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = linePoints[nearestPointIndex];
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -299,10 +306,9 @@ class StepLineSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,
@@ -362,8 +368,11 @@ class StepLineSegment<T, D> extends ChartSegment {
       return;
     }
 
-    final Offset start =
-        Offset.lerp(_oldPoints[0], points[0], animationFactor)!;
+    final Offset start = Offset.lerp(
+      _oldPoints[0],
+      points[0],
+      animationFactor,
+    )!;
     final Offset mid = Offset.lerp(_oldPoints[1], points[1], animationFactor)!;
     final Offset end = Offset.lerp(_oldPoints[2], points[2], animationFactor)!;
     drawDashes(canvas, series.dashArray, paint, start: start, end: mid);

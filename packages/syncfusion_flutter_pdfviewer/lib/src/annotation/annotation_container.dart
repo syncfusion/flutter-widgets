@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'annotation.dart';
 import 'annotation_settings.dart';
@@ -200,7 +200,8 @@ class _AnnotationContainerState extends State<AnnotationContainer> {
             ? widget.annotationSettings.selector.lockedColor
             : widget.annotationSettings.selector.color,
       );
-    } else if (annotation is StickyNoteAnnotation) {
+    } else if (annotation.runtimeType == StickyNoteAnnotation) {
+      annotation = annotation as StickyNoteAnnotation;
       final bool isLocked = _isLocked(annotation);
       annotationView = StickyNoteAnnotationView(
         key: ValueKey<Annotation>(annotation),

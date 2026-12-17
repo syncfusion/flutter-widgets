@@ -129,29 +129,30 @@ class PdfNamedDestination implements IPdfWrapper {
               destination.count > 2) {
             final PdfNumber? top = destination[2] as PdfNumber?;
             if (page != null) {
-              final double topValue =
-                  (top == null) ? 0 : page.size.height - top.value!;
+              final double topValue = (top == null)
+                  ? 0
+                  : page.size.height - top.value!;
               _destination = PdfDestination(page, Offset(0, topValue));
               _destination!.mode = PdfDestinationMode.fitH;
             }
           } else if (mode.name == 'XYZ' && destination.count > 3) {
-            final PdfNumber? left =
-                (destination[2] is PdfNumber)
-                    ? destination[2]! as PdfNumber
-                    : null;
-            final PdfNumber? top =
-                (destination[3] is PdfNumber)
-                    ? destination[3]! as PdfNumber
-                    : null;
+            final PdfNumber? left = (destination[2] is PdfNumber)
+                ? destination[2]! as PdfNumber
+                : null;
+            final PdfNumber? top = (destination[3] is PdfNumber)
+                ? destination[3]! as PdfNumber
+                : null;
             PdfNumber? zoom;
             if (destination.count > 4 && destination[4] is PdfNumber) {
               zoom = destination[4]! as PdfNumber;
             }
             if (page != null) {
-              final double topValue =
-                  (top == null) ? 0 : page.size.height - top.value!;
-              final double leftValue =
-                  (left == null) ? 0 : left.value! as double;
+              final double topValue = (top == null)
+                  ? 0
+                  : page.size.height - top.value!;
+              final double leftValue = (left == null)
+                  ? 0
+                  : left.value! as double;
               _destination = PdfDestination(page, Offset(leftValue, topValue));
               if (zoom != null) {
                 _destination!.zoom = zoom.value!.toDouble();

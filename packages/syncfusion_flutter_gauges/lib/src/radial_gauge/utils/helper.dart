@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../radial_gauge/styles/radial_text_style.dart';
 import '../../radial_gauge/utils/enum.dart';
@@ -55,8 +55,9 @@ Color getSaturationColor(Color color) {
       (((color.r * 255) * 299 + (color.g * 255) * 587 + (color.b * 255) * 114) /
               1000)
           .round();
-  final Color saturationColor =
-      contrast >= 128 ? const Color(0xFF333333) : const Color(0xFFF5F5F5);
+  final Color saturationColor = contrast >= 128
+      ? const Color(0xFF333333)
+      : const Color(0xFFF5F5F5);
   return saturationColor;
 }
 

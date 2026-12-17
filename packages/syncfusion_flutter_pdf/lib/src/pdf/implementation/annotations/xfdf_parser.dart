@@ -79,8 +79,9 @@ class XfdfParser {
                 annotationDictionary.containsKey(PdfDictionaryProperties.irt)) {
               _addReferenceToGroup(holder, annotationDictionary);
             }
-            final PdfDictionary? pageDictionary =
-                PdfPageHelper.getHelper(_document.pages[pageIndex]).dictionary;
+            final PdfDictionary? pageDictionary = PdfPageHelper.getHelper(
+              _document.pages[pageIndex],
+            ).dictionary;
             if (pageDictionary != null) {
               if (!pageDictionary.containsKey(PdfDictionaryProperties.annots)) {
                 pageDictionary[PdfDictionaryProperties.annots] = PdfArray();
@@ -1136,9 +1137,8 @@ class XfdfParser {
     }
     if (measureDictionary.items!.isNotEmpty &&
         measureDictionary.containsKey(PdfDictionaryProperties.type)) {
-      annotDictionary.items![PdfName(
-        PdfDictionaryProperties.measure,
-      )] = PdfReferenceHolder(measureDictionary);
+      annotDictionary.items![PdfName(PdfDictionaryProperties.measure)] =
+          PdfReferenceHolder(measureDictionary);
     }
   }
 

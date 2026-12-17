@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -129,8 +129,8 @@ class LineSeriesRenderer<T, D> extends XyDataSeriesRenderer<T, D>
   @override
   ShapeMarkerType effectiveLegendIconType() =>
       dashArray != null && !dashArray!.every((double value) => value <= 0)
-          ? ShapeMarkerType.lineSeriesWithDashArray
-          : ShapeMarkerType.lineSeries;
+      ? ShapeMarkerType.lineSeriesWithDashArray
+      : ShapeMarkerType.lineSeries;
 
   /// Changes the series color and border width.
   @override
@@ -198,14 +198,20 @@ class LineSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -271,8 +277,9 @@ class LineSegment<T, D> extends ChartSegment {
       markerColors = <Color?>[series.segments[pointIndex].fillPaint.color];
     }
     final ChartMarker marker = series.markerAt(pointIndex);
-    final double markerHeight =
-        series.markerSettings.isVisible ? marker.height / 2 : 0;
+    final double markerHeight = series.markerSettings.isVisible
+        ? marker.height / 2
+        : 0;
     final Offset preferredPos = points[0];
     return ChartTooltipInfo<T, D>(
       primaryPosition: series.localToGlobal(
@@ -282,10 +289,9 @@ class LineSegment<T, D> extends ChartSegment {
         preferredPos.translate(0, markerHeight),
       ),
       text: series.tooltipText(chartPoint),
-      header:
-          series.parent!.tooltipBehavior!.shared
-              ? series.tooltipHeaderText(chartPoint)
-              : series.name,
+      header: series.parent!.tooltipBehavior!.shared
+          ? series.tooltipHeaderText(chartPoint)
+          : series.name,
       data: series.dataSource![pointIndex],
       point: chartPoint,
       series: series.widget,

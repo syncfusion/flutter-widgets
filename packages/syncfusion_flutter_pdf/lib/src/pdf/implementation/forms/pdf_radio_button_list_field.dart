@@ -127,8 +127,9 @@ class PdfRadioButtonListField extends PdfField {
       _assignSelectedValue(value);
       _helper.changed = true;
     } else {
-      final List<Object> objects =
-          PdfObjectCollectionHelper.getHelper(items).list;
+      final List<Object> objects = PdfObjectCollectionHelper.getHelper(
+        items,
+      ).list;
       for (final Object? item in objects) {
         if (item is PdfRadioButtonListItem && item.value == value) {
           _helper.selectedIndex = items.indexOf(item);
@@ -323,8 +324,9 @@ class PdfRadioButtonListField extends PdfField {
         }
       }
     }
-    final List<Object> objects =
-        PdfObjectCollectionHelper.getHelper(items).list;
+    final List<Object> objects = PdfObjectCollectionHelper.getHelper(
+      items,
+    ).list;
     for (final Object? item in objects) {
       if (item is PdfRadioButtonListItem &&
           (item.value == value ||
@@ -357,16 +359,17 @@ class PdfRadioButtonListField extends PdfField {
     if (_helper.dictionary!.containsKey(PdfDictionaryProperties.opt)) {
       final IPdfPrimitive optionArray =
           _helper.dictionary![PdfDictionaryProperties.opt]!;
-      final IPdfPrimitive? options =
-          optionArray is PdfReferenceHolder ? optionArray.object : optionArray;
+      final IPdfPrimitive? options = optionArray is PdfReferenceHolder
+          ? optionArray.object
+          : optionArray;
       if (options != null && options is PdfArray) {
-        final int count =
-            (options.count <= items.count) ? options.count : items.count;
+        final int count = (options.count <= items.count)
+            ? options.count
+            : items.count;
         for (int i = 0; i < count; i++) {
-          final IPdfPrimitive? option =
-              options[i] is PdfReferenceHolder
-                  ? (options[i]! as PdfReferenceHolder).object
-                  : options[i];
+          final IPdfPrimitive? option = options[i] is PdfReferenceHolder
+              ? (options[i]! as PdfReferenceHolder).object
+              : options[i];
           if (option != null && option is PdfString) {
             PdfRadioButtonListItemHelper.getHelper(items[i]).optionValue =
                 option.value;

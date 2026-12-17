@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
+
 import '../plot_band.dart';
 import '../renderers/spark_win_loss_renderer.dart';
 import '../theme.dart';

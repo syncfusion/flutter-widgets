@@ -3,9 +3,9 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../maps.dart';
@@ -20,7 +20,7 @@ double _getCurrentWidth(double width, MapController controller) {
   return controller.layerType == LayerType.tile
       ? width / controller.tileCurrentLevelDetails.scale
       : width /
-          (controller.gesture == Gesture.scale ? controller.localScale : 1);
+            (controller.gesture == Gesture.scale ? controller.localScale : 1);
 }
 
 Offset _getTranslation(MapController controller) {
@@ -754,9 +754,8 @@ class _MapLineLayerState extends State<_MapLineLayer>
   @override
   void didChangeDependencies() {
     if (_controller == null) {
-      ancestor =
-          context
-              .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
+      ancestor = context
+          .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
       _controller = ancestor.controller;
     }
     super.didChangeDependencies();
@@ -869,29 +868,21 @@ class _MapLineLayerRenderObject extends LeafRenderObjectWidget {
 
 class _RenderMapLine extends RenderBox implements MouseTrackerAnnotation {
   _RenderMapLine({
-    required MapController? controller,
-    required Set<MapLine> lines,
-    required Animation<double>? animation,
-    required Color color,
-    required double width,
-    required StrokeCap strokeCap,
-    required List<double> dashArray,
-    required IndexedWidgetBuilder? tooltipBuilder,
+    required this._controller,
+    required this._lines,
+    required this._animation,
+    required this._color,
+    required this._width,
+    required this._strokeCap,
+    required this._dashArray,
+    required this._tooltipBuilder,
     required this.context,
     required this.lineLayer,
-    required SfMapsThemeData themeData,
+    required this._themeData,
     required this.isDesktop,
     required this.hoverAnimationController,
     required this.state,
-  }) : _controller = controller,
-       _lines = lines,
-       _animation = animation,
-       _color = color,
-       _width = width,
-       _strokeCap = strokeCap,
-       _dashArray = dashArray,
-       _tooltipBuilder = tooltipBuilder,
-       _themeData = themeData {
+  }) {
     selectedLinePoints = <Offset>[];
     _forwardHoverColor = ColorTween();
     _reverseHoverColor = ColorTween();
@@ -1085,8 +1076,9 @@ class _RenderMapLine extends RenderBox implements MouseTrackerAnnotation {
           min(startPoint.dy, endPoint.dy) +
               ((startPoint.dy - endPoint.dy).abs() / 2),
         );
-        position =
-            !paintBounds.contains(lineMidPosition) ? position : lineMidPosition;
+        position = !paintBounds.contains(lineMidPosition)
+            ? position
+            : lineMidPosition;
         tooltipRenderer.paintTooltip(
           selectedIndex,
           null,
@@ -1126,17 +1118,17 @@ class _RenderMapLine extends RenderBox implements MouseTrackerAnnotation {
       return false;
     }
 
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = _getTranslation(_controller!);
     int index = linesInList!.length - 1;
     for (final MapLine line in linesInList!.reversed) {
       final double width = line.width ?? _width;
       if (line.onTap != null || _tooltipBuilder != null || isDesktop) {
-        final double actualTouchTolerance =
-            width < touchTolerance ? touchTolerance : width / 2;
+        final double actualTouchTolerance = width < touchTolerance
+            ? touchTolerance
+            : width / 2;
         Offset startPoint = pixelFromLatLng(
           line.from.latitude,
           line.from.longitude,
@@ -1243,15 +1235,13 @@ class _RenderMapLine extends RenderBox implements MouseTrackerAnnotation {
     context.canvas.save();
     Offset startPoint;
     Offset endPoint;
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
     Path path = Path();
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = _getTranslation(_controller!);
     _controller!.applyTransform(context, offset, true);
 
@@ -1860,9 +1850,8 @@ class _MapArcLayerState extends State<_MapArcLayer>
   @override
   void didChangeDependencies() {
     if (_controller == null) {
-      ancestor =
-          context
-              .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
+      ancestor = context
+          .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
       _controller = ancestor.controller;
     }
     super.didChangeDependencies();
@@ -1970,27 +1959,20 @@ class _MapArcLayerRenderObject extends LeafRenderObjectWidget {
 
 class _RenderMapArc extends RenderBox implements MouseTrackerAnnotation {
   _RenderMapArc({
-    required MapController? controller,
-    required Set<MapArc> arcs,
-    required Animation<double>? animation,
-    required Color color,
-    required double width,
-    required List<double> dashArray,
-    required IndexedWidgetBuilder? tooltipBuilder,
+    required this._controller,
+    required this._arcs,
+    required this._animation,
+    required this._color,
+    required this._width,
+    required this._dashArray,
+    required this._tooltipBuilder,
     required this.context,
     required this.arcLayer,
-    required SfMapsThemeData themeData,
+    required this._themeData,
     required this.isDesktop,
     required this.hoverAnimationController,
     required this.state,
-  }) : _controller = controller,
-       _arcs = arcs,
-       _color = color,
-       _width = width,
-       _dashArray = dashArray,
-       _animation = animation,
-       _tooltipBuilder = tooltipBuilder,
-       _themeData = themeData {
+  }) {
     _forwardHoverColor = ColorTween();
     _reverseHoverColor = ColorTween();
     _hoverColorAnimation = CurvedAnimation(
@@ -2202,17 +2184,17 @@ class _RenderMapArc extends RenderBox implements MouseTrackerAnnotation {
       return false;
     }
 
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = _getTranslation(_controller!);
     int index = arcsInList!.length - 1;
     for (final MapArc arc in arcsInList!.reversed) {
       final double width = arc.width ?? _width;
       if (arc.onTap != null || _tooltipBuilder != null || isDesktop) {
-        final double actualTouchTolerance =
-            width < touchTolerance ? touchTolerance : width / 2;
+        final double actualTouchTolerance = width < touchTolerance
+            ? touchTolerance
+            : width / 2;
         Offset startPoint = pixelFromLatLng(
           arc.from.latitude,
           arc.from.longitude,
@@ -2322,15 +2304,13 @@ class _RenderMapArc extends RenderBox implements MouseTrackerAnnotation {
     context.canvas.save();
     Offset startPoint;
     Offset endPoint;
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
     Path path = Path();
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = _getTranslation(_controller!);
     _controller!.applyTransform(context, offset, true);
 
@@ -2991,9 +2971,8 @@ class _MapPolylineLayerState extends State<_MapPolylineLayer>
   @override
   void didChangeDependencies() {
     if (_controller == null) {
-      ancestor =
-          context
-              .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
+      ancestor = context
+          .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
       _controller = ancestor.controller;
     }
     super.didChangeDependencies();
@@ -3109,29 +3088,21 @@ class _MapPolylineLayerRenderObject extends LeafRenderObjectWidget {
 
 class _RenderMapPolyline extends RenderBox implements MouseTrackerAnnotation {
   _RenderMapPolyline({
-    required MapController? controller,
-    required Set<MapPolyline> polylines,
-    required Animation<double>? animation,
-    required Color color,
-    required double width,
-    required StrokeCap strokeCap,
-    required List<double> dashArray,
-    required IndexedWidgetBuilder? tooltipBuilder,
+    required this._controller,
+    required this._polylines,
+    required this._animation,
+    required this._color,
+    required this._width,
+    required this._strokeCap,
+    required this._dashArray,
+    required this._tooltipBuilder,
     required this.context,
     required this.polylineLayer,
-    required SfMapsThemeData themeData,
+    required this._themeData,
     required this.isDesktop,
     required this.hoverAnimationController,
     required this.state,
-  }) : _controller = controller,
-       _polylines = polylines,
-       _color = color,
-       _width = width,
-       _strokeCap = strokeCap,
-       _dashArray = dashArray,
-       _animation = animation,
-       _tooltipBuilder = tooltipBuilder,
-       _themeData = themeData {
+  }) {
     _forwardHoverColor = ColorTween();
     _reverseHoverColor = ColorTween();
     _hoverColorAnimation = CurvedAnimation(
@@ -3352,10 +3323,9 @@ class _RenderMapPolyline extends RenderBox implements MouseTrackerAnnotation {
       return false;
     }
 
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = _getTranslation(_controller!);
     bool tappedOnLine = false;
     int index = polylinesInList!.length - 1;
@@ -3365,8 +3335,9 @@ class _RenderMapPolyline extends RenderBox implements MouseTrackerAnnotation {
       }
       final double width = polyline.width ?? _width;
       if (polyline.onTap != null || _tooltipBuilder != null || isDesktop) {
-        final double actualTouchTolerance =
-            width < touchTolerance ? touchTolerance : width / 2;
+        final double actualTouchTolerance = width < touchTolerance
+            ? touchTolerance
+            : width / 2;
 
         for (int j = 0; j < polyline.points.length - 1; j++) {
           final MapLatLng currentPoint = polyline.points[j];
@@ -3473,15 +3444,13 @@ class _RenderMapPolyline extends RenderBox implements MouseTrackerAnnotation {
       return;
     }
     context.canvas.save();
-    final Paint paint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
+    final Paint paint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
     Path path = Path();
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = _getTranslation(_controller!);
     _controller!.applyTransform(context, offset, true);
     for (final MapPolyline polyline in polylines) {
@@ -3510,12 +3479,12 @@ class _RenderMapPolyline extends RenderBox implements MouseTrackerAnnotation {
       );
 
       if (hasCap) {
-        final MapLatLng? secondCoordinate =
-            polylinePointsLength > 1 ? polyline.points[1] : null;
-        final MapLatLng? beforeEndCoordinate =
-            polylinePointsLength > 1
-                ? polyline.points[polylinePointsLength - 2]
-                : null;
+        final MapLatLng? secondCoordinate = polylinePointsLength > 1
+            ? polyline.points[1]
+            : null;
+        final MapLatLng? beforeEndCoordinate = polylinePointsLength > 1
+            ? polyline.points[polylinePointsLength - 2]
+            : null;
         if (secondCoordinate != null) {
           final Offset secondPoint = pixelFromLatLng(
             secondCoordinate.latitude,
@@ -3552,8 +3521,9 @@ class _RenderMapPolyline extends RenderBox implements MouseTrackerAnnotation {
       paint
         ..strokeWidth = strokeWidth
         ..strokeCap = strokeCap
-        ..strokeJoin =
-            strokeCap == StrokeCap.round ? StrokeJoin.round : StrokeJoin.miter;
+        ..strokeJoin = strokeCap == StrokeCap.round
+            ? StrokeJoin.round
+            : StrokeJoin.miter;
       path
         ..reset()
         ..moveTo(startPoint.dx, startPoint.dy);
@@ -4046,9 +4016,8 @@ class _MapPolygonLayerState extends State<_MapPolygonLayer>
   @override
   void didChangeDependencies() {
     if (_controller == null) {
-      ancestor =
-          context
-              .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
+      ancestor = context
+          .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
       _controller = ancestor.controller;
     }
     super.didChangeDependencies();
@@ -4125,16 +4094,16 @@ class _MapPolygonLayerState extends State<_MapPolygonLayer>
           (widget.fillType == _VectorFillType.inner
               ? const Color.fromRGBO(51, 153, 144, 1)
               : (themeData.brightness == Brightness.light
-                  ? const Color.fromRGBO(3, 3, 3, 0.15)
-                  : const Color.fromRGBO(0, 0, 0, 0.2))),
+                    ? const Color.fromRGBO(3, 3, 3, 0.15)
+                    : const Color.fromRGBO(0, 0, 0, 0.2))),
       strokeWidth: widget.strokeWidth,
       strokeColor:
           widget.strokeColor ??
           (widget.fillType == _VectorFillType.inner
               ? const Color.fromRGBO(51, 153, 144, 1)
               : (themeData.brightness == Brightness.light
-                  ? const Color.fromRGBO(98, 0, 238, 1)
-                  : const Color.fromRGBO(187, 134, 252, 0.5))),
+                    ? const Color.fromRGBO(98, 0, 238, 1)
+                    : const Color.fromRGBO(187, 134, 252, 0.5))),
       tooltipBuilder: widget.tooltipBuilder,
       polygonLayer: widget.polygonLayer,
       hoverAnimationController: _hoverAnimationController,
@@ -4214,26 +4183,20 @@ class _MapPolygonLayerRenderObject extends LeafRenderObjectWidget {
 
 class _RenderMapPolygon extends RenderBox implements MouseTrackerAnnotation {
   _RenderMapPolygon({
-    required MapController? controller,
-    required Set<MapPolygon> polygons,
-    required Color color,
-    required double strokeWidth,
-    required Color strokeColor,
-    required IndexedWidgetBuilder? tooltipBuilder,
-    required SfMapsThemeData themeData,
+    required this._controller,
+    required this._polygons,
+    required this._color,
+    required this._strokeWidth,
+    required this._strokeColor,
+    required this._tooltipBuilder,
+    required this._themeData,
     required this.context,
     required this.polygonLayer,
     required this.hoverAnimationController,
     required this.isDesktop,
     required this.fillType,
     required this.state,
-  }) : _controller = controller,
-       _polygons = polygons,
-       _color = color,
-       _strokeWidth = strokeWidth,
-       _strokeColor = strokeColor,
-       _tooltipBuilder = tooltipBuilder,
-       _themeData = themeData {
+  }) {
     _forwardHoverColor = ColorTween();
     _reverseHoverColor = ColorTween();
     _forwardHoverStrokeColor = ColorTween();
@@ -4474,10 +4437,9 @@ class _RenderMapPolygon extends RenderBox implements MouseTrackerAnnotation {
       return false;
     }
     int index = _polygonsInList!.length - 1;
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = getTranslationOffset(_controller!);
     for (final MapPolygon polygon in _polygonsInList!.reversed) {
       if (polygon.onTap != null || _tooltipBuilder != null || isDesktop) {
@@ -4581,14 +4543,12 @@ class _RenderMapPolygon extends RenderBox implements MouseTrackerAnnotation {
   void paint(PaintingContext context, Offset offset) {
     context.canvas.save();
     final Paint fillPaint = Paint()..isAntiAlias = true;
-    final Paint strokePaint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Paint strokePaint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = getTranslationOffset(_controller!);
     // Check whether the color will apply to the inner side or outer side of
     // the polygon shape.
@@ -4663,15 +4623,13 @@ class _RenderMapPolygon extends RenderBox implements MouseTrackerAnnotation {
     }
 
     if (_previousHoverItem != null && _previousHoverItem == polygon) {
-      paint.color =
-          _themeData.shapeHoverColor != Colors.transparent
-              ? _reverseHoverColor.evaluate(_hoverColorAnimation)!
-              : (polygon.color ?? _color);
+      paint.color = _themeData.shapeHoverColor != Colors.transparent
+          ? _reverseHoverColor.evaluate(_hoverColorAnimation)!
+          : (polygon.color ?? _color);
     } else if (_currentHoverItem != null && _currentHoverItem == polygon) {
-      paint.color =
-          _themeData.shapeHoverColor != Colors.transparent
-              ? _forwardHoverColor.evaluate(_hoverColorAnimation)!
-              : (polygon.color ?? _color);
+      paint.color = _themeData.shapeHoverColor != Colors.transparent
+          ? _forwardHoverColor.evaluate(_hoverColorAnimation)!
+          : (polygon.color ?? _color);
     } else {
       paint.color = polygon.color ?? _color;
     }
@@ -5276,9 +5234,8 @@ class _MapCircleLayerState extends State<_MapCircleLayer>
   @override
   void didChangeDependencies() {
     if (_controller == null) {
-      ancestor =
-          context
-              .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
+      ancestor = context
+          .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
       _controller = ancestor.controller;
     }
     super.didChangeDependencies();
@@ -5356,16 +5313,16 @@ class _MapCircleLayerState extends State<_MapCircleLayer>
           (widget.fillType == _VectorFillType.inner
               ? const Color.fromRGBO(51, 153, 144, 1)
               : (themeData.brightness == Brightness.light
-                  ? const Color.fromRGBO(3, 3, 3, 0.15)
-                  : const Color.fromRGBO(0, 0, 0, 0.2))),
+                    ? const Color.fromRGBO(3, 3, 3, 0.15)
+                    : const Color.fromRGBO(0, 0, 0, 0.2))),
       strokeWidth: widget.strokeWidth,
       strokeColor:
           widget.strokeColor ??
           (widget.fillType == _VectorFillType.inner
               ? const Color.fromRGBO(51, 153, 144, 1)
               : (themeData.brightness == Brightness.light
-                  ? const Color.fromRGBO(98, 0, 238, 1)
-                  : const Color.fromRGBO(187, 134, 252, 0.5))),
+                    ? const Color.fromRGBO(98, 0, 238, 1)
+                    : const Color.fromRGBO(187, 134, 252, 0.5))),
       tooltipBuilder: widget.tooltipBuilder,
       circleLayer: widget.circleLayer,
       hoverAnimationController: _hoverAnimationController,
@@ -5446,28 +5403,21 @@ class _MapCircleLayerRenderObject extends LeafRenderObjectWidget {
 
 class _RenderMapCircle extends RenderBox implements MouseTrackerAnnotation {
   _RenderMapCircle({
-    required MapController? controller,
-    required Set<MapCircle> circles,
-    required Animation<double>? animation,
-    required Color color,
-    required double strokeWidth,
-    required Color strokeColor,
-    required IndexedWidgetBuilder? tooltipBuilder,
-    required SfMapsThemeData themeData,
+    required this._controller,
+    required this._circles,
+    required this._animation,
+    required this._color,
+    required this._strokeWidth,
+    required this._strokeColor,
+    required this._tooltipBuilder,
+    required this._themeData,
     required this.context,
     required this.circleLayer,
     required this.hoverAnimationController,
     required this.isDesktop,
     required this.fillType,
     required this.state,
-  }) : _controller = controller,
-       _circles = circles,
-       _animation = animation,
-       _color = color,
-       _strokeColor = strokeColor,
-       _strokeWidth = strokeWidth,
-       _tooltipBuilder = tooltipBuilder,
-       _themeData = themeData {
+  }) {
     _forwardHoverColor = ColorTween();
     _reverseHoverColor = ColorTween();
     _forwardHoverStrokeColor = ColorTween();
@@ -5672,10 +5622,9 @@ class _RenderMapCircle extends RenderBox implements MouseTrackerAnnotation {
           _controller!.tooltipKey!.currentContext!.findRenderObject()!
               // ignore: avoid_as
               as ShapeLayerChildRenderBoxBase;
-      final Size boxSize =
-          _controller?.layerType == LayerType.tile
-              ? _controller!.totalTileSize!
-              : size;
+      final Size boxSize = _controller?.layerType == LayerType.tile
+          ? _controller!.totalTileSize!
+          : size;
       final Offset translationOffset = _getTranslation(_controller!);
 
       if (_selectedIndex != -1) {
@@ -5741,10 +5690,9 @@ class _RenderMapCircle extends RenderBox implements MouseTrackerAnnotation {
     }
 
     int index = _circlesInList!.length - 1;
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = getTranslationOffset(_controller!);
 
     for (final MapCircle circle in _circlesInList!.reversed) {
@@ -5839,14 +5787,12 @@ class _RenderMapCircle extends RenderBox implements MouseTrackerAnnotation {
 
     context.canvas.save();
     final Paint fillPaint = Paint()..isAntiAlias = true;
-    final Paint strokePaint =
-        Paint()
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
-    final Size boxSize =
-        _controller?.layerType == LayerType.tile
-            ? _controller!.totalTileSize!
-            : size;
+    final Paint strokePaint = Paint()
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
+    final Size boxSize = _controller?.layerType == LayerType.tile
+        ? _controller!.totalTileSize!
+        : size;
     final Offset translationOffset = getTranslationOffset(_controller!);
     // Check whether the color will apply to the inner side or outer side of
     // the circle shape.
@@ -5909,15 +5855,13 @@ class _RenderMapCircle extends RenderBox implements MouseTrackerAnnotation {
     }
 
     if (_previousHoverItem != null && _previousHoverItem == circle) {
-      paint.color =
-          _themeData.shapeHoverColor != Colors.transparent
-              ? _reverseHoverColor.evaluate(_hoverColorAnimation)!
-              : (circle.color ?? _color);
+      paint.color = _themeData.shapeHoverColor != Colors.transparent
+          ? _reverseHoverColor.evaluate(_hoverColorAnimation)!
+          : (circle.color ?? _color);
     } else if (_currentHoverItem != null && _currentHoverItem == circle) {
-      paint.color =
-          _themeData.shapeHoverColor != Colors.transparent
-              ? _forwardHoverColor.evaluate(_hoverColorAnimation)!
-              : (circle.color ?? _color);
+      paint.color = _themeData.shapeHoverColor != Colors.transparent
+          ? _forwardHoverColor.evaluate(_hoverColorAnimation)!
+          : (circle.color ?? _color);
     } else {
       paint.color = circle.color ?? _color;
     }
@@ -8478,20 +8422,18 @@ Path? _dashPath(
         double startPoint = distance;
         double endPoint = distance + length;
         if (capRadius != 0) {
-          startPoint =
-              _getPointAlongLineWithCap(
-                Offset(startPoint, 0),
-                Offset(endPoint, 0),
-                capRadius,
-                true,
-              ).dx;
-          endPoint =
-              _getPointAlongLineWithCap(
-                Offset(startPoint, 0),
-                Offset(endPoint, 0),
-                capRadius,
-                false,
-              ).dx;
+          startPoint = _getPointAlongLineWithCap(
+            Offset(startPoint, 0),
+            Offset(endPoint, 0),
+            capRadius,
+            true,
+          ).dx;
+          endPoint = _getPointAlongLineWithCap(
+            Offset(startPoint, 0),
+            Offset(endPoint, 0),
+            capRadius,
+            false,
+          ).dx;
         }
         path.addPath(matric.extractPath(startPoint, endPoint), Offset.zero);
       }
@@ -8594,8 +8536,9 @@ Path _getAnimatedPath(Path originalPath, Animation<double> animation) {
         previousValue + pathMetric.length,
   );
   final double requiredPathLength = pathLength * animation.value;
-  final Iterator<PathMetric> metricsIterator =
-      originalPath.computeMetrics().iterator;
+  final Iterator<PathMetric> metricsIterator = originalPath
+      .computeMetrics()
+      .iterator;
 
   while (metricsIterator.moveNext()) {
     final PathMetric metric = metricsIterator.current;

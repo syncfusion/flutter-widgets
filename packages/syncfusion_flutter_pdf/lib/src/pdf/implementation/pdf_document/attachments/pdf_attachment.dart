@@ -18,8 +18,9 @@ class PdfAttachment extends PdfEmbeddedFileSpecification {
     String? description,
     String? mimeType,
   }) {
-    _embeddedFile =
-        PdfEmbeddedFileSpecificationHelper.getHelper(this).embeddedFile;
+    _embeddedFile = PdfEmbeddedFileSpecificationHelper.getHelper(
+      this,
+    ).embeddedFile;
     _updateValues(description, mimeType);
   }
 
@@ -31,8 +32,9 @@ class PdfAttachment extends PdfEmbeddedFileSpecification {
     String? description,
     String? mimeType,
   }) : super(fileName, base64.decode(base64String)) {
-    _embeddedFile =
-        PdfEmbeddedFileSpecificationHelper.getHelper(this).embeddedFile;
+    _embeddedFile = PdfEmbeddedFileSpecificationHelper.getHelper(
+      this,
+    ).embeddedFile;
     _updateValues(description, mimeType);
   }
 

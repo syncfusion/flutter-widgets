@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
+
 import '../plot_band.dart';
 import '../utils/enum.dart';
 import '../utils/helper.dart';
@@ -243,10 +244,9 @@ class _RenderSparkWinLossChart extends RenderSparkChart {
     diffY = diffY == 0 ? 1 : diffY;
 
     _segments = <Rect>[];
-    final double xInterval =
-        dataPoints!.length > 1
-            ? dataPoints![1].x.toDouble() - dataPoints![0].x.toDouble()
-            : dataPoints!.length.toDouble();
+    final double xInterval = dataPoints!.length > 1
+        ? dataPoints![1].x.toDouble() - dataPoints![0].x.toDouble()
+        : dataPoints!.length.toDouble();
     const double columnSpace = 0.5; // Default space for column and winloss
     const double space = columnSpace * 2;
     const double winLossFactor = 0.5;
@@ -269,15 +269,15 @@ class _RenderSparkWinLossChart extends RenderSparkChart {
 
       visibleXPoint =
           (((x - minX!) / xInterval) * (columnWidth + space)) + (space / 2);
-      y2 =
-          (y > axisCrossesAt!)
-              ? (areaSize!.height / 2)
-              : (y < axisCrossesAt!)
-              ? areaSize!.height * winLossFactor
-              : ((areaSize!.height * winLossFactor) -
-                  (areaSize!.height / heightFactor));
-      rectHeight =
-          (y != axisCrossesAt) ? (areaSize!.height / 2) : areaSize!.height / 20;
+      y2 = (y > axisCrossesAt!)
+          ? (areaSize!.height / 2)
+          : (y < axisCrossesAt!)
+          ? areaSize!.height * winLossFactor
+          : ((areaSize!.height * winLossFactor) -
+                (areaSize!.height / heightFactor));
+      rectHeight = (y != axisCrossesAt)
+          ? (areaSize!.height / 2)
+          : areaSize!.height / 20;
       bottom = y > axisCrossesAt! ? rectHeight - y2 : rectHeight + y2;
       rect = Rect.fromLTRB(
         visibleXPoint,
@@ -292,16 +292,15 @@ class _RenderSparkWinLossChart extends RenderSparkChart {
 
   /// Method to render win loss series.
   void _renderWinLossSeries(Canvas canvas, Offset offset) {
-    final Paint tiePointPaint =
-        Paint()..color = tiePointColor ?? Colors.deepPurple;
-    final Paint negativePointPaint =
-        Paint()..color = negativePointColor ?? Colors.red;
+    final Paint tiePointPaint = Paint()
+      ..color = tiePointColor ?? Colors.deepPurple;
+    final Paint negativePointPaint = Paint()
+      ..color = negativePointColor ?? Colors.red;
     final Paint paint = Paint()..color = color!;
-    final Paint strokePaint =
-        Paint()
-          ..color = borderColor ?? Colors.transparent
-          ..strokeWidth = borderWidth ?? 0
-          ..style = PaintingStyle.stroke;
+    final Paint strokePaint = Paint()
+      ..color = borderColor ?? Colors.transparent
+      ..strokeWidth = borderWidth ?? 0
+      ..style = PaintingStyle.stroke;
 
     final bool canDrawBorder =
         borderColor != null &&

@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../maps.dart';
@@ -703,15 +703,14 @@ class _TileLayerState extends State<TileLayer> with TickerProviderStateMixin {
   }
 
   void _initializeController() {
-    _ancestor =
-        context.dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
-    _controller ??=
-        _ancestor.controller
-          ..tileZoomLevel = _currentZoomLevel
-          ..visibleFocalLatLng = _currentFocalLatLng;
+    _ancestor = context
+        .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
+    _controller ??= _ancestor.controller
+      ..tileZoomLevel = _currentZoomLevel
+      ..visibleFocalLatLng = _currentFocalLatLng;
     if (_ancestor.zoomController != null) {
-      _zoomController ??=
-          _ancestor.zoomController!..addListener(_handledZoomPanChange);
+      _zoomController ??= _ancestor.zoomController!
+        ..addListener(_handledZoomPanChange);
     }
   }
 
@@ -749,9 +748,9 @@ class _TileLayerState extends State<TileLayer> with TickerProviderStateMixin {
         widget.zoomPanBehavior?.focalLatLng ?? widget.initialFocalLatLng;
     _currentZoomLevel =
         (widget.zoomPanBehavior != null &&
-                widget.zoomPanBehavior!.zoomLevel != 1)
-            ? widget.zoomPanBehavior!.zoomLevel
-            : widget.initialZoomLevel.toDouble();
+            widget.zoomPanBehavior!.zoomLevel != 1)
+        ? widget.zoomPanBehavior!.zoomLevel
+        : widget.initialZoomLevel.toDouble();
     widget.zoomPanBehavior?.zoomLevel = _currentZoomLevel;
     _nextZoomLevel = _currentZoomLevel.floor();
     if (widget.controller != null) {

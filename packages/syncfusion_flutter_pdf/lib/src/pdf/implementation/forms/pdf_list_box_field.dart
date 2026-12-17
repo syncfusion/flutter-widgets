@@ -113,8 +113,9 @@ class PdfListBoxField extends PdfListField {
   /// Otherwise only the first index in the collection will be selected.
   List<int> get selectedIndexes => _helper.selectedIndexes;
   set selectedIndexes(List<int> value) {
-    _helper.selectedIndexes =
-        multiSelect || value.isEmpty ? value : <int>[value[0]];
+    _helper.selectedIndexes = multiSelect || value.isEmpty
+        ? value
+        : <int>[value[0]];
   }
 
   /// Gets or sets the selected values in the list.
@@ -123,8 +124,9 @@ class PdfListBoxField extends PdfListField {
   /// Otherwise only the first value in the collection will be selected.
   List<String> get selectedValues => _helper.selectedValues;
   set selectedValues(List<String> value) {
-    _helper.selectedValues =
-        multiSelect || value.isEmpty ? value : <String>[value[0]];
+    _helper.selectedValues = multiSelect || value.isEmpty
+        ? value
+        : <String>[value[0]];
   }
 
   /// Gets the selected items in the list.
@@ -340,8 +342,9 @@ class PdfListBoxFieldHelper extends PdfListFieldHelper {
       final PdfFont font = PdfStandardFont(family, 12);
       double max = font.measureString(listBoxField.items[0].text).width;
       for (int i = 1; i < listBoxField.items.count; ++i) {
-        final double temp =
-            font.measureString(listBoxField.items[i].text).width;
+        final double temp = font
+            .measureString(listBoxField.items[i].text)
+            .width;
         max = (max > temp) ? max : temp;
       }
       s = (12 * (listBoxField.bounds.size.width - 4 * borderWidth)) / max;

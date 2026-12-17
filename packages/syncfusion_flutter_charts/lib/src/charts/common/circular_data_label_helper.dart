@@ -2,7 +2,7 @@ import 'dart:collection';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../base.dart';
@@ -239,11 +239,10 @@ void renderOutsideDataLabel(
   final EdgeInsets margin = settings.margin;
   final ConnectorLineSettings connector = settings.connectorLineSettings;
   connectorPath = Path();
-  final num connectorLength =
-      percentToValue(
-        connector.length ?? defaultConnectorLineLength,
-        point.outerRadius!,
-      )!;
+  final num connectorLength = percentToValue(
+    connector.length ?? defaultConnectorLineLength,
+    point.outerRadius!,
+  )!;
   final Offset startPoint = calculateOffset(
     point.midAngle!,
     point.outerRadius!.toDouble(),
@@ -348,53 +347,51 @@ Rect? getDataLabelRect(
       connectorType == ConnectorType.line
           ? connectorPath.lineTo(endPoint.dx + lineLength, endPoint.dy)
           : connectorPath.quadraticBezierTo(
-            endPoint.dx,
-            endPoint.dy,
-            endPoint.dx + lineLength,
-            endPoint.dy,
-          );
-      rect =
-          dataLabelSettings != null && dataLabelSettings.builder != null
-              ? Rect.fromLTWH(
-                endPoint.dx,
-                endPoint.dy,
-                textSize.width,
-                textSize.height,
-              )
-              : Rect.fromLTWH(
-                endPoint.dx + lineLength,
-                endPoint.dy - (textSize.height / 2) - margin.top,
-                textSize.width + margin.left + margin.right,
-                textSize.height + margin.top + margin.bottom,
-              );
+              endPoint.dx,
+              endPoint.dy,
+              endPoint.dx + lineLength,
+              endPoint.dy,
+            );
+      rect = dataLabelSettings != null && dataLabelSettings.builder != null
+          ? Rect.fromLTWH(
+              endPoint.dx,
+              endPoint.dy,
+              textSize.width,
+              textSize.height,
+            )
+          : Rect.fromLTWH(
+              endPoint.dx + lineLength,
+              endPoint.dy - (textSize.height / 2) - margin.top,
+              textSize.width + margin.left + margin.right,
+              textSize.height + margin.top + margin.bottom,
+            );
       break;
     case Position.left:
       connectorType == ConnectorType.line
           ? connectorPath.lineTo(endPoint.dx - lineLength, endPoint.dy)
           : connectorPath.quadraticBezierTo(
-            endPoint.dx,
-            endPoint.dy,
-            endPoint.dx - lineLength,
-            endPoint.dy,
-          );
-      rect =
-          dataLabelSettings != null && dataLabelSettings.builder != null
-              ? Rect.fromLTWH(
-                endPoint.dx,
-                endPoint.dy,
-                textSize.width,
-                textSize.height,
-              )
-              : Rect.fromLTWH(
-                endPoint.dx -
-                    lineLength -
-                    margin.right -
-                    textSize.width -
-                    margin.left,
-                endPoint.dy - ((textSize.height / 2) + margin.top),
-                textSize.width + margin.left + margin.right,
-                textSize.height + margin.top + margin.bottom,
-              );
+              endPoint.dx,
+              endPoint.dy,
+              endPoint.dx - lineLength,
+              endPoint.dy,
+            );
+      rect = dataLabelSettings != null && dataLabelSettings.builder != null
+          ? Rect.fromLTWH(
+              endPoint.dx,
+              endPoint.dy,
+              textSize.width,
+              textSize.height,
+            )
+          : Rect.fromLTWH(
+              endPoint.dx -
+                  lineLength -
+                  margin.right -
+                  textSize.width -
+                  margin.left,
+              endPoint.dy - ((textSize.height / 2) + margin.top),
+              textSize.width + margin.left + margin.right,
+              textSize.height + margin.top + margin.bottom,
+            );
       break;
   }
   return rect;
@@ -467,12 +464,11 @@ void shiftCircularDataLabels(
         const String defaultConnectorLineLength = '10%';
         point.trimmedText = point.text;
         Path shiftedConnectorPath = Path();
-        final num connectorLength =
-            percentToValue(
-              seriesRenderer.dataLabelSettings.connectorLineSettings.length ??
-                  defaultConnectorLineLength,
-              point.outerRadius!,
-            )!;
+        final num connectorLength = percentToValue(
+          seriesRenderer.dataLabelSettings.connectorLineSettings.length ??
+              defaultConnectorLineLength,
+          point.outerRadius!,
+        )!;
         final Offset startPoint = calculateOffset(
           (point.startAngle! + point.endAngle!) / 2,
           point.outerRadius!.toDouble(),
@@ -518,8 +514,8 @@ void shiftCircularDataLabels(
         // TODO(Lavanya): Recheck connector line here.
         point.connectorPath =
             point.renderPosition == ChartDataLabelPosition.outside
-                ? shiftedConnectorPath
-                : null;
+            ? shiftedConnectorPath
+            : null;
 
         // TODO(Lavanya): Recheck here.
         final Rect containerRect = seriesRenderer.paintBounds;
@@ -555,15 +551,14 @@ void shiftCircularDataLabels(
           details.text = point.trimmedText!;
           point.dataLabelSize = measureText(details.text, details.textStyle);
           dataLabelPositioned.size = point.dataLabelSize;
-          rect =
-              getDataLabelRect(
-                point.dataLabelPosition,
-                seriesRenderer.dataLabelSettings.connectorLineSettings.type,
-                margin,
-                shiftedConnectorPath,
-                endPoint,
-                point.dataLabelSize,
-              )!;
+          rect = getDataLabelRect(
+            point.dataLabelPosition,
+            seriesRenderer.dataLabelSettings.connectorLineSettings.type,
+            margin,
+            shiftedConnectorPath,
+            endPoint,
+            point.dataLabelSize,
+          )!;
         } else {
           point.trimmedText = null;
         }
@@ -646,8 +641,9 @@ void _arrangeRightSidePoints(
   bool angleChanged = false;
   num checkAngle;
   CircularChartPoint<dynamic> currentPoint;
-  final CircularChartPoint<dynamic>? lastPoint =
-      rightPoints.length > 1 ? rightPoints[rightPoints.length - 1] : null;
+  final CircularChartPoint<dynamic>? lastPoint = rightPoints.length > 1
+      ? rightPoints[rightPoints.length - 1]
+      : null;
   CircularChartPoint<dynamic> nextPoint;
   if (lastPoint != null) {
     if (lastPoint.newAngle! > 360) {
@@ -753,8 +749,6 @@ void _decreaseAngle(
       }
       _changeLabelAngle(previousPoint, newAngle, seriesRenderer);
       if (isOverlap(currentPoint.labelRect, previousPoint.labelRect) &&
-          // ignore: unnecessary_null_comparison
-          leftPoints.indexOf(previousPoint) == null &&
           (newAngle - 1 < 90 && newAngle - 1 > 270)) {
         _changeLabelAngle(
           currentPoint,
@@ -830,22 +824,19 @@ void _changeLabelAngle(
   const String defaultConnectorLineLength = '10%';
   final DataLabelSettings dataLabelSettings = seriesRenderer.dataLabelSettings;
   final RenderChartPlotArea parent = seriesRenderer.parent!;
-  final TextStyle dataLabelStyle =
-      parent.themeData!.textTheme.bodySmall!
-        ..merge(parent.chartThemeData!.dataLabelTextStyle)
-        ..merge(dataLabelSettings.textStyle);
+  final TextStyle dataLabelStyle = parent.themeData!.textTheme.bodySmall!
+    ..merge(parent.chartThemeData!.dataLabelTextStyle)
+    ..merge(dataLabelSettings.textStyle);
   // Builder check for change the angle based on the template size.
-  final Size textSize =
-      dataLabelSettings.builder != null
-          ? currentPoint.dataLabelSize
-          : measureText(currentPoint.text!, dataLabelStyle);
+  final Size textSize = dataLabelSettings.builder != null
+      ? currentPoint.dataLabelSize
+      : measureText(currentPoint.text!, dataLabelStyle);
   final Path angleChangedConnectorPath = Path();
-  final num connectorLength =
-      percentToValue(
-        dataLabelSettings.connectorLineSettings.length ??
-            defaultConnectorLineLength,
-        currentPoint.outerRadius!,
-      )!;
+  final num connectorLength = percentToValue(
+    dataLabelSettings.connectorLineSettings.length ??
+        defaultConnectorLineLength,
+    currentPoint.outerRadius!,
+  )!;
   final Offset startPoint = calculateOffset(
     newAngle.toDouble(),
     currentPoint.outerRadius!.toDouble(),
@@ -862,15 +853,14 @@ void _changeLabelAngle(
   }
 
   // TODO(Lavanya): Recheck label rect position here.
-  currentPoint.labelRect =
-      getDataLabelRect(
-        currentPoint.dataLabelPosition,
-        seriesRenderer.dataLabelSettings.connectorLineSettings.type,
-        dataLabelSettings.margin,
-        angleChangedConnectorPath,
-        endPoint,
-        textSize,
-      )!;
+  currentPoint.labelRect = getDataLabelRect(
+    currentPoint.dataLabelPosition,
+    seriesRenderer.dataLabelSettings.connectorLineSettings.type,
+    dataLabelSettings.margin,
+    angleChangedConnectorPath,
+    endPoint,
+    textSize,
+  )!;
 
   // TODO(Lavanya): Recheck connector line here.
   currentPoint.connectorPath = angleChangedConnectorPath;
@@ -1099,12 +1089,11 @@ void shiftCircularDataLabelTemplate(
       );
       const String defaultConnectorLineLength = '10%';
       final Path shiftedConnectorPath = Path();
-      final num connectorLength =
-          percentToValue(
-            seriesRenderer.dataLabelSettings.connectorLineSettings.length ??
-                defaultConnectorLineLength,
-            point.outerRadius!,
-          )!;
+      final num connectorLength = percentToValue(
+        seriesRenderer.dataLabelSettings.connectorLineSettings.length ??
+            defaultConnectorLineLength,
+        point.outerRadius!,
+      )!;
       final Offset startPoint = calculateOffset(
         (point.startAngle! + point.endAngle!) / 2,
         point.outerRadius!.toDouble(),
@@ -1132,8 +1121,8 @@ void shiftCircularDataLabelTemplate(
 
       point.connectorPath =
           point.renderPosition == ChartDataLabelPosition.outside
-              ? shiftedConnectorPath
-              : null;
+          ? shiftedConnectorPath
+          : null;
 
       final Rect containerRect = seriesRenderer.paintBounds;
 
@@ -1173,11 +1162,10 @@ void _renderOutsideDataLabelTemplate(
   final ConnectorLineSettings connector =
       seriesRenderer.dataLabelSettings.connectorLineSettings;
   connectorPath = Path();
-  final num connectorLength =
-      percentToValue(
-        connector.length ?? defaultConnectorLineLength,
-        point.outerRadius!,
-      )!;
+  final num connectorLength = percentToValue(
+    connector.length ?? defaultConnectorLineLength,
+    point.outerRadius!,
+  )!;
   final Offset startPoint = calculateOffset(
     point.midAngle!,
     point.outerRadius!.toDouble(),
@@ -1193,15 +1181,14 @@ void _renderOutsideDataLabelTemplate(
     connectorPath.lineTo(endPoint.dx, endPoint.dy);
   }
   point.dataLabelSize = templateSize;
-  final Rect rect =
-      getDataLabelRect(
-        point.dataLabelPosition,
-        connector.type,
-        margin,
-        connectorPath,
-        endPoint,
-        templateSize,
-      )!;
+  final Rect rect = getDataLabelRect(
+    point.dataLabelPosition,
+    connector.type,
+    margin,
+    connectorPath,
+    endPoint,
+    templateSize,
+  )!;
   point.connectorPath = connectorPath;
   point.labelRect = rect;
   point.renderPosition = ChartDataLabelPosition.outside;

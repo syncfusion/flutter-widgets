@@ -149,9 +149,9 @@ class PdfPngFilter {
   ) {
     int prevIndex = resIndex - resBPR;
     for (int i = 0; i < resBPR; ++i) {
-      result[resIndex] = (data[inIndex] +
-              ((prevIndex < 0) ? 0 : result[prevIndex]))
-          .toUnsigned(8);
+      result[resIndex] =
+          (data[inIndex] + ((prevIndex < 0) ? 0 : result[prevIndex]))
+              .toUnsigned(8);
       ++resIndex;
       ++inIndex;
       ++prevIndex;
@@ -185,17 +185,19 @@ class PdfPngFilter {
     }
     for (int i = bytesPerPixel; i < resBPR; i++) {
       if (prevIndex < 0) {
-        result[resIndex] = (result[resIndex] +
-                (((result[resIndex - bytesPerPixel] & 0xff) +
-                        (previous[resIndex] & 0xff)) ~/
-                    2))
-            .toUnsigned(8);
+        result[resIndex] =
+            (result[resIndex] +
+                    (((result[resIndex - bytesPerPixel] & 0xff) +
+                            (previous[resIndex] & 0xff)) ~/
+                        2))
+                .toUnsigned(8);
       } else {
-        result[resIndex] = (result[resIndex] +
-                (((result[resIndex - bytesPerPixel] & 0xff) +
-                        (result[prevIndex] & 0xff)) ~/
-                    2))
-            .toUnsigned(8);
+        result[resIndex] =
+            (result[resIndex] +
+                    (((result[resIndex - bytesPerPixel] & 0xff) +
+                            (result[prevIndex] & 0xff)) ~/
+                        2))
+                .toUnsigned(8);
       }
       ++resIndex;
       ++inIndex;

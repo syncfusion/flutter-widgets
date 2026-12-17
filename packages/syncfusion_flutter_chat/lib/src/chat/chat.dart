@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../base_layout.dart';
@@ -853,10 +853,9 @@ class _SfChatState extends State<SfChat> {
 
   void _updateThemeData(BuildContext context) {
     _themeData = Theme.of(context);
-    _defaultThemeData =
-        _themeData.useMaterial3
-            ? ChatM3ThemeData(context)
-            : ChatM2ThemeData(context);
+    _defaultThemeData = _themeData.useMaterial3
+        ? ChatM3ThemeData(context)
+        : ChatM2ThemeData(context);
     _userDefinedThemeData = SfChatTheme.of(context);
     final TextStyle contentBaseTextStyle = _themeData.textTheme.bodyMedium!
         .copyWith(color: _themeData.colorScheme.onSurface);
@@ -973,8 +972,9 @@ class _SfChatState extends State<SfChat> {
     final TextStyle baseTextStyle = _themeData.textTheme.bodyMedium!.copyWith(
       color: _themeData.colorScheme.onSurface,
     );
-    final TextStyle defaultTextStyle =
-        _defaultThemeData.suggestionItemTextStyle!.resolve(states)!;
+    final TextStyle defaultTextStyle = _defaultThemeData
+        .suggestionItemTextStyle!
+        .resolve(states)!;
     if (_userDefinedThemeData.suggestionItemTextStyle != null) {
       userTextStyle = _userDefinedThemeData.suggestionItemTextStyle?.resolve(
         states,

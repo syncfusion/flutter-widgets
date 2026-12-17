@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart';
 
 import '../conversion_area.dart';
 import '../settings.dart';
@@ -240,12 +240,12 @@ class _ChatMessageBubbleState extends MessageBubbleState<ChatMessage> {
   EdgeInsets effectiveMessagePadding() {
     final int messageCount = widget.messages.length;
     final ChatMessage current = widget.message;
-    final ChatMessage? previous =
-        widget.index - 1 >= 0 ? widget.messages[widget.index - 1] : null;
-    final ChatMessage? next =
-        widget.index + 1 < messageCount
-            ? widget.messages[widget.index + 1]
-            : null;
+    final ChatMessage? previous = widget.index - 1 >= 0
+        ? widget.messages[widget.index - 1]
+        : null;
+    final ChatMessage? next = widget.index + 1 < messageCount
+        ? widget.messages[widget.index + 1]
+        : null;
 
     final EdgeInsets padding = super.effectiveMessagePadding();
     double top = padding.top;

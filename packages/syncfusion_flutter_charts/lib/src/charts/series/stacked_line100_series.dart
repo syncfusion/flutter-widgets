@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -144,8 +144,8 @@ class StackedLine100SeriesRenderer<T, D> extends StackedSeriesRenderer<T, D>
   @override
   ShapeMarkerType effectiveLegendIconType() =>
       dashArray != null && !dashArray!.every((double value) => value <= 0)
-          ? ShapeMarkerType.stackedLine100SeriesWithDashArray
-          : ShapeMarkerType.stackedLine100Series;
+      ? ShapeMarkerType.stackedLine100SeriesWithDashArray
+      : ShapeMarkerType.stackedLine100Series;
 
   /// Changes the series color and border width.
   @override
@@ -200,14 +200,20 @@ class StackedLine100Segment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -281,13 +287,13 @@ class StackedLine100Segment<T, D> extends ChartSegment {
     }
 
     pointDistance = series.markerSettings.width / 2;
-    final int nearestPointIndex =
-        position == null ? 0 : _nearestPointIndex(points, position);
+    final int nearestPointIndex = position == null
+        ? 0
+        : _nearestPointIndex(points, position);
     if (nearestPointIndex != -1) {
-      pointIndex ??=
-          (position == null || nearestPointIndex == 0
-              ? currentSegmentIndex
-              : currentSegmentIndex + 1);
+      pointIndex ??= (position == null || nearestPointIndex == 0
+          ? currentSegmentIndex
+          : currentSegmentIndex + 1);
       CartesianChartPoint<D> chartPoint = _chartPoint(pointIndex);
       List<Color?> markerColors = <Color?>[fillPaint.color];
       if (chartPoint.y != null && chartPoint.y!.isNaN) {
@@ -296,8 +302,9 @@ class StackedLine100Segment<T, D> extends ChartSegment {
         markerColors = <Color?>[series.segments[pointIndex].fillPaint.color];
       }
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = points[nearestPointIndex];
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -307,10 +314,9 @@ class StackedLine100Segment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

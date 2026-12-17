@@ -2,9 +2,9 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart';
 
 import 'settings.dart';
 
@@ -301,10 +301,9 @@ abstract class MessageBubbleState<T> extends State<MessageBubble<T>> {
     final Widget? suggestion = buildSuggestion(context);
     final Widget? footer = buildFooter(context);
     return Column(
-      crossAxisAlignment:
-          widget.alignment == BubbleAlignment.end
-              ? CrossAxisAlignment.end
-              : CrossAxisAlignment.start,
+      crossAxisAlignment: widget.alignment == BubbleAlignment.end
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       textDirection: TextDirection.ltr,
       children: <Widget>[
@@ -406,12 +405,11 @@ abstract class MessageBubbleState<T> extends State<MessageBubble<T>> {
   Widget buildText();
 
   double availableContentWidth() {
-    final double sizeToBeExcluded =
-        hasAvatar()
-            ? widget.avatarSize.width +
-                widget.avatarPadding.horizontal +
-                widget.padding.horizontal
-            : widget.padding.horizontal;
+    final double sizeToBeExcluded = hasAvatar()
+        ? widget.avatarSize.width +
+              widget.avatarPadding.horizontal +
+              widget.padding.horizontal
+        : widget.padding.horizontal;
     final double availableWidth = widget.maxWidth - sizeToBeExcluded;
     return clampDouble(
       availableWidth * widget.widthFactor,
@@ -531,14 +529,11 @@ class RenderBubbleLayout extends RenderBox
         ContainerRenderObjectMixin<RenderBox, _MessageParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _MessageParentData> {
   RenderBubbleLayout({
-    required bool showUserAvatar,
-    required Size avatarSize,
-    required EdgeInsets avatarPadding,
-    required BubbleAlignment alignment,
-  }) : _showUserAvatar = showUserAvatar,
-       _avatarSize = avatarSize,
-       _avatarPadding = avatarPadding,
-       _alignment = alignment;
+    required this._showUserAvatar,
+    required this._avatarSize,
+    required this._avatarPadding,
+    required this._alignment,
+  });
 
   BubbleAlignment get alignment => _alignment;
   BubbleAlignment _alignment = BubbleAlignment.auto;
@@ -1023,19 +1018,16 @@ abstract class SuggestionItemState<T> extends State<SuggestionItem<T>> {
       absorbing: !widget.enabled || widget.selected,
       child: ValueListenableBuilder<Set<WidgetState>>(
         valueListenable: _stateChangeNotifier,
-        builder: (
-          BuildContext context,
-          Set<WidgetState> states,
-          Widget? child,
-        ) {
-          return BorderShape(
-            shape: widget.itemShape?.resolve(states),
-            color: widget.itemBackgroundColor?.resolve(states),
-            states: states,
-            shadowDetails: _itemShadows,
-            child: child,
-          );
-        },
+        builder:
+            (BuildContext context, Set<WidgetState> states, Widget? child) {
+              return BorderShape(
+                shape: widget.itemShape?.resolve(states),
+                color: widget.itemBackgroundColor?.resolve(states),
+                states: states,
+                shadowDetails: _itemShadows,
+                child: child,
+              );
+            },
         child: _buildItem(),
       ),
     );
@@ -1088,12 +1080,11 @@ class BorderShape extends SingleChildRenderObjectWidget {
 
 class RenderBorderShapeBox extends RenderProxyBox {
   RenderBorderShapeBox({
-    ShapeBorder? shape,
-    Color? color,
+    this._shape,
+    this._color,
     this.states,
     this.shadowDetails,
-  }) : _shape = shape,
-       _color = color;
+  });
 
   Set<WidgetState>? states;
   List<BoxShadow> Function(Set<WidgetState>)? shadowDetails;

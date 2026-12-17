@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../behaviors/trackball.dart';
 import '../common/callbacks.dart';
@@ -174,26 +174,21 @@ class RocIndicator<T, D> extends TechnicalIndicator<T, D> {
     this.centerLineWidth = 2,
     super.onRenderDetailsUpdate,
   }) : super(
-         xValueMapper:
-             xValueMapper != null && dataSource != null
-                 ? (int index) => xValueMapper(dataSource[index], index)
-                 : null,
-         highValueMapper:
-             highValueMapper != null && dataSource != null
-                 ? (int index) => highValueMapper(dataSource[index], index)
-                 : null,
-         lowValueMapper:
-             lowValueMapper != null && dataSource != null
-                 ? (int index) => lowValueMapper(dataSource[index], index)
-                 : null,
-         openValueMapper:
-             openValueMapper != null && dataSource != null
-                 ? (int index) => openValueMapper(dataSource[index], index)
-                 : null,
-         closeValueMapper:
-             closeValueMapper != null && dataSource != null
-                 ? (int index) => closeValueMapper(dataSource[index], index)
-                 : null,
+         xValueMapper: xValueMapper != null && dataSource != null
+             ? (int index) => xValueMapper(dataSource[index], index)
+             : null,
+         highValueMapper: highValueMapper != null && dataSource != null
+             ? (int index) => highValueMapper(dataSource[index], index)
+             : null,
+         lowValueMapper: lowValueMapper != null && dataSource != null
+             ? (int index) => lowValueMapper(dataSource[index], index)
+             : null,
+         openValueMapper: openValueMapper != null && dataSource != null
+             ? (int index) => openValueMapper(dataSource[index], index)
+             : null,
+         closeValueMapper: closeValueMapper != null && dataSource != null
+             ? (int index) => closeValueMapper(dataSource[index], index)
+             : null,
        );
 
   /// Center line color of the ROC indicator.
@@ -640,16 +635,15 @@ class RocIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
 
   CartesianChartPoint<D> _chartPoint(int pointIndex, String type) {
     return CartesianChartPoint<D>(
-      x:
-          type == 'roc'
-              ? xRawValues[pointIndex + period - 1]
-              : xRawValues[pointIndex],
-      xValue:
-          type == 'roc' ? xValues[pointIndex + period] : xValues[pointIndex],
-      y:
-          type == 'roc'
-              ? _signalLineActualValues[pointIndex].dy
-              : _centerLineActualValues[pointIndex].dy,
+      x: type == 'roc'
+          ? xRawValues[pointIndex + period - 1]
+          : xRawValues[pointIndex],
+      xValue: type == 'roc'
+          ? xValues[pointIndex + period]
+          : xValues[pointIndex],
+      y: type == 'roc'
+          ? _signalLineActualValues[pointIndex].dy
+          : _centerLineActualValues[pointIndex].dy,
     );
   }
 
@@ -705,12 +699,11 @@ class RocIndicatorRenderer<T, D> extends IndicatorRenderer<T, D> {
     }
 
     if (_centerLinePoints.isNotEmpty) {
-      final Paint paint =
-          Paint()
-            ..isAntiAlias = true
-            ..color = centerLineColor
-            ..strokeWidth = centerLineWidth
-            ..style = PaintingStyle.stroke;
+      final Paint paint = Paint()
+        ..isAntiAlias = true
+        ..color = centerLineColor
+        ..strokeWidth = centerLineWidth
+        ..style = PaintingStyle.stroke;
 
       if (paint.color != Colors.transparent && paint.strokeWidth > 0) {
         _centerLinePath.reset();

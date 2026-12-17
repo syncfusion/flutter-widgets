@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 
 import '../../pdfviewer.dart';
 
@@ -43,11 +43,10 @@ class URLPDFSource extends PDFSource {
   /// Creates a [URLPDFSource] that fetches a PDF document from the specified URL.
   ///
   /// The [url] parameter must not be null or empty.
-  /// The [headers] parameter can be used to add custom HTTP headers to the request.
-  URLPDFSource(String url, {Map<String, String>? headers})
+  /// The [_headers] parameter can be used to add custom HTTP headers to the request.
+  URLPDFSource(String url, {this._headers})
     : assert(url.isNotEmpty),
-      _url = url,
-      _headers = headers;
+      _url = url;
 
   /// The URL from which the PDF will be fetched.
   final String _url;
@@ -104,11 +103,10 @@ class AssetPDFSource extends PDFSource {
   /// Creates an [AssetPDFSource] that fetches the PDF document from the specified asset.
   ///
   /// The [assetPath] parameter must not be null or empty.
-  /// The [bundle] parameter is optional. If not provided, the default asset bundle will be used.
-  AssetPDFSource(String assetPath, {AssetBundle? bundle})
+  /// The [_bundle] parameter is optional. If not provided, the default asset bundle will be used.
+  AssetPDFSource(String assetPath, {this._bundle})
     : assert(assetPath.isNotEmpty),
-      _pdfPath = assetPath,
-      _bundle = bundle;
+      _pdfPath = assetPath;
 
   final String _pdfPath;
   final AssetBundle? _bundle;

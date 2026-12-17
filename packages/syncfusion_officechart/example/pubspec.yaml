@@ -15,3 +15,5 @@ dependencies:
   open_file: ^3.0.1
   syncfusion_officechart:
     path: ../
+  material_ui: ^1.8.0
+  cupertino_ui: ^1.1.4

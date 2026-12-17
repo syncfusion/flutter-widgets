@@ -35,7 +35,8 @@ class RowColumnIndex {
   ///
   /// Returns the type name with state of this object.
   @override
-  String toString() => '''
+  String toString() =>
+      '''
               RowColumnPosition { 
               RowIndex =
               $rowIndex,

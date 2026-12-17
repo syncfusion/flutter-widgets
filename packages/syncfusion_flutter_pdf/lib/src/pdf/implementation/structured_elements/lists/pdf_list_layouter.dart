@@ -378,12 +378,12 @@ class PdfListLayouter extends ElementLayouter {
           canDrawMarker = false;
         }
       } else {
-        posX +=
-            PdfUnorderedMarkerHelper.getHelper(
-              marker as PdfUnorderedMarker,
-            ).size!.width;
-        pageResult.markerWidth =
-            PdfUnorderedMarkerHelper.getHelper(marker).size!.width;
+        posX += PdfUnorderedMarkerHelper.getHelper(
+          marker as PdfUnorderedMarker,
+        ).size!.width;
+        pageResult.markerWidth = PdfUnorderedMarkerHelper.getHelper(
+          marker,
+        ).size!.width;
         markerHeight = PdfUnorderedMarkerHelper.getHelper(marker).size!.height;
 
         if (currentPage != null) {
@@ -544,10 +544,9 @@ class PdfListLayouter extends ElementLayouter {
         if (curList is PdfOrderedList) {
           pageResult.markerWidth = markerResult!.size.width;
         } else {
-          pageResult.markerWidth =
-              PdfUnorderedMarkerHelper.getHelper(
-                marker as PdfUnorderedMarker,
-              ).size!.width;
+          pageResult.markerWidth = PdfUnorderedMarkerHelper.getHelper(
+            marker as PdfUnorderedMarker,
+          ).size!.width;
         }
       }
     }
@@ -681,10 +680,9 @@ class PdfListLayouter extends ElementLayouter {
     PdfOrderedMarker marker,
     PdfStringFormat? markerFormat,
   ) {
-    markerFormat =
-        markerFormat == null
-            ? PdfStringFormat()
-            : _markerFormatClone(markerFormat);
+    markerFormat = markerFormat == null
+        ? PdfStringFormat()
+        : _markerFormatClone(markerFormat);
     if (marker.stringFormat == null) {
       markerFormat.alignment = PdfTextAlignment.right;
       if (PdfMarkerHelper.getHelper(marker).rightToLeft) {
@@ -796,9 +794,9 @@ class PdfListLayouter extends ElementLayouter {
       if (curList.marker.font != null && markerResult != null) {
         final PdfFont font =
             curList.font != null &&
-                    curList.font!.size > curList.marker.font!.size
-                ? curList.font!
-                : curList.marker.font!;
+                curList.font!.size > curList.marker.font!.size
+            ? curList.font!
+            : curList.marker.font!;
         if (font.size > markerResult.size.height) {
           posY += (font.height / 2) - (markerResult.size.height / 2);
           markerResult.size.height = markerResult.size.height + posY;

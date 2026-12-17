@@ -1,8 +1,8 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../common/callbacks.dart';
@@ -748,18 +748,16 @@ class RenderCategoryAxis extends RenderChartAxis {
         if (plotBand.isVisible) {
           final dynamic actualStart = plotBand.start;
           final dynamic actualEnd = plotBand.end;
-          final num min =
-              actualStart != null
-                  ? actualValue(
-                    _toIndex(actualStart, defaultIndex: visibleRange!.minimum),
-                  )
-                  : visibleRange!.minimum;
-          num max =
-              actualEnd != null
-                  ? actualValue(
-                    _toIndex(actualEnd, defaultIndex: visibleRange!.maximum),
-                  )
-                  : visibleRange!.maximum;
+          final num min = actualStart != null
+              ? actualValue(
+                  _toIndex(actualStart, defaultIndex: visibleRange!.minimum),
+                )
+              : visibleRange!.minimum;
+          num max = actualEnd != null
+              ? actualValue(
+                  _toIndex(actualEnd, defaultIndex: visibleRange!.maximum),
+                )
+              : visibleRange!.maximum;
 
           num extent;
           if (plotBand.isRepeatable) {
@@ -838,11 +836,10 @@ class RenderCategoryAxis extends RenderChartAxis {
           a.level.compareTo(b.level),
     );
 
-    final void Function(AxisMultilevelLabel label) add =
-        invertElementsOrder
-            ? (AxisMultilevelLabel label) =>
-                visibleMultilevelLabels.insert(0, label)
-            : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
+    final void Function(AxisMultilevelLabel label) add = invertElementsOrder
+        ? (AxisMultilevelLabel label) =>
+              visibleMultilevelLabels.insert(0, label)
+        : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
 
     final int labelsLength = _multilevelLabels.length;
     final TextStyle textStyle = chartThemeData!.axisMultiLevelLabelTextStyle!

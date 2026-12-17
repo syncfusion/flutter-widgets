@@ -136,20 +136,14 @@ mixin NestedDistancesHostBase {
 abstract class EditableLineSizeHostBase extends LineSizeHostBase {
   ///
   EditableLineSizeHostBase({
-    double defaultLineSize = 0.0,
-    int footerLineCount = 0,
-    int headerLineCount = 0,
-    int lineCount = 0,
-    bool supportsInsertRemove = false,
-    bool supportsNestedLines = false,
-    double totalExtent = 0.0,
-  }) : _defaultLineSize = defaultLineSize,
-       _footerLineCount = footerLineCount,
-       _headerLineCount = headerLineCount,
-       _lineCount = lineCount,
-       _supportsInsertRemove = supportsInsertRemove,
-       _supportsNestedLines = supportsNestedLines,
-       _totalExtent = totalExtent;
+    this._defaultLineSize = 0.0,
+    this._footerLineCount = 0,
+    this._headerLineCount = 0,
+    this._lineCount = 0,
+    this._supportsInsertRemove = false,
+    this._supportsNestedLines = false,
+    this._totalExtent = 0.0,
+  });
 
   /// Gets the default size of lines.
   ///
@@ -337,7 +331,7 @@ abstract class EditableLineSizeHostBase extends LineSizeHostBase {
 abstract class PaddedEditableLineSizeHostBase extends EditableLineSizeHostBase {
   ///
   PaddedEditableLineSizeHostBase({
-    double paddingDistance = 0.0,
+    this._paddingDistance = 0.0,
     double defaultLineSize = 0.0,
     int footerLineCount = 0,
     int headerLineCount = 0,
@@ -345,8 +339,7 @@ abstract class PaddedEditableLineSizeHostBase extends EditableLineSizeHostBase {
     bool supportsInsertRemove = false,
     bool supportsNestedLines = false,
     double totalExtent = 0.0,
-  }) : _paddingDistance = paddingDistance,
-       super(
+  }) : super(
          defaultLineSize: defaultLineSize,
          footerLineCount: footerLineCount,
          headerLineCount: headerLineCount,
@@ -728,8 +721,9 @@ class LineSizeCollection extends PaddedEditableLineSizeHostBase
     int count,
     EditableLineSizeHostBase? moveLines,
   ) {
-    final LineSizeCollection? moveLine =
-        moveLines != null ? moveLines as LineSizeCollection : null;
+    final LineSizeCollection? moveLine = moveLines != null
+        ? moveLines as LineSizeCollection
+        : null;
     _lineSizes.insertWithThreeArgs(insertAtLine, count, moveLine?._lineSizes);
     _lineHidden.insertWithThreeArgs(insertAtLine, count, moveLine?._lineHidden);
     _lineNested = <int, LineSizeCollection>{};
@@ -827,8 +821,9 @@ class LineSizeCollection extends PaddedEditableLineSizeHostBase
     int count,
     EditableLineSizeHostBase? moveLines,
   ) {
-    final LineSizeCollection? removeLines =
-        moveLines != null ? moveLines as LineSizeCollection : null;
+    final LineSizeCollection? removeLines = moveLines != null
+        ? moveLines as LineSizeCollection
+        : null;
     _lineSizes.removeWithThreeArgs(
       removeAtLine,
       count,

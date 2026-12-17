@@ -389,8 +389,8 @@ class PdfRectangleAnnotationHelper extends PdfAnnotationHelper {
         );
       }
       if (dict.containsKey(PdfDictionaryProperties.i)) {
-        borderIntensity =
-            (dict[PdfDictionaryProperties.i]! as PdfNumber).value!.toDouble();
+        borderIntensity = (dict[PdfDictionaryProperties.i]! as PdfNumber).value!
+            .toDouble();
       }
       if (borderIntensity != 0 && borderStyle == 'C') {
         final Rect cloudRectangle = Rect.fromLTWH(

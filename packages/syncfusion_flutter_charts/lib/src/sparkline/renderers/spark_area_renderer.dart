@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
+
 import '../marker.dart';
 import '../plot_band.dart';
 import '../utils/enum.dart';
@@ -304,10 +305,9 @@ class _RenderSparkAreaChart extends RenderSparkChart {
 
   /// Render area series.
   void _renderAreaSeries(Canvas canvas, Offset offset) {
-    final Paint paint =
-        Paint()
-          ..color = color!
-          ..style = PaintingStyle.fill;
+    final Paint paint = Paint()
+      ..color = color!
+      ..style = PaintingStyle.fill;
     final Path path = Path();
     Size size;
     _highPoint = coordinatePoints![0].dy;
@@ -347,10 +347,10 @@ class _RenderSparkAreaChart extends RenderSparkChart {
               (marker != null &&
                       marker!.displayMode != SparkChartMarkerDisplayMode.none
                   ? (dataPoints![i].y > 0
-                      ? (coordinatePoints![i].dy -
-                          size.height -
-                          marker!.size / 2)
-                      : (coordinatePoints![i].dy + marker!.size / 2))
+                        ? (coordinatePoints![i].dy -
+                              size.height -
+                              marker!.size / 2)
+                        : (coordinatePoints![i].dy + marker!.size / 2))
                   : dataPoints![i].y > 0
                   ? (coordinatePoints![i].dy - size.height)
                   : (coordinatePoints![i].dy + size.height)),
@@ -405,11 +405,10 @@ class _RenderSparkAreaChart extends RenderSparkChart {
 
   /// Method to render the area series border.
   void _renderAreaSeriesBorder(Canvas canvas, Offset offset) {
-    final Paint strokePaint =
-        Paint()
-          ..color = borderColor!
-          ..strokeWidth = borderWidth!
-          ..style = PaintingStyle.stroke;
+    final Paint strokePaint = Paint()
+      ..color = borderColor!
+      ..strokeWidth = borderWidth!
+      ..style = PaintingStyle.stroke;
 
     final Path strokePath = Path();
     for (int i = 1; i < coordinatePoints!.length - 1; i++) {

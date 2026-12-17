@@ -74,20 +74,20 @@ class PdfListFieldItem implements IPdfWrapper {
 
   //Sets the text of the item.
   void _assignValues(String value, bool isText) {
-    final PdfDictionary fieldDic =
-        PdfFieldHelper.getHelper(_field!).dictionary!;
+    final PdfDictionary fieldDic = PdfFieldHelper.getHelper(
+      _field!,
+    ).dictionary!;
     if (fieldDic.containsKey(PdfDictionaryProperties.opt)) {
       final PdfArray array =
           _crossTable!.getObject(fieldDic[PdfDictionaryProperties.opt])!
               as PdfArray;
-      final PdfArray item =
-          isText
-              ? (PdfArray()
-                ..add(PdfString(_value!))
-                ..add(PdfString(value)))
-              : (PdfArray()
-                ..add(PdfString(value))
-                ..add(PdfString(_text!)));
+      final PdfArray item = isText
+          ? (PdfArray()
+              ..add(PdfString(_value!))
+              ..add(PdfString(value)))
+          : (PdfArray()
+              ..add(PdfString(value))
+              ..add(PdfString(_text!)));
       for (int i = 0; i < array.count; ++i) {
         final IPdfPrimitive primitive = _crossTable!.getObject(array[i])!;
         final PdfArray arr = primitive as PdfArray;

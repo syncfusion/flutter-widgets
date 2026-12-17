@@ -1,6 +1,8 @@
 import 'dart:convert' show utf8;
-import 'package:flutter/material.dart';
+
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../../../barcodes.dart';
 import '../../utils/helper.dart';
 import '../one_dimensional/symbology_base_renderer.dart';

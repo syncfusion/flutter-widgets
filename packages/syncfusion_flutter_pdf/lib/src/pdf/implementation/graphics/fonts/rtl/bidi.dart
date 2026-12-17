@@ -2398,8 +2398,9 @@ class _RTLCharacters {
     int i = 0;
     while (i < length!) {
       final int level = levels[i];
-      final int preType =
-          ((<int>[preview, level].reduce(max) & 0x1) == 0) ? l : r;
+      final int preType = ((<int>[preview, level].reduce(max) & 0x1) == 0)
+          ? l
+          : r;
       int lengths = i + 1;
       while (lengths < length! && levels[lengths] == level) {
         ++lengths;

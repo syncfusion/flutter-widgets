@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../behaviors/trackball.dart';
@@ -264,50 +264,44 @@ class RangeAreaSegment<T, D> extends ChartSegment {
       final int newPointsLength = _highPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                _highPoints[i].dy,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                _lowPoints[i].dy,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            _highPoints[i].dy,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            _lowPoints[i].dy,
+          )!;
         }
       } else if (oldPointsLength < newPointsLength) {
         for (int i = 0; i < oldPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                _highPoints[i].dy,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                _lowPoints[i].dy,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            _highPoints[i].dy,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            _lowPoints[i].dy,
+          )!;
         }
         _oldHighPoints.addAll(_highPoints.sublist(oldPointsLength));
         _oldLowPoints.addAll(_lowPoints.sublist(oldPointsLength));
       } else {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldHighPoints[i] =
-              _oldHighPoints[i].lerp(
-                _highPoints[i],
-                segmentAnimationFactor,
-                _highPoints[i].dy,
-              )!;
-          _oldLowPoints[i] =
-              _oldLowPoints[i].lerp(
-                _lowPoints[i],
-                segmentAnimationFactor,
-                _lowPoints[i].dy,
-              )!;
+          _oldHighPoints[i] = _oldHighPoints[i].lerp(
+            _highPoints[i],
+            segmentAnimationFactor,
+            _highPoints[i].dy,
+          )!;
+          _oldLowPoints[i] = _oldLowPoints[i].lerp(
+            _lowPoints[i],
+            segmentAnimationFactor,
+            _lowPoints[i].dy,
+          )!;
         }
         _oldHighPoints.removeRange(newPointsLength, oldPointsLength);
         _oldLowPoints.removeRange(newPointsLength, oldPointsLength);
@@ -567,8 +561,9 @@ class RangeAreaSegment<T, D> extends ChartSegment {
       final double dx = series.pointToPixelX(x, high);
       final double dy = series.pointToPixelY(x, high);
       final ChartMarker marker = series.markerAt(pointIndex);
-      final double markerHeight =
-          series.markerSettings.isVisible ? marker.height / 2 : 0;
+      final double markerHeight = series.markerSettings.isVisible
+          ? marker.height / 2
+          : 0;
       final Offset preferredPos = Offset(dx, dy);
       return ChartTooltipInfo<T, D>(
         primaryPosition: series.localToGlobal(
@@ -578,10 +573,9 @@ class RangeAreaSegment<T, D> extends ChartSegment {
           preferredPos.translate(0, markerHeight),
         ),
         text: series.tooltipText(chartPoint),
-        header:
-            series.parent!.tooltipBehavior!.shared
-                ? series.tooltipHeaderText(chartPoint)
-                : series.name,
+        header: series.parent!.tooltipBehavior!.shared
+            ? series.tooltipHeaderText(chartPoint)
+            : series.name,
         data: series.dataSource![pointIndex],
         point: chartPoint,
         series: series.widget,

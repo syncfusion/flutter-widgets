@@ -7,15 +7,15 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/legend_internal.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
-import '../../maps.dart';
 
+import '../../maps.dart';
 import '../common.dart';
 import '../controller/map_controller.dart';
 import '../controller/map_provider.dart';
@@ -971,17 +971,15 @@ void _readJsonFile(Map<String, dynamic> data) {
   final bool hasGeometries = shapeFileData.decodedJsonData!.containsKey(
     'geometries',
   );
-  final String? key =
-      hasFeatures
-          ? 'features'
-          : hasGeometries
-          ? 'geometries'
-          : null;
-  final int jsonLength =
-      key == null || key.isEmpty
-          ? 0
-          // ignore: avoid_as
-          : shapeFileData.decodedJsonData![key].length as int;
+  final String? key = hasFeatures
+      ? 'features'
+      : hasGeometries
+      ? 'geometries'
+      : null;
+  final int jsonLength = key == null || key.isEmpty
+      ? 0
+      // ignore: avoid_as
+      : shapeFileData.decodedJsonData![key].length as int;
   if (isSublayer) {
     shapeFileData.bounds = _ShapeBounds(
       minLatitude: minimumLatitude,
@@ -1458,7 +1456,7 @@ class _GeoJSONLayerState extends State<GeoJSONLayer>
           (isSublayer
               ? effectiveThemeData.subLayerStrokeColor
               : mapsThemeData.layerStrokeColor ??
-                  effectiveThemeData.layerStrokeColor),
+                    effectiveThemeData.layerStrokeColor),
       layerStrokeWidth:
           widget.strokeWidth ??
           (isSublayer
@@ -1813,10 +1811,9 @@ class _GeoJSONLayerState extends State<GeoJSONLayer>
   void initState() {
     _pointerController = PointerController();
     bubbleKey = GlobalKey();
-    shapeFileData =
-        _ShapeFileData()
-          ..mapDataSource = <String, MapModel>{}
-          ..bounds = _ShapeBounds();
+    shapeFileData = _ShapeFileData()
+      ..mapDataSource = <String, MapModel>{}
+      ..bounds = _ShapeBounds();
     dataLabelAnimationController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 750),
@@ -1873,9 +1870,8 @@ class _GeoJSONLayerState extends State<GeoJSONLayer>
   @override
   void didChangeDependencies() {
     if (_controller == null) {
-      ancestor =
-          context
-              .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
+      ancestor = context
+          .dependOnInheritedWidgetOfExactType<MapLayerInheritedWidget>()!;
       _controller = ancestor.controller;
     }
     super.didChangeDependencies();
@@ -2071,38 +2067,27 @@ class _GeoJSONLayerRenderObjectWidget extends Stack {
 class _RenderGeoJSONLayer extends RenderStack
     implements MouseTrackerAnnotation {
   _RenderGeoJSONLayer({
-    required MapController controller,
+    required this._controller,
     required double initialZoomLevel,
-    required MapLatLngBounds? initialLatLngBounds,
-    required Map<String, MapModel> mapDataSource,
-    required MapShapeSource mapSource,
-    required int selectedIndex,
-    required MapLegend? legend,
-    required MapBubbleSettings bubbleSettings,
-    required MapSelectionSettings selectionSettings,
-    required MapZoomPanBehavior? zoomPanBehavior,
-    required SfMapsThemeData themeData,
+    required this._initialLatLngBounds,
+    required this._mapDataSource,
+    required MapShapeSource this._mapSource,
+    required this._selectedIndex,
+    required this._legend,
+    required this._bubbleSettings,
+    required this._selectionSettings,
+    required this._zoomPanBehavior,
+    required this._themeData,
     required this.isDesktop,
     required this.context,
     required _GeoJSONLayerState state,
-  }) : _controller = controller,
-       _initialLatLngBounds = initialLatLngBounds,
-       _currentZoomLevel = initialZoomLevel,
-       _mapDataSource = mapDataSource,
-       _mapSource = mapSource,
-       _selectedIndex = selectedIndex,
-       _legend = legend,
-       _bubbleSettings = bubbleSettings,
-       _selectionSettings = selectionSettings,
-       _zoomPanBehavior = zoomPanBehavior,
-       _themeData = themeData,
+  }) : _currentZoomLevel = initialZoomLevel,
        _state = state,
        super(textDirection: Directionality.of(state.context)) {
-    _scaleGestureRecognizer =
-        ScaleGestureRecognizer()
-          ..onStart = _handleScaleStart
-          ..onUpdate = _handleScaleUpdate
-          ..onEnd = _handleScaleEnd;
+    _scaleGestureRecognizer = ScaleGestureRecognizer()
+      ..onStart = _handleScaleStart
+      ..onUpdate = _handleScaleUpdate
+      ..onEnd = _handleScaleEnd;
 
     _tapGestureRecognizer = TapGestureRecognizer()..onTapUp = _handleTapUp;
 
@@ -2362,10 +2347,9 @@ class _RenderGeoJSONLayer extends RenderStack
   Rect get paintBounds => Offset.zero & _size;
 
   @override
-  MouseCursor get cursor =>
-      _controller.gesture == Gesture.pan
-          ? SystemMouseCursors.grabbing
-          : SystemMouseCursors.basic;
+  MouseCursor get cursor => _controller.gesture == Gesture.pan
+      ? SystemMouseCursors.grabbing
+      : SystemMouseCursors.basic;
 
   @override
   PointerEnterEventListener? get onEnter => null;
@@ -2432,9 +2416,9 @@ class _RenderGeoJSONLayer extends RenderStack
         (_state.isSublayer || !_controller.wasToggled(_currentSelectedItem!))) {
       _forwardSelectionColorTween!.begin =
           (_currentHoverItem != null &&
-                  _currentInteractedElement == MapLayerElement.shape)
-              ? _forwardHoverColorTween.end
-              : getActualShapeColor(_currentSelectedItem!);
+              _currentInteractedElement == MapLayerElement.shape)
+          ? _forwardHoverColorTween.end
+          : getActualShapeColor(_currentSelectedItem!);
     }
 
     if (_prevSelectedItem != null) {
@@ -2467,21 +2451,21 @@ class _RenderGeoJSONLayer extends RenderStack
   void _initializeToggledShapeTweenColors() {
     final Color? toggledShapeColor =
         _themeData.toggledItemColor != Colors.transparent
-            ? _themeData.toggledItemColor
-            : null;
+        ? _themeData.toggledItemColor
+        : null;
 
     _forwardToggledShapeColorTween.end = toggledShapeColor;
     _forwardToggledShapeStrokeColorTween.begin = _themeData.layerStrokeColor;
     _forwardToggledShapeStrokeColorTween.end =
         _themeData.toggledItemStrokeColor != Colors.transparent
-            ? _themeData.toggledItemStrokeColor
-            : null;
+        ? _themeData.toggledItemStrokeColor
+        : null;
 
     _reverseToggledShapeColorTween.begin = toggledShapeColor;
     _reverseToggledShapeStrokeColorTween.begin =
         _themeData.toggledItemStrokeColor != Colors.transparent
-            ? _themeData.toggledItemStrokeColor
-            : null;
+        ? _themeData.toggledItemStrokeColor
+        : null;
     _reverseToggledShapeStrokeColorTween.end = _themeData.layerStrokeColor;
   }
 
@@ -2662,8 +2646,9 @@ class _RenderGeoJSONLayer extends RenderStack
         _controller.shapeLayerOffset,
         _controller.shapeLayerSizeFactor,
       );
-      final Offset center =
-          _getShapeBounds(_controller.shapeLayerSizeFactor).center;
+      final Offset center = _getShapeBounds(
+        _controller.shapeLayerSizeFactor,
+      ).center;
       _controller.shapeLayerOffset +=
           center + _controller.shapeLayerOffset - focalPoint;
     }
@@ -2687,21 +2672,19 @@ class _RenderGeoJSONLayer extends RenderStack
       for (int j = 0; j < rawPointsLength; j++) {
         rawPoints = mapModel.rawPoints[j];
         pointsLength = rawPoints.length;
-        pixelPoints =
-            mapModel.pixelPoints![j] = List<Offset>.filled(
-              pointsLength,
-              Offset.zero,
-            );
+        pixelPoints = mapModel.pixelPoints![j] = List<Offset>.filled(
+          pointsLength,
+          Offset.zero,
+        );
         for (int k = 0; k < pointsLength; k++) {
           coordinate = rawPoints[k];
-          point =
-              pixelPoints[k] = pixelFromLatLng(
-                coordinate[1],
-                coordinate[0],
-                _size,
-                _controller.shapeLayerOffset,
-                _controller.shapeLayerSizeFactor,
-              );
+          point = pixelPoints[k] = pixelFromLatLng(
+            coordinate[1],
+            coordinate[0],
+            _size,
+            _controller.shapeLayerOffset,
+            _controller.shapeLayerSizeFactor,
+          );
           if (k == 0) {
             shapePath.moveTo(point.dx, point.dy);
           } else {
@@ -2754,13 +2737,13 @@ class _RenderGeoJSONLayer extends RenderStack
 
     if ((_state.widget.bubbleTooltipBuilder != null || hasBubbleHoverColor) &&
         mapModel.bubbleRadius != null) {
-      mapModel.bubblePath =
-          Path()..addOval(
-            Rect.fromCircle(
-              center: mapModel.shapePathCenter!,
-              radius: mapModel.bubbleRadius!,
-            ),
-          );
+      mapModel.bubblePath = Path()
+        ..addOval(
+          Rect.fromCircle(
+            center: mapModel.shapePathCenter!,
+            radius: mapModel.bubbleRadius!,
+          ),
+        );
     }
   }
 
@@ -2907,11 +2890,10 @@ class _RenderGeoJSONLayer extends RenderStack
     // the ScaleGestureRecognizer for the web platform alone
     if (!_initailPinchZooming && kIsWeb) {
       _scaleGestureRecognizer.dispose();
-      _scaleGestureRecognizer =
-          ScaleGestureRecognizer()
-            ..onStart = _handleScaleStart
-            ..onUpdate = _handleScaleUpdate
-            ..onEnd = _handleScaleEnd;
+      _scaleGestureRecognizer = ScaleGestureRecognizer()
+        ..onStart = _handleScaleStart
+        ..onUpdate = _handleScaleUpdate
+        ..onEnd = _handleScaleEnd;
       _initailPinchZooming = true;
     }
   }
@@ -2979,8 +2961,8 @@ class _RenderGeoJSONLayer extends RenderStack
     double distance,
     double frictionCoefficient,
   ) {
-    final int duration =
-        (log(10.0 / distance) / log(frictionCoefficient / 100)).round();
+    final int duration = (log(10.0 / distance) / log(frictionCoefficient / 100))
+        .round();
     final int durationInMs = duration * 650;
     return Duration(milliseconds: durationInMs < 350 ? 350 : durationInMs);
   }
@@ -3054,10 +3036,9 @@ class _RenderGeoJSONLayer extends RenderStack
         globalFocalPoint: globalFocalPoint,
         previousZoomLevel: _currentZoomLevel,
         newZoomLevel: newZoomLevel,
-        previousVisibleBounds:
-            _zoomDetails != null
-                ? _zoomDetails!.newVisibleBounds
-                : _controller.visibleLatLngBounds,
+        previousVisibleBounds: _zoomDetails != null
+            ? _zoomDetails!.newVisibleBounds
+            : _controller.visibleLatLngBounds,
         newVisibleBounds: newVisibleLatLngBounds,
         focalLatLng: focalLatLng ?? getFocalLatLng(newVisibleLatLngBounds),
       );
@@ -3098,10 +3079,9 @@ class _RenderGeoJSONLayer extends RenderStack
         globalFocalPoint: localToGlobal(downPoint),
         previousZoomLevel: _currentZoomLevel,
         newZoomLevel: newZoomLevel,
-        previousVisibleBounds:
-            _zoomDetails != null
-                ? _zoomDetails!.newVisibleBounds
-                : _controller.visibleLatLngBounds,
+        previousVisibleBounds: _zoomDetails != null
+            ? _zoomDetails!.newVisibleBounds
+            : _controller.visibleLatLngBounds,
         newVisibleBounds: newVisibleLatLngBounds,
         focalLatLng: getFocalLatLng(newVisibleLatLngBounds),
       );
@@ -3144,10 +3124,9 @@ class _RenderGeoJSONLayer extends RenderStack
       localFocalPoint: localFocalPoint,
       zoomLevel: _zoomPanBehavior!.zoomLevel,
       delta: delta,
-      previousVisibleBounds:
-          _panDetails != null
-              ? _panDetails!.newVisibleBounds
-              : _controller.visibleLatLngBounds,
+      previousVisibleBounds: _panDetails != null
+          ? _panDetails!.newVisibleBounds
+          : _controller.visibleLatLngBounds,
       newVisibleBounds: newVisibleLatLngBounds,
       focalLatLng: newLatLng,
     );
@@ -3304,10 +3283,9 @@ class _RenderGeoJSONLayer extends RenderStack
       localFocalPoint: localFocalPoint,
       zoomLevel: _zoomPanBehavior!.zoomLevel,
       delta: delta,
-      previousVisibleBounds:
-          _panDetails != null
-              ? _panDetails!.newVisibleBounds
-              : _controller.visibleLatLngBounds,
+      previousVisibleBounds: _panDetails != null
+          ? _panDetails!.newVisibleBounds
+          : _controller.visibleLatLngBounds,
       newVisibleBounds: newVisibleLatLngBounds,
       focalLatLng: getFocalLatLng(newVisibleLatLngBounds),
     );
@@ -3913,9 +3891,9 @@ class _RenderGeoJSONLayer extends RenderStack
 
       final Color shapeColor =
           (_currentSelectedItem != null &&
-                  _currentSelectedItem!.actualIndex == model.actualIndex)
-              ? _themeData.selectionColor!
-              : getActualShapeColor(model);
+              _currentSelectedItem!.actualIndex == model.actualIndex)
+          ? _themeData.selectionColor!
+          : getActualShapeColor(model);
       _forwardToggledShapeColorTween.begin = shapeColor;
       _reverseToggledShapeColorTween.end = shapeColor;
       _state.toggleAnimationController.forward(from: 0);
@@ -4059,10 +4037,9 @@ class _RenderGeoJSONLayer extends RenderStack
       _controller.applyTransform(context, offset);
       final bool hasToggledIndices = _controller.toggledIndices.isNotEmpty;
       final Paint fillPaint = Paint()..isAntiAlias = true;
-      final Paint strokePaint =
-          Paint()
-            ..isAntiAlias = true
-            ..style = PaintingStyle.stroke;
+      final Paint strokePaint = Paint()
+        ..isAntiAlias = true
+        ..style = PaintingStyle.stroke;
       final bool hasPrevSelectedItem =
           _prevSelectedItem != null &&
           !_controller.wasToggled(_prevSelectedItem!);
@@ -4081,29 +4058,29 @@ class _RenderGeoJSONLayer extends RenderStack
         }
 
         if (hasPrevSelectedItem && _prevSelectedItem!.primaryKey == key) {
-          fillPaint.color =
-              _reverseSelectionColorTween.evaluate(_selectionColorAnimation)!;
+          fillPaint.color = _reverseSelectionColorTween.evaluate(
+            _selectionColorAnimation,
+          )!;
           strokePaint
-            ..color =
-                _reverseSelectionStrokeColorTween.evaluate(
-                  _selectionColorAnimation,
-                )!
+            ..color = _reverseSelectionStrokeColorTween.evaluate(
+              _selectionColorAnimation,
+            )!
             ..strokeWidth = _themeData.selectionStrokeWidth;
         } else if (_previousHoverItem != null &&
             _previousHoverItem!.primaryKey == key &&
             !_controller.wasToggled(_previousHoverItem!) &&
             _previousHoverItem != _currentHoverItem) {
-          fillPaint.color =
-              _themeData.shapeHoverColor != Colors.transparent
-                  ? (_reverseHoverColorTween.evaluate(_hoverColorAnimation) ??
-                      getActualShapeColor(model))
-                  : getActualShapeColor(model);
+          fillPaint.color = _themeData.shapeHoverColor != Colors.transparent
+              ? (_reverseHoverColorTween.evaluate(_hoverColorAnimation) ??
+                    getActualShapeColor(model))
+              : getActualShapeColor(model);
 
           if (_themeData.shapeHoverStrokeWidth! > 0.0 &&
               _themeData.shapeHoverStrokeColor != Colors.transparent) {
             strokePaint
-              ..color =
-                  _reverseHoverStrokeColorTween.evaluate(_hoverColorAnimation)!
+              ..color = _reverseHoverStrokeColorTween.evaluate(
+                _hoverColorAnimation,
+              )!
               ..strokeWidth = _themeData.layerStrokeWidth;
           } else {
             strokePaint
@@ -4142,12 +4119,9 @@ class _RenderGeoJSONLayer extends RenderStack
     fillPaint.style = PaintingStyle.fill;
     if (_legend != null && _legend!.source == MapElement.shape) {
       if (_controller.currentToggledItemIndex == model.legendMapperIndex) {
-        final Color? shapeColor =
-            _controller.wasToggled(model)
-                ? _forwardToggledShapeColorTween.evaluate(_toggleShapeAnimation)
-                : _reverseToggledShapeColorTween.evaluate(
-                  _toggleShapeAnimation,
-                );
+        final Color? shapeColor = _controller.wasToggled(model)
+            ? _forwardToggledShapeColorTween.evaluate(_toggleShapeAnimation)
+            : _reverseToggledShapeColorTween.evaluate(_toggleShapeAnimation);
         // Set tween color to the shape based on the currently tapped
         // legend item. If the legend item is toggled, then the
         // [_forwardToggledShapeColorTween] return. If the legend item is
@@ -4174,24 +4148,22 @@ class _RenderGeoJSONLayer extends RenderStack
   ) {
     if (_legend != null && _legend!.source == MapElement.shape) {
       if (_controller.currentToggledItemIndex == model.legendMapperIndex) {
-        final Color? shapeStrokeColor =
-            _controller.wasToggled(model)
-                ? _forwardToggledShapeStrokeColorTween.evaluate(
-                  _toggleShapeAnimation,
-                )
-                : _reverseToggledShapeStrokeColorTween.evaluate(
-                  _toggleShapeAnimation,
-                );
+        final Color? shapeStrokeColor = _controller.wasToggled(model)
+            ? _forwardToggledShapeStrokeColorTween.evaluate(
+                _toggleShapeAnimation,
+              )
+            : _reverseToggledShapeStrokeColorTween.evaluate(
+                _toggleShapeAnimation,
+              );
         // Set tween color to the shape stroke based on the currently
         // tapped legend item. If the legend item is toggled, then the
         // [_forwardToggledShapeStrokeColorTween] return. If the legend item is
         // un-toggled, then the [_reverseToggledShapeStrokeColorTween] return.
         strokePaint
           ..color = shapeStrokeColor ?? Colors.transparent
-          ..strokeWidth =
-              _controller.wasToggled(model)
-                  ? _themeData.toggledItemStrokeWidth!
-                  : _themeData.layerStrokeWidth;
+          ..strokeWidth = _controller.wasToggled(model)
+              ? _themeData.toggledItemStrokeWidth!
+              : _themeData.layerStrokeWidth;
         return;
       } else if (hasToggledIndices && _controller.wasToggled(model)) {
         // Set toggled stroke color to the previously toggled shapes.
@@ -4215,8 +4187,9 @@ class _RenderGeoJSONLayer extends RenderStack
   }
 
   double _getIntrinsicStrokeWidth(double strokeWidth) {
-    return strokeWidth /=
-        _controller.gesture == Gesture.scale ? _controller.localScale : 1;
+    return strokeWidth /= _controller.gesture == Gesture.scale
+        ? _controller.localScale
+        : 1;
   }
 
   void _drawSelectedShape(
@@ -4226,15 +4199,15 @@ class _RenderGeoJSONLayer extends RenderStack
   ) {
     if (_currentSelectedItem != null &&
         !_controller.wasToggled(_currentSelectedItem!)) {
-      fillPaint.color =
-          _forwardSelectionColorTween!.evaluate(_selectionColorAnimation)!;
+      fillPaint.color = _forwardSelectionColorTween!.evaluate(
+        _selectionColorAnimation,
+      )!;
       context.canvas.drawPath(_currentSelectedItem!.shapePath!, fillPaint);
       if (_themeData.selectionStrokeWidth > 0.0) {
         strokePaint
-          ..color =
-              _forwardSelectionStrokeColorTween.evaluate(
-                _selectionColorAnimation,
-              )!
+          ..color = _forwardSelectionStrokeColorTween.evaluate(
+            _selectionColorAnimation,
+          )!
           ..strokeWidth = _getIntrinsicStrokeWidth(
             _themeData.selectionStrokeWidth,
           );
@@ -4249,16 +4222,16 @@ class _RenderGeoJSONLayer extends RenderStack
     Paint strokePaint,
   ) {
     if (_currentHoverItem != null) {
-      fillPaint.color =
-          _themeData.shapeHoverColor != Colors.transparent
-              ? _forwardHoverColorTween.evaluate(_hoverColorAnimation)!
-              : getActualShapeColor(_currentHoverItem!);
+      fillPaint.color = _themeData.shapeHoverColor != Colors.transparent
+          ? _forwardHoverColorTween.evaluate(_hoverColorAnimation)!
+          : getActualShapeColor(_currentHoverItem!);
       context.canvas.drawPath(_currentHoverItem!.shapePath!, fillPaint);
       if (_themeData.shapeHoverStrokeWidth! > 0.0 &&
           _themeData.shapeHoverStrokeColor != Colors.transparent) {
         strokePaint
-          ..color =
-              _forwardHoverStrokeColorTween.evaluate(_hoverColorAnimation)!
+          ..color = _forwardHoverStrokeColorTween.evaluate(
+            _hoverColorAnimation,
+          )!
           ..strokeWidth = _getIntrinsicStrokeWidth(
             _themeData.shapeHoverStrokeWidth!,
           );

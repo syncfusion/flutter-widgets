@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../common/callbacks.dart';
@@ -782,12 +782,11 @@ class RenderDateTimeCategoryAxis extends RenderChartAxis {
     final bool isRtl = textDirection == TextDirection.rtl;
     num niceInterval = visibleInterval;
     final List<String> split = niceInterval.toString().split('.');
-    niceInterval =
-        split.length >= 2
-            ? split[1].length == 1 && split[1] == '0'
-                ? niceInterval.floor()
-                : niceInterval.ceil()
-            : niceInterval;
+    niceInterval = split.length >= 2
+        ? split[1].length == 1 && split[1] == '0'
+              ? niceInterval.floor()
+              : niceInterval.ceil()
+        : niceInterval;
     final num visibleMinimum = visibleRange!.minimum;
     final num visibleMaximum = visibleRange!.maximum;
     num current = visibleMinimum.ceil();
@@ -928,14 +927,12 @@ class RenderDateTimeCategoryAxis extends RenderChartAxis {
         if (plotBand.isVisible) {
           final dynamic actualStart = plotBand.start;
           final dynamic actualEnd = plotBand.end;
-          final num min =
-              actualStart != null
-                  ? _handleValueType(actualStart)
-                  : visibleRange!.minimum;
-          num max =
-              actualEnd != null
-                  ? _handleValueType(actualEnd)
-                  : visibleRange!.maximum;
+          final num min = actualStart != null
+              ? _handleValueType(actualStart)
+              : visibleRange!.minimum;
+          num max = actualEnd != null
+              ? _handleValueType(actualEnd)
+              : visibleRange!.maximum;
 
           num extent;
           if (plotBand.isRepeatable) {
@@ -1024,11 +1021,10 @@ class RenderDateTimeCategoryAxis extends RenderChartAxis {
           a.level.compareTo(b.level),
     );
 
-    final void Function(AxisMultilevelLabel label) add =
-        invertElementsOrder
-            ? (AxisMultilevelLabel label) =>
-                visibleMultilevelLabels.insert(0, label)
-            : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
+    final void Function(AxisMultilevelLabel label) add = invertElementsOrder
+        ? (AxisMultilevelLabel label) =>
+              visibleMultilevelLabels.insert(0, label)
+        : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
 
     final int labelsLength = _multilevelLabels.length;
     final TextStyle textStyle = chartThemeData!.axisMultiLevelLabelTextStyle!

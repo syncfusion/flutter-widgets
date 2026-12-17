@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart' as core;
 
 import '../../linear_gauge/utils/enum.dart';
@@ -15,17 +15,17 @@ class RenderLinearShapePointer extends RenderLinearPointerBase {
     ValueChanged<double>? onChanged,
     ValueChanged<double>? onChangeStart,
     ValueChanged<double>? onChangeEnd,
-    required Color color,
-    required Color borderColor,
-    required double borderWidth,
-    required double width,
-    required double height,
+    required this._color,
+    required this._borderColor,
+    required this._borderWidth,
+    required this._width,
+    required this._height,
     required double offset,
     required LinearElementPosition position,
-    required LinearShapePointerType shapeType,
-    required double elevation,
-    required LinearGaugeOrientation orientation,
-    required Color elevationColor,
+    required LinearShapePointerType this._shapeType,
+    required this._elevation,
+    required LinearGaugeOrientation this._orientation,
+    required this._elevationColor,
     required LinearMarkerAlignment markerAlignment,
     required bool isMirrored,
     required bool isAxisInversed,
@@ -33,16 +33,7 @@ class RenderLinearShapePointer extends RenderLinearPointerBase {
     VoidCallback? onAnimationCompleted,
     required LinearMarkerDragBehavior dragBehavior,
     AnimationController? animationController,
-  }) : _color = color,
-       _borderColor = borderColor,
-       _borderWidth = borderWidth,
-       _shapeType = shapeType,
-       _elevation = elevation,
-       _orientation = orientation,
-       _elevationColor = elevationColor,
-       _width = width,
-       _height = height,
-       super(
+  }) : super(
          value: value,
          onChanged: onChanged,
          onChangeStart: onChangeStart,

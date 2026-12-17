@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../base/symbology_base.dart';
 import '../../two_dimensional/qr_code_symbology.dart';
 import '../../utils/enum.dart';
@@ -22,20 +23,12 @@ class QRCodeRenderer extends SymbologyRenderer {
     }
 
     // ignore: unnecessary_null_comparison
-    if (_qrCodeSymbology.errorCorrectionLevel != null) {
-      _errorCorrectionLevel = _qrCodeSymbology.errorCorrectionLevel;
-      _isUserMentionedErrorCorrectionLevel = true;
-    } else {
-      _isUserMentionedErrorCorrectionLevel = false;
-    }
+    _errorCorrectionLevel = _qrCodeSymbology.errorCorrectionLevel;
+    _isUserMentionedErrorCorrectionLevel = true;
 
     // ignore: unnecessary_null_comparison
-    if (_qrCodeSymbology.inputMode != null) {
-      _inputMode = _qrCodeSymbology.inputMode;
-      _isUserMentionedMode = true;
-    } else {
-      _isUserMentionedMode = false;
-    }
+    _inputMode = _qrCodeSymbology.inputMode;
+    _isUserMentionedMode = true;
   }
 
   /// Specifies the qr code symbology

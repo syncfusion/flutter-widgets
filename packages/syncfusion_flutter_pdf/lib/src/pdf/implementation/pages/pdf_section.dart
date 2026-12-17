@@ -52,10 +52,9 @@ class PdfSection implements IPdfWrapper {
     );
     _helper._section![PdfDictionaryProperties.kids] = _helper.pageReferences;
     _helper.pdfDocument = document;
-    _helper.settings =
-        settings != null
-            ? PdfPageSettingsHelper.getHelper(settings).clone()
-            : PdfPageSettingsHelper.getHelper(document!.pageSettings).clone();
+    _helper.settings = settings != null
+        ? PdfPageSettingsHelper.getHelper(settings).clone()
+        : PdfPageSettingsHelper.getHelper(document!.pageSettings).clone();
   }
 
   /// Event rises when the new page has been added
@@ -278,30 +277,27 @@ class PdfSectionHelper {
   ]) {
     if (document == null) {
       if (parent != null) {
-        final PdfDocument? pdfDocument =
-            PdfSectionCollectionHelper.getHelper(parent!).document;
+        final PdfDocument? pdfDocument = PdfSectionCollectionHelper.getHelper(
+          parent!,
+        ).document;
         return getActualBounds(page, includeMargins, pdfDocument);
       } else {
-        final PdfSize size =
-            includeMargins
-                ? PdfSize.fromSize(
-                  PdfPageSettingsHelper.getHelper(
-                    base.pageSettings,
-                  ).getActualSize(),
-                )
-                : base.pageSettings.size as PdfSize;
+        final PdfSize size = includeMargins
+            ? PdfSize.fromSize(
+                PdfPageSettingsHelper.getHelper(
+                  base.pageSettings,
+                ).getActualSize(),
+              )
+            : base.pageSettings.size as PdfSize;
         final double left = includeMargins ? base.pageSettings.margins.left : 0;
         final double top = includeMargins ? base.pageSettings.margins.top : 0;
         return PdfRectangle(left, top, size.width, size.height);
       }
     } else {
       final PdfRectangle bounds = PdfRectangle.empty;
-      final Size size =
-          includeMargins
-              ? base.pageSettings.size
-              : PdfPageSettingsHelper.getHelper(
-                base.pageSettings,
-              ).getActualSize();
+      final Size size = includeMargins
+          ? base.pageSettings.size
+          : PdfPageSettingsHelper.getHelper(base.pageSettings).getActualSize();
       bounds.width = size.width;
       bounds.height = size.height;
       final double left = getLeftIndentWidth(document, page, includeMargins);
@@ -329,23 +325,20 @@ class PdfSectionHelper {
     double value = includeMargins ? base.pageSettings.margins.left : 0;
     final double templateWidth =
         PdfDocumentTemplateHelper.getHelper(base.template).getLeft(page) != null
-            ? PdfDocumentTemplateHelper.getHelper(
-              base.template,
-            ).getLeft(page)!.width
-            : 0;
+        ? PdfDocumentTemplateHelper.getHelper(
+            base.template,
+          ).getLeft(page)!.width
+        : 0;
     final double docTemplateWidth =
         PdfDocumentTemplateHelper.getHelper(document.template).getLeft(page) !=
-                null
-            ? PdfDocumentTemplateHelper.getHelper(
-              document.template,
-            ).getLeft(page)!.width
-            : 0;
-    value +=
-        base.template.leftTemplate
-            ? (templateWidth >= docTemplateWidth
-                ? templateWidth
-                : docTemplateWidth)
-            : templateWidth;
+            null
+        ? PdfDocumentTemplateHelper.getHelper(
+            document.template,
+          ).getLeft(page)!.width
+        : 0;
+    value += base.template.leftTemplate
+        ? (templateWidth >= docTemplateWidth ? templateWidth : docTemplateWidth)
+        : templateWidth;
     return value;
   }
 
@@ -358,23 +351,22 @@ class PdfSectionHelper {
     double value = includeMargins ? base.pageSettings.margins.top : 0;
     final double templateHeight =
         PdfDocumentTemplateHelper.getHelper(base.template).getTop(page) != null
-            ? PdfDocumentTemplateHelper.getHelper(
-              base.template,
-            ).getTop(page)!.height
-            : 0;
+        ? PdfDocumentTemplateHelper.getHelper(
+            base.template,
+          ).getTop(page)!.height
+        : 0;
     final double docTemplateHeight =
         PdfDocumentTemplateHelper.getHelper(document.template).getTop(page) !=
-                null
-            ? PdfDocumentTemplateHelper.getHelper(
-              document.template,
-            ).getTop(page)!.height
-            : 0;
-    value +=
-        base.template.topTemplate
-            ? (templateHeight >= docTemplateHeight
-                ? templateHeight
-                : docTemplateHeight)
-            : templateHeight;
+            null
+        ? PdfDocumentTemplateHelper.getHelper(
+            document.template,
+          ).getTop(page)!.height
+        : 0;
+    value += base.template.topTemplate
+        ? (templateHeight >= docTemplateHeight
+              ? templateHeight
+              : docTemplateHeight)
+        : templateHeight;
     return value;
   }
 
@@ -387,24 +379,21 @@ class PdfSectionHelper {
     double value = includeMargins ? base.pageSettings.margins.right : 0;
     final double templateWidth =
         PdfDocumentTemplateHelper.getHelper(base.template).getRight(page) !=
-                null
-            ? PdfDocumentTemplateHelper.getHelper(
-              base.template,
-            ).getRight(page)!.width
-            : 0;
+            null
+        ? PdfDocumentTemplateHelper.getHelper(
+            base.template,
+          ).getRight(page)!.width
+        : 0;
     final double docTemplateWidth =
         PdfDocumentTemplateHelper.getHelper(document.template).getRight(page) !=
-                null
-            ? PdfDocumentTemplateHelper.getHelper(
-              document.template,
-            ).getRight(page)!.width
-            : 0;
-    value +=
-        base.template.rightTemplate
-            ? (templateWidth >= docTemplateWidth
-                ? templateWidth
-                : docTemplateWidth)
-            : templateWidth;
+            null
+        ? PdfDocumentTemplateHelper.getHelper(
+            document.template,
+          ).getRight(page)!.width
+        : 0;
+    value += base.template.rightTemplate
+        ? (templateWidth >= docTemplateWidth ? templateWidth : docTemplateWidth)
+        : templateWidth;
     return value;
   }
 
@@ -417,26 +406,25 @@ class PdfSectionHelper {
     double value = includeMargins ? base.pageSettings.margins.bottom : 0;
     final double templateHeight =
         PdfDocumentTemplateHelper.getHelper(base.template).getBottom(page) !=
-                null
-            ? PdfDocumentTemplateHelper.getHelper(
-              base.template,
-            ).getBottom(page)!.height
-            : 0;
+            null
+        ? PdfDocumentTemplateHelper.getHelper(
+            base.template,
+          ).getBottom(page)!.height
+        : 0;
     final double docTemplateHeight =
         PdfDocumentTemplateHelper.getHelper(
-                  document.template,
-                ).getBottom(page) !=
-                null
-            ? PdfDocumentTemplateHelper.getHelper(
               document.template,
-            ).getBottom(page)!.height
-            : 0;
-    value +=
-        base.template.bottomTemplate
-            ? (templateHeight >= docTemplateHeight
-                ? templateHeight
-                : docTemplateHeight)
-            : templateHeight;
+            ).getBottom(page) !=
+            null
+        ? PdfDocumentTemplateHelper.getHelper(
+            document.template,
+          ).getBottom(page)!.height
+        : 0;
+    value += base.template.bottomTemplate
+        ? (templateHeight >= docTemplateHeight
+              ? templateHeight
+              : docTemplateHeight)
+        : templateHeight;
     return value;
   }
 
@@ -610,8 +598,9 @@ class PdfSectionHelper {
         );
       }
     } else if (base.template.stamp) {
-      final List<Object> list =
-          PdfObjectCollectionHelper.getHelper(document.template.stamps).list;
+      final List<Object> list = PdfObjectCollectionHelper.getHelper(
+        document.template.stamps,
+      ).list;
       for (int i = 0; i < list.length; i++) {
         final PdfPageTemplateElement template =
             list[i] as PdfPageTemplateElement;
@@ -671,8 +660,9 @@ class PdfSectionHelper {
         );
       }
     } else {
-      final List<Object> list =
-          PdfObjectCollectionHelper.getHelper(base.template.stamps).list;
+      final List<Object> list = PdfObjectCollectionHelper.getHelper(
+        base.template.stamps,
+      ).list;
       for (int i = 0; i < list.length; i++) {
         final PdfPageTemplateElement temp = list[i] as PdfPageTemplateElement;
         if (temp.foreground == foreground) {

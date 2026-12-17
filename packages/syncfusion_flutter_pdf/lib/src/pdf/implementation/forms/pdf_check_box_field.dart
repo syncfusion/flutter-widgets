@@ -272,10 +272,9 @@ class PdfCheckBoxFieldHelper extends PdfCheckFieldBaseHelper {
   String? _enableItems(bool check, String? value) {
     if (checkBoxField.items != null && checkBoxField.items!.count > 0) {
       (checkBoxField.items![defaultIndex] as PdfCheckBoxItem).checked = check;
-      final PdfDictionary? dic =
-          PdfFieldItemHelper.getHelper(
-            checkBoxField.items![defaultIndex],
-          ).dictionary;
+      final PdfDictionary? dic = PdfFieldItemHelper.getHelper(
+        checkBoxField.items![defaultIndex],
+      ).dictionary;
       if (dic != null) {
         value = getItemValue(dic, crossTable);
       }
@@ -352,10 +351,9 @@ class PdfCheckBoxFieldHelper extends PdfCheckFieldBaseHelper {
   @override
   void draw() {
     super.draw();
-    PdfCheckFieldState state =
-        checkBoxField.isChecked
-            ? PdfCheckFieldState.checked
-            : PdfCheckFieldState.unchecked;
+    PdfCheckFieldState state = checkBoxField.isChecked
+        ? PdfCheckFieldState.checked
+        : PdfCheckFieldState.unchecked;
     if (!isLoadedField) {
       final PaintParams params = PaintParams(
         bounds: checkBoxField.bounds,
@@ -396,10 +394,9 @@ class PdfCheckBoxFieldHelper extends PdfCheckFieldBaseHelper {
         for (int i = 0; i < kids!.count; ++i) {
           final PdfCheckBoxItem item =
               checkBoxField._items![i] as PdfCheckBoxItem;
-          state =
-              item.checked
-                  ? PdfCheckFieldState.checked
-                  : PdfCheckFieldState.unchecked;
+          state = item.checked
+              ? PdfCheckFieldState.checked
+              : PdfCheckFieldState.unchecked;
           if (item.page != null) {
             drawStateItem(item.page!.graphics, state, null, item);
           }
@@ -440,9 +437,11 @@ abstract class PdfCheckFieldBase extends PdfField {
     } else {
       if (_style != value) {
         _style = value;
-        WidgetAnnotationHelper.getHelper(_checkBaseHelper.widget!)
-            .widgetAppearance!
-            .normalCaption = _checkBaseHelper.styleToString(_style);
+        WidgetAnnotationHelper.getHelper(
+          _checkBaseHelper.widget!,
+        ).widgetAppearance!.normalCaption = _checkBaseHelper.styleToString(
+          _style,
+        );
       }
     }
   }
@@ -849,11 +848,13 @@ class PdfCheckFieldBaseHelper extends PdfFieldHelper {
         }
       } else {
         (widget[PdfDictionaryProperties.mk]!
-            as PdfDictionary)[PdfDictionaryProperties.ca] = PdfString(style);
+            as PdfDictionary)[PdfDictionaryProperties.ca] = PdfString(
+          style,
+        );
       }
-      WidgetAnnotationHelper.getHelper(checkField._checkBaseHelper.widget!)
-          .widgetAppearance!
-          .normalCaption = style;
+      WidgetAnnotationHelper.getHelper(
+        checkField._checkBaseHelper.widget!,
+      ).widgetAppearance!.normalCaption = style;
     }
   }
 
@@ -910,8 +911,9 @@ class PdfRadioButtonListItem extends PdfCheckFieldBase {
     this.value = value;
     _radioButtonListItemHelper.dictionary!.beginSave =
         _radioButtonListItemHelper.dictionaryBeginSave;
-    WidgetAnnotationHelper.getHelper(_radioButtonListItemHelper.widget!)
-        .beginSave = _radioButtonListItemHelper._widgetSave;
+    WidgetAnnotationHelper.getHelper(
+      _radioButtonListItemHelper.widget!,
+    ).beginSave = _radioButtonListItemHelper._widgetSave;
     style = PdfCheckBoxStyle.circle;
   }
 
@@ -951,10 +953,9 @@ class PdfRadioButtonListItem extends PdfCheckFieldBase {
 
   /// Gets the form of the field.{Read-Only}
   @override
-  PdfForm? get form =>
-      (_radioButtonListItemHelper._field != null)
-          ? _radioButtonListItemHelper._field!.form
-          : null;
+  PdfForm? get form => (_radioButtonListItemHelper._field != null)
+      ? _radioButtonListItemHelper._field!.form
+      : null;
 
   @override
   set style(PdfCheckBoxStyle value) {
@@ -963,8 +964,9 @@ class PdfRadioButtonListItem extends PdfCheckFieldBase {
       if (PdfFormHelper.getHelper(form!).needAppearances == false) {
         PdfFieldHelper.getHelper(_radioButtonListItemHelper._field!).changed =
             true;
-        PdfFieldHelper.getHelper(_radioButtonListItemHelper._field!)
-            .fieldChanged = true;
+        PdfFieldHelper.getHelper(
+          _radioButtonListItemHelper._field!,
+        ).fieldChanged = true;
       }
     } else {
       if (super.style != value) {

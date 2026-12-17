@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
+
 import '../plot_band.dart';
 import '../utils/enum.dart';
 import '../utils/helper.dart';
@@ -287,10 +288,9 @@ class _RenderSparkBarChart extends RenderSparkChart {
     diffX = diffX == 0 ? 1 : diffX;
 
     _segments = <Rect>[];
-    final double xInterval =
-        dataPoints!.length > 1
-            ? dataPoints![1].x.toDouble() - dataPoints![0].x.toDouble()
-            : dataPoints!.length.toDouble();
+    final double xInterval = dataPoints!.length > 1
+        ? dataPoints![1].x.toDouble() - dataPoints![0].x.toDouble()
+        : dataPoints!.length.toDouble();
     const double columnSpace = 0.5; // Default space for column and winloss
     const double space = columnSpace * 2;
     final double? axisBaseValue = minY! < 0 ? minY : 0;
@@ -312,18 +312,17 @@ class _RenderSparkBarChart extends RenderSparkChart {
       visibleXPoint =
           (((x - minX!) / xInterval) * (columnWidth + space)) + (space / 2);
       columnHeight = (areaSize!.height / diffY!) * (y - axisBaseValue);
-      currentColumnHeight =
-          (y == axisBaseValue && y > axisCrossesAt)
-              ? ((dataPoints!.length != 1 && diffY != 1)
-                      ? (areaSize!.height / diffY!) * axisBaseValue
-                      : (columnHeight.toInt() | 1))
-                  .toDouble()
-              : (y == maxY &&
-                  y < axisCrossesAt &&
-                  dataPoints!.length != 1 &&
-                  diffY != 1)
-              ? (areaSize!.height / diffY!) * maxY!
-              : columnHeight;
+      currentColumnHeight = (y == axisBaseValue && y > axisCrossesAt)
+          ? ((dataPoints!.length != 1 && diffY != 1)
+                    ? (areaSize!.height / diffY!) * axisBaseValue
+                    : (columnHeight.toInt() | 1))
+                .toDouble()
+          : (y == maxY &&
+                y < axisCrossesAt &&
+                dataPoints!.length != 1 &&
+                diffY != 1)
+          ? (areaSize!.height / diffY!) * maxY!
+          : columnHeight;
       y2 = (areaSize!.height - currentColumnHeight).abs();
       top = (y2 > axisHeight!) ? axisHeight! : y2;
       rect = Rect.fromLTRB(
@@ -345,12 +344,11 @@ class _RenderSparkBarChart extends RenderSparkChart {
     final double minimumColumnValue = minY! < 0 ? minY! : 0;
     double? axisLineHeight =
         areaSize!.height - ((areaSize!.height / diffY!) * (-minY!));
-    axisLineHeight =
-        (minY! < 0 && maxY! <= 0)
-            ? 0
-            : (minY! < 0 && maxY! > 0)
-            ? axisHeight
-            : areaSize!.height;
+    axisLineHeight = (minY! < 0 && maxY! <= 0)
+        ? 0
+        : (minY! < 0 && maxY! > 0)
+        ? axisHeight
+        : areaSize!.height;
     if (value >= minimumColumnValue && value <= maxY!) {
       axisLineHeight =
           areaSize!.height -
@@ -372,10 +370,12 @@ class _RenderSparkBarChart extends RenderSparkChart {
     }
 
     final double height = areaSize!.height;
-    final double start =
-        (plotBand!.start ?? minY!) < minY! ? minY! : (plotBand!.start ?? minY!);
-    final double end =
-        (plotBand!.end ?? maxY!) > maxY! ? maxY! : (plotBand!.end ?? maxY!);
+    final double start = (plotBand!.start ?? minY!) < minY!
+        ? minY!
+        : (plotBand!.start ?? minY!);
+    final double end = (plotBand!.end ?? maxY!) > maxY!
+        ? maxY!
+        : (plotBand!.end ?? maxY!);
     final double baseValue = minY! < 0 ? minY! : 0;
     plotBandStartHeight = height - ((height / diffY!) * (start - baseValue));
     plotBandEndHeight = height - ((height / diffY!) * (end - baseValue));
@@ -385,11 +385,10 @@ class _RenderSparkBarChart extends RenderSparkChart {
   void _renderBarSeries(Canvas canvas, Offset offset) {
     Color currentColor;
     Paint paint;
-    final Paint strokePaint =
-        Paint()
-          ..color = borderColor ?? Colors.transparent
-          ..strokeWidth = borderWidth ?? 0
-          ..style = PaintingStyle.stroke;
+    final Paint strokePaint = Paint()
+      ..color = borderColor ?? Colors.transparent
+      ..strokeWidth = borderWidth ?? 0
+      ..style = PaintingStyle.stroke;
 
     Size size;
     double yPosition;
@@ -439,10 +438,9 @@ class _RenderSparkBarChart extends RenderSparkChart {
       if (labelDisplayMode != SparkChartLabelDisplayMode.none &&
           labelStyle != null) {
         size = getTextSize(dataLabels![i], labelStyle!);
-        yPosition =
-            dataPoints![i].y > 0
-                ? ((_segments![i].topCenter.dy + offset.dy) - size.height)
-                : (_segments![i].bottomCenter.dy + offset.dy);
+        yPosition = dataPoints![i].y > 0
+            ? ((_segments![i].topCenter.dy + offset.dy) - size.height)
+            : (_segments![i].bottomCenter.dy + offset.dy);
         dataPoints![i].dataLabelOffset = Offset(
           (offset.dx + _segments![i].topCenter.dx) - size.width / 2,
           yPosition,

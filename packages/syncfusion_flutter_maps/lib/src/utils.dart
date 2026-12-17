@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../maps.dart';
 import 'common.dart';
@@ -29,17 +29,18 @@ Color getSaturatedColor(Color color, [Color mix = Colors.black]) {
   return color == Colors.transparent
       ? color
       : Color.fromRGBO(
-        ((1 - factor) * (color.r * 255) + factor * (mix.r * 255)).toInt(),
-        ((1 - factor) * (color.g * 255) + factor * (mix.g * 255)).toInt(),
-        ((1 - factor) * (color.b * 255) + factor * (mix.b * 255)).toInt(),
-        1,
-      );
+          ((1 - factor) * (color.r * 255) + factor * (mix.r * 255)).toInt(),
+          ((1 - factor) * (color.g * 255) + factor * (mix.g * 255)).toInt(),
+          ((1 - factor) * (color.b * 255) + factor * (mix.b * 255)).toInt(),
+          1,
+        );
 }
 
 Size getBoxSize(BoxConstraints constraints) {
   final double width = constraints.hasBoundedWidth ? constraints.maxWidth : 300;
-  final double height =
-      constraints.hasBoundedHeight ? constraints.maxHeight : 300;
+  final double height = constraints.hasBoundedHeight
+      ? constraints.maxHeight
+      : 300;
   return Size(width, height);
 }
 
@@ -171,10 +172,9 @@ String getTrimText(
     if (isInsideLastLabel && nextTextHalfWidth != null) {
       width = painter.width + nextTextHalfWidth;
     } else {
-      width =
-          nextTextHalfWidth != null
-              ? painter.width / 2 + nextTextHalfWidth
-              : painter.width;
+      width = nextTextHalfWidth != null
+          ? painter.width / 2 + nextTextHalfWidth
+          : painter.width;
     }
   }
 
@@ -205,7 +205,9 @@ double getLayerSizeFactor(MapController controller) {
   return controller.layerType == LayerType.tile
       ? 1.0
       : (controller.shapeLayerSizeFactor *
-          (controller.gesture == Gesture.scale ? controller.localScale : 1.0));
+            (controller.gesture == Gesture.scale
+                ? controller.localScale
+                : 1.0));
 }
 
 MapProvider getSourceProvider(

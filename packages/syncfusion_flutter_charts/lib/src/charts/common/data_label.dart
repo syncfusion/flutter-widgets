@@ -1,7 +1,7 @@
 import 'dart:collection';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../axis/axis.dart';
@@ -742,10 +742,9 @@ class _CartesianDataLabelContainerState<T, D>
     ChartDataPointType position,
   ) {
     final DataLabelSettings settings = widget.settings;
-    final num value =
-        stackedYValues != null && !settings.showCumulativeValues
-            ? stackedYValues![pointIndex]
-            : yLists![yIndex][pointIndex];
+    final num value = stackedYValues != null && !settings.showCumulativeValues
+        ? stackedYValues![pointIndex]
+        : yLists![yIndex][pointIndex];
     final String formattedText = formatNumericValue(value, renderer!.yAxis);
     return _buildDataLabelText(formattedText, pointIndex);
   }
@@ -755,10 +754,9 @@ class _CartesianDataLabelContainerState<T, D>
     if (settings.color != null) {
       return settings.color!.withValues(alpha: settings.opacity);
     } else if (settings.useSeriesColor) {
-      final Color? pointColor =
-          renderer!.pointColors.isNotEmpty
-              ? renderer!.pointColors[dataPointIndex]
-              : null;
+      final Color? pointColor = renderer!.pointColors.isNotEmpty
+          ? renderer!.pointColors[dataPointIndex]
+          : null;
       return (pointColor ?? renderer!.color ?? renderer!.paletteColor)
           .withValues(alpha: settings.opacity);
     } else {
@@ -935,10 +933,9 @@ class _CartesianDataLabelContainerState<T, D>
           if (widget.builder != null) {
             callback = _dataLabelFromBuilder;
           } else {
-            callback =
-                widget.mapper != null
-                    ? _dataLabelFromMapper
-                    : _defaultDataLabel;
+            callback = widget.mapper != null
+                ? _dataLabelFromMapper
+                : _defaultDataLabel;
           }
           void Function(CartesianChartDataLabelPositioned child) add;
           if (widget.builder != null) {
@@ -1058,10 +1055,9 @@ class RenderCartesianDataLabelStack<T, D> extends RenderChartElementStack {
         return;
       }
 
-      final String text =
-          childCount > 0
-              ? ''
-              : (labels!.elementAt(selectedIndex).child as DataLabelText).text;
+      final String text = childCount > 0
+          ? ''
+          : (labels!.elementAt(selectedIndex).child as DataLabelText).text;
       series!.parent!.onDataLabelTapped!(
         DataLabelTapDetails(
           series!.index,
@@ -1150,12 +1146,11 @@ class RenderCartesianDataLabelStack<T, D> extends RenderChartElementStack {
               ..position = currentLabel.position;
         final CartesianChartDataLabelPositioned? nextLabel = currentLabel.next;
         if (nextLabel != null) {
-          nextLabelData =
-              ChartElementParentData()
-                ..x = nextLabel.x
-                ..y = nextLabel.y
-                ..dataPointIndex = nextLabel.dataPointIndex
-                ..position = nextLabel.position;
+          nextLabelData = ChartElementParentData()
+            ..x = nextLabel.x
+            ..y = nextLabel.y
+            ..dataPointIndex = nextLabel.dataPointIndex
+            ..position = nextLabel.position;
         }
         final DataLabelText details = currentLabel.child as DataLabelText;
         final Offset offset = _invokeDataLabelRender(
@@ -1532,11 +1527,10 @@ class RenderCartesianDataLabelStack<T, D> extends RenderChartElementStack {
       }
     } else if (labels != null) {
       final Paint fillPaint = Paint()..style = PaintingStyle.fill;
-      final Paint strokePaint =
-          Paint()
-            ..color = settings.borderColor
-            ..strokeWidth = settings.borderWidth
-            ..style = PaintingStyle.stroke;
+      final Paint strokePaint = Paint()
+        ..color = settings.borderColor
+        ..strokeWidth = settings.borderWidth
+        ..style = PaintingStyle.stroke;
       for (final CartesianChartDataLabelPositioned label in labels!) {
         if (label.offset.isNaN || !label.isVisible) {
           continue;
@@ -1544,8 +1538,9 @@ class RenderCartesianDataLabelStack<T, D> extends RenderChartElementStack {
 
         Color surfaceColor = series!.dataLabelSurfaceColor(label);
         final DataLabelText details = label.child as DataLabelText;
-        surfaceColor =
-            details.color == Colors.transparent ? surfaceColor : details.color;
+        surfaceColor = details.color == Colors.transparent
+            ? surfaceColor
+            : details.color;
         final TextStyle effectiveTextStyle = saturatedTextStyle(
           surfaceColor,
           details.textStyle,

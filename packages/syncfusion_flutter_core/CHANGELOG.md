@@ -2,6 +2,18 @@
 
 **General**
 
+* The compatible version of all our Flutter widgets has been updated to support Flutter SDK 3.50.
+
+## [35.1.23] - 11/24/2026
+
+**General**
+
+* Migrated all our Flutter widgets Material imports from the Flutter SDK to the standalone material_ui package.
+
+## [35.1.37] - 09/29/2026
+
+**General**
+
 *  The compatible version of all our Flutter widgets has been updated to Flutter SDK 3.47.
 
 ## [31.2.15] - 11/25/2025

@@ -82,8 +82,9 @@ class PdfFieldItem {
               );
               for (int i = 0; i < doc.pages.count; i++) {
                 final PdfPage loadedPage = doc.pages[i];
-                final PdfArray? lAnnots =
-                    PdfPageHelper.getHelper(loadedPage).obtainAnnotations();
+                final PdfArray? lAnnots = PdfPageHelper.getHelper(
+                  loadedPage,
+                ).obtainAnnotations();
                 if (lAnnots != null) {
                   for (int i = 0; i < lAnnots.count; i++) {
                     final IPdfPrimitive? holder = lAnnots[i];
@@ -106,8 +107,9 @@ class PdfFieldItem {
                   final IPdfPrimitive? itemPageDict = PdfCrossTable.dereference(
                     _helper.dictionary![PdfDictionaryProperties.p],
                   );
-                  final PdfDictionary pageDict =
-                      PdfPageHelper.getHelper(loadedPage).dictionary!;
+                  final PdfDictionary pageDict = PdfPageHelper.getHelper(
+                    loadedPage,
+                  ).dictionary!;
                   if (itemPageDict is PdfDictionary &&
                       itemPageDict == pageDict) {
                     _page = loadedPage;
@@ -125,8 +127,9 @@ class PdfFieldItem {
             );
             for (int i = 0; i < doc.pages.count; i++) {
               final PdfPage loadedPage = doc.pages[i];
-              final PdfArray? lAnnots =
-                  PdfPageHelper.getHelper(loadedPage).obtainAnnotations();
+              final PdfArray? lAnnots = PdfPageHelper.getHelper(
+                loadedPage,
+              ).obtainAnnotations();
               if (lAnnots != null) {
                 for (int i = 0; i < lAnnots.count; i++) {
                   final IPdfPrimitive? holder = lAnnots[i];
@@ -271,7 +274,7 @@ class PdfFieldItemHelper {
       if (name != null && name is PdfName) {
         check =
             (name.name ==
-                fieldHelper.getItemValue(dictionary!, fieldHelper.crossTable));
+            fieldHelper.getItemValue(dictionary!, fieldHelper.crossTable));
       }
     } else if (state is PdfName) {
       check = (state.name != PdfDictionaryProperties.off);

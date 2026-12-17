@@ -3,8 +3,8 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' hide Image;
 import 'package:intl/intl.dart' hide TextDirection;
+import 'package:material_ui/material_ui.dart' hide Image;
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -62,10 +62,9 @@ Widget buildChartWithTitle(
               decoration: BoxDecoration(
                 color: chartThemeData.titleBackgroundColor,
                 border: Border.all(
-                  color:
-                      title.borderWidth == 0
-                          ? Colors.transparent
-                          : title.borderColor,
+                  color: title.borderWidth == 0
+                      ? Colors.transparent
+                      : title.borderColor,
                   width: title.borderWidth,
                 ),
               ),
@@ -127,10 +126,9 @@ Offset _rotatePoint(Offset point, Offset center, double radius) {
 
 double factorFromValue(String? value) {
   if (value != null && value.isNotEmpty) {
-    final double? factor =
-        value.contains('%')
-            ? double.tryParse(value.replaceAll(RegExp('%'), ''))! / 100.0
-            : double.tryParse(value);
+    final double? factor = value.contains('%')
+        ? double.tryParse(value.replaceAll(RegExp('%'), ''))! / 100.0
+        : double.tryParse(value);
     return factor != null ? clampDouble(factor, 0.0, 1.0) : 0.0;
   }
   return 0.0;
@@ -303,10 +301,9 @@ void drawDashes(
     }
   } else {
     if (path == null && start != null && end != null) {
-      path =
-          Path()
-            ..moveTo(start.dx, start.dy)
-            ..lineTo(end.dx, end.dy);
+      path = Path()
+        ..moveTo(start.dx, start.dy)
+        ..lineTo(end.dx, end.dy);
     }
 
     if (path == null) {
@@ -401,9 +398,9 @@ Path strokePathFromRect(Rect? rect, double strokeWidth) {
 double? percentToValue(String? value, num size) {
   return value != null
       ? value.contains('%')
-          ? (size / 100) *
-              double.tryParse(value.replaceAll(RegExp('%'), ''))!.abs()
-          : double.tryParse(value)?.abs()
+            ? (size / 100) *
+                  double.tryParse(value.replaceAll(RegExp('%'), ''))!.abs()
+            : double.tryParse(value)?.abs()
       : null;
 }
 
@@ -580,14 +577,14 @@ String decimalLabelValue(num? value, [int? showDigits]) {
     value = double.parse(value.toStringAsFixed(showDigits ?? 3));
     value =
         (list[1] == '0' ||
-                list[1] == '00' ||
-                list[1] == '000' ||
-                list[1] == '0000' ||
-                list[1] == '00000' ||
-                list[1] == '000000' ||
-                list[1] == '0000000')
-            ? value.round()
-            : value;
+            list[1] == '00' ||
+            list[1] == '000' ||
+            list[1] == '0000' ||
+            list[1] == '00000' ||
+            list[1] == '000000' ||
+            list[1] == '0000000')
+        ? value.round()
+        : value;
   }
 
   return value == null ? '' : value.toString();
@@ -645,10 +642,9 @@ String formatRTLText(String tooltipText) {
       String string = '';
       for (int i = secondStringCollection.length - 1; i >= 0; i--) {
         secondStringCollection[i] = secondStringCollection[i].trim();
-        string +=
-            (i == secondStringCollection.length - 1
-                ? secondStringCollection[i]
-                : ' : ${secondStringCollection[i]}');
+        string += (i == secondStringCollection.length - 1
+            ? secondStringCollection[i]
+            : ' : ${secondStringCollection[i]}');
       }
       resultantString += (resultantString.isEmpty ? '' : '\n') + string;
     } else {
@@ -698,10 +694,9 @@ Widget? buildTooltipWidget(
           headerAlignedSize = maxSize.width - tooltipInnerPadding.horizontal;
           dividerWidth = headerAlignedSize;
         } else {
-          dividerWidth +=
-              tooltipBehavior.canShowMarker
-                  ? tooltipMarkerSize + tooltipMarkerPadding.horizontal
-                  : 0.0;
+          dividerWidth += tooltipBehavior.canShowMarker
+              ? tooltipMarkerSize + tooltipMarkerPadding.horizontal
+              : 0.0;
         }
 
         final bool isLtr = Directionality.of(context) == TextDirection.ltr;
@@ -762,10 +757,9 @@ Widget? buildTooltipWidget(
                                         ? textSplit[index]
                                         : '',
                                     style: textStyle,
-                                    textAlign:
-                                        isLtr
-                                            ? TextAlign.left
-                                            : TextAlign.right,
+                                    textAlign: isLtr
+                                        ? TextAlign.left
+                                        : TextAlign.right,
                                     textDirection: TextDirection.ltr,
                                   ),
                                 ),
@@ -954,15 +948,13 @@ class RenderTooltipMarkerShape<T, D> extends RenderBox {
     size = const Size(tooltipMarkerSize, tooltipMarkerSize);
   }
 
-  final Paint strokePaint =
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..isAntiAlias = true
-        ..strokeWidth = 1.0;
-  final Paint fillPaint =
-      Paint()
-        ..style = PaintingStyle.fill
-        ..isAntiAlias = true;
+  final Paint strokePaint = Paint()
+    ..style = PaintingStyle.stroke
+    ..isAntiAlias = true
+    ..strokeWidth = 1.0;
+  final Paint fillPaint = Paint()
+    ..style = PaintingStyle.fill
+    ..isAntiAlias = true;
 
   @override
   void paint(PaintingContext context, Offset offset) {
@@ -1219,10 +1211,9 @@ extension CartesianSeriesExtension<T, D> on CartesianSeriesRenderer<T, D> {
       tooltipText = tooltipText.replaceAll('series.name', name);
       text = isLtr ? tooltipText : formatRTLText(tooltipText);
     } else {
-      text =
-          parent!.tooltipBehavior!.shared
-              ? name
-              : tooltipHeaderText(point, digits);
+      text = parent!.tooltipBehavior!.shared
+          ? name
+          : tooltipHeaderText(point, digits);
 
       if (point.y != null) {
         text = _formatTooltipLabel(point.y!, digits, text, isLtr);
@@ -1636,17 +1627,15 @@ extension CartesianSeriesExtension<T, D> on CartesianSeriesRenderer<T, D> {
         format = notDoubleInterval ? DateFormat.y() : DateFormat.MMMd();
         break;
       case DateTimeIntervalType.months:
-        format =
-            (minimum == interval || interval == prevInterval)
-                ? _firstLabelFormat(actualIntervalType)
-                : _dateTimeFormat(actualIntervalType, interval, prevInterval);
+        format = (minimum == interval || interval == prevInterval)
+            ? _firstLabelFormat(actualIntervalType)
+            : _dateTimeFormat(actualIntervalType, interval, prevInterval);
 
         break;
       case DateTimeIntervalType.days:
-        format =
-            (minimum == interval || interval == prevInterval)
-                ? _firstLabelFormat(actualIntervalType)
-                : _dateTimeFormat(actualIntervalType, interval, prevInterval);
+        format = (minimum == interval || interval == prevInterval)
+            ? _firstLabelFormat(actualIntervalType)
+            : _dateTimeFormat(actualIntervalType, interval, prevInterval);
         break;
       case DateTimeIntervalType.hours:
         format = DateFormat.j();
@@ -1678,15 +1667,13 @@ extension CartesianSeriesExtension<T, D> on CartesianSeriesRenderer<T, D> {
     DateFormat? format;
     final bool isIntervalDecimal = interval % 1 == 0;
     if (actualIntervalType == DateTimeIntervalType.months) {
-      format =
-          minimum.year == maximum.year
-              ? (isIntervalDecimal ? DateFormat.MMM() : DateFormat.MMMd())
-              : DateFormat('yyy MMM');
+      format = minimum.year == maximum.year
+          ? (isIntervalDecimal ? DateFormat.MMM() : DateFormat.MMMd())
+          : DateFormat('yyy MMM');
     } else if (actualIntervalType == DateTimeIntervalType.days) {
-      format =
-          minimum.month != maximum.month
-              ? (isIntervalDecimal ? DateFormat.MMMd() : DateFormat.MEd())
-              : DateFormat.d();
+      format = minimum.month != maximum.month
+          ? (isIntervalDecimal ? DateFormat.MMMd() : DateFormat.MEd())
+          : DateFormat.d();
     }
 
     return format;
@@ -2075,17 +2062,15 @@ extension IndicatorExtension<T, D> on IndicatorRenderer<T, D> {
         format = notDoubleInterval ? DateFormat.y() : DateFormat.MMMd();
         break;
       case DateTimeIntervalType.months:
-        format =
-            (minimum == interval || interval == prevInterval)
-                ? _firstLabelFormat(actualIntervalType)
-                : _dateTimeFormat(actualIntervalType, interval, prevInterval);
+        format = (minimum == interval || interval == prevInterval)
+            ? _firstLabelFormat(actualIntervalType)
+            : _dateTimeFormat(actualIntervalType, interval, prevInterval);
 
         break;
       case DateTimeIntervalType.days:
-        format =
-            (minimum == interval || interval == prevInterval)
-                ? _firstLabelFormat(actualIntervalType)
-                : _dateTimeFormat(actualIntervalType, interval, prevInterval);
+        format = (minimum == interval || interval == prevInterval)
+            ? _firstLabelFormat(actualIntervalType)
+            : _dateTimeFormat(actualIntervalType, interval, prevInterval);
         break;
       case DateTimeIntervalType.hours:
         format = DateFormat.j();
@@ -2117,15 +2102,13 @@ extension IndicatorExtension<T, D> on IndicatorRenderer<T, D> {
     DateFormat? format;
     final bool isIntervalDecimal = interval % 1 == 0;
     if (actualIntervalType == DateTimeIntervalType.months) {
-      format =
-          minimum.year == maximum.year
-              ? (isIntervalDecimal ? DateFormat.MMM() : DateFormat.MMMd())
-              : DateFormat('yyy MMM');
+      format = minimum.year == maximum.year
+          ? (isIntervalDecimal ? DateFormat.MMM() : DateFormat.MMMd())
+          : DateFormat('yyy MMM');
     } else if (actualIntervalType == DateTimeIntervalType.days) {
-      format =
-          minimum.month != maximum.month
-              ? (isIntervalDecimal ? DateFormat.MMMd() : DateFormat.MEd())
-              : DateFormat.d();
+      format = minimum.month != maximum.month
+          ? (isIntervalDecimal ? DateFormat.MMMd() : DateFormat.MEd())
+          : DateFormat.d();
     }
 
     return format;
@@ -2353,8 +2336,9 @@ Widget buildLegendItem(
   if (legendItem.series is! CartesianSeriesRenderer &&
       legendItem.series!.segments.isNotEmpty &&
       legendItem.pointIndex < legendItem.series!.segments.length) {
-    point.isVisible =
-        legendItem.series!.segmentAt(legendItem.pointIndex).isVisible;
+    point.isVisible = legendItem.series!
+        .segmentAt(legendItem.pointIndex)
+        .isVisible;
   }
 
   return legend.legendItemBuilder!(
@@ -2569,14 +2553,12 @@ RRect performLegendToggleAnimation(
     final double newRight = segmentRect.right;
     final double newLeft = segmentRect.left;
 
-    right =
-        oldRight > newRight
-            ? oldRight + (animationFactor * (newRight - oldRight))
-            : oldRight - (animationFactor * (oldRight - newRight));
-    left =
-        oldLeft > newLeft
-            ? oldLeft - (animationFactor * (oldLeft - newLeft))
-            : oldLeft + (animationFactor * (newLeft - oldLeft));
+    right = oldRight > newRight
+        ? oldRight + (animationFactor * (newRight - oldRight))
+        : oldRight - (animationFactor * (oldRight - newRight));
+    left = oldLeft > newLeft
+        ? oldLeft - (animationFactor * (oldLeft - newLeft))
+        : oldLeft + (animationFactor * (newLeft - oldLeft));
     width = right - left;
   } else {
     final bool isInversed = series.xAxis!.isInversed;
@@ -2644,14 +2626,12 @@ RRect performTransposedLegendToggleAnimation(
     final double newBottom = segmentRect.bottom;
     final double newTop = segmentRect.top;
 
-    bottom =
-        oldBottom > newBottom
-            ? oldBottom + (animationFactor * (newBottom - oldBottom))
-            : oldBottom - (animationFactor * (oldBottom - newBottom));
-    top =
-        oldTop > newTop
-            ? oldTop - (animationFactor * (oldTop - newTop))
-            : oldTop + (animationFactor * (newTop - oldTop));
+    bottom = oldBottom > newBottom
+        ? oldBottom + (animationFactor * (newBottom - oldBottom))
+        : oldBottom - (animationFactor * (oldBottom - newBottom));
+    top = oldTop > newTop
+        ? oldTop - (animationFactor * (oldTop - newTop))
+        : oldTop + (animationFactor * (newTop - oldTop));
     height = bottom - top;
   } else {
     final bool isInversed = series.xAxis!.isInversed;

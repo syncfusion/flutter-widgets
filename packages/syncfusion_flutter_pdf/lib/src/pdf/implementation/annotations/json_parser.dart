@@ -130,8 +130,9 @@ class JsonParser {
             annotDictionary.containsKey(PdfDictionaryProperties.irt)) {
           addReferenceToGroup(holder, annotDictionary);
         }
-        final PdfDictionary? pageDictionary =
-            PdfPageHelper.getHelper(document.pages[pageIndex]).dictionary;
+        final PdfDictionary? pageDictionary = PdfPageHelper.getHelper(
+          document.pages[pageIndex],
+        ).dictionary;
         if (pageDictionary != null) {
           if (!pageDictionary.containsKey(PdfDictionaryProperties.annots)) {
             pageDictionary[PdfDictionaryProperties.annots] = PdfArray();
@@ -790,9 +791,8 @@ class JsonParser {
     }
     if (measureDictionary.count > 0 &&
         measureDictionary.containsKey(PdfDictionaryProperties.type)) {
-      annotDictionary.items![PdfName(
-        PdfDictionaryProperties.measure,
-      )] = PdfReferenceHolder(measureDictionary);
+      annotDictionary.items![PdfName(PdfDictionaryProperties.measure)] =
+          PdfReferenceHolder(measureDictionary);
     }
   }
 
@@ -842,9 +842,8 @@ class JsonParser {
             );
             break;
           case 'type':
-            dictionary.items![PdfName(
-              PdfDictionaryProperties.type,
-            )] = PdfNumber(elementValue);
+            dictionary.items![PdfName(PdfDictionaryProperties.type)] =
+                PdfNumber(elementValue);
             break;
         }
       }

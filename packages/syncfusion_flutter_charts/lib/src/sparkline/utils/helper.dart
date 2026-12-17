@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -218,14 +218,12 @@ Offset transformToCoordinatePoint(
   double y,
   int dataLength,
 ) {
-  final double visibleYPoint =
-      (minY != maxY && dataLength != 1)
-          ? (size.height * (1 - ((y - minY) / diffY))).roundToDouble()
-          : 0;
-  final double visibleXPoint =
-      (minX != maxX)
-          ? (size.width * ((x - minX) / diffX)).roundToDouble()
-          : size.width / 2;
+  final double visibleYPoint = (minY != maxY && dataLength != 1)
+      ? (size.height * (1 - ((y - minY) / diffY))).roundToDouble()
+      : 0;
+  final double visibleXPoint = (minX != maxX)
+      ? (size.width * ((x - minX) / diffX)).roundToDouble()
+      : size.width / 2;
   return Offset(visibleXPoint, visibleYPoint);
 }
 
@@ -420,11 +418,10 @@ void renderMarker(
   Color? lastPointColor,
 ) {
   final Paint fillPaint = Paint()..style = PaintingStyle.fill;
-  final Paint strokePaint =
-      Paint()
-        ..color = marker.borderColor ?? color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = marker.borderWidth;
+  final Paint strokePaint = Paint()
+    ..color = marker.borderColor ?? color
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = marker.borderWidth;
   final SparkChartMarkerShape markerShape = marker.shape;
   final double markerSize = marker.size;
   final SparkChartMarkerDisplayMode markerDisplayMode = marker.displayMode;
@@ -451,10 +448,9 @@ void renderMarker(
   switch (markerDisplayMode) {
     case SparkChartMarkerDisplayMode.all:
       {
-        final int length =
-            type == 'Line'
-                ? coordinatePoints.length
-                : coordinatePoints.length - 1;
+        final int length = type == 'Line'
+            ? coordinatePoints.length
+            : coordinatePoints.length - 1;
         int i = type == 'Line' ? 0 : 1;
         for (i = i; i < length; i++) {
           fillPaint.color = marker.color ?? themeBasedColor;
@@ -542,10 +538,9 @@ void renderMarker(
             ? fillPaint.color = lowPointColor
             : fillPaint.color = fillPaint.color;
 
-        final int length =
-            type == 'Line'
-                ? coordinatePoints.length
-                : coordinatePoints.length - 1;
+        final int length = type == 'Line'
+            ? coordinatePoints.length
+            : coordinatePoints.length - 1;
         final int index = type == 'Line' ? 0 : 1;
 
         for (int j = index; j < length; j++) {
@@ -577,10 +572,9 @@ void renderMarker(
             ? fillPaint.color = highPointColor
             : fillPaint.color = fillPaint.color;
 
-        final int length =
-            type == 'Line'
-                ? coordinatePoints.length
-                : coordinatePoints.length - 1;
+        final int length = type == 'Line'
+            ? coordinatePoints.length
+            : coordinatePoints.length - 1;
         final int index = type == 'Line' ? 0 : 1;
         for (int j = index; j < length; j++) {
           if (negativePointColor != null &&
@@ -630,8 +624,8 @@ Color _getDataLabelSaturationColor(
   } else {
     yValue! > 0
         ? dataLabelOffset.dy > (segment!.top + offset.dy)
-            ? color = seriesColor
-            : color = theme.dataLabelBackgroundColor!
+              ? color = seriesColor
+              : color = theme.dataLabelBackgroundColor!
         : dataLabelOffset.dy < (segment!.top + offset.dy)
         ? color = seriesColor
         : color = theme.dataLabelBackgroundColor!;
@@ -654,19 +648,18 @@ TextStyle _getTextStyle(
   num? yValue,
 ]) {
   final TextStyle font = labelStyle;
-  final Color fontColor =
-      font.color != Colors.transparent
-          ? font.color!
-          : _getDataLabelSaturationColor(
-            dataLabelOffset,
-            coordinateOffset,
-            theme,
-            offset,
-            seriesColor,
-            type,
-            segment,
-            yValue,
-          );
+  final Color fontColor = font.color != Colors.transparent
+      ? font.color!
+      : _getDataLabelSaturationColor(
+          dataLabelOffset,
+          coordinateOffset,
+          theme,
+          offset,
+          seriesColor,
+          type,
+          segment,
+          yValue,
+        );
 
   final TextStyle textStyle = TextStyle(
     color: fontColor,
@@ -804,10 +797,9 @@ void renderDataLabel(
 
     case SparkChartLabelDisplayMode.low:
       {
-        final int length =
-            type == 'Area'
-                ? coordinatePoints.length - 1
-                : coordinatePoints.length;
+        final int length = type == 'Area'
+            ? coordinatePoints.length - 1
+            : coordinatePoints.length;
         final int index = type == 'Area' ? 1 : 0;
         for (int j = index; j < length; j++) {
           if (highPoint == coordinatePoints[j].dy) {
@@ -836,10 +828,9 @@ void renderDataLabel(
 
     case SparkChartLabelDisplayMode.high:
       {
-        final int length =
-            type == 'Area'
-                ? coordinatePoints.length - 1
-                : coordinatePoints.length;
+        final int length = type == 'Area'
+            ? coordinatePoints.length - 1
+            : coordinatePoints.length;
         final int index = type == 'Area' ? 1 : 0;
 
         for (int j = index; j < length; j++) {

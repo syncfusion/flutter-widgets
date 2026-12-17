@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
+
 import '../../datepicker.dart';
 import 'picker_helper.dart';
 
@@ -3760,8 +3761,9 @@ class DateRangePickerController extends DateRangePickerValueChangeNotifier {
       return;
     }
 
-    _selectedRanges =
-        DateRangePickerHelper.cloneList(ranges)?.cast<PickerDateRange>();
+    _selectedRanges = DateRangePickerHelper.cloneList(
+      ranges,
+    )?.cast<PickerDateRange>();
     notifyPropertyChangedListeners('selectedRanges');
   }
 

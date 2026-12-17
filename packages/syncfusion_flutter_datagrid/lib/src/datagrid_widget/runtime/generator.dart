@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart' hide DataCell, DataRow;
+import 'package:material_ui/material_ui.dart' hide DataCell, DataRow;
 
 import '../../grid_common/enums.dart';
 import '../../grid_common/row_column_index.dart';
@@ -501,11 +501,10 @@ class DataRow extends DataRowBase {
     final bool canIncrementHeight =
         rowType == RowType.headerRow &&
         dataGridConfiguration.stackedHeaderRows.isNotEmpty;
-    final DataCellBase dc =
-        DataCell()
-          ..dataRow = this
-          ..columnIndex = index
-          ..rowIndex = rowIndex;
+    final DataCellBase dc = DataCell()
+      ..dataRow = this
+      ..columnIndex = index
+      ..rowIndex = rowIndex;
     dc.key = ObjectKey(dc);
     final int columnIndex = grid_helper.resolveToGridVisibleColumnIndex(
       dataGridConfiguration,
@@ -847,12 +846,11 @@ class RowGenerator {
     final DataGridConfiguration dataGridConfiguration = dataGridStateDetails();
     DataRowBase dr;
     if (grid_helper.isFooterWidgetRow(rowIndex, dataGridConfiguration)) {
-      dr =
-          DataRow()
-            ..rowIndex = rowIndex
-            ..rowRegion = rowRegion
-            ..rowType = RowType.footerRow
-            ..dataGridStateDetails = dataGridStateDetails;
+      dr = DataRow()
+        ..rowIndex = rowIndex
+        ..rowRegion = rowRegion
+        ..rowType = RowType.footerRow
+        ..dataGridStateDetails = dataGridStateDetails;
       dr.key = ObjectKey(dr);
       dr.footerView = _buildFooterWidget(dataGridConfiguration, rowIndex);
       return dr;
@@ -864,19 +862,19 @@ class RowGenerator {
           dataGridConfiguration,
           rowIndex,
         );
-        displayElement =
-            (index >= 0) ? getGroupElement(dataGridConfiguration, index) : null;
+        displayElement = (index >= 0)
+            ? getGroupElement(dataGridConfiguration, index)
+            : null;
       } else {
         displayElement = null;
       }
       if (displayElement == null || displayElement is DataGridRow) {
-        dr =
-            DataRow()
-              ..rowIndex = rowIndex
-              ..rowRegion = rowRegion
-              ..rowType = RowType.dataRow
-              ..rowData = displayElement
-              ..dataGridStateDetails = dataGridStateDetails;
+        dr = DataRow()
+          ..rowIndex = rowIndex
+          ..rowRegion = rowRegion
+          ..rowType = RowType.dataRow
+          ..rowData = displayElement
+          ..dataGridStateDetails = dataGridStateDetails;
 
         dr
           ..dataGridRow =
@@ -925,12 +923,11 @@ class RowGenerator {
     final DataGridConfiguration dataGridConfiguration = _dataGridConfiguration;
     DataRowBase dr;
     if (rowIndex == grid_helper.getHeaderIndex(dataGridConfiguration)) {
-      dr =
-          DataRow()
-            ..rowIndex = rowIndex
-            ..rowRegion = RowRegion.header
-            ..rowType = RowType.headerRow
-            ..dataGridStateDetails = dataGridStateDetails;
+      dr = DataRow()
+        ..rowIndex = rowIndex
+        ..rowRegion = RowRegion.header
+        ..rowType = RowType.headerRow
+        ..dataGridStateDetails = dataGridStateDetails;
       dr
         ..key = ObjectKey(dr)
         .._initializeDataRow(visibleColumns);
@@ -1038,27 +1035,24 @@ class RowGenerator {
 
       return BoxDecoration(
         border: BorderDirectional(
-          top:
-              canDrawTopFrozenBorder && themeData.frozenPaneElevation! <= 0.0
-                  ? BorderSide(
-                    color: themeData.frozenPaneLineColor!,
-                    width: themeData.frozenPaneLineWidth!,
-                  )
-                  : BorderSide.none,
-          bottom:
-              canDrawHorizontalBorder
-                  ? BorderSide(
-                    color: themeData.gridLineColor!,
-                    width: themeData.gridLineStrokeWidth!,
-                  )
-                  : BorderSide.none,
-          end:
-              canDrawVerticalBorder
-                  ? BorderSide(
-                    color: themeData.gridLineColor!,
-                    width: themeData.gridLineStrokeWidth!,
-                  )
-                  : BorderSide.none,
+          top: canDrawTopFrozenBorder && themeData.frozenPaneElevation! <= 0.0
+              ? BorderSide(
+                  color: themeData.frozenPaneLineColor!,
+                  width: themeData.frozenPaneLineWidth!,
+                )
+              : BorderSide.none,
+          bottom: canDrawHorizontalBorder
+              ? BorderSide(
+                  color: themeData.gridLineColor!,
+                  width: themeData.gridLineStrokeWidth!,
+                )
+              : BorderSide.none,
+          end: canDrawVerticalBorder
+              ? BorderSide(
+                  color: themeData.gridLineColor!,
+                  width: themeData.gridLineStrokeWidth!,
+                )
+              : BorderSide.none,
         ),
       );
     }
@@ -1125,16 +1119,14 @@ class RowGenerator {
       rowIndex,
       position,
     );
-    final _SpannedDataRow spannedDataRow =
-        _SpannedDataRow()
-          ..rowIndex = rowIndex
-          ..tableSummaryRow = tableSummaryRow;
+    final _SpannedDataRow spannedDataRow = _SpannedDataRow()
+      ..rowIndex = rowIndex
+      ..tableSummaryRow = tableSummaryRow;
 
     if (tableSummaryRow != null) {
-      spannedDataRow.rowType =
-          tableSummaryRow.showSummaryInRow
-              ? RowType.tableSummaryCoveredRow
-              : RowType.tableSummaryRow;
+      spannedDataRow.rowType = tableSummaryRow.showSummaryInRow
+          ? RowType.tableSummaryCoveredRow
+          : RowType.tableSummaryRow;
     }
     return spannedDataRow;
   }
@@ -1249,10 +1241,9 @@ class RowGenerator {
             dataGridConfiguration,
             index,
           );
-          displayElement =
-              (index >= 0)
-                  ? getGroupElement(dataGridConfiguration, rowIndex)
-                  : null;
+          displayElement = (index >= 0)
+              ? getGroupElement(dataGridConfiguration, rowIndex)
+              : null;
         } else {
           displayElement = null;
         }
@@ -1835,10 +1826,10 @@ class _SpannedDataRow extends DataRow {
     if (dataGridConfiguration.source.groupedColumns.isNotEmpty) {
       final int length =
           (rowType == RowType.stackedHeaderRow ||
-                  rowType == RowType.tableSummaryRow ||
-                  rowType == RowType.tableSummaryCoveredRow)
-              ? dataGridConfiguration.source.groupedColumns.length
-              : rowLevel;
+              rowType == RowType.tableSummaryRow ||
+              rowType == RowType.tableSummaryCoveredRow)
+          ? dataGridConfiguration.source.groupedColumns.length
+          : rowLevel;
       for (int i = 0; i < length; i++) {
         if (i < length) {
           final DataCellBase? ic = visibleColumns.firstWhereOrNull(

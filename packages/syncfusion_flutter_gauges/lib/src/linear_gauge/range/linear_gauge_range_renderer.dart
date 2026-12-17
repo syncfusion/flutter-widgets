@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../linear_gauge/axis/linear_axis_renderer.dart';
 import '../../linear_gauge/utils/enum.dart';
@@ -11,36 +11,22 @@ import '../../linear_gauge/utils/linear_gauge_helper.dart';
 class RenderLinearRange extends RenderOpacity {
   ///Creates a instance for RenderLinearRange.
   RenderLinearRange({
-    required double startValue,
-    required double midValue,
-    required double endValue,
-    required double startThickness,
-    required double midThickness,
-    required double endThickness,
-    required Color color,
-    required LinearElementPosition position,
-    required LinearRangeShapeType rangeShapeType,
-    ShaderCallback? shaderCallback,
-    required LinearEdgeStyle edgeStyle,
+    required this._startValue,
+    required this._midValue,
+    required this._endValue,
+    required this._startThickness,
+    required this._midThickness,
+    required this._endThickness,
+    required this._color,
+    required this._position,
+    required this._rangeShapeType,
+    this._shaderCallback,
+    required this._edgeStyle,
     required LinearGaugeOrientation orientation,
-    Animation<double>? rangeAnimation,
-    required bool isAxisInversed,
-    required bool isMirrored,
-  }) : _startValue = startValue,
-       _midValue = midValue,
-       _endValue = endValue,
-       _startThickness = startThickness,
-       _midThickness = midThickness,
-       _endThickness = endThickness,
-       _color = color,
-       _position = position,
-       _rangeShapeType = rangeShapeType,
-       _shaderCallback = shaderCallback,
-       _edgeStyle = edgeStyle,
-       _orientation = orientation,
-       _rangeAnimation = rangeAnimation,
-       _isAxisInversed = isAxisInversed,
-       _isMirrored = isMirrored {
+    this._rangeAnimation,
+    required this._isAxisInversed,
+    required this._isMirrored,
+  }) : _orientation = orientation {
     _rangePaint = Paint()..color = Colors.black12;
     _rangeOffsets = List<Offset>.filled(5, Offset.zero);
     _isHorizontal = orientation == LinearGaugeOrientation.horizontal;

@@ -1,7 +1,7 @@
 import 'dart:ui' as dart_ui;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis.dart';
@@ -188,14 +188,13 @@ class SfRadialGaugeState extends State<SfRadialGauge>
             width: widget.title!.borderWidth,
           ),
         ),
-        alignment:
-            (widget.title!.alignment == GaugeAlignment.near)
-                ? Alignment.topLeft
-                : (widget.title!.alignment == GaugeAlignment.far)
-                ? Alignment.topRight
-                : (widget.title!.alignment == GaugeAlignment.center)
-                ? Alignment.topCenter
-                : Alignment.topCenter,
+        alignment: (widget.title!.alignment == GaugeAlignment.near)
+            ? Alignment.topLeft
+            : (widget.title!.alignment == GaugeAlignment.far)
+            ? Alignment.topRight
+            : (widget.title!.alignment == GaugeAlignment.center)
+            ? Alignment.topCenter
+            : Alignment.topCenter,
         child: Text(
           widget.title!.text,
           style: _gaugeTheme.titleTextStyle,

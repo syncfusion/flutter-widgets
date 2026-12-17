@@ -2,9 +2,9 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../grid_common/row_column_index.dart';
 import '../../grid_common/scroll_axis.dart';
@@ -12,8 +12,8 @@ import '../../grid_common/visible_line_info.dart';
 import '../grouping/grouping.dart';
 import '../helper/callbackargs.dart';
 import '../helper/datagrid_configuration.dart';
-import '../helper/datagrid_helper.dart';
 import '../helper/datagrid_helper.dart' as grid_helper;
+import '../helper/datagrid_helper.dart';
 import '../helper/enums.dart';
 import '../runtime/column.dart';
 import '../runtime/generator.dart';
@@ -92,19 +92,16 @@ class RenderVisualContainer extends RenderBox
   /// Creates a [RenderVisualContainer] for `SfDataGrid`.
   RenderVisualContainer({
     List<RenderBox>? children,
-    required Size containerSize,
-    required bool isDirty,
+    required this._containerSize,
+    required this._isDirty,
     required DataGridStateDetails? dataGridStateDetails,
-  }) : _containerSize = containerSize,
-       _isDirty = isDirty,
-       _dataGridStateDetails = dataGridStateDetails! {
+  }) : _dataGridStateDetails = dataGridStateDetails! {
     addAll(children);
     _gestureArenaTeam = GestureArenaTeam();
-    _panGestureRecognizer =
-        PanGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..onStart = ((DragStartDetails details) {})
-          ..dragStartBehavior = DragStartBehavior.down;
+    _panGestureRecognizer = PanGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..onStart = ((DragStartDetails details) {})
+      ..dragStartBehavior = DragStartBehavior.down;
     _gestureArenaTeam.captain = _panGestureRecognizer;
   }
 
@@ -211,15 +208,13 @@ class RenderVisualContainer extends RenderBox
 
     if (dataGridConfiguration.textDirection == TextDirection.rtl &&
         viewWidth > extentWidth) {
-      dxPosition =
-          (dataGridConfiguration.swipingOffset >= 0)
-              ? viewWidth - extentWidth
-              : viewWidth - maxSwipeOffset;
+      dxPosition = (dataGridConfiguration.swipingOffset >= 0)
+          ? viewWidth - extentWidth
+          : viewWidth - maxSwipeOffset;
     } else {
-      dxPosition =
-          (dataGridConfiguration.swipingOffset >= 0)
-              ? 0.0
-              : extentWidth - maxSwipeOffset;
+      dxPosition = (dataGridConfiguration.swipingOffset >= 0)
+          ? 0.0
+          : extentWidth - maxSwipeOffset;
     }
 
     return Offset(dxPosition, swipeRowRect.top);
@@ -473,12 +468,10 @@ class RenderVirtualizingCellsWidget extends RenderBox
   /// Creates a [RenderVirtualizingCellsWidget] for `SfDataGrid`.
   RenderVirtualizingCellsWidget({
     List<RenderBox>? children,
-    required DataRowBase dataRow,
-    required bool isDirty,
+    required this._dataRow,
+    required this._isDirty,
     required DataGridStateDetails? dataGridStateDetails,
-  }) : _dataRow = dataRow,
-       _isDirty = isDirty,
-       _dataGridStateDetails = dataGridStateDetails! {
+  }) : _dataGridStateDetails = dataGridStateDetails! {
     addAll(children);
     // Provides the `postAcceptSlopTolerance` to restrict the call of
     // long press event from the framework when executing the PointerMoveEvent.
@@ -556,14 +549,13 @@ class RenderVirtualizingCellsWidget extends RenderBox
 
       if (dataRow.rowIndex >
           grid_helper.getHeaderIndex(dataGridConfiguration)) {
-        final double headerRowsHeight =
-            container.scrollRows
-                .rangeToRegionPoints(
-                  0,
-                  grid_helper.getHeaderIndex(dataGridConfiguration),
-                  true,
-                )[1]
-                .length;
+        final double headerRowsHeight = container.scrollRows
+            .rangeToRegionPoints(
+              0,
+              grid_helper.getHeaderIndex(dataGridConfiguration),
+              true,
+            )[1]
+            .length;
         origin -= headerRowsHeight;
       }
 
@@ -625,20 +617,19 @@ class RenderVirtualizingCellsWidget extends RenderBox
     double leftPosition = 0.0;
     final double viewWidth = dataGridConfiguration.viewWidth;
     final double extentWidth = dataGridConfiguration.container.extentWidth;
-    final double swipingDelta =
-        dataGridConfiguration.swipingOffset >= 0
-            ? dataGridConfiguration.swipingAnimation!.value
-            : -dataGridConfiguration.swipingAnimation!.value;
+    final double swipingDelta = dataGridConfiguration.swipingOffset >= 0
+        ? dataGridConfiguration.swipingAnimation!.value
+        : -dataGridConfiguration.swipingAnimation!.value;
 
     if (dataGridConfiguration.textDirection == TextDirection.rtl &&
         viewWidth > extentWidth) {
-      leftPosition =
-          dataGridConfiguration.swipingOffset >= 0
-              ? viewWidth - extentWidth
-              : (viewWidth - extentWidth) + swipingDelta;
+      leftPosition = dataGridConfiguration.swipingOffset >= 0
+          ? viewWidth - extentWidth
+          : (viewWidth - extentWidth) + swipingDelta;
     } else {
-      leftPosition =
-          dataGridConfiguration.swipingOffset >= 0 ? 0 : swipingDelta;
+      leftPosition = dataGridConfiguration.swipingOffset >= 0
+          ? 0
+          : swipingDelta;
     }
     return Rect.fromLTWH(leftPosition, top, extentWidth - swipingDelta, height);
   }
@@ -687,15 +678,14 @@ class RenderVirtualizingCellsWidget extends RenderBox
           dataGridConfiguration.dataGridThemeHelper!.indentColumnWidth *
           indentCount;
 
-      double dx =
-          needToSetMaxConstraint()
-              ? constraints.maxWidth -
-                  min(
-                    dataGridConfiguration.container.extentWidth,
-                    dataGridConfiguration.viewWidth,
-                  ) -
-                  dataGridConfiguration.container.horizontalOffset
-              : dataGridConfiguration.container.horizontalOffset;
+      double dx = needToSetMaxConstraint()
+          ? constraints.maxWidth -
+                min(
+                  dataGridConfiguration.container.extentWidth,
+                  dataGridConfiguration.viewWidth,
+                ) -
+                dataGridConfiguration.container.horizontalOffset
+          : dataGridConfiguration.container.horizontalOffset;
 
       if (isCurrentRowBorderLayer ||
           (isHoveredLayer && dataRow.rowType == RowType.dataRow)) {
@@ -706,13 +696,12 @@ class RenderVirtualizingCellsWidget extends RenderBox
         }
       }
 
-      double width =
-          needToSetMaxConstraint()
-              ? constraints.maxWidth
-              : min(
-                dataGridConfiguration.container.extentWidth,
-                dataGridConfiguration.viewWidth,
-              );
+      double width = needToSetMaxConstraint()
+          ? constraints.maxWidth
+          : min(
+              dataGridConfiguration.container.extentWidth,
+              dataGridConfiguration.viewWidth,
+            );
 
       if (isCurrentRowBorderLayer ||
           (isHoveredLayer && dataRow.rowType == RowType.dataRow)) {
@@ -747,16 +736,14 @@ class RenderVirtualizingCellsWidget extends RenderBox
 
       final double height =
           (isHoveredLayer &&
-                  dataRow.isHoveredRow &&
-                  (dataGridConfiguration.gridLinesVisibility ==
-                          GridLinesVisibility.horizontal ||
-                      dataGridConfiguration.gridLinesVisibility ==
-                          GridLinesVisibility.both))
-              ? constraints.maxHeight -
-                  dataGridConfiguration
-                      .dataGridThemeHelper!
-                      .gridLineStrokeWidth!
-              : constraints.maxHeight;
+              dataRow.isHoveredRow &&
+              (dataGridConfiguration.gridLinesVisibility ==
+                      GridLinesVisibility.horizontal ||
+                  dataGridConfiguration.gridLinesVisibility ==
+                      GridLinesVisibility.both))
+          ? constraints.maxHeight -
+                dataGridConfiguration.dataGridThemeHelper!.gridLineStrokeWidth!
+          : constraints.maxHeight;
 
       return Rect.fromLTWH(offset.dx + dx, offset.dy, width, height);
     }
@@ -853,10 +840,9 @@ class RenderVirtualizingCellsWidget extends RenderBox
       } else {
         /// Need to check the rowStyle Please look the previous version and
         /// selection preference
-        backgroundColor =
-            dataRow.isSelectedRow
-                ? dataGridConfiguration.dataGridThemeHelper!.selectionColor
-                : dataRow.dataGridRowAdapter!.color;
+        backgroundColor = dataRow.isSelectedRow
+            ? dataGridConfiguration.dataGridThemeHelper!.selectionColor
+            : dataRow.dataGridRowAdapter!.color;
       }
 
       // Default theme color are common for both the HeaderBackgroundColor and
@@ -897,10 +883,9 @@ class RenderVirtualizingCellsWidget extends RenderBox
         isCurrentRowBorderLayer: true,
       );
 
-      final double maxWidth =
-          needToSetMaxConstraint()
-              ? rowRect.width - rowRect.left
-              : rowRect.right - rowRect.left;
+      final double maxWidth = needToSetMaxConstraint()
+          ? rowRect.width - rowRect.left
+          : rowRect.right - rowRect.left;
 
       final bool isHorizontalGridLinesEnabled =
           dataGridConfiguration.gridLinesVisibility ==
@@ -1031,10 +1016,9 @@ class RenderVirtualizingCellsWidget extends RenderBox
   ) {
     dataGridConfiguration.swipingAnimation = Tween<double>(
       begin: 0.0,
-      end:
-          dataGridConfiguration.swipingOffset.sign >= 0
-              ? swipeMaxOffset
-              : -swipeMaxOffset,
+      end: dataGridConfiguration.swipingOffset.sign >= 0
+          ? swipeMaxOffset
+          : -swipeMaxOffset,
     ).animate(dataGridConfiguration.swipingAnimationController!);
   }
 
@@ -1302,10 +1286,9 @@ class RenderVirtualizingCellsWidget extends RenderBox
         columnDragAndDropController.dragDelta = event.position.dx;
 
         // To enable the feedback widget for drag-and-drop functionality.
-        final notifier =
-            configuration
-                .columnResizeController
-                .canSwitchResizeColumnCursorNotifier;
+        final notifier = configuration
+            .columnResizeController
+            .canSwitchResizeColumnCursorNotifier;
         if (notifier.value != false) {
           notifier.value = false;
         }
@@ -1370,8 +1353,9 @@ class RenderVirtualizingCellsWidget extends RenderBox
       if (dataRow.isVisible &&
           child is RenderGridCell &&
           child.dataCell.isVisible) {
-        final Rect columnRect =
-            child._measureColumnRect(constraints.maxHeight)!;
+        final Rect columnRect = child._measureColumnRect(
+          constraints.maxHeight,
+        )!;
         size = constraints.constrain(Size(columnRect.width, columnRect.height));
         parentData
           ..width = columnRect.width
@@ -1425,10 +1409,9 @@ class RenderVirtualizingCellsWidget extends RenderBox
       dataGridConfiguration.gridPaint?.color =
           dataGridConfiguration.dataGridThemeHelper!.rowHoverColor!;
       if (dataRow.rowType == RowType.captionSummaryCoveredRow) {
-        dataGridConfiguration.gridPaint?.color =
-            dataGridConfiguration
-                .dataGridThemeHelper!
-                .captionSummaryRowHoverColor;
+        dataGridConfiguration.gridPaint?.color = dataGridConfiguration
+            .dataGridThemeHelper!
+            .captionSummaryRowHoverColor;
       }
       context.canvas.drawRect(
         _getRowRect(dataGridConfiguration, offset, isHoveredLayer: true),
@@ -1540,24 +1523,24 @@ class RenderVirtualizingCellsWidget extends RenderBox
             dataGridConfiguration.textDirection == TextDirection.rtl,
           );
 
-      if (dataRow.rowType == RowType.stackedHeaderRow ||
-          dataRow.rowType == RowType.tableSummaryRow ||
-          dataRow.rowType == RowType.captionSummaryCoveredRow ||
-          dataRow.rowType == RowType.tableSummaryCoveredRow) {
-        dataCell = dataRow.visibleColumns.firstWhereOrNull((
-          DataCellBase dataCell,
-        ) {
-          final int cellLeft = dataCell.columnIndex;
-          final int cellRight = dataCell.columnIndex + dataCell.columnSpan;
+      // Added null check to avoid the exception.
+      if (resizingLine != null) {
+        if (dataRow.rowType == RowType.stackedHeaderRow ||
+            dataRow.rowType == RowType.tableSummaryRow ||
+            dataRow.rowType == RowType.captionSummaryCoveredRow ||
+            dataRow.rowType == RowType.tableSummaryCoveredRow) {
+          dataCell = dataRow.visibleColumns.firstWhereOrNull((
+            DataCellBase dataCell,
+          ) {
+            final int cellLeft = dataCell.columnIndex;
+            final int cellRight = dataCell.columnIndex + dataCell.columnSpan;
 
-          return cellLeft == resizingLine!.lineIndex ||
-              cellRight == resizingLine.lineIndex ||
-              (resizingLine.lineIndex > cellLeft &&
-                  resizingLine.lineIndex < cellRight);
-        });
-      } else {
-        // Added null check to avoid the exception.
-        if (resizingLine != null) {
+            return cellLeft == resizingLine.lineIndex ||
+                cellRight == resizingLine.lineIndex ||
+                (resizingLine.lineIndex > cellLeft &&
+                    resizingLine.lineIndex < cellRight);
+          });
+        } else {
           dataCell = dataRow.visibleColumns.firstWhereOrNull(
             (DataCellBase element) =>
                 element.columnIndex == resizingLine.lineIndex,
@@ -1776,12 +1759,10 @@ class RenderGridCell extends RenderBox
   /// Creates a [RenderGridCell] for `SfDataGrid`.
   RenderGridCell({
     RenderBox? child,
-    required DataCellBase dataCell,
-    required bool isDirty,
-    required DataGridStateDetails dataGridStateDetails,
-  }) : _dataCell = dataCell,
-       _isDirty = isDirty,
-       _dataGridStateDetails = dataGridStateDetails {
+    required this._dataCell,
+    required this._isDirty,
+    required this._dataGridStateDetails,
+  }) {
     this.child = child;
   }
 
@@ -1905,10 +1886,9 @@ class RenderGridCell extends RenderBox
       );
     }
 
-    final double topPosition =
-        (rowSpan > 0)
-            ? -dataRow.getRowHeight(rowIndex - rowSpan, rowIndex - 1)
-            : 0.0;
+    final double topPosition = (rowSpan > 0)
+        ? -dataRow.getRowHeight(rowIndex - rowSpan, rowIndex - 1)
+        : 0.0;
 
     _columnRect = Rect.fromLTWH(origin, topPosition, lineWidth, lineHeight);
     return _columnRect;
@@ -1940,10 +1920,9 @@ class RenderGridCell extends RenderBox
         if (!newLine.isFooter) {
           // Adjust origin if the line is clipped.
           if (newLine.isClipped) {
-            origin +=
-                isRTL && newLine.isClippedCorner
-                    ? newLine.clippedSize
-                    : newLine.size - newLine.clippedCorner;
+            origin += isRTL && newLine.isClippedCorner
+                ? newLine.clippedSize
+                : newLine.size - newLine.clippedCorner;
           }
           return false;
         }
@@ -1988,10 +1967,9 @@ class RenderGridCell extends RenderBox
           .getVisibleLineAtLineIndex(index, isRightToLeft: isRTL);
 
       if (newLine != null) {
-        clippedSize +=
-            isRTL && newLine.isClippedCorner
-                ? newLine.clippedCornerExtent
-                : newLine.clippedSize;
+        clippedSize += isRTL && newLine.isClippedCorner
+            ? newLine.clippedCornerExtent
+            : newLine.clippedSize;
       }
     }
     return clippedSize;
@@ -2087,10 +2065,9 @@ class RenderGridCell extends RenderBox
 
       origin += dataGridConfiguration.container.horizontalOffset;
 
-      origin =
-          dataGridConfiguration.textDirection == TextDirection.rtl
-              ? (origin + clippedWidth) - lineWidth
-              : origin - clippedWidth;
+      origin = dataGridConfiguration.textDirection == TextDirection.rtl
+          ? (origin + clippedWidth) - lineWidth
+          : origin - clippedWidth;
 
       return Rect.fromLTWH(origin, 0.0, lineWidth, lineHeight);
     }
@@ -2280,15 +2257,15 @@ class RenderGridCell extends RenderBox
           .getColumnVisibleLineInfo(index);
       if (newline != null) {
         if (dataGridConfiguration.textDirection == TextDirection.ltr) {
-          clippedWidth +=
-              newline.isClipped ? newline.clippedSize : newline.size;
+          clippedWidth += newline.isClipped
+              ? newline.clippedSize
+              : newline.size;
         } else {
-          clippedWidth +=
-              newline.isClipped
-                  ? newline.clippedCornerExtent > 0
-                      ? newline.clippedCornerExtent
-                      : newline.clippedSize
-                  : newline.size;
+          clippedWidth += newline.isClipped
+              ? newline.clippedCornerExtent > 0
+                    ? newline.clippedCornerExtent
+                    : newline.clippedSize
+              : newline.size;
         }
       }
     }
@@ -2326,9 +2303,8 @@ class RenderGridCell extends RenderBox
     final bool isHit = result.addWithPaintOffset(
       offset: childParentData.offset,
       position: position,
-      hitTest:
-          (BoxHitTestResult result, Offset transformed) =>
-              child!.hitTest(result, position: transformed),
+      hitTest: (BoxHitTestResult result, Offset transformed) =>
+          child!.hitTest(result, position: transformed),
     );
     if (isHit) {
       return true;
@@ -2454,40 +2430,33 @@ Rect? _getCellClipRect(
   if (lineInfo.isClippedBody &&
       lineInfo.isClippedOrigin &&
       lineInfo.isClippedCorner) {
-    final double left =
-        dataGridConfiguration.textDirection == TextDirection.ltr
-            ? lineInfo.size -
-                lineInfo.clippedSize -
-                lineInfo.clippedCornerExtent
-            : lineInfo.clippedSize;
+    final double left = dataGridConfiguration.textDirection == TextDirection.ltr
+        ? lineInfo.size - lineInfo.clippedSize - lineInfo.clippedCornerExtent
+        : lineInfo.clippedSize;
     final double right =
         dataGridConfiguration.textDirection == TextDirection.ltr
-            ? lineInfo.clippedSize
-            : lineInfo.clippedCornerExtent;
+        ? lineInfo.clippedSize
+        : lineInfo.clippedCornerExtent;
 
     return Rect.fromLTWH(left, 0.0, right, rowHeight);
   } else if (lineInfo.isClippedBody && lineInfo.isClippedOrigin) {
-    final double left =
-        dataGridConfiguration.textDirection == TextDirection.ltr
-            ? lineInfo.size -
-                lineInfo.clippedSize -
-                lineInfo.clippedCornerExtent
-            : 0.0;
+    final double left = dataGridConfiguration.textDirection == TextDirection.ltr
+        ? lineInfo.size - lineInfo.clippedSize - lineInfo.clippedCornerExtent
+        : 0.0;
     final double right =
         dataGridConfiguration.textDirection == TextDirection.ltr
-            ? lineInfo.size
-            : lineInfo.size - lineInfo.scrollOffset;
+        ? lineInfo.size
+        : lineInfo.size - lineInfo.scrollOffset;
 
     return Rect.fromLTWH(left, 0.0, right, rowHeight);
   } else if (lineInfo.isClippedBody && lineInfo.isClippedCorner) {
-    final double left =
-        dataGridConfiguration.textDirection == TextDirection.ltr
-            ? 0.0
-            : lineInfo.size - (lineInfo.size - lineInfo.clippedSize);
+    final double left = dataGridConfiguration.textDirection == TextDirection.ltr
+        ? 0.0
+        : lineInfo.size - (lineInfo.size - lineInfo.clippedSize);
     final double right =
         dataGridConfiguration.textDirection == TextDirection.ltr
-            ? lineInfo.clippedSize
-            : lineInfo.size;
+        ? lineInfo.clippedSize
+        : lineInfo.size;
 
     return Rect.fromLTWH(left, 0.0, right, rowHeight);
   } else {
@@ -2531,15 +2500,15 @@ Rect? _getSpannedCellClipRect(
       if (allCellsClippedWidth) {
         if (newline != null) {
           if (dataGridConfiguration.textDirection == TextDirection.ltr) {
-            clippedWidth +=
-                newline.isClipped ? newline.clippedSize : newline.size;
+            clippedWidth += newline.isClipped
+                ? newline.clippedSize
+                : newline.size;
           } else {
-            clippedWidth +=
-                newline.isClipped
-                    ? newline.clippedCornerExtent > 0
-                        ? newline.clippedCornerExtent
-                        : newline.clippedSize
-                    : newline.size;
+            clippedWidth += newline.isClipped
+                ? newline.clippedCornerExtent > 0
+                      ? newline.clippedCornerExtent
+                      : newline.clippedSize
+                : newline.size;
           }
           lastCellClippedSize = newline.clippedSize;
           isLastCellClippedCorner = newline.isClippedCorner;
@@ -2579,12 +2548,12 @@ Rect? _getSpannedCellClipRect(
 
         final double left =
             dataGridConfiguration.textDirection == TextDirection.ltr
-                ? clippedOrigin
-                : visibleLineInfo.clippedSize;
+            ? clippedOrigin
+            : visibleLineInfo.clippedSize;
         final double right =
             dataGridConfiguration.textDirection == TextDirection.ltr
-                ? clippedWidth
-                : visibleLineInfo.clippedCornerExtent;
+            ? clippedWidth
+            : visibleLineInfo.clippedCornerExtent;
 
         clipRect = Rect.fromLTWH(left, 0.0, right, cellHeight);
       } else if (visibleLineInfo.isClippedOrigin) {
@@ -2594,46 +2563,44 @@ Rect? _getSpannedCellClipRect(
             visibleLineInfo.clippedSize;
         final double clippedOriginRTL =
             (isLastCellClippedCorner && isLastCellClippedBody)
-                ? lastCellClippedSize
-                : 0.0;
+            ? lastCellClippedSize
+            : 0.0;
 
         final double left =
             dataGridConfiguration.textDirection == TextDirection.ltr
-                ? clippedOriginLTR
-                : clippedOriginRTL;
+            ? clippedOriginLTR
+            : clippedOriginRTL;
         final double right =
             dataGridConfiguration.textDirection == TextDirection.ltr
-                ? clippedWidth
-                : cellWidth -
-                    (columnsNotInViewWidth + visibleLineInfo.scrollOffset);
+            ? clippedWidth
+            : cellWidth -
+                  (columnsNotInViewWidth + visibleLineInfo.scrollOffset);
 
         clipRect = Rect.fromLTWH(left, 0.0, right, cellHeight);
       } else if (isLastCellClippedCorner && isLastCellClippedBody) {
         final double left =
             dataGridConfiguration.textDirection == TextDirection.ltr
-                ? columnsNotInViewWidth
-                : dataCell.columnIndex < firstVisibleStackedColumnIndex
-                ? 0.0
-                : cellWidth - clippedWidth;
+            ? columnsNotInViewWidth
+            : dataCell.columnIndex < firstVisibleStackedColumnIndex
+            ? 0.0
+            : cellWidth - clippedWidth;
         final double right =
             dataGridConfiguration.textDirection == TextDirection.ltr
-                ? clippedWidth
-                : cellWidth;
+            ? clippedWidth
+            : cellWidth;
 
         clipRect = Rect.fromLTWH(left, 0.0, right, cellHeight);
       } else {
         if (clippedWidth < cellWidth) {
           double left;
           if (dataCell.columnIndex < firstVisibleStackedColumnIndex) {
-            left =
-                dataGridConfiguration.textDirection == TextDirection.ltr
-                    ? cellWidth - clippedWidth
-                    : 0.0;
+            left = dataGridConfiguration.textDirection == TextDirection.ltr
+                ? cellWidth - clippedWidth
+                : 0.0;
           } else {
-            left =
-                dataGridConfiguration.textDirection == TextDirection.ltr
-                    ? 0.0
-                    : cellWidth - clippedWidth;
+            left = dataGridConfiguration.textDirection == TextDirection.ltr
+                ? 0.0
+                : cellWidth - clippedWidth;
           }
 
           clipRect = Rect.fromLTWH(left, 0.0, clippedWidth, cellHeight);

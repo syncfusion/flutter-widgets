@@ -92,8 +92,12 @@ class CipherBlockChainingMode extends IBlockCipher {
     for (int i = 0; i < _size!; i++) {
       _cbcBytes![i] ^= inputBytes[inputOffset + i];
     }
-    final Map<String, dynamic> result =
-        _cipher!.processBlock(_cbcBytes, 0, outputBytes, outputOffset)!;
+    final Map<String, dynamic> result = _cipher!.processBlock(
+      _cbcBytes,
+      0,
+      outputBytes,
+      outputOffset,
+    )!;
     outputBytes = result['output'] as List<int>?;
     List.copyRange(
       _cbcBytes!,

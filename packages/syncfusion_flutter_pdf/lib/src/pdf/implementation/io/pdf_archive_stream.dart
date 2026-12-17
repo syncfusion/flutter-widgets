@@ -79,8 +79,9 @@ class PdfArchiveStream extends PdfStream {
   void saveObject(IPdfPrimitive obj, PdfReference reference) {
     final int? position = _objectWriter!.position;
     _indices![position] = reference.objNum;
-    final PdfEncryptor encryptor =
-        PdfSecurityHelper.getHelper(_document!.security).encryptor;
+    final PdfEncryptor encryptor = PdfSecurityHelper.getHelper(
+      _document!.security,
+    ).encryptor;
     final bool state = encryptor.encrypt;
     encryptor.encrypt = false;
     obj.save(_objectWriter);
@@ -95,8 +96,9 @@ class PdfArchiveStream extends PdfStream {
   ) async {
     final int? position = _objectWriter!.position;
     _indices![position] = reference.objNum;
-    final PdfEncryptor encryptor =
-        PdfSecurityHelper.getHelper(_document!.security).encryptor;
+    final PdfEncryptor encryptor = PdfSecurityHelper.getHelper(
+      _document!.security,
+    ).encryptor;
     final bool state = encryptor.encrypt;
     encryptor.encrypt = false;
     obj.save(_objectWriter);

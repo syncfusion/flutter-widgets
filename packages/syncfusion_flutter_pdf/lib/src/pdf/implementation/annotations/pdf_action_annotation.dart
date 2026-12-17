@@ -34,8 +34,8 @@ abstract class PdfLinkAnnotation extends PdfAnnotation implements IPdfWrapper {
   /// ```
   PdfHighlightMode get highlightMode =>
       PdfAnnotationHelper.getHelper(this).isLoadedAnnotation
-          ? _obtainHighlightMode()
-          : _highlightMode;
+      ? _obtainHighlightMode()
+      : _highlightMode;
   set highlightMode(PdfHighlightMode value) {
     _highlightMode = value;
     final String mode = _getHighlightMode(_highlightMode);

@@ -8,9 +8,3 @@ analyzer:
     missing_whitespace_between_adjacent_strings: ignore
   exclude:
     - build/**
-    - android/**
-    - ios/**
-    - web/**
-    - windows/**
-    - macos/**
-    - linux/**

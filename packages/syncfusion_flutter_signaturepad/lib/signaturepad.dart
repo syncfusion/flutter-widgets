@@ -12,8 +12,9 @@ import 'package:flutter/gestures.dart'
         PanGestureRecognizer,
         TapGestureRecognizer,
         VerticalDragGestureRecognizer;
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'helper/helper.dart'
     // On web: uses HTML Canvas 2D implementations (web_helper.dart).
     // Elsewhere: uses no-op stubs (helper.dart) because there is no HTML canvas.
@@ -527,60 +528,49 @@ class _SfSignaturePadRenderObjectWidget extends LeafRenderObjectWidget {
 class RenderSignaturePad extends RenderBox {
   /// Creates a new instance of [RenderSignaturePad].
   RenderSignaturePad({
-    required double minimumStrokeWidth,
-    required double maximumStrokeWidth,
+    required this._minimumStrokeWidth,
+    required this._maximumStrokeWidth,
     required Color backgroundColor,
-    required Color strokeColor,
+    required this._strokeColor,
     required DeviceGestureSettings gestureSettings,
-    SignatureOnDrawStartCallback? onDrawStart,
-    SignatureDrawCallback? onDraw,
-    VoidCallback? onDrawEnd,
-  }) : _minimumStrokeWidth = minimumStrokeWidth,
-       _maximumStrokeWidth = maximumStrokeWidth,
-       _backgroundColor = backgroundColor,
-       _strokeColor = strokeColor,
-       _onDrawStart = onDrawStart,
-       _onDraw = onDraw,
-       _gestureArenaTeam = GestureArenaTeam(),
-       _onDrawEnd = onDrawEnd {
-    _panGestureRecognizer =
-        PanGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..onStart = _handleDragStart
-          ..onUpdate = _handleDragUpdate
-          ..onEnd = _handleDragEnd
-          ..gestureSettings = gestureSettings
-          ..dragStartBehavior = DragStartBehavior.down;
+    this._onDrawStart,
+    this._onDraw,
+    this._onDrawEnd,
+  }) : _backgroundColor = backgroundColor,
+       _gestureArenaTeam = GestureArenaTeam() {
+    _panGestureRecognizer = PanGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..onStart = _handleDragStart
+      ..onUpdate = _handleDragUpdate
+      ..onEnd = _handleDragEnd
+      ..gestureSettings = gestureSettings
+      ..dragStartBehavior = DragStartBehavior.down;
 
-    _verticalDragGestureRecognizer =
-        VerticalDragGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..gestureSettings = gestureSettings
-          ..onStart = _dragStart;
+    _verticalDragGestureRecognizer = VerticalDragGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..gestureSettings = gestureSettings
+      ..onStart = _dragStart;
 
-    _horizontalDragGestureRecognizer =
-        HorizontalDragGestureRecognizer()
-          ..team = _gestureArenaTeam
-          ..gestureSettings = gestureSettings
-          ..onStart = _dragStart;
+    _horizontalDragGestureRecognizer = HorizontalDragGestureRecognizer()
+      ..team = _gestureArenaTeam
+      ..gestureSettings = gestureSettings
+      ..onStart = _dragStart;
 
     _tapGestureRecognizer = TapGestureRecognizer()..onTapUp = _handleTapUp;
 
     _gestureArenaTeam.captain = _panGestureRecognizer;
 
-    _paintStrokeStyle =
-        Paint()
-          ..color = _strokeColor
-          ..strokeWidth = _kMaximumStrokeWidth
-          ..strokeCap = StrokeCap.round
-          ..style = PaintingStyle.fill
-          ..isAntiAlias = true;
+    _paintStrokeStyle = Paint()
+      ..color = _strokeColor
+      ..strokeWidth = _kMaximumStrokeWidth
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
 
-    _paintBackgroundStyle =
-        Paint()
-          ..color = backgroundColor
-          ..style = PaintingStyle.fill
-          ..isAntiAlias = true;
+    _paintBackgroundStyle = Paint()
+      ..color = backgroundColor
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
 
     _restrictBezierPathCalculation = _minimumStrokeWidth == _maximumStrokeWidth;
     _data = <List<_TouchPoint>>[];
@@ -784,15 +774,17 @@ class RenderSignaturePad extends RenderBox {
 
   @override
   void performLayout() {
-    double width =
-        constraints.hasBoundedWidth ? constraints.maxWidth : _kDefaultWidth;
+    double width = constraints.hasBoundedWidth
+        ? constraints.maxWidth
+        : _kDefaultWidth;
 
     if (constraints.minWidth > _kDefaultWidth) {
       width = constraints.minWidth;
     }
 
-    double height =
-        constraints.hasBoundedHeight ? constraints.maxHeight : _kDefaultHeight;
+    double height = constraints.hasBoundedHeight
+        ? constraints.maxHeight
+        : _kDefaultHeight;
 
     if (constraints.minHeight > _kDefaultHeight) {
       height = constraints.minHeight;
@@ -895,10 +887,9 @@ class RenderSignaturePad extends RenderBox {
       time: DateTime.now().millisecondsSinceEpoch,
     );
     final List<_TouchPoint> lastPoints = _data[_data.length - 1];
-    final double distance =
-        lastPoints.isNotEmpty
-            ? _distance(lastPoints[lastPoints.length - 1], point)
-            : 1;
+    final double distance = lastPoints.isNotEmpty
+        ? _distance(lastPoints[lastPoints.length - 1], point)
+        : 1;
     if (distance > 0) {
       if (!_restrictBezierPathCalculation) {
         final _Bezier? curve = _calculateBezierPath(point);
@@ -1230,10 +1221,16 @@ class _Bezier {
     required double start,
     required double end,
   }) {
-    final _TouchPoint c2 =
-        calculateControlPoints(points[0], points[1], points[2])[1];
-    final _TouchPoint c3 =
-        calculateControlPoints(points[1], points[2], points[3])[0];
+    final _TouchPoint c2 = calculateControlPoints(
+      points[0],
+      points[1],
+      points[2],
+    )[1];
+    final _TouchPoint c3 = calculateControlPoints(
+      points[1],
+      points[2],
+      points[3],
+    )[0];
     return _Bezier(points[1], c2, c3, points[2], start, end);
   }
 

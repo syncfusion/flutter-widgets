@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
+
 import '../marker.dart';
 import '../plot_band.dart';
 import '../utils/enum.dart';
@@ -277,11 +278,10 @@ class _RenderSparkLineChart extends RenderSparkChart {
   /// Render line series.
   void _renderLineSeries(Canvas canvas, Offset offset) {
     if (width != null && width! > 0) {
-      final Paint paint =
-          Paint()
-            ..strokeWidth = width!
-            ..style = PaintingStyle.stroke
-            ..color = color!;
+      final Paint paint = Paint()
+        ..strokeWidth = width!
+        ..style = PaintingStyle.stroke
+        ..color = color!;
 
       Size size;
       double yPosition;
@@ -314,15 +314,15 @@ class _RenderSparkLineChart extends RenderSparkChart {
             size = getTextSize(dataLabels![i], labelStyle!);
             yPosition =
                 marker != null &&
-                        marker!.displayMode != SparkChartMarkerDisplayMode.none
-                    ? (dataPoints![i].y > 0
-                        ? (coordinatePoints![i].dy -
+                    marker!.displayMode != SparkChartMarkerDisplayMode.none
+                ? (dataPoints![i].y > 0
+                      ? (coordinatePoints![i].dy -
                             size.height -
                             marker!.size / 2)
-                        : (coordinatePoints![i].dy + marker!.size / 2))
-                    : dataPoints![i].y > 0
-                    ? (coordinatePoints![i].dy - size.height)
-                    : (coordinatePoints![i].dy);
+                      : (coordinatePoints![i].dy + marker!.size / 2))
+                : dataPoints![i].y > 0
+                ? (coordinatePoints![i].dy - size.height)
+                : (coordinatePoints![i].dy);
             dataPoints![i].dataLabelOffset = Offset(
               (offset.dx + coordinatePoints![i].dx) - size.width / 2,
               offset.dy + yPosition,
@@ -360,15 +360,15 @@ class _RenderSparkLineChart extends RenderSparkChart {
 
             yPosition =
                 marker != null &&
-                        marker!.displayMode != SparkChartMarkerDisplayMode.none
-                    ? (dataPoints![i].y > 0
-                        ? (coordinatePoints![i].dy -
+                    marker!.displayMode != SparkChartMarkerDisplayMode.none
+                ? (dataPoints![i].y > 0
+                      ? (coordinatePoints![i].dy -
                             size.height -
                             marker!.size / 2)
-                        : (coordinatePoints![i].dy + marker!.size / 2))
-                    : dataPoints![i].y > 0
-                    ? (coordinatePoints![i].dy - size.height)
-                    : (coordinatePoints![i].dy);
+                      : (coordinatePoints![i].dy + marker!.size / 2))
+                : dataPoints![i].y > 0
+                ? (coordinatePoints![i].dy - size.height)
+                : (coordinatePoints![i].dy);
             dataPoints![i].dataLabelOffset = Offset(
               (offset.dx + coordinatePoints![i].dx) - size.width / 2,
               offset.dy + yPosition,

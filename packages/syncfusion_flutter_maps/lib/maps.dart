@@ -15,10 +15,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart'
     show DiagnosticableTree, ObjectFlagProperty;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import 'src/common.dart';
@@ -346,10 +346,12 @@ class _MapsRenderObjectWidget extends SingleChildRenderObjectWidget {
 class _RenderMaps extends RenderProxyBox {
   @override
   void performLayout() {
-    final double width =
-        constraints.hasBoundedWidth ? constraints.maxWidth : 300;
-    final double height =
-        constraints.hasBoundedHeight ? constraints.maxHeight : 300;
+    final double width = constraints.hasBoundedWidth
+        ? constraints.maxWidth
+        : 300;
+    final double height = constraints.hasBoundedHeight
+        ? constraints.maxHeight
+        : 300;
     if (child != null) {
       child!.layout(
         BoxConstraints.loose(Size(width, height)),
@@ -1815,10 +1817,9 @@ class _ShapeLayerState extends State<_ShapeLayer> {
 
   @override
   void initState() {
-    _controller =
-        MapController()
-          ..tooltipKey = GlobalKey()
-          ..layerType = LayerType.shape;
+    _controller = MapController()
+      ..tooltipKey = GlobalKey()
+      ..layerType = LayerType.shape;
     super.initState();
   }
 
@@ -2257,11 +2258,10 @@ class _TileLayerState extends State<_TileLayer> {
 
   @override
   void initState() {
-    _controller =
-        MapController()
-          ..tooltipKey = GlobalKey()
-          ..layerType = LayerType.tile
-          ..tileCurrentLevelDetails = TileZoomLevelDetails();
+    _controller = MapController()
+      ..tooltipKey = GlobalKey()
+      ..layerType = LayerType.tile
+      ..tileCurrentLevelDetails = TileZoomLevelDetails();
     if (widget.zoomPanBehavior != null &&
         widget.zoomPanBehavior!._zoomController == null) {
       widget.zoomPanBehavior!._zoomController = ZoomableController();
@@ -2394,27 +2394,19 @@ class MapZoomPanBehavior extends MapBehavior {
   /// Creates a new [MapZoomPanBehavior].
   MapZoomPanBehavior({
     double zoomLevel = kDefaultMinZoomLevel,
-    MapLatLng? focalLatLng,
-    MapLatLngBounds? latLngBounds,
+    this._focalLatLng,
+    this._latLngBounds,
     double minZoomLevel = kDefaultMinZoomLevel,
     double maxZoomLevel = kDefaultMaxZoomLevel,
-    bool enablePinching = true,
-    bool enablePanning = true,
-    bool enableDoubleTapZooming = false,
-    bool enableMouseWheelZooming = false,
-    bool showToolbar = true,
-    MapToolbarSettings toolbarSettings = const MapToolbarSettings(),
+    this._enablePinching = true,
+    this._enablePanning = true,
+    this._enableDoubleTapZooming = false,
+    this._enableMouseWheelZooming = false,
+    this._showToolbar = true,
+    this._toolbarSettings = const MapToolbarSettings(),
   }) : _zoomLevel = zoomLevel.clamp(minZoomLevel, maxZoomLevel),
-       _focalLatLng = focalLatLng,
-       _latLngBounds = latLngBounds,
        _minZoomLevel = minZoomLevel,
        _maxZoomLevel = maxZoomLevel,
-       _enablePinching = enablePinching,
-       _enablePanning = enablePanning,
-       _enableDoubleTapZooming = enableDoubleTapZooming,
-       _enableMouseWheelZooming = enableMouseWheelZooming,
-       _showToolbar = showToolbar,
-       _toolbarSettings = toolbarSettings,
        _zoomController = ZoomableController();
 
   /// Current zoom level of the map layer.
@@ -3383,9 +3375,8 @@ class BehaviorViewRenderObjectWidget extends LeafRenderObjectWidget {
 class _RenderBehaviorView extends RenderBox implements MouseTrackerAnnotation {
   _RenderBehaviorView({
     required MapController listener,
-    required MapZoomPanBehavior zoomPanBehavior,
-  }) : controller = listener,
-       _zoomPanBehavior = zoomPanBehavior {
+    required this._zoomPanBehavior,
+  }) : controller = listener {
     _zoomPanBehavior._renderBox = this;
     _zoomPanBehavior._controller = controller;
   }
@@ -3431,10 +3422,9 @@ class _RenderBehaviorView extends RenderBox implements MouseTrackerAnnotation {
   }
 
   @override
-  MouseCursor get cursor =>
-      controller.gesture == Gesture.pan
-          ? SystemMouseCursors.grabbing
-          : SystemMouseCursors.basic;
+  MouseCursor get cursor => controller.gesture == Gesture.pan
+      ? SystemMouseCursors.grabbing
+      : SystemMouseCursors.basic;
 
   @override
   PointerEnterEventListener? get onEnter => _handleEnter;

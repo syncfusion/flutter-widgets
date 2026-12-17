@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -262,9 +262,9 @@ class HiloOpenCloseSeriesRenderer<T, D>
     final Color color = isBull ? bullColor : bearColor;
     final Color? segmentColor =
         pointColorMapper != null &&
-                pointColors[segment.currentSegmentIndex] != null
-            ? null
-            : color;
+            pointColors[segment.currentSegmentIndex] != null
+        ? null
+        : color;
     updateSegmentColor(
       segment,
       segmentColor,
@@ -310,14 +310,20 @@ class HiloOpenCloseSegment<T, D> extends ChartSegment {
       final int oldPointsLength = _oldPoints.length;
       if (oldPointsLength == newPointsLength) {
         for (int i = 0; i < newPointsLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
       } else {
         final int minLength = min(oldPointsLength, newPointsLength);
         for (int i = 0; i < minLength; i++) {
-          _oldPoints[i] =
-              Offset.lerp(_oldPoints[i], points[i], segmentAnimationFactor)!;
+          _oldPoints[i] = Offset.lerp(
+            _oldPoints[i],
+            points[i],
+            segmentAnimationFactor,
+          )!;
         }
 
         if (newPointsLength > oldPointsLength) {
@@ -395,14 +401,12 @@ class HiloOpenCloseSegment<T, D> extends ChartSegment {
   bool contains(Offset position) {
     late Rect segmentRegion;
     if (series.isTransposed) {
-      final Offset start =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[0]
-              : points[1];
-      final Offset end =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[1]
-              : points[0];
+      final Offset start = series.yAxis != null && series.yAxis!.isInversed
+          ? points[0]
+          : points[1];
+      final Offset end = series.yAxis != null && series.yAxis!.isInversed
+          ? points[1]
+          : points[0];
       segmentRegion = Rect.fromLTRB(
         start.dx,
         start.dy - hiloPadding,
@@ -410,14 +414,12 @@ class HiloOpenCloseSegment<T, D> extends ChartSegment {
         end.dy + hiloPadding,
       );
     } else {
-      final Offset start =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[1]
-              : points[0];
-      final Offset end =
-          series.yAxis != null && series.yAxis!.isInversed
-              ? points[0]
-              : points[1];
+      final Offset start = series.yAxis != null && series.yAxis!.isInversed
+          ? points[1]
+          : points[0];
+      final Offset end = series.yAxis != null && series.yAxis!.isInversed
+          ? points[0]
+          : points[1];
       segmentRegion = Rect.fromLTRB(
         start.dx - hiloPadding,
         start.dy,
@@ -456,10 +458,9 @@ class HiloOpenCloseSegment<T, D> extends ChartSegment {
       primaryPosition: preferredPos,
       secondaryPosition: preferredPos,
       text: series.tooltipText(chartPoint),
-      header:
-          series.parent!.tooltipBehavior!.shared
-              ? series.tooltipHeaderText(chartPoint)
-              : series.name,
+      header: series.parent!.tooltipBehavior!.shared
+          ? series.tooltipHeaderText(chartPoint)
+          : series.name,
       data: series.dataSource![pointIndex],
       point: chartPoint,
       series: series.widget,

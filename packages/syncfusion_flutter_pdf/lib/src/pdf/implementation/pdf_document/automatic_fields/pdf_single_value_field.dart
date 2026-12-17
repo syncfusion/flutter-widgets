@@ -40,8 +40,9 @@ abstract class PdfSingleValueField extends PdfDynamicField {
       if (_list.containsKey(document)) {
         final PdfTemplateValuePair pair = _list[document]!;
         if (pair.value != value) {
-          final Size size =
-              PdfAutomaticFieldHelper.getHelper(this).obtainSize();
+          final Size size = PdfAutomaticFieldHelper.getHelper(
+            this,
+          ).obtainSize();
           pair.template.reset(size.width, size.height);
           pair.template.graphics!.drawString(
             value!,

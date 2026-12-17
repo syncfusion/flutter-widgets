@@ -780,10 +780,9 @@ class Asn1SequenceHelper implements IAsn1Collection {
 class Asn1Set extends Asn1 {
   /// internal constructor
   Asn1Set([int? capacity]) {
-    objects =
-        capacity != null
-            ? List<dynamic>.generate(capacity, (dynamic i) => null)
-            : <dynamic>[];
+    objects = capacity != null
+        ? List<dynamic>.generate(capacity, (dynamic i) => null)
+        : <dynamic>[];
   }
   //Fields
   /// internal field

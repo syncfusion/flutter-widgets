@@ -39,8 +39,8 @@ abstract class ScrollAxisBase {
     double headerExtent = 0,
     double footerExtent = 0.0,
     double viewSize = 0.0,
-    double defaultLineSize = 0.0,
-  }) : _defaultLineSize = defaultLineSize {
+    this._defaultLineSize = 0.0,
+  }) {
     if (scrollBar == null) {
       throw Exception();
     }
@@ -1223,8 +1223,9 @@ abstract class ScrollAxisBase {
     // After Header and Before Scroll Position
     else if (firstIndex < scrollLineIndex) {
       firstVisible = false;
-      firstLine =
-          allowAdjust ? getVisibleLineAtLineIndex(scrollLineIndex) : null;
+      firstLine = allowAdjust
+          ? getVisibleLineAtLineIndex(scrollLineIndex)
+          : null;
     }
     // After Scroll Position and Before Footer
     else if (firstIndex > lastBodyVisibleLineIndex) {
@@ -1811,9 +1812,8 @@ class PixelScrollAxis extends ScrollAxisBase {
     if (distancesHost != null) {
       _distancesHost = distancesHost;
     } else if (scrollLinesHost != null) {
-      _distances =
-          DistanceRangeCounterCollection()
-            ..defaultDistance = scrollLinesHost.getDefaultLineSize();
+      _distances = DistanceRangeCounterCollection()
+        ..defaultDistance = scrollLinesHost.getDefaultLineSize();
       scrollLinesHost.initializeScrollAxis(this);
     }
 
@@ -2016,9 +2016,9 @@ class PixelScrollAxis extends ScrollAxisBase {
               (headerLineCount == 0 ? clip.start : clip.start + headerExtent) +
               (renderSize > scrollBar!.maximum + footerExtent
                   ? renderSize -
-                      scrollBar!.maximum -
-                      footerExtent -
-                      headerExtent
+                        scrollBar!.maximum -
+                        footerExtent -
+                        headerExtent
                   : 0),
         ),
       );
@@ -2033,11 +2033,11 @@ class PixelScrollAxis extends ScrollAxisBase {
             (headerLineCount == 0
                 ? clip.start
                 : (scrollBar!.maximum -
-                            scrollBar!.largeChange -
-                            scrollBar!.value !=
-                        -1
-                    ? clip.start + headerExtent
-                    : (clip.start > 0 ? clip.start + headerExtent + 1 : 1))) +
+                              scrollBar!.largeChange -
+                              scrollBar!.value !=
+                          -1
+                      ? clip.start + headerExtent
+                      : (clip.start > 0 ? clip.start + headerExtent + 1 : 1))) +
             (renderSize > scrollBar!.maximum + footerExtent
                 ? renderSize - scrollBar!.maximum - footerExtent - headerExtent
                 : 0) -
@@ -2143,10 +2143,9 @@ class PixelScrollAxis extends ScrollAxisBase {
   ) {
     double p1, p2;
     p1 = distances!.getCumulatedDistanceAt(first);
-    p2 =
-        last >= distances!.count - 1
-            ? distances!.totalDistance
-            : distances!.getCumulatedDistanceAt(last + 1);
+    p2 = last >= distances!.count - 1
+        ? distances!.totalDistance
+        : distances!.getCumulatedDistanceAt(last + 1);
 
     final List<DoubleSpan> result = <DoubleSpan>[];
     for (int n = 0; n < 3; n++) {
@@ -2199,15 +2198,13 @@ class PixelScrollAxis extends ScrollAxisBase {
     final VisibleLineInfo? line2 = lines.getVisibleLineAtLineIndex(last);
 
     double p1, p2;
-    p1 =
-        line1 == null
-            ? distances!.getCumulatedDistanceAt(first)
-            : getCumulatedOrigin(line1);
+    p1 = line1 == null
+        ? distances!.getCumulatedDistanceAt(first)
+        : getCumulatedOrigin(line1);
 
-    p2 =
-        line2 == null
-            ? distances!.getCumulatedDistanceAt(last + 1)
-            : getCumulatedCorner(line2);
+    p2 = line2 == null
+        ? distances!.getCumulatedDistanceAt(last + 1)
+        : getCumulatedCorner(line2);
 
     return rangeToPointsHelper(region, p1, p2);
   }
@@ -2272,10 +2269,9 @@ class PixelScrollAxis extends ScrollAxisBase {
   void scrollToNextLine() {
     final double d = distances!.getNextScrollValue(scrollBar!.value);
     if (!d.isNaN) {
-      scrollBar!.value =
-          d <= scrollBar!.value
-              ? distances!.getNextScrollValue(scrollBar!.value + 1)
-              : d;
+      scrollBar!.value = d <= scrollBar!.value
+          ? distances!.getNextScrollValue(scrollBar!.value + 1)
+          : d;
     } else {
       scrollBar!.value += scrollBar!.smallChange;
     }
@@ -3090,7 +3086,8 @@ class LineScrollAxis extends ScrollAxisBase {
       ..maximum = max(maximum, 0)
       ..smallChange = 1
       ..largeChange = determineLargeChange().toDouble()
-      ..value =
-          isMinimum ? sb.minimum : max(sb.minimum, min(sb.maximum, sb.value));
+      ..value = isMinimum
+          ? sb.minimum
+          : max(sb.minimum, min(sb.maximum, sb.value));
   }
 }

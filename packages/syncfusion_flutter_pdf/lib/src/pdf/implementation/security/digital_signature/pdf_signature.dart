@@ -220,15 +220,15 @@ class PdfSignature {
     if (publicCertificatesData != null) {
       final X509CertificateParser parser = X509CertificateParser();
       for (final List<int> certRawData in publicCertificatesData) {
-        final X509Certificate certificate =
-            parser.readCertificate(PdfStreamReader(certRawData))!;
+        final X509Certificate certificate = parser.readCertificate(
+          PdfStreamReader(certRawData),
+        )!;
         x509CertificateList.add(certificate);
       }
     } else {
-      final List<X509Certificate?>? certChain =
-          timestampServer != null
-              ? await _helper.getTimestampCertificateChain()
-              : _helper.getCertificateChain();
+      final List<X509Certificate?>? certChain = timestampServer != null
+          ? await _helper.getTimestampCertificateChain()
+          : _helper.getCertificateChain();
       if (certChain != null) {
         for (final X509Certificate? certificate in certChain) {
           if (certificate != null) {
@@ -302,8 +302,9 @@ class PdfSignatureHelper {
       page,
     ).dictionary!.containsKey(PdfDictionaryProperties.annots)) {
       final IPdfPrimitive? annotationElements = PdfCrossTable.dereference(
-        PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-            .annots],
+        PdfPageHelper.getHelper(
+          page,
+        ).dictionary![PdfDictionaryProperties.annots],
       );
       IPdfPrimitive? lastElement;
       if (annotationElements != null &&
@@ -339,16 +340,17 @@ class PdfSignatureHelper {
   void catalogBeginSave(Object sender, SavePdfPrimitiveArgs? ars) {
     if (certificated) {
       IPdfPrimitive? permission = PdfCrossTable.dereference(
-        PdfDocumentHelper.getHelper(document!).catalog[PdfDictionaryProperties
-            .perms],
+        PdfDocumentHelper.getHelper(
+          document!,
+        ).catalog[PdfDictionaryProperties.perms],
       );
       if (permission == null) {
         permission = PdfDictionary();
-        (permission as PdfDictionary)[PdfDictionaryProperties
-            .docMDP] = PdfReferenceHolder(signatureDictionary);
-        PdfDocumentHelper.getHelper(document!).catalog[PdfDictionaryProperties
-                .perms] =
-            permission;
+        (permission as PdfDictionary)[PdfDictionaryProperties.docMDP] =
+            PdfReferenceHolder(signatureDictionary);
+        PdfDocumentHelper.getHelper(
+          document!,
+        ).catalog[PdfDictionaryProperties.perms] = permission;
       } else if (permission is PdfDictionary &&
           !permission.containsKey(PdfDictionaryProperties.docMDP)) {
         permission.setProperty(
@@ -363,8 +365,9 @@ class PdfSignatureHelper {
   void dictionaryBeginSave(Object sender, SavePdfPrimitiveArgs? ars) {
     if (field != null) {
       final PdfFieldHelper helper = PdfFieldHelper.getHelper(field!);
-      helper.dictionary!.encrypt =
-          PdfSecurityHelper.getHelper(document!.security).encryptor.encrypt;
+      helper.dictionary!.encrypt = PdfSecurityHelper.getHelper(
+        document!.security,
+      ).encryptor.encrypt;
       helper.dictionary!.setProperty(
         PdfDictionaryProperties.ap,
         field!.appearance,
@@ -623,33 +626,29 @@ class PdfSignatureHelper {
         }
       }
     } else {
-      vriDataDictionary.items![PdfName(
-        PdfDictionaryProperties.ocsp,
-      )] = PdfReferenceHolder(ocspArray);
-      vriDataDictionary.items![PdfName(
-        PdfDictionaryProperties.crl,
-      )] = PdfReferenceHolder(crlArray);
-      vriDictionary.items![PdfName(
-        getVRIName().toUpperCase(),
-      )] = PdfReferenceHolder(vriDataDictionary);
+      vriDataDictionary.items![PdfName(PdfDictionaryProperties.ocsp)] =
+          PdfReferenceHolder(ocspArray);
+      vriDataDictionary.items![PdfName(PdfDictionaryProperties.crl)] =
+          PdfReferenceHolder(crlArray);
+      vriDictionary.items![PdfName(getVRIName().toUpperCase())] =
+          PdfReferenceHolder(vriDataDictionary);
     }
     vriDictionary.modify();
-    dssDictionary.items![PdfName(
-      PdfDictionaryProperties.ocsps,
-    )] = PdfReferenceHolder(ocspArray);
-    dssDictionary.items![PdfName(
-      PdfDictionaryProperties.crls,
-    )] = PdfReferenceHolder(crlArray);
-    dssDictionary.items![PdfName(
-      PdfDictionaryProperties.vri,
-    )] = PdfReferenceHolder(vriDictionary);
+    dssDictionary.items![PdfName(PdfDictionaryProperties.ocsps)] =
+        PdfReferenceHolder(ocspArray);
+    dssDictionary.items![PdfName(PdfDictionaryProperties.crls)] =
+        PdfReferenceHolder(crlArray);
+    dssDictionary.items![PdfName(PdfDictionaryProperties.vri)] =
+        PdfReferenceHolder(vriDictionary);
     if (certCollection.isNotEmpty) {
-      dssDictionary.items![PdfName(
-        PdfDictionaryProperties.certs,
-      )] = PdfReferenceHolder(cetrsArray);
+      dssDictionary.items![PdfName(PdfDictionaryProperties.certs)] =
+          PdfReferenceHolder(cetrsArray);
     }
-    PdfDocumentHelper.getHelper(document!).catalog[PdfDictionaryProperties
-        .dss] = PdfReferenceHolder(dssDictionary);
+    PdfDocumentHelper.getHelper(
+      document!,
+    ).catalog[PdfDictionaryProperties.dss] = PdfReferenceHolder(
+      dssDictionary,
+    );
     dssDictionary.modify();
     return true;
   }
@@ -707,10 +706,9 @@ class PdfSignatureHelper {
       if (i == 8 || i == 12 || i == 16 || i == 20) {
         buffer.write('-');
       }
-      final int digit =
-          i == 12
-              ? 4 // Specifies the version (4) for UUID v4
-              : (i == 16 ? (random.nextInt(4) + 8) : random.nextInt(16));
+      final int digit = i == 12
+          ? 4 // Specifies the version (4) for UUID v4
+          : (i == 16 ? (random.nextInt(4) + 8) : random.nextInt(16));
       buffer.write(digit.toRadixString(16));
     }
     return buffer.toString();

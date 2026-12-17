@@ -4,8 +4,8 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/legend_internal.dart';
 
 import '../src/legend.dart';
@@ -24,11 +24,11 @@ Color _getSaturatedColor(
   return color == Colors.transparent
       ? color
       : Color.fromRGBO(
-        ((1 - factor) * (color.r * 255) + factor * (mix.r * 255)).toInt(),
-        ((1 - factor) * (color.g * 255) + factor * (mix.g * 255)).toInt(),
-        ((1 - factor) * (color.b * 255) + factor * (mix.b * 255)).toInt(),
-        1,
-      );
+          ((1 - factor) * (color.r * 255) + factor * (mix.r * 255)).toInt(),
+          ((1 - factor) * (color.g * 255) + factor * (mix.g * 255)).toInt(),
+          ((1 - factor) * (color.b * 255) + factor * (mix.b * 255)).toInt(),
+          1,
+        );
 }
 
 /// Ignored scaling to the label builder and item builder and provides the
@@ -66,14 +66,12 @@ Widget _buildAnimatedBuilder(
   // We have to increase the label/item builder's size while drilling down
   // to maintain its position so used [OverflowBox].
   if (scale.width < 1 || scale.height < 1) {
-    width =
-        scale.width < 1
-            ? tile._size!.width * scale.width - gap.width
-            : tile._size!.width - gap.width;
-    height =
-        scale.height < 1
-            ? tile._size!.height * scale.height - gap.height
-            : tile._size!.height - gap.height;
+    width = scale.width < 1
+        ? tile._size!.width * scale.width - gap.width
+        : tile._size!.width - gap.width;
+    height = scale.height < 1
+        ? tile._size!.height * scale.height - gap.height
+        : tile._size!.height - gap.height;
     return Align(
       alignment: Alignment.topLeft,
       child: SizedBox(
@@ -88,14 +86,12 @@ Widget _buildAnimatedBuilder(
       ),
     );
   } else {
-    width =
-        scale.width > 1
-            ? tile._size!.width * scale.width - gap.width
-            : tile._size!.width - gap.width;
-    height =
-        scale.height > 1
-            ? tile._size!.height * scale.height - gap.height
-            : tile._size!.height - gap.height;
+    width = scale.width > 1
+        ? tile._size!.width * scale.width - gap.width
+        : tile._size!.width - gap.width;
+    height = scale.height > 1
+        ? tile._size!.height * scale.height - gap.height
+        : tile._size!.height - gap.height;
     return OverflowBox(
       alignment: Alignment.topLeft,
       maxHeight: height > 0 ? height : 0.0,
@@ -136,16 +132,15 @@ Widget? _buildLabeAndItemBuilder(
   } else if (animationStatus == AnimationStatus.reverse) {
     if (visibleIndex == tile._levelIndex) {
       scaleSize = nextLevelScale.evaluate(scalingAndTranslationAnimation);
-      scaleSize =
-          scaleSize.width > scaleSize.height
-              ? Size(
-                scaleSize.width / scaleSize.width,
-                scaleSize.height / scaleSize.width,
-              )
-              : Size(
-                scaleSize.width / scaleSize.height,
-                scaleSize.height / scaleSize.height,
-              );
+      scaleSize = scaleSize.width > scaleSize.height
+          ? Size(
+              scaleSize.width / scaleSize.width,
+              scaleSize.height / scaleSize.width,
+            )
+          : Size(
+              scaleSize.width / scaleSize.height,
+              scaleSize.height / scaleSize.height,
+            );
       return Opacity(
         opacity: labelAndItemBuilderOpacity.evaluate(
           scalingAndTranslationAnimation,
@@ -431,11 +426,10 @@ mixin _TreemapMixin {
       breadcrumbTiles = breadcrumbRenderBox._tiles;
     }
 
-    final TreemapTile tile =
-        controller.status == AnimationStatus.reverse
-            ? _visibleTile
-            // Gets the previous tapped tiles.
-            : breadcrumbTiles[breadcrumbTiles.length - 2];
+    final TreemapTile tile = controller.status == AnimationStatus.reverse
+        ? _visibleTile
+        // Gets the previous tapped tiles.
+        : breadcrumbTiles[breadcrumbTiles.length - 2];
 
     return AnimatedBuilder(
       animation: controller,
@@ -452,20 +446,19 @@ mixin _TreemapMixin {
             children: <Widget>[
               Transform(
                 alignment: _getEffectiveAlignment(direction),
-                transform:
-                    Matrix4.identity()
-                      ..scaleByDouble(
-                        scaleSize.width,
-                        scaleSize.height,
-                        scaleSize.width,
-                        1.0,
-                      )
-                      ..leftTranslateByDouble(
-                        translation.dx,
-                        translation.dy,
-                        0.0,
-                        1.0,
-                      ),
+                transform: Matrix4.identity()
+                  ..scaleByDouble(
+                    scaleSize.width,
+                    scaleSize.height,
+                    scaleSize.width,
+                    1.0,
+                  )
+                  ..leftTranslateByDouble(
+                    translation.dx,
+                    translation.dy,
+                    0.0,
+                    1.0,
+                  ),
                 child: Stack(
                   clipBehavior: Clip.none,
                   children: _buildTiles(
@@ -521,20 +514,14 @@ mixin _TreemapMixin {
       children: <Widget>[
         Transform(
           alignment: _getEffectiveAlignment(direction),
-          transform:
-              Matrix4.identity()
-                ..scaleByDouble(
-                  scaleSize.width,
-                  scaleSize.height,
-                  scaleSize.width,
-                  1.0,
-                )
-                ..leftTranslateByDouble(
-                  translation.dx,
-                  translation.dy,
-                  0.0,
-                  1.0,
-                ),
+          transform: Matrix4.identity()
+            ..scaleByDouble(
+              scaleSize.width,
+              scaleSize.height,
+              scaleSize.width,
+              1.0,
+            )
+            ..leftTranslateByDouble(translation.dx, translation.dy, 0.0, 1.0),
           child: Stack(
             clipBehavior: Clip.none,
             children: _buildTiles(
@@ -547,20 +534,19 @@ mixin _TreemapMixin {
         ),
         Transform(
           alignment: _getEffectiveAlignment(direction),
-          transform:
-              Matrix4.identity()
-                ..scaleByDouble(
-                  descendantsScaleSize.width,
-                  descendantsScaleSize.height,
-                  descendantsScaleSize.width,
-                  1.0,
-                )
-                ..leftTranslateByDouble(
-                  descendantsTranslation.dx,
-                  descendantsTranslation.dy,
-                  0.0,
-                  0.0,
-                ),
+          transform: Matrix4.identity()
+            ..scaleByDouble(
+              descendantsScaleSize.width,
+              descendantsScaleSize.height,
+              descendantsScaleSize.width,
+              1.0,
+            )
+            ..leftTranslateByDouble(
+              descendantsTranslation.dx,
+              descendantsTranslation.dy,
+              0.0,
+              0.0,
+            ),
           child: Opacity(
             opacity: 1.0 - _tileOpacity.evaluate(_opacityAnimation),
             child: Stack(
@@ -829,14 +815,13 @@ class _TreemapState extends State<Treemap> with SingleTickerProviderStateMixin {
     enableDrillDown: widget.enableDrilldown,
     controller: _controller,
     drilldownAnimationController: _drilldownAnimationController,
-    initialTile:
-        TreemapTile._()
-          .._group = 'Home'
-          .._levelIndex = -1
-          .._offset = Offset.zero
-          .._descendants = _dataSource
-          .._weight = _totalWeight
-          .._isDrilled = true,
+    initialTile: TreemapTile._()
+      .._group = 'Home'
+      .._levelIndex = -1
+      .._offset = Offset.zero
+      .._descendants = _dataSource
+      .._weight = _totalWeight
+      .._isDrilled = true,
   );
 
   _SliceAndDiceTreemap get _sliceAndDice => _SliceAndDiceTreemap(
@@ -850,24 +835,22 @@ class _TreemapState extends State<Treemap> with SingleTickerProviderStateMixin {
     enableDrillDown: widget.enableDrilldown,
     controller: _controller,
     drilldownAnimationController: _drilldownAnimationController,
-    initialTile:
-        TreemapTile._()
-          .._group = 'Home'
-          .._levelIndex = -1
-          .._offset = Offset.zero
-          .._descendants = _dataSource
-          .._weight = _totalWeight
-          .._isDrilled = true,
+    initialTile: TreemapTile._()
+      .._group = 'Home'
+      .._levelIndex = -1
+      .._offset = Offset.zero
+      .._descendants = _dataSource
+      .._weight = _totalWeight
+      .._isDrilled = true,
   );
 
   TreemapTooltip get _tooltip =>
       TreemapTooltip(key: _tooltipKey, settings: widget.tooltipSettings);
 
   Widget _buildTreemap(BuildContext context, bool hasData) {
-    Widget current =
-        widget.layoutType == LayoutType.squarified
-            ? _squarified
-            : _sliceAndDice;
+    Widget current = widget.layoutType == LayoutType.squarified
+        ? _squarified
+        : _sliceAndDice;
 
     if (widget.enableDrilldown) {
       // ignore: no_leading_underscores_for_local_identifiers
@@ -877,14 +860,13 @@ class _TreemapState extends State<Treemap> with SingleTickerProviderStateMixin {
         controller: _controller,
         animationController: _drilldownAnimationController!,
         levels: widget.levels,
-        initialTile:
-            TreemapTile._()
-              .._group = 'Home'
-              .._levelIndex = -1
-              .._offset = Offset.zero
-              .._descendants = _dataSource
-              .._weight = _totalWeight
-              .._isDrilled = true,
+        initialTile: TreemapTile._()
+          .._group = 'Home'
+          .._levelIndex = -1
+          .._offset = Offset.zero
+          .._descendants = _dataSource
+          .._weight = _totalWeight
+          .._isDrilled = true,
       );
       switch (widget.breadcrumbs!.position) {
         case TreemapBreadcrumbPosition.top:
@@ -1079,15 +1061,14 @@ class _TreemapState extends State<Treemap> with SingleTickerProviderStateMixin {
             return tile;
           },
           ifAbsent: () {
-            final TreemapTile tile =
-                TreemapTile._()
-                  .._group = groupKey
-                  .._level = currentLevel
-                  .._indices = <int>[dataIndex]
-                  .._weight = weight
-                  .._padding = padding
-                  .._levelIndex = currentLevelIndex
-                  .._hasDescendants = false;
+            final TreemapTile tile = TreemapTile._()
+              .._group = groupKey
+              .._level = currentLevel
+              .._indices = <int>[dataIndex]
+              .._weight = weight
+              .._padding = padding
+              .._levelIndex = currentLevelIndex
+              .._hasDescendants = false;
             if (color != null) {
               tile._color = color;
             }
@@ -1266,23 +1247,22 @@ class _TreemapState extends State<Treemap> with SingleTickerProviderStateMixin {
                 _drilldownAnimationController!.isAnimating) {
               _drilldownAnimationController!.value =
                   _drilldownAnimationController!.status ==
-                          AnimationStatus.forward
-                      ? 1.0
-                      : 0.0;
+                      AnimationStatus.forward
+                  ? 1.0
+                  : 0.0;
             }
 
             return SizedBox(
               width: size.width,
               height: size.height,
-              child:
-                  snapshot.hasData
-                      ? Stack(
-                        children: <Widget>[
-                          _buildTreemap(context, snapshot.hasData),
-                          if (_isTooltipEnabled) _tooltip,
-                        ],
-                      )
-                      : null,
+              child: snapshot.hasData
+                  ? Stack(
+                      children: <Widget>[
+                        _buildTreemap(context, snapshot.hasData),
+                        if (_isTooltipEnabled) _tooltip,
+                      ],
+                    )
+                  : null,
             );
           },
         );
@@ -1848,10 +1828,9 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dynamic ancestor =
-        type == LayoutType.squarified
-            ? context.findAncestorStateOfType<_SquarifiedTreemapState>()!
-            : context.findAncestorStateOfType<_SliceAndDiceTreemapState>()!;
+    final dynamic ancestor = type == LayoutType.squarified
+        ? context.findAncestorStateOfType<_SquarifiedTreemapState>()!
+        : context.findAncestorStateOfType<_SliceAndDiceTreemapState>()!;
 
     Widget current = _TileDecor(
       size: size,
@@ -2026,8 +2005,8 @@ class _TileDecorState extends State<_TileDecor> with TickerProviderStateMixin {
       // if we enable drill down, handle hover, tooltip and selection for
       // last tiles only.
       if (_mouseIsConnected) {
-        final _TreemapState treemapState =
-            context.findAncestorStateOfType<_TreemapState>()!;
+        final _TreemapState treemapState = context
+            .findAncestorStateOfType<_TreemapState>()!;
         current = MouseRegion(
           child: current,
           onEnter: (PointerEnterEvent event) {
@@ -2098,8 +2077,8 @@ class _TileDecorState extends State<_TileDecor> with TickerProviderStateMixin {
       // tile height.
       final Size referenceTileSize =
           widget.details.hasDescendants && !_ancestor.enableDrilldown
-              ? Size(widget.size.width, widget.details._labelBuilderSize.height)
-              : widget.size;
+          ? Size(widget.size.width, widget.details._labelBuilderSize.height)
+          : widget.size;
       final RenderTooltip tooltipRenderBox =
           // ignore: avoid_as
           widget.tooltipKey.currentContext!.findRenderObject()!
@@ -2204,12 +2183,11 @@ class _TileDecorState extends State<_TileDecor> with TickerProviderStateMixin {
     } else {
       _colorTween.begin = widget.details.color;
     }
-    _colorTween.end =
-        selectionColor == null
-            ? _getSaturatedColor(widget.details.color, selectionSaturateFactor)
-            : selectionColor == Colors.transparent
-            ? widget.details.color
-            : selectionColor;
+    _colorTween.end = selectionColor == null
+        ? _getSaturatedColor(widget.details.color, selectionSaturateFactor)
+        : selectionColor == Colors.transparent
+        ? widget.details.color
+        : selectionColor;
   }
 
   bool _isDescendant(TreemapTile source) {
@@ -2274,9 +2252,9 @@ class _TileDecorState extends State<_TileDecor> with TickerProviderStateMixin {
       if (widget.details._isDrilled) {
         _colorTween.begin =
             widget.ancestor._visibleTile._levelIndex + 1 ==
-                    widget.details._levelIndex
-                ? widget.details.color
-                : Colors.transparent;
+                widget.details._levelIndex
+            ? widget.details.color
+            : Colors.transparent;
         _colorTween.end = Colors.transparent;
       }
     }
@@ -2475,8 +2453,8 @@ class _TileDecorState extends State<_TileDecor> with TickerProviderStateMixin {
         // Loads only the current visible tile label builder if the tiles have
         // descendants and we enable drilldown.
         !widget.details.hasDescendants || _ancestor.enableDrilldown
-            ? widget.child
-            : null;
+        ? widget.child
+        : null;
     Size? scaleSize;
     if (_ancestor.enableDrilldown &&
         widget.ancestor._visibleTileScaleSize.begin != null) {
@@ -2515,20 +2493,15 @@ class _TileDecorState extends State<_TileDecor> with TickerProviderStateMixin {
       // Added descendant tiles to the siblings of the parent tile instead of
       // adding it as child, in order to get the respective touch pointer when
       // hovered or tapped on the parent tile or descendant tiles.
-      Widget? childWidget;
-      if (widget.child != null) {
-        if (_ancestor.enableDrilldown) {
-          childWidget = widget.child!;
-        } else {
-          childWidget = Padding(padding: dimensions, child: widget.child);
-        }
-      }
-
       return Stack(
         fit: StackFit.expand,
         children: <Widget>[
           _buildTileDecor(current, context),
-          if (childWidget != null) childWidget,
+          if (widget.child != null) ...[
+            if (_ancestor.enableDrilldown) widget.child!,
+            if (!_ancestor.enableDrilldown)
+              Padding(padding: dimensions, child: widget.child),
+          ],
         ],
       );
     }

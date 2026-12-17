@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/localizations.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -158,7 +158,7 @@ typedef GroupChangedCallback = void Function(DataGridGroupChangedDetails group);
 /// constructor of each [DataGridRow] object.
 class DataGridRow {
   /// Creates [DataGridRow] for the [SfDataGrid].
-  const DataGridRow({required List<DataGridCell> cells}) : _cells = cells;
+  const DataGridRow({required this._cells});
 
   /// The data for this row.
   ///
@@ -1899,18 +1899,16 @@ class SfDataGridState extends State<SfDataGrid>
     }
 
     _dataGridConfiguration.textScaleFactor = textScaleFactor;
-    _dataGridConfiguration.headerRowHeight =
-        widget.headerRowHeight.isNaN
-            ? (_dataGridConfiguration.textScaleFactor > 1.0)
-                ? _headerRowHeight * _dataGridConfiguration.textScaleFactor
-                : _headerRowHeight
-            : widget.headerRowHeight;
-    _dataGridConfiguration.rowHeight =
-        widget.rowHeight.isNaN
-            ? (_dataGridConfiguration.textScaleFactor > 1.0)
-                ? _rowHeight * _dataGridConfiguration.textScaleFactor
-                : _rowHeight
-            : widget.rowHeight;
+    _dataGridConfiguration.headerRowHeight = widget.headerRowHeight.isNaN
+        ? (_dataGridConfiguration.textScaleFactor > 1.0)
+              ? _headerRowHeight * _dataGridConfiguration.textScaleFactor
+              : _headerRowHeight
+        : widget.headerRowHeight;
+    _dataGridConfiguration.rowHeight = widget.rowHeight.isNaN
+        ? (_dataGridConfiguration.textScaleFactor > 1.0)
+              ? _rowHeight * _dataGridConfiguration.textScaleFactor
+              : _rowHeight
+        : widget.rowHeight;
     // Refreshes the default line size, column widths and row heights in initial
     // `SfDataGrid` build. So, restricts the codes in initial loading by using
     // the `_container.isGridLoaded` property.
@@ -1963,10 +1961,9 @@ class SfDataGridState extends State<SfDataGrid>
     _initializeCellRendererCollection();
 
     //DataGrid Controller
-    _controller =
-        _dataGridConfiguration.controller =
-            widget.controller ?? DataGridController()
-              .._dataGridStateDetails = _dataGridStateDetails;
+    _controller = _dataGridConfiguration.controller =
+        widget.controller ?? DataGridController()
+          .._dataGridStateDetails = _dataGridStateDetails;
 
     _controller!._addDataGridPropertyChangeListener(
       _handleDataGridPropertyChangeListeners,
@@ -1999,9 +1996,8 @@ class SfDataGridState extends State<SfDataGrid>
     );
 
     //Selection Manager initializing
-    _rowSelectionManager =
-        _dataGridConfiguration.rowSelectionManager =
-            widget.selectionManager ?? RowSelectionManager();
+    _rowSelectionManager = _dataGridConfiguration.rowSelectionManager =
+        widget.selectionManager ?? RowSelectionManager();
     selection_manager.setStateDetailsInSelectionManagerBase(
       _rowSelectionManager!,
       _dataGridStateDetails!,
@@ -2014,10 +2010,10 @@ class SfDataGridState extends State<SfDataGrid>
     _dataGridConfiguration.columnResizeController = ColumnResizeController(
       dataGridStateDetails: _dataGridStateDetails!,
     );
-    _dataGridConfiguration
-        .columnDragAndDropController = ColumnDragAndDropController(
-      dataGridStateDetails: _dataGridStateDetails!,
-    );
+    _dataGridConfiguration.columnDragAndDropController =
+        ColumnDragAndDropController(
+          dataGridStateDetails: _dataGridStateDetails!,
+        );
 
     // Grouping initializing
     _dataGridConfiguration.group = Group();
@@ -2174,9 +2170,9 @@ class SfDataGridState extends State<SfDataGrid>
         rowColumnIndex.columnIndex,
       );
       if (isGrouping && canRefreshGrouping) {
-        final DataGridRow row =
-            _dataGridConfiguration.source.effectiveRows[rowColumnIndex
-                .rowIndex];
+        final DataGridRow row = _dataGridConfiguration
+            .source
+            .effectiveRows[rowColumnIndex.rowIndex];
         rowColumnIndex.rowIndex = _dataGridConfiguration
             .group!
             .displayElements!
@@ -2448,11 +2444,10 @@ class SfDataGridState extends State<SfDataGrid>
       if (_dataGridConfiguration.horizontalScrollController != null &&
           _dataGridConfiguration.horizontalScrollController!.hasClients &&
           _dataGridConfiguration.horizontalScrollController!.offset == 0) {
-        final double maxScrollExtent =
-            _dataGridConfiguration
-                .horizontalScrollController!
-                .position
-                .maxScrollExtent;
+        final double maxScrollExtent = _dataGridConfiguration
+            .horizontalScrollController!
+            .position
+            .maxScrollExtent;
         if (_dataGridConfiguration.textDirection == TextDirection.ltr &&
             _dataGridConfiguration.container.horizontalOffset > 0.0) {
           _dataGridConfiguration.container
@@ -2782,22 +2777,19 @@ class SfDataGridState extends State<SfDataGrid>
       ..onColumnResizeEnd = widget.onColumnResizeEnd
       ..editingGestureType = widget.editingGestureType
       ..allowEditing = widget.allowEditing
-      ..rowHeight =
-          (widget.rowHeight.isNaN
-              ? _dataGridConfiguration.rowHeight.isNaN
-                  ? _rowHeight
-                  : _dataGridConfiguration.rowHeight
-              : widget.rowHeight)
-      ..headerRowHeight =
-          (widget.headerRowHeight.isNaN
-              ? _dataGridConfiguration.headerRowHeight.isNaN
-                  ? _headerRowHeight
-                  : _dataGridConfiguration.headerRowHeight
-              : widget.headerRowHeight)
-      ..defaultColumnWidth =
-          (widget.defaultColumnWidth.isNaN
-              ? _dataGridConfiguration.defaultColumnWidth
-              : widget.defaultColumnWidth)
+      ..rowHeight = (widget.rowHeight.isNaN
+          ? _dataGridConfiguration.rowHeight.isNaN
+                ? _rowHeight
+                : _dataGridConfiguration.rowHeight
+          : widget.rowHeight)
+      ..headerRowHeight = (widget.headerRowHeight.isNaN
+          ? _dataGridConfiguration.headerRowHeight.isNaN
+                ? _headerRowHeight
+                : _dataGridConfiguration.headerRowHeight
+          : widget.headerRowHeight)
+      ..defaultColumnWidth = (widget.defaultColumnWidth.isNaN
+          ? _dataGridConfiguration.defaultColumnWidth
+          : widget.defaultColumnWidth)
       ..footer = widget.footer
       ..footerHeight = widget.footerHeight
       ..placeholder = widget.placeholder
@@ -2838,10 +2830,14 @@ class SfDataGridState extends State<SfDataGrid>
 
   Future<void> _updateProperties(SfDataGrid oldWidget) async {
     final bool isSourceChanged = widget.source != oldWidget.source;
-    final bool isDataSourceChanged =
-        !listEquals<DataGridRow>(oldWidget.source.rows, widget.source.rows);
-    final bool isColumnsChanged =
-        !listEquals<GridColumn>(_actualColumns, widget.columns);
+    final bool isDataSourceChanged = !listEquals<DataGridRow>(
+      oldWidget.source.rows,
+      widget.source.rows,
+    );
+    final bool isColumnsChanged = !listEquals<GridColumn>(
+      _actualColumns,
+      widget.columns,
+    );
     // Issue:
     // FLUT-5815 - Range error occurs while doing column manipulations at
     // runtime and calling setstate to refresh the changes.
@@ -2859,10 +2855,9 @@ class SfDataGridState extends State<SfDataGrid>
     // Fix:
     // we've taken out the count of checkboxes from the collection of internal columns.
     // This is done to prevent updating paginated rows before initializing the number of rows per page.
-    final int columnLength =
-        _dataGridConfiguration.showCheckboxColumn
-            ? _columns!.length - 1
-            : _columns!.length;
+    final int columnLength = _dataGridConfiguration.showCheckboxColumn
+        ? _columns!.length - 1
+        : _columns!.length;
     final bool isColumnsCollectionChanged =
         columnLength != widget.columns.length;
     final bool isSelectionManagerChanged =
@@ -2886,11 +2881,10 @@ class SfDataGridState extends State<SfDataGrid>
         oldWidget.allowMultiColumnSorting != widget.allowMultiColumnSorting;
     final bool isShowSortNumbersChanged =
         oldWidget.showSortNumbers != widget.showSortNumbers;
-    final bool isStackedHeaderRowsChanged =
-        !listEquals<StackedHeaderRow>(
-          oldWidget.stackedHeaderRows,
-          widget.stackedHeaderRows,
-        );
+    final bool isStackedHeaderRowsChanged = !listEquals<StackedHeaderRow>(
+      oldWidget.stackedHeaderRows,
+      widget.stackedHeaderRows,
+    );
     final bool isPullToRefreshPropertiesChanged =
         oldWidget.allowPullToRefresh != widget.allowPullToRefresh ||
         oldWidget.refreshIndicatorDisplacement !=
@@ -3070,9 +3064,8 @@ class SfDataGridState extends State<SfDataGrid>
           _handleDataGridPropertyChangeListeners,
         );
 
-        _controller =
-            _dataGridConfiguration.controller =
-                widget.controller ?? _controller!;
+        _controller = _dataGridConfiguration.controller =
+            widget.controller ?? _controller!;
         _controller!._dataGridStateDetails = _dataGridStateDetails;
 
         _controller?._addDataGridPropertyChangeListener(
@@ -3238,11 +3231,10 @@ class SfDataGridState extends State<SfDataGrid>
         isColumnSizerChanged) {
       if (isColumnsChanged || isColumnsCollectionChanged) {
         _dataGridConfiguration.source.sortedColumns.removeWhere(
-          (SortColumnDetails sortColumn) =>
-              !_dataGridConfiguration.columns.any(
-                (GridColumn dataGridColumn) =>
-                    dataGridColumn.columnName == sortColumn.name,
-              ),
+          (SortColumnDetails sortColumn) => !_dataGridConfiguration.columns.any(
+            (GridColumn dataGridColumn) =>
+                dataGridColumn.columnName == sortColumn.name,
+          ),
         );
       }
       updateDataSource(_dataGridConfiguration.source, true);
@@ -3283,9 +3275,8 @@ class SfDataGridState extends State<SfDataGrid>
     }
 
     if (isSelectionManagerChanged) {
-      _rowSelectionManager =
-          _dataGridConfiguration.rowSelectionManager =
-              widget.selectionManager ?? _rowSelectionManager!;
+      _rowSelectionManager = _dataGridConfiguration.rowSelectionManager =
+          widget.selectionManager ?? _rowSelectionManager!;
       selection_manager.setStateDetailsInSelectionManagerBase(
         _rowSelectionManager!,
         _dataGridStateDetails!,
@@ -3372,11 +3363,10 @@ class SfDataGridState extends State<SfDataGrid>
 
   void _updateDecoration() {
     final BorderSide borderSide = BorderSide(
-      color:
-          _dataGridConfiguration
-              .dataGridThemeHelper!
-              .currentCellStyle!
-              .borderColor,
+      color: _dataGridConfiguration
+          .dataGridThemeHelper!
+          .currentCellStyle!
+          .borderColor,
     );
     final BoxDecoration decoration = BoxDecoration(
       border: Border(
@@ -3472,12 +3462,11 @@ class SfDataGridState extends State<SfDataGrid>
       MediaQuery.textScalerOf(context).scale(1),
     );
     _updateVisualDensity(themeData.visualDensity);
-    _dataGridConfiguration.defaultColumnWidth =
-        widget.defaultColumnWidth.isNaN
-            ? _dataGridConfiguration.isDesktop
-                ? 100
-                : 90
-            : widget.defaultColumnWidth;
+    _dataGridConfiguration.defaultColumnWidth = widget.defaultColumnWidth.isNaN
+        ? _dataGridConfiguration.isDesktop
+              ? 100
+              : 90
+        : widget.defaultColumnWidth;
     _onDataGridLocalizationsChanged(SfLocalizations.of(context));
 
     // This is used to dismiss the filtering popup menu manually when resizing
@@ -3515,23 +3504,18 @@ class SfDataGridState extends State<SfDataGrid>
 
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
-        final double measuredHeight =
-            _dataGridConfiguration.viewHeight =
-                constraints.maxHeight.isInfinite
-                    ? _minHeight
-                    : constraints.maxHeight;
-        double measuredWidth =
-            _dataGridConfiguration.viewWidth =
-                constraints.maxWidth.isInfinite
-                    ? _minWidth
-                    : constraints.maxWidth;
+        final double measuredHeight = _dataGridConfiguration.viewHeight =
+            constraints.maxHeight.isInfinite
+            ? _minHeight
+            : constraints.maxHeight;
+        double measuredWidth = _dataGridConfiguration.viewWidth =
+            constraints.maxWidth.isInfinite ? _minWidth : constraints.maxWidth;
 
         // FLUT-6545 if shrinkWrapColumns is true, we need to set the container extended width value to the viewWidth
         // because the row selection colors are applied based on this size while cell is in editing
         if (_dataGridConfiguration.shrinkWrapColumns) {
-          measuredWidth =
-              _dataGridConfiguration.viewWidth =
-                  _dataGridConfiguration.container.extentWidth;
+          measuredWidth = _dataGridConfiguration.viewWidth =
+              _dataGridConfiguration.container.extentWidth;
         }
         if (!_container.isGridLoaded) {
           _gridLoaded();
@@ -4183,8 +4167,8 @@ abstract class DataGridSource extends DataGridSourceChangeNotifier
       return;
     }
 
-    final List<FilterCondition> conditions =
-        _filterConditions[columnName]!..remove(filterCondition);
+    final List<FilterCondition> conditions = _filterConditions[columnName]!
+      ..remove(filterCondition);
 
     if (conditions.isEmpty) {
       _filterConditions.remove(columnName);
@@ -4633,15 +4617,13 @@ void updateDataPager(DataGridSource source) {
 /// DataGrid controllers are typically stored as member variables in [State]
 /// objects and are reused in each [State.build].
 class DataGridController extends DataGridSourceChangeNotifier {
-  /// Creates the [DataGridController] with the [selectedIndex], [selectedRow]
+  /// Creates the [DataGridController] with the [_selectedIndex], [_selectedRow]
   /// and [selectedRows].
   DataGridController({
-    int selectedIndex = -1,
-    DataGridRow? selectedRow,
+    this._selectedIndex = -1,
+    this._selectedRow,
     List<DataGridRow> selectedRows = const <DataGridRow>[],
-  }) : _selectedRow = selectedRow,
-       _selectedIndex = selectedIndex,
-       _selectedRows = selectedRows.toList() {
+  }) : _selectedRows = selectedRows.toList() {
     _horizontalOffset = 0.0;
     _verticalOffset = 0.0;
   }
@@ -4772,14 +4754,14 @@ class DataGridController extends DataGridSourceChangeNotifier {
         );
         final int columnIndex =
             dataGridConfiguration.source.groupedColumns.isNotEmpty
-                ? grid_helper.resolveToScrollColumnIndex(
-                  dataGridConfiguration,
-                  rowColumnIndex.columnIndex,
-                )
-                : grid_helper.resolveToGridVisibleColumnIndex(
-                  dataGridConfiguration,
-                  rowColumnIndex.columnIndex,
-                );
+            ? grid_helper.resolveToScrollColumnIndex(
+                dataGridConfiguration,
+                rowColumnIndex.columnIndex,
+              )
+            : grid_helper.resolveToGridVisibleColumnIndex(
+                dataGridConfiguration,
+                rowColumnIndex.columnIndex,
+              );
         // Ignore the scrolling when the row index or column index are in negative
         // or invalid.
         if (rowIndex.isNegative || columnIndex.isNegative) {
@@ -4848,13 +4830,13 @@ class DataGridController extends DataGridSourceChangeNotifier {
           columnIndex == -1) {
         horizontalOffset =
             dataGridConfiguration.container.extentWidth -
-                        dataGridConfiguration.viewWidth -
-                        horizontalOffset >
-                    0
-                ? dataGridConfiguration.container.extentWidth -
                     dataGridConfiguration.viewWidth -
-                    horizontalOffset
-                : 0;
+                    horizontalOffset >
+                0
+            ? dataGridConfiguration.container.extentWidth -
+                  dataGridConfiguration.viewWidth -
+                  horizontalOffset
+            : 0;
       }
 
       verticalOffset = grid_helper.resolveScrollOffsetToPosition(
@@ -5173,10 +5155,9 @@ class DataGridController extends DataGridSourceChangeNotifier {
       rowIndex,
     );
 
-    final DataGridRow? dataGridRow =
-        (recordIndex >= 0)
-            ? grid_helper.getDataRow(dataGridConfiguration, recordIndex)
-            : null;
+    final DataGridRow? dataGridRow = (recordIndex >= 0)
+        ? grid_helper.getDataRow(dataGridConfiguration, recordIndex)
+        : null;
 
     final bool isSelected =
         dataGridRow != null &&

@@ -219,10 +219,9 @@ class PdfLayer implements IPdfWrapper {
               PdfPageHelper.getHelper(page).section!,
             ).parent;
         if (sectionCollection != null) {
-          _graphics!.colorSpace =
-              PdfSectionCollectionHelper.getHelper(
-                sectionCollection,
-              ).document!.colorSpace;
+          _graphics!.colorSpace = PdfSectionCollectionHelper.getHelper(
+            sectionCollection,
+          ).document!.colorSpace;
         }
       }
       if (!_graphicsMap.containsKey(_graphics)) {
@@ -278,8 +277,9 @@ class PdfLayer implements IPdfWrapper {
           ).clipTranslateMarginsWithBounds(clipRect);
         }
       } else {
-        final PdfMargins margins =
-            PdfPageHelper.getHelper(page).section!.pageSettings.margins;
+        final PdfMargins margins = PdfPageHelper.getHelper(
+          page,
+        ).section!.pageSettings.margins;
         PdfGraphicsHelper.getHelper(_graphics!).clipTranslateMargins(
           clipRect.x,
           clipRect.y,
@@ -307,17 +307,17 @@ class PdfLayer implements IPdfWrapper {
       page,
     ).dictionary!.containsKey(PdfDictionaryProperties.rotate)) {
       rotation =
-          PdfPageHelper.getHelper(page).dictionary![PdfDictionaryProperties
-                  .rotate]
+          PdfPageHelper.getHelper(
+                page,
+              ).dictionary![PdfDictionaryProperties.rotate]
               as PdfNumber?;
-      rotation ??=
-          rotation =
-              PdfCrossTable.dereference(
-                    PdfPageHelper.getHelper(
-                      page,
-                    ).dictionary![PdfDictionaryProperties.rotate],
-                  )
-                  as PdfNumber?;
+      rotation ??= rotation =
+          PdfCrossTable.dereference(
+                PdfPageHelper.getHelper(
+                  page,
+                ).dictionary![PdfDictionaryProperties.rotate],
+              )
+              as PdfNumber?;
     } else if (page.rotation != PdfPageRotateAngle.rotateAngle0) {
       if (page.rotation == PdfPageRotateAngle.rotateAngle90) {
         rotation = PdfNumber(90);
@@ -511,8 +511,9 @@ class PdfLayerHelper {
     if (document != null &&
         PdfDocumentHelper.getHelper(document!).isLoadedDocument) {
       for (int i = 0; i < document!.pages.count; i++) {
-        final PdfDictionary pageDictionary =
-            PdfPageHelper.getHelper(document!.pages[i]).dictionary!;
+        final PdfDictionary pageDictionary = PdfPageHelper.getHelper(
+          document!.pages[i],
+        ).dictionary!;
         final PdfPage page = document!.pages[i];
         if (pageDictionary.containsKey(PdfDictionaryProperties.resources)) {
           final PdfDictionary? resources =
@@ -558,8 +559,12 @@ class PdfLayerHelper {
                   dictionary =
                       PdfCrossTable.dereference(dictionary['OC'])!
                           as PdfDictionary;
-                  final bool isPresent =
-                      _parsingDictionary(dictionary, reference, page, layerID)!;
+                  final bool isPresent = _parsingDictionary(
+                    dictionary,
+                    reference,
+                    page,
+                    layerID,
+                  )!;
                   if (isPresent) {
                     PdfLayerHelper.getHelper(
                       layer!,

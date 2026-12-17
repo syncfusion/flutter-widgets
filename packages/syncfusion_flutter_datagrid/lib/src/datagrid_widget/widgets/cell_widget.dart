@@ -4,8 +4,8 @@ import 'dart:ui';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/localizations.dart';
 
 import '../../grid_common/row_column_index.dart';
@@ -123,30 +123,28 @@ class _GridCellState extends State<GridCell> {
     // callback
     final bool isDoubleTapEnabled = _isDoubleTapEnabled(dataGridConfiguration);
     return GestureDetector(
-      onTapUp:
-          isDoubleTapEnabled
-              ? null
-              : (TapUpDetails details) {
-                _handleOnTapUp(
-                  tapUpDetails: details,
-                  tapDownDetails: null,
-                  dataGridConfiguration: dataGridConfiguration,
-                  dataCell: dataCell,
-                  kind: _kind,
-                );
-              },
+      onTapUp: isDoubleTapEnabled
+          ? null
+          : (TapUpDetails details) {
+              _handleOnTapUp(
+                tapUpDetails: details,
+                tapDownDetails: null,
+                dataGridConfiguration: dataGridConfiguration,
+                dataCell: dataCell,
+                kind: _kind,
+              );
+            },
       onTapDown: (TapDownDetails details) => _handleOnTapDown(details, false),
-      onTap:
-          isDoubleTapEnabled
-              ? () {
-                if (tapTimer != null && !tapTimer!.isActive) {
-                  _handleOnDoubleTap(
-                    dataCell: dataCell,
-                    dataGridConfiguration: dataGridConfiguration,
-                  );
-                }
+      onTap: isDoubleTapEnabled
+          ? () {
+              if (tapTimer != null && !tapTimer!.isActive) {
+                _handleOnDoubleTap(
+                  dataCell: dataCell,
+                  dataGridConfiguration: dataGridConfiguration,
+                );
               }
-              : null,
+            }
+          : null,
       onTapCancel: () {
         if (tapTimer != null && tapTimer!.isActive) {
           tapTimer?.cancel();
@@ -160,8 +158,8 @@ class _GridCellState extends State<GridCell> {
           kind: _kind,
         );
       },
-      onSecondaryTapDown:
-          (TapDownDetails details) => _handleOnTapDown(details, true),
+      onSecondaryTapDown: (TapDownDetails details) =>
+          _handleOnTapDown(details, true),
       child: _wrapInsideContainer(),
     );
   }
@@ -351,21 +349,19 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
     return GestureDetector(
       onTapUp:
           dataGridConfiguration.onCellTap != null ||
-                  dataGridConfiguration.sortingGestureType ==
-                      SortingGestureType.tap
-              ? _handleOnTapUp
-              : null,
+              dataGridConfiguration.sortingGestureType == SortingGestureType.tap
+          ? _handleOnTapUp
+          : null,
       onTapDown: _handleOnTapDown,
       onDoubleTap:
           dataGridConfiguration.onCellDoubleTap != null ||
-                  dataGridConfiguration.sortingGestureType ==
-                      SortingGestureType.doubleTap
-              ? _handleOnDoubleTap
-              : null,
-      onSecondaryTapUp:
-          dataGridConfiguration.onCellSecondaryTap != null
-              ? _handleOnSecondaryTapUp
-              : null,
+              dataGridConfiguration.sortingGestureType ==
+                  SortingGestureType.doubleTap
+          ? _handleOnDoubleTap
+          : null,
+      onSecondaryTapUp: dataGridConfiguration.onCellSecondaryTap != null
+          ? _handleOnSecondaryTapUp
+          : null,
       onSecondaryTapDown: _handleOnTapDown,
       child: _wrapInsideContainer(),
     );
@@ -388,28 +384,26 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
     Widget getFeedbackWidget(DataGridConfiguration configuration) {
       return dataGridConfiguration.columnDragFeedbackBuilder != null
           ? dataGridConfiguration.columnDragFeedbackBuilder!(
-            context,
-            widget.dataCell.gridColumn!,
-          )
+              context,
+              widget.dataCell.gridColumn!,
+            )
           : Container(
-            width: widget.dataCell.gridColumn!.actualWidth,
-            height: dataGridConfiguration.headerRowHeight,
-            decoration: BoxDecoration(
-              color:
-                  dataGridConfiguration
+              width: widget.dataCell.gridColumn!.actualWidth,
+              height: dataGridConfiguration.headerRowHeight,
+              decoration: BoxDecoration(
+                color: dataGridConfiguration
+                    .dataGridThemeHelper!
+                    .feedBackWidgetColor,
+                border: Border.all(
+                  color:
+                      dataGridConfiguration.dataGridThemeHelper!.gridLineColor!,
+                  width: dataGridConfiguration
                       .dataGridThemeHelper!
-                      .feedBackWidgetColor,
-              border: Border.all(
-                color:
-                    dataGridConfiguration.dataGridThemeHelper!.gridLineColor!,
-                width:
-                    dataGridConfiguration
-                        .dataGridThemeHelper!
-                        .gridLineStrokeWidth!,
+                      .gridLineStrokeWidth!,
+                ),
               ),
-            ),
-            child: widget.child,
-          );
+              child: widget.child,
+            );
     }
 
     _ensureSortIconVisibility(column!, dataGridConfiguration);
@@ -439,22 +433,19 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
       },
       ignoringFeedbackPointer: isWindowsPlatform,
       feedback: ValueListenableBuilder<bool>(
-        valueListenable:
-            dataGridConfiguration
-                .columnResizeController
-                .canSwitchResizeColumnCursorNotifier,
+        valueListenable: dataGridConfiguration
+            .columnResizeController
+            .canSwitchResizeColumnCursorNotifier,
         builder: (context, isResizeCursorActive, _) {
           return MouseRegion(
-            cursor:
-                isWindowsPlatform
-                    ? MouseCursor.defer
-                    : (dataGridConfiguration.isMacPlatform && !kIsWeb)
-                    ? SystemMouseCursors.grabbing
-                    : SystemMouseCursors.move,
-            child:
-                isResizeCursorActive
-                    ? const SizedBox.shrink()
-                    : getFeedbackWidget(dataGridConfiguration),
+            cursor: isWindowsPlatform
+                ? MouseCursor.defer
+                : (dataGridConfiguration.isMacPlatform && !kIsWeb)
+                ? SystemMouseCursors.grabbing
+                : SystemMouseCursors.move,
+            child: isResizeCursorActive
+                ? const SizedBox.shrink()
+                : getFeedbackWidget(dataGridConfiguration),
           );
         },
       ),
@@ -512,7 +503,7 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
             dataGridConfiguration.colorScheme!.onSurface[31]!;
         _sortNumberTextColor =
             (dataGridConfiguration.dataGridThemeHelper!.sortOrderNumberColor ??
-                dataGridConfiguration.colorScheme!.onSurface[222])!;
+            dataGridConfiguration.colorScheme!.onSurface[222])!;
         if (dataGridConfiguration.source.sortedColumns.length > 1 &&
             dataGridConfiguration.showSortNumbers) {
           _sortNumber = sortNumber;
@@ -624,19 +615,18 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
           return Container(
             padding: dataGridConfiguration.columnSizer.iconsOuterPadding,
             child: Center(
-              child:
-                  isColumnHeaderIconVisible
-                      ? Row(
-                        children: <Widget>[
-                          if (children.containsKey('sortIcon'))
-                            children['sortIcon']!,
-                          if (children.containsKey('sortNumber'))
-                            children['sortNumber']!,
-                          if (children.containsKey('filterIcon'))
-                            children['filterIcon']!,
-                        ],
-                      )
-                      : const SizedBox(),
+              child: isColumnHeaderIconVisible
+                  ? Row(
+                      children: <Widget>[
+                        if (children.containsKey('sortIcon'))
+                          children['sortIcon']!,
+                        if (children.containsKey('sortNumber'))
+                          children['sortNumber']!,
+                        if (children.containsKey('filterIcon'))
+                          children['filterIcon']!,
+                      ],
+                    )
+                  : const SizedBox(),
             ),
           );
         }
@@ -780,14 +770,13 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
 
     if (column.allowSorting && dataGridConfiguration.allowSorting) {
       final String sortColumnName = column.columnName;
-      final bool allowMultiSort =
-          dataGridConfiguration.isMacPlatform
-              ? (dataGridConfiguration.isCommandKeyPressed &&
-                  dataGridConfiguration.allowMultiColumnSorting)
-              : dataGridConfiguration.isDesktop
-              ? (dataGridConfiguration.isControlKeyPressed &&
-                  dataGridConfiguration.allowMultiColumnSorting)
-              : dataGridConfiguration.allowMultiColumnSorting;
+      final bool allowMultiSort = dataGridConfiguration.isMacPlatform
+          ? (dataGridConfiguration.isCommandKeyPressed &&
+                dataGridConfiguration.allowMultiColumnSorting)
+          : dataGridConfiguration.isDesktop
+          ? (dataGridConfiguration.isControlKeyPressed &&
+                dataGridConfiguration.allowMultiColumnSorting)
+          : dataGridConfiguration.allowMultiColumnSorting;
       final DataGridSource source = dataGridConfiguration.source;
 
       final List<SortColumnDetails> sortedColumns = source.sortedColumns;
@@ -821,8 +810,8 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
               name: sortedColumn.name,
               sortDirection:
                   sortedColumn.sortDirection == DataGridSortDirection.ascending
-                      ? DataGridSortDirection.descending
-                      : DataGridSortDirection.ascending,
+                  ? DataGridSortDirection.descending
+                  : DataGridSortDirection.ascending,
             );
             final SortColumnDetails? removedSortColumn = sortedColumns
                 .firstWhereOrNull(
@@ -854,17 +843,17 @@ class _GridHeaderCellState extends State<GridHeaderCell> {
               name: currentSortColumn.name,
               sortDirection:
                   currentSortColumn.sortDirection ==
-                          DataGridSortDirection.ascending
-                      ? DataGridSortDirection.descending
-                      : DataGridSortDirection.ascending,
+                      DataGridSortDirection.ascending
+                  ? DataGridSortDirection.descending
+                  : DataGridSortDirection.ascending,
             );
             final SortColumnDetails oldSortColumn = SortColumnDetails(
               name: currentSortColumn.name,
               sortDirection:
                   currentSortColumn.sortDirection ==
-                          DataGridSortDirection.ascending
-                      ? DataGridSortDirection.descending
-                      : DataGridSortDirection.ascending,
+                      DataGridSortDirection.ascending
+                  ? DataGridSortDirection.descending
+                  : DataGridSortDirection.ascending,
             );
             if (_raiseColumnSortChanging(currentSortColumn, oldSortColumn)) {
               sortedColumns
@@ -1011,10 +1000,9 @@ class _FilterIcon extends StatelessWidget {
       showMenu(
         surfaceTintColor: Colors.transparent,
         context: context,
-        color:
-            dataGridConfiguration
-                .dataGridThemeHelper!
-                .filterPopupBackgroundColor,
+        color: dataGridConfiguration
+            .dataGridThemeHelper!
+            .filterPopupBackgroundColor,
         constraints: const BoxConstraints(maxWidth: 274.0),
         position: RelativeRect.fromSize(newOffset & Size.zero, viewSize),
         items: <PopupMenuEntry<String>>[
@@ -1043,11 +1031,10 @@ class _FilterIcon extends StatelessWidget {
       Navigator.push<_FilterPopup>(
         context,
         MaterialPageRoute<_FilterPopup>(
-          builder:
-              (BuildContext context) => _FilterPopup(
-                column: column,
-                dataGridConfiguration: dataGridConfiguration,
-              ),
+          builder: (BuildContext context) => _FilterPopup(
+            column: column,
+            dataGridConfiguration: dataGridConfiguration,
+          ),
         ),
       );
     }
@@ -1076,50 +1063,43 @@ class _FilterIcon extends StatelessWidget {
                   isHovered = false;
                 });
               },
-              child:
-                  isFiltered
-                      ? _FilteredIcon(
-                        iconColor:
-                            isHovered
-                                ? (dataGridConfiguration
-                                        .dataGridThemeHelper!
-                                        .filterIconHoverColor ??
-                                    dataGridConfiguration
-                                        .colorScheme!
-                                        .onSurface[222]!)
-                                : (dataGridConfiguration
-                                        .dataGridThemeHelper!
-                                        .filterIconColor ??
-                                    dataGridConfiguration
-                                        .dataGridThemeHelper!
-                                        .filterPopupIconColor!),
-                        filterIcon:
-                            dataGridConfiguration
-                                .dataGridThemeHelper!
-                                .filterIcon,
-                        gridColumnName: column.columnName,
-                      )
-                      : _UnfilteredIcon(
-                        iconColor:
-                            isHovered
-                                ? (dataGridConfiguration
-                                        .dataGridThemeHelper!
-                                        .filterIconHoverColor ??
-                                    dataGridConfiguration
-                                        .colorScheme!
-                                        .onSurface[222]!)
-                                : (dataGridConfiguration
-                                        .dataGridThemeHelper!
-                                        .filterIconColor ??
-                                    dataGridConfiguration
-                                        .dataGridThemeHelper!
-                                        .filterPopupIconColor!),
-                        filterIcon:
-                            dataGridConfiguration
-                                .dataGridThemeHelper!
-                                .filterIcon,
-                        gridColumnName: column.columnName,
-                      ),
+              child: isFiltered
+                  ? _FilteredIcon(
+                      iconColor: isHovered
+                          ? (dataGridConfiguration
+                                    .dataGridThemeHelper!
+                                    .filterIconHoverColor ??
+                                dataGridConfiguration
+                                    .colorScheme!
+                                    .onSurface[222]!)
+                          : (dataGridConfiguration
+                                    .dataGridThemeHelper!
+                                    .filterIconColor ??
+                                dataGridConfiguration
+                                    .dataGridThemeHelper!
+                                    .filterPopupIconColor!),
+                      filterIcon:
+                          dataGridConfiguration.dataGridThemeHelper!.filterIcon,
+                      gridColumnName: column.columnName,
+                    )
+                  : _UnfilteredIcon(
+                      iconColor: isHovered
+                          ? (dataGridConfiguration
+                                    .dataGridThemeHelper!
+                                    .filterIconHoverColor ??
+                                dataGridConfiguration
+                                    .colorScheme!
+                                    .onSurface[222]!)
+                          : (dataGridConfiguration
+                                    .dataGridThemeHelper!
+                                    .filterIconColor ??
+                                dataGridConfiguration
+                                    .dataGridThemeHelper!
+                                    .filterPopupIconColor!),
+                      filterIcon:
+                          dataGridConfiguration.dataGridThemeHelper!.filterIcon,
+                      gridColumnName: column.columnName,
+                    ),
             );
           },
         ),
@@ -1299,10 +1279,10 @@ class _FilterPopupState extends State<_FilterPopup> {
 
     final DataGridAdvancedFilterHelper advancedFilterHelper =
         filterHelper.advancedFilterHelper;
-    final List<FilterCondition>? filterConditions =
-        widget.dataGridConfiguration.source.filterConditions[widget
-            .column
-            .columnName];
+    final List<FilterCondition>? filterConditions = widget
+        .dataGridConfiguration
+        .source
+        .filterConditions[widget.column.columnName];
 
     if (filterConditions == null) {
       filterHelper.setFilterFrom(widget.column, FilteredFrom.none);
@@ -1379,16 +1359,15 @@ class _FilterPopupState extends State<_FilterPopup> {
                 icon: Icon(
                   Icons.check,
                   size: 22.0,
-                  color:
-                      canDisableOkButton()
-                          ? dataGridThemeHelper
-                                  .okFilteringLabelDisabledButtonColor ??
-                              widget
-                                  .dataGridConfiguration
-                                  .colorScheme!
-                                  .onSurface[97]
-                          : dataGridThemeHelper.okFilteringLabelButtonColor ??
-                              filterHelper.primaryColor,
+                  color: canDisableOkButton()
+                      ? dataGridThemeHelper
+                                .okFilteringLabelDisabledButtonColor ??
+                            widget
+                                .dataGridConfiguration
+                                .colorScheme!
+                                .onSurface[97]
+                      : dataGridThemeHelper.okFilteringLabelButtonColor ??
+                            filterHelper.primaryColor,
                 ),
               ),
             ],
@@ -1460,10 +1439,9 @@ class _FilterPopupState extends State<_FilterPopup> {
                 children: <Widget>[
                   if (canShowSortingOptions)
                     _FilterPopupMenuTile(
-                      style:
-                          isSortAscendingEnabled
-                              ? filterHelper.textStyle
-                              : filterHelper.disableTextStyle,
+                      style: isSortAscendingEnabled
+                          ? filterHelper.textStyle
+                          : filterHelper.disableTextStyle,
                       height: filterHelper.tileHeight,
                       prefix: Icon(
                         const IconData(
@@ -1471,25 +1449,21 @@ class _FilterPopupState extends State<_FilterPopup> {
                           fontFamily: 'FilterIcon',
                           fontPackage: 'syncfusion_flutter_datagrid',
                         ),
-                        color:
-                            isSortAscendingEnabled
-                                ? iconColor
-                                : dataGridThemeHelper
-                                    .filterPopupDisabledIconColor,
+                        color: isSortAscendingEnabled
+                            ? iconColor
+                            : dataGridThemeHelper.filterPopupDisabledIconColor,
                         size: filterHelper.textStyle.fontSize! + 10,
                       ),
                       prefixPadding: EdgeInsets.only(
                         left: 4.0,
                         right: filterHelper.textStyle.fontSize!,
-                        bottom:
-                            filterHelper.textStyle.fontSize! > 14
-                                ? filterHelper.textStyle.fontSize! - 14
-                                : 0,
+                        bottom: filterHelper.textStyle.fontSize! > 14
+                            ? filterHelper.textStyle.fontSize! - 14
+                            : 0,
                       ),
-                      onTap:
-                          isSortAscendingEnabled
-                              ? onHandleSortAscendingTap
-                              : null,
+                      onTap: isSortAscendingEnabled
+                          ? onHandleSortAscendingTap
+                          : null,
                       child: Text(
                         grid_helper.getSortButtonText(
                           localizations,
@@ -1501,10 +1475,9 @@ class _FilterPopupState extends State<_FilterPopup> {
                     ),
                   if (canShowSortingOptions)
                     _FilterPopupMenuTile(
-                      style:
-                          isSortDescendingEnabled
-                              ? filterHelper.textStyle
-                              : filterHelper.disableTextStyle,
+                      style: isSortDescendingEnabled
+                          ? filterHelper.textStyle
+                          : filterHelper.disableTextStyle,
                       height: filterHelper.tileHeight,
                       prefix: Icon(
                         const IconData(
@@ -1512,25 +1485,21 @@ class _FilterPopupState extends State<_FilterPopup> {
                           fontFamily: 'FilterIcon',
                           fontPackage: 'syncfusion_flutter_datagrid',
                         ),
-                        color:
-                            isSortDescendingEnabled
-                                ? iconColor
-                                : dataGridThemeHelper
-                                    .filterPopupDisabledIconColor,
+                        color: isSortDescendingEnabled
+                            ? iconColor
+                            : dataGridThemeHelper.filterPopupDisabledIconColor,
                         size: filterHelper.textStyle.fontSize! + 10,
                       ),
                       prefixPadding: EdgeInsets.only(
                         left: 4.0,
                         right: filterHelper.textStyle.fontSize!,
-                        bottom:
-                            filterHelper.textStyle.fontSize! > 14
-                                ? filterHelper.textStyle.fontSize! - 14
-                                : 0,
+                        bottom: filterHelper.textStyle.fontSize! > 14
+                            ? filterHelper.textStyle.fontSize! - 14
+                            : 0,
                       ),
-                      onTap:
-                          isSortDescendingEnabled
-                              ? onHandleSortDescendingTap
-                              : null,
+                      onTap: isSortDescendingEnabled
+                          ? onHandleSortDescendingTap
+                          : null,
                       child: Text(
                         grid_helper.getSortButtonText(
                           localizations,
@@ -1548,10 +1517,9 @@ class _FilterPopupState extends State<_FilterPopup> {
                     ),
                   if (canShowClearFilterOption)
                     _FilterPopupMenuTile(
-                      style:
-                          isClearFilterEnabled
-                              ? filterHelper.textStyle
-                              : filterHelper.disableTextStyle,
+                      style: isClearFilterEnabled
+                          ? filterHelper.textStyle
+                          : filterHelper.disableTextStyle,
                       height: filterHelper.tileHeight,
                       prefix: Icon(
                         const IconData(
@@ -1560,22 +1528,20 @@ class _FilterPopupState extends State<_FilterPopup> {
                           fontPackage: 'syncfusion_flutter_datagrid',
                         ),
                         size: filterHelper.textStyle.fontSize! + 8,
-                        color:
-                            isClearFilterEnabled
-                                ? iconColor
-                                : dataGridThemeHelper
-                                    .filterPopupDisabledIconColor,
+                        color: isClearFilterEnabled
+                            ? iconColor
+                            : dataGridThemeHelper.filterPopupDisabledIconColor,
                       ),
                       prefixPadding: EdgeInsets.only(
                         left: 4.0,
                         right: filterHelper.textStyle.fontSize!,
-                        bottom:
-                            filterHelper.textStyle.fontSize! > 14
-                                ? filterHelper.textStyle.fontSize! - 14
-                                : 0,
+                        bottom: filterHelper.textStyle.fontSize! > 14
+                            ? filterHelper.textStyle.fontSize! - 14
+                            : 0,
                       ),
-                      onTap:
-                          isClearFilterEnabled ? onHandleClearFilterTap : null,
+                      onTap: isClearFilterEnabled
+                          ? onHandleClearFilterTap
+                          : null,
                       child: Text(
                         getClearFilterText(localizations, showColumnName),
                         overflow: TextOverflow.ellipsis,
@@ -1597,15 +1563,15 @@ class _FilterPopupState extends State<_FilterPopup> {
                         filterHelper.getFilterForm(widget.column) ==
                                 FilteredFrom.advancedFilter
                             ? const IconData(
-                              0xe704,
-                              fontFamily: 'FilterIcon',
-                              fontPackage: 'syncfusion_flutter_datagrid',
-                            )
+                                0xe704,
+                                fontFamily: 'FilterIcon',
+                                fontPackage: 'syncfusion_flutter_datagrid',
+                              )
                             : const IconData(
-                              0xe702,
-                              fontFamily: 'FilterIcon',
-                              fontPackage: 'syncfusion_flutter_datagrid',
-                            ),
+                                0xe702,
+                                fontFamily: 'FilterIcon',
+                                fontPackage: 'syncfusion_flutter_datagrid',
+                              ),
                         size: filterHelper.textStyle.fontSize! + 6,
                         color: iconColor,
                       ),
@@ -1622,10 +1588,9 @@ class _FilterPopupState extends State<_FilterPopup> {
                       prefixPadding: EdgeInsets.only(
                         left: 4.0,
                         right: filterHelper.textStyle.fontSize!,
-                        bottom:
-                            filterHelper.textStyle.fontSize! > 14
-                                ? filterHelper.textStyle.fontSize! - 14
-                                : 0,
+                        bottom: filterHelper.textStyle.fontSize! > 14
+                            ? filterHelper.textStyle.fontSize! - 14
+                            : 0,
                       ),
                       child: Text(
                         grid_helper.getFilterTileText(
@@ -1645,15 +1610,14 @@ class _FilterPopupState extends State<_FilterPopup> {
                         dataGridConfiguration: widget.dataGridConfiguration,
                         filterPopupValueNotifier: _filterPopupValueNotifier,
                       ),
-                      child:
-                          isMobile
-                              ? ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  minHeight: viewSize!.height,
-                                ),
-                                child: advanceFilterPopupMenu,
-                              )
-                              : advanceFilterPopupMenu,
+                      child: isMobile
+                          ? ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight: viewSize!.height,
+                              ),
+                              child: advanceFilterPopupMenu,
+                            )
+                          : advanceFilterPopupMenu,
                     ),
                   if (!isMobile)
                     Divider(
@@ -1671,9 +1635,9 @@ class _FilterPopupState extends State<_FilterPopup> {
                             height: filterHelper.tileHeight - 8,
                             child: ElevatedButton(
                               style: ButtonStyle(
-                                backgroundColor: WidgetStateProperty.resolveWith<
-                                  Color?
-                                >((Set<WidgetState> states) {
+                                backgroundColor: WidgetStateProperty.resolveWith<Color?>((
+                                  Set<WidgetState> states,
+                                ) {
                                   // Issue:
                                   // FLUT-7487-The buttons UX in the filter popup menu is not very intuitive when using Material 3 design.
                                   //
@@ -1693,10 +1657,9 @@ class _FilterPopupState extends State<_FilterPopup> {
                                   }
                                 }),
                               ),
-                              onPressed:
-                                  canDisableOkButton()
-                                      ? null
-                                      : onHandleOkButtonTap,
+                              onPressed: canDisableOkButton()
+                                  ? null
+                                  : onHandleOkButtonTap,
                               child: Text(
                                 localizations.okDataGridFilteringLabel,
                                 style: TextStyle(
@@ -1715,9 +1678,8 @@ class _FilterPopupState extends State<_FilterPopup> {
                             height: filterHelper.tileHeight - 8,
                             child: OutlinedButton(
                               style: OutlinedButton.styleFrom(
-                                backgroundColor:
-                                    dataGridThemeHelper
-                                        .cancelFilteringLabelButtonColor,
+                                backgroundColor: dataGridThemeHelper
+                                    .cancelFilteringLabelButtonColor,
                               ),
                               onPressed: closePage,
                               child: Text(
@@ -1755,9 +1717,8 @@ class _FilterPopupState extends State<_FilterPopup> {
 
     if (isMobile) {
       return LayoutBuilder(
-        builder:
-            (BuildContext context, BoxConstraints constraints) =>
-                buildPopup(viewSize: constraints.biggest),
+        builder: (BuildContext context, BoxConstraints constraints) =>
+            buildPopup(viewSize: constraints.biggest),
       );
     } else {
       return buildPopup();
@@ -1771,13 +1732,12 @@ class _FilterPopupState extends State<_FilterPopup> {
 
     final sortedColumns = widget.dataGridConfiguration.source.sortedColumns;
 
-    final oldSortedColumn =
-        sortedColumns.isNotEmpty
-            ? SortColumnDetails(
-              name: sortedColumns.last.name,
-              sortDirection: sortedColumns.last.sortDirection,
-            )
-            : null;
+    final oldSortedColumn = sortedColumns.isNotEmpty
+        ? SortColumnDetails(
+            name: sortedColumns.last.name,
+            sortDirection: sortedColumns.last.sortDirection,
+          )
+        : null;
 
     final newSortedColumn = SortColumnDetails(
       name: widget.column.columnName,
@@ -1907,7 +1867,9 @@ class _FilterPopupMenuTile extends StatelessWidget {
               padding: prefixPadding,
               child: SizedBox(width: 24.0, height: 24.0, child: prefix),
             ),
-            Expanded(child: DefaultTextStyle(style: style, child: child)),
+            Expanded(
+              child: DefaultTextStyle(style: style, child: child),
+            ),
             if (suffix != null) SizedBox(width: 40.0, child: suffix),
           ],
         ),
@@ -2018,10 +1980,12 @@ class _CheckboxFilterMenu extends StatelessWidget {
 
     // Gets the remaining height of the current view to fill the checkbox
     // listview in the mobile platform.
-    final double checkboxHeight =
-        isMobile ? max(viewSize!.height - occupiedHeight, 120.0) : 200.0;
-    final double selectAllButtonHeight =
-        isMobile ? helper.tileHeight - 4 : helper.tileHeight;
+    final double checkboxHeight = isMobile
+        ? max(viewSize!.height - occupiedHeight, 120.0)
+        : 200.0;
+    final double selectAllButtonHeight = isMobile
+        ? helper.tileHeight - 4
+        : helper.tileHeight;
     final DataGridThemeHelper dataGridThemeHelper =
         dataGridConfiguration.dataGridThemeHelper!;
 
@@ -2097,9 +2061,8 @@ class _CheckboxFilterMenu extends StatelessWidget {
                     helper.textStyle,
                   ),
                   itemCount: filterHelper.items.length,
-                  itemBuilder:
-                      (BuildContext context, int index) =>
-                          buildCheckboxTile(index, helper.textStyle),
+                  itemBuilder: (BuildContext context, int index) =>
+                      buildCheckboxTile(index, helper.textStyle),
                 ),
               ),
             ],
@@ -2139,13 +2102,12 @@ class _CheckboxFilterMenu extends StatelessWidget {
           decoration: InputDecoration(
             focusedBorder:
                 dataGridThemeHelper.searchAreaFocusedBorderColor == null
-                    ? null
-                    : OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color:
-                            dataGridThemeHelper.searchAreaFocusedBorderColor!,
-                      ),
+                ? null
+                : OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: dataGridThemeHelper.searchAreaFocusedBorderColor!,
                     ),
+                  ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color:
@@ -2184,16 +2146,14 @@ class _CheckboxFilterMenu extends StatelessWidget {
                     dataGridThemeHelper.filterPopupIconColor,
               ),
             ),
-            contentPadding:
-                isMobile
-                    ? const EdgeInsets.all(16.0)
-                    : const EdgeInsets.all(8.0),
+            contentPadding: isMobile
+                ? const EdgeInsets.all(16.0)
+                : const EdgeInsets.all(8.0),
             border: const OutlineInputBorder(),
             hintStyle: helper.textStyle,
-            hintText:
-                dataGridConfiguration
-                    .localizations
-                    .searchDataGridFilteringLabel,
+            hintText: dataGridConfiguration
+                .localizations
+                .searchDataGridFilteringLabel,
           ),
         ),
       ),
@@ -2439,27 +2399,25 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
           dropdownColor:
               dataGridThemeHelper.advancedFilterPopupDropdownColor ??
               dataGridThemeHelper.filterPopupOuterColor,
-          key:
-              isTopButton
-                  ? const ValueKey<String>(
-                    'datagrid_filtering_filterValue_first_button',
-                  )
-                  : const ValueKey<String>(
-                    'datagrid_filtering_filterValue_second_button',
-                  ),
+          key: isTopButton
+              ? const ValueKey<String>(
+                  'datagrid_filtering_filterValue_first_button',
+                )
+              : const ValueKey<String>(
+                  'datagrid_filtering_filterValue_second_button',
+                ),
           decoration: InputDecoration(
             focusedBorder:
                 dataGridThemeHelper
-                            .advancedFilterValueDropdownFocusedBorderColor ==
-                        null
-                    ? null
-                    : OutlineInputBorder(
-                      borderSide: BorderSide(
-                        color:
-                            dataGridThemeHelper
-                                .advancedFilterValueDropdownFocusedBorderColor!,
-                      ),
+                        .advancedFilterValueDropdownFocusedBorderColor ==
+                    null
+                ? null
+                : OutlineInputBorder(
+                    borderSide: BorderSide(
+                      color: dataGridThemeHelper
+                          .advancedFilterValueDropdownFocusedBorderColor!,
                     ),
+                  ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 color:
@@ -2485,20 +2443,18 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
                 dataGridThemeHelper.filterPopupIconColor,
           ),
           isExpanded: true,
-          initialValue:
-              isTopButton
-                  ? filterHelper.filterValue1
-                  : filterHelper.filterValue2,
+          initialValue: isTopButton
+              ? filterHelper.filterValue1
+              : filterHelper.filterValue2,
           style: helper.textStyle,
-          items:
-              filterHelper.items
-                  .map<DropdownMenuItem<Object>>(
-                    (FilterElement value) => DropdownMenuItem<Object>(
-                      value: value.value,
-                      child: Text(helper.getDisplayValue(value.value)),
-                    ),
-                  )
-                  .toList(),
+          items: filterHelper.items
+              .map<DropdownMenuItem<Object>>(
+                (FilterElement value) => DropdownMenuItem<Object>(
+                  value: value.value,
+                  child: Text(helper.getDisplayValue(value.value)),
+                ),
+              )
+              .toList(),
           onChanged: enableDropdownButton(isTopButton) ? setValue : null,
         ),
       );
@@ -2508,18 +2464,16 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
       return TextField(
         cursorColor: dataGridThemeHelper.advancedFilterValueTextAreaCursorColor,
         style: helper.textStyle,
-        key:
-            isTopButton
-                ? const ValueKey<String>(
-                  'datagrid_filtering_filterValue_first_button',
-                )
-                : const ValueKey<String>(
-                  'datagrid_filtering_filterValue_second_button',
-                ),
-        controller:
-            isTopButton
-                ? filterHelper.firstValueTextController
-                : filterHelper.secondValueTextController,
+        key: isTopButton
+            ? const ValueKey<String>(
+                'datagrid_filtering_filterValue_first_button',
+              )
+            : const ValueKey<String>(
+                'datagrid_filtering_filterValue_second_button',
+              ),
+        controller: isTopButton
+            ? filterHelper.firstValueTextController
+            : filterHelper.secondValueTextController,
         maxLengthEnforcement: MaxLengthEnforcement.enforced,
         keyboardType: getTextInputType(),
         inputFormatters: getInputFormatters(),
@@ -2532,16 +2486,15 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
         decoration: InputDecoration(
           focusedBorder:
               dataGridThemeHelper
-                          .advancedFilterValueDropdownFocusedBorderColor ==
-                      null
-                  ? null
-                  : OutlineInputBorder(
-                    borderSide: BorderSide(
-                      color:
-                          dataGridThemeHelper
-                              .advancedFilterValueDropdownFocusedBorderColor!,
-                    ),
+                      .advancedFilterValueDropdownFocusedBorderColor ==
+                  null
+              ? null
+              : OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: dataGridThemeHelper
+                        .advancedFilterValueDropdownFocusedBorderColor!,
                   ),
+                ),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(
               color:
@@ -2549,8 +2502,9 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
                   dataGridThemeHelper.filterPopupBorderColor!,
             ),
           ),
-          contentPadding:
-              isMobile ? const EdgeInsets.all(16.0) : const EdgeInsets.all(8.0),
+          contentPadding: isMobile
+              ? const EdgeInsets.all(16.0)
+              : const EdgeInsets.all(8.0),
           border: const OutlineInputBorder(),
           hintStyle: const TextStyle(fontSize: 14.0),
         ),
@@ -2601,10 +2555,9 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
         // Need to set the filter values to null if that value doesn't exist in
         // the data source when the filter type switching from the text field to
         // dropdown.
-        bool isInValidText(Object? filterValue) =>
-            !filterHelper.items.any(
-              (FilterElement element) => element.value == filterValue,
-            );
+        bool isInValidText(Object? filterValue) => !filterHelper.items.any(
+          (FilterElement element) => element.value == filterValue,
+        );
         if (isFirstButton) {
           if (isInValidText(filterHelper.filterValue1)) {
             filterHelper.filterValue1 = null;
@@ -2623,27 +2576,25 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
         dropdownColor:
             dataGridThemeHelper.advancedFilterPopupDropdownColor ??
             dataGridThemeHelper.filterPopupOuterColor,
-        key:
-            isFirstButton
-                ? const ValueKey<String>(
-                  'datagrid_filtering_filterType_first_button',
-                )
-                : const ValueKey<String>(
-                  'datagrid_filtering_filterType_second_button',
-                ),
+        key: isFirstButton
+            ? const ValueKey<String>(
+                'datagrid_filtering_filterType_first_button',
+              )
+            : const ValueKey<String>(
+                'datagrid_filtering_filterType_second_button',
+              ),
         decoration: InputDecoration(
           focusedBorder:
               dataGridThemeHelper
-                          .advancedFilterTypeDropdownFocusedBorderColor ==
-                      null
-                  ? null
-                  : OutlineInputBorder(
-                    borderSide: BorderSide(
-                      color:
-                          dataGridThemeHelper
-                              .advancedFilterTypeDropdownFocusedBorderColor!,
-                    ),
+                      .advancedFilterTypeDropdownFocusedBorderColor ==
+                  null
+              ? null
+              : OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: dataGridThemeHelper
+                        .advancedFilterTypeDropdownFocusedBorderColor!,
                   ),
+                ),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(
               color:
@@ -2669,18 +2620,16 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
               dataGridThemeHelper.filterPopupIconColor,
         ),
         isExpanded: true,
-        initialValue:
-            isFirstButton ? filterHelper.filterType1 : filterHelper.filterType2,
+        initialValue: isFirstButton
+            ? filterHelper.filterType1
+            : filterHelper.filterType2,
         style: helper.textStyle,
-        items:
-            filterHelper.filterTypeItems
-                .map<DropdownMenuItem<String>>(
-                  (String value) => DropdownMenuItem<String>(
-                    value: value,
-                    child: Text(value),
-                  ),
-                )
-                .toList(),
+        items: filterHelper.filterTypeItems
+            .map<DropdownMenuItem<String>>(
+              (String value) =>
+                  DropdownMenuItem<String>(value: value, child: Text(value)),
+            )
+            .toList(),
         onChanged: handleChanged,
       ),
     );
@@ -2714,12 +2663,10 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
         initialDate: initialDate,
         firstDate: firstDate,
         lastDate: lastDate,
-        helpText:
-            localizations
-                .selectADateDataGridFilteringLabel, // BUG 992105 - Introduced a new property to replace the hardcoded value, ensuring the text adapts to the applied locale.
-        confirmText:
-            localizations
-                .okDataGridFilteringLabel, // BUG 992105 - Used existing OK and Cancel label properties to prevent text capitalization issues originating from the framework.
+        helpText: localizations
+            .selectADateDataGridFilteringLabel, // BUG 992105 - Introduced a new property to replace the hardcoded value, ensuring the text adapts to the applied locale.
+        confirmText: localizations
+            .okDataGridFilteringLabel, // BUG 992105 - Used existing OK and Cancel label properties to prevent text capitalization issues originating from the framework.
         cancelText: localizations.cancelDataGridFilteringLabel,
       );
 
@@ -2731,8 +2678,9 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
       final bool isVaildDate = filterHelper.items.any(
         (FilterElement element) => element.value == selectedDate,
       );
-      final String? filterType =
-          isFirstButton ? filterHelper.filterType1 : filterHelper.filterType2;
+      final String? filterType = isFirstButton
+          ? filterHelper.filterType1
+          : filterHelper.filterType2;
       final bool isValidType =
           filterType != null &&
           filterHelper.textFieldFilterTypes.contains(filterType);
@@ -2761,20 +2709,20 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
     }
 
     Color? getColor() {
-      final bool isSelected =
-          isFirstButton
-              ? filterHelper.isCaseSensitive1
-              : filterHelper.isCaseSensitive2;
+      final bool isSelected = isFirstButton
+          ? filterHelper.isCaseSensitive1
+          : filterHelper.isCaseSensitive2;
       return isSelected
           ? dataGridThemeHelper.caseSensitiveIconActiveColor ??
-              helper.primaryColor
+                helper.primaryColor
           : dataGridThemeHelper.caseSensitiveIconColor ??
-              dataGridThemeHelper.filterPopupIconColor!;
+                dataGridThemeHelper.filterPopupIconColor!;
     }
 
     bool canEnableButton() {
-      final String? value =
-          isFirstButton ? filterHelper.filterType1 : filterHelper.filterType2;
+      final String? value = isFirstButton
+          ? filterHelper.filterType1
+          : filterHelper.filterType2;
       return value != null && !filterHelper.disableFilterTypes.contains(value);
     }
 
@@ -2785,14 +2733,13 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
         fontPackage: 'syncfusion_flutter_datagrid',
       );
       return IconButton(
-        key:
-            isFirstButton
-                ? const ValueKey<String>(
-                  'datagrid_filtering_case_sensitive_first_button',
-                )
-                : const ValueKey<String>(
-                  'datagrid_filtering_case_sensitive_second_button',
-                ),
+        key: isFirstButton
+            ? const ValueKey<String>(
+                'datagrid_filtering_case_sensitive_first_button',
+              )
+            : const ValueKey<String>(
+                'datagrid_filtering_case_sensitive_second_button',
+              ),
         iconSize: 22.0,
         splashRadius: 20.0,
         padding: EdgeInsets.zero,
@@ -2802,14 +2749,13 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
       );
     } else {
       return IconButton(
-        key:
-            isFirstButton
-                ? const ValueKey<String>(
-                  'datagrid_filtering_date_picker_first_button',
-                )
-                : const ValueKey<String>(
-                  'datagrid_filtering_date_picker_second_button',
-                ),
+        key: isFirstButton
+            ? const ValueKey<String>(
+                'datagrid_filtering_date_picker_first_button',
+              )
+            : const ValueKey<String>(
+                'datagrid_filtering_date_picker_second_button',
+              ),
         iconSize: 22.0,
         splashRadius: 20.0,
         padding: EdgeInsets.zero,
@@ -2833,8 +2779,9 @@ class _AdvancedFilterPopupMenu extends StatelessWidget {
   }
 
   bool canBuildTextField(bool isTopButton) {
-    final String filterType =
-        isTopButton ? filterHelper.filterType1! : filterHelper.filterType2!;
+    final String filterType = isTopButton
+        ? filterHelper.filterType1!
+        : filterHelper.filterType2!;
     if (filterHelper.textFieldFilterTypes.contains(filterType)) {
       return true;
     }
@@ -2851,10 +2798,9 @@ BorderDirectional _getCellBorder(
   final double borderWidth =
       dataGridConfiguration.dataGridThemeHelper!.gridLineStrokeWidth!;
 
-  final int rowIndex =
-      (dataCell.rowSpan > 0)
-          ? dataCell.rowIndex - dataCell.rowSpan
-          : dataCell.rowIndex;
+  final int rowIndex = (dataCell.rowSpan > 0)
+      ? dataCell.rowIndex - dataCell.rowSpan
+      : dataCell.rowIndex;
   final int columnIndex = dataCell.columnIndex;
   final bool isStackedHeaderCell =
       dataCell.cellType == CellType.stackedHeaderCell;
@@ -2988,12 +2934,12 @@ BorderDirectional _getCellBorder(
 
   final int firstVisibleColumnIndex =
       (isGrouping &&
-              dataGridConfiguration.dataGridThemeHelper!.indentColumnWidth > 0)
-          ? 0
-          : grid_helper.resolveToScrollColumnIndex(
-            dataGridConfiguration,
-            dataGridConfiguration.columns.indexOf(firstVisibleColumn),
-          );
+          dataGridConfiguration.dataGridThemeHelper!.indentColumnWidth > 0)
+      ? 0
+      : grid_helper.resolveToScrollColumnIndex(
+          dataGridConfiguration,
+          dataGridConfiguration.columns.indexOf(firstVisibleColumn),
+        );
 
   final int lastVisibleColumnIndex = grid_helper.resolveToScrollColumnIndex(
     dataGridConfiguration,
@@ -3113,14 +3059,12 @@ BorderDirectional _getCellBorder(
       if (canDrawLeftColumnDragAndDropIndicator &&
           !canSkipLeftColumnDragAndDropIndicator) {
         return BorderSide(
-          width:
-              dataGridConfiguration
-                  .dataGridThemeHelper!
-                  .columnDragIndicatorStrokeWidth!,
-          color:
-              dataGridConfiguration
-                  .dataGridThemeHelper!
-                  .columnDragIndicatorColor!,
+          width: dataGridConfiguration
+              .dataGridThemeHelper!
+              .columnDragIndicatorStrokeWidth!,
+          color: dataGridConfiguration
+              .dataGridThemeHelper!
+              .columnDragIndicatorColor!,
         );
       }
       if (canDrawLeftFrozenBorder &&
@@ -3141,14 +3085,12 @@ BorderDirectional _getCellBorder(
     } else if (canDrawLeftColumnDragAndDropIndicator &&
         !canSkipLeftColumnDragAndDropIndicator) {
       return BorderSide(
-        width:
-            dataGridConfiguration
-                .dataGridThemeHelper!
-                .columnDragIndicatorStrokeWidth!,
-        color:
-            dataGridConfiguration
-                .dataGridThemeHelper!
-                .columnDragIndicatorColor!,
+        width: dataGridConfiguration
+            .dataGridThemeHelper!
+            .columnDragIndicatorStrokeWidth!,
+        color: dataGridConfiguration
+            .dataGridThemeHelper!
+            .columnDragIndicatorColor!,
       );
     } else {
       return BorderSide.none;
@@ -3198,14 +3140,12 @@ BorderDirectional _getCellBorder(
       } else if (canDrawRightColumnDragAndDropIndicator &&
           !canSkipRightColumnDragAndDropIndicator) {
         return BorderSide(
-          width:
-              dataGridConfiguration
-                  .dataGridThemeHelper!
-                  .columnDragIndicatorStrokeWidth!,
-          color:
-              dataGridConfiguration
-                  .dataGridThemeHelper!
-                  .columnDragIndicatorColor!,
+          width: dataGridConfiguration
+              .dataGridThemeHelper!
+              .columnDragIndicatorStrokeWidth!,
+          color: dataGridConfiguration
+              .dataGridThemeHelper!
+              .columnDragIndicatorColor!,
         );
       } else if ((canDrawVerticalBorder ||
               canDrawHeaderVerticalBorder ||
@@ -3290,22 +3230,18 @@ Widget _wrapInsideCellContainer({
   Border getBorder() {
     final bool isCurrentCell = dataCell.isCurrentCell;
     return Border(
-      bottom:
-          isCurrentCell
-              ? BorderSide(color: color, width: borderWidth)
-              : BorderSide.none,
-      left:
-          isCurrentCell
-              ? BorderSide(color: color, width: borderWidth)
-              : BorderSide.none,
-      top:
-          isCurrentCell
-              ? BorderSide(color: color, width: borderWidth)
-              : BorderSide.none,
-      right:
-          isCurrentCell
-              ? BorderSide(color: color, width: borderWidth)
-              : BorderSide.none,
+      bottom: isCurrentCell
+          ? BorderSide(color: color, width: borderWidth)
+          : BorderSide.none,
+      left: isCurrentCell
+          ? BorderSide(color: color, width: borderWidth)
+          : BorderSide.none,
+      top: isCurrentCell
+          ? BorderSide(color: color, width: borderWidth)
+          : BorderSide.none,
+      right: isCurrentCell
+          ? BorderSide(color: color, width: borderWidth)
+          : BorderSide.none,
     );
   }
 
@@ -3529,14 +3465,12 @@ Future<void> _handleOnTapUp({
     final DataGridCellTapDetails details = DataGridCellTapDetails(
       rowColumnIndex: RowColumnIndex(dataCell.rowIndex, dataCell.columnIndex),
       column: column,
-      globalPosition:
-          tapDownDetails != null
-              ? tapDownDetails.globalPosition
-              : tapUpDetails!.globalPosition,
-      localPosition:
-          tapDownDetails != null
-              ? tapDownDetails.localPosition
-              : tapUpDetails!.localPosition,
+      globalPosition: tapDownDetails != null
+          ? tapDownDetails.globalPosition
+          : tapUpDetails!.globalPosition,
+      localPosition: tapDownDetails != null
+          ? tapDownDetails.localPosition
+          : tapUpDetails!.localPosition,
       kind: kind,
     );
     dataGridConfiguration.onCellTap!(details);

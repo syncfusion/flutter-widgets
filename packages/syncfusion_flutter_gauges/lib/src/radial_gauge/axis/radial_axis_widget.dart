@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' as init;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../../radial_gauge/axis/radial_axis.dart';
@@ -188,116 +188,63 @@ class RadialAxisRenderObjectWidget extends LeafRenderObjectWidget {
 class RenderRadialAxisWidget extends RenderBox {
   /// Creates a object for [RenderRadialAxis].
   RenderRadialAxisWidget({
-    required double startAngle,
-    required double endAngle,
-    required double radiusFactor,
-    required double centerX,
-    required double centerY,
-    required bool canRotateLabels,
-    required bool canScaleToFit,
-    required bool showFirstLabel,
-    required bool showLastLabel,
-    ValueChanged<AxisLabelCreatedArgs>? onLabelCreated,
-    ValueChanged<double>? onAxisTapped,
-    required double minimum,
-    required double maximum,
-    double? interval,
-    required bool isInversed,
-    required double minorTicksPerInterval,
-    required bool showAxisLine,
-    required bool showLabels,
-    required bool showTicks,
-    required double tickOffset,
-    init.NumberFormat? numberFormat,
-    String? labelFormat,
-    required int maximumLabels,
-    required double labelOffset,
-    required bool useRangeColorForAxis,
+    required this._startAngle,
+    required this._endAngle,
+    required this._radiusFactor,
+    required this._centerX,
+    required this._centerY,
+    required this._canRotateLabels,
+    required this._canScaleToFit,
+    required this._showFirstLabel,
+    required this._showLastLabel,
+    this._onLabelCreated,
+    this._onAxisTapped,
+    required this._minimum,
+    required this._maximum,
+    this._interval,
+    required this._isInversed,
+    required this._minorTicksPerInterval,
+    required this._showAxisLine,
+    required this._showLabels,
+    required this._showTicks,
+    required this._tickOffset,
+    this._numberFormat,
+    this._labelFormat,
+    required this._maximumLabels,
+    required this._labelOffset,
+    required this._useRangeColorForAxis,
     required ElementsPosition labelPosition,
     required ElementsPosition tickPosition,
-    required GaugeSizeUnit offsetUnit,
-    required double thickness,
-    required GaugeSizeUnit thicknessUnit,
-    Color? axisLineColor,
-    Gradient? axisLineGradient,
-    required CornerStyle axisLineCornerStyle,
-    List<double>? axisLineDashArray,
-    required GaugeTextStyle gaugeTextStyle,
-    required double majorTickLength,
-    required double majorTickThickness,
-    required GaugeSizeUnit majorTickLengthUnit,
-    Color? majorTickColor,
-    List<double>? majorTickDashArray,
-    required double minorTickLength,
-    required double minorTickThickness,
-    required GaugeSizeUnit minorTickLengthUnit,
-    Color? minorTickColor,
-    List<double>? minorTickDashArray,
-    required SfGaugeThemeData gaugeThemeData,
-    required ThemeData themeData,
-    required SfColorScheme colorScheme,
-    RadialAxisRenderer? renderer,
-    List<GaugeRange>? ranges,
-    Animation<double>? axisElementsAnimation,
-    Animation<double>? axisLineAnimation,
-    ImageStream? imageStream,
-    required ValueNotifier<int> repaintNotifier,
-    ImageProvider? backgroundImage,
-  }) : _startAngle = startAngle,
-       _endAngle = endAngle,
-       _radiusFactor = radiusFactor,
-       _centerX = centerX,
-       _centerY = centerY,
-       _canRotateLabels = canRotateLabels,
-       _canScaleToFit = canScaleToFit,
-       _showFirstLabel = showFirstLabel,
-       _showLastLabel = showLastLabel,
-       _onLabelCreated = onLabelCreated,
-       _onAxisTapped = onAxisTapped,
-       _minimum = minimum,
-       _maximum = maximum,
-       _interval = interval,
-       _isInversed = isInversed,
-       _minorTicksPerInterval = minorTicksPerInterval,
-       _showAxisLine = showAxisLine,
-       _showLabels = showLabels,
-       _showTicks = showTicks,
-       _tickOffset = tickOffset,
-       _numberFormat = numberFormat,
-       _labelFormat = labelFormat,
-       _maximumLabels = maximumLabels,
-       _labelOffset = labelOffset,
-       _useRangeColorForAxis = useRangeColorForAxis,
-       _labelPosition = labelPosition,
-       _tickPosition = tickPosition,
-       _offsetUnit = offsetUnit,
-       _thickness = thickness,
-       _thicknessUnit = thicknessUnit,
-       _axisLineColor = axisLineColor,
-       _axisLineGradient = axisLineGradient,
-       _axisLineCornerStyle = axisLineCornerStyle,
-       _axisLineDashArray = axisLineDashArray,
-       _gaugeTextStyle = gaugeTextStyle,
-       _majorTickLength = majorTickLength,
-       _majorTickThickness = majorTickThickness,
-       _majorTickLengthUnit = majorTickLengthUnit,
-       _majorTickColor = majorTickColor,
-       _majorTickDashArray = majorTickDashArray,
-       _minorTickLength = minorTickLength,
-       _minorTickThickness = minorTickThickness,
-       _minorTickLengthUnit = minorTickLengthUnit,
-       _minorTickColor = minorTickColor,
-       _minorTickDashArray = minorTickDashArray,
-       _axisLineAnimation = axisLineAnimation,
-       _axisElementsAnimation = axisElementsAnimation,
-       _gaugeThemeData = gaugeThemeData,
-       _imageStream = imageStream,
-       _ranges = ranges,
-       _renderer = renderer,
-       _repaintNotifier = repaintNotifier,
-       _themeData = themeData,
-       _colorScheme = colorScheme,
-       _backgroundImage = backgroundImage {
+    required this._offsetUnit,
+    required this._thickness,
+    required this._thicknessUnit,
+    this._axisLineColor,
+    this._axisLineGradient,
+    required this._axisLineCornerStyle,
+    this._axisLineDashArray,
+    required this._gaugeTextStyle,
+    required this._majorTickLength,
+    required this._majorTickThickness,
+    required this._majorTickLengthUnit,
+    this._majorTickColor,
+    this._majorTickDashArray,
+    required this._minorTickLength,
+    required this._minorTickThickness,
+    required this._minorTickLengthUnit,
+    this._minorTickColor,
+    this._minorTickDashArray,
+    required this._gaugeThemeData,
+    required this._themeData,
+    required this._colorScheme,
+    this._renderer,
+    this._ranges,
+    this._axisElementsAnimation,
+    this._axisLineAnimation,
+    this._imageStream,
+    required this._repaintNotifier,
+    this._backgroundImage,
+  }) : _labelPosition = labelPosition,
+       _tickPosition = tickPosition {
     _isLabelsOutside = labelPosition == ElementsPosition.outside;
     _isTicksOutside = tickPosition == ElementsPosition.outside;
     _imageStreamListener = ImageStreamListener(_updateBackgroundImage);
@@ -1270,10 +1217,9 @@ class RenderRadialAxisWidget extends RenderBox {
 
     _actualMajorTickLength = _getTickLength(true);
     _actualMinorTickLength = _getTickLength(false);
-    _maximumTickLength =
-        _actualMajorTickLength > _actualMinorTickLength
-            ? _actualMajorTickLength
-            : _actualMinorTickLength;
+    _maximumTickLength = _actualMajorTickLength > _actualMinorTickLength
+        ? _actualMajorTickLength
+        : _actualMinorTickLength;
     _actualLabelOffset = getActualValue(labelOffset, offsetUnit, true);
     _actualTickOffset = getActualValue(tickOffset, offsetUnit, true);
   }
@@ -1283,8 +1229,8 @@ class RenderRadialAxisWidget extends RenderBox {
     _calculateDefaultValues();
     _axisLabels =
         (renderer != null && renderer!.generateVisibleLabels() != null)
-            ? renderer!.generateVisibleLabels() ?? generateVisibleLabels()
-            : generateVisibleLabels();
+        ? renderer!.generateVisibleLabels() ?? generateVisibleLabels()
+        : generateVisibleLabels();
     if (showLabels) {
       _measureAxisLabels();
     }
@@ -1427,10 +1373,9 @@ class RenderRadialAxisWidget extends RenderBox {
       late double begin, end;
       if (pointer is RenderRangePointer) {
         animationStartValue = pointer.animationStartValue ?? 0;
-        animationEndValue =
-            isInversed
-                ? _getSweepAngle(pointer.getSweepAngle())
-                : pointer.getSweepAngle();
+        animationEndValue = isInversed
+            ? _getSweepAngle(pointer.getSweepAngle())
+            : pointer.getSweepAngle();
         pointer.animationStartValue = animationEndValue;
       } else {
         animationStartValue = _getSweepAngle(pointer.oldValue ?? minimum);
@@ -1467,14 +1412,12 @@ class RenderRadialAxisWidget extends RenderBox {
     double radius,
     List<int> region,
   ) {
-    final double longX =
-        (x - startPoint.dx).abs() > (x - endPoint.dx).abs()
-            ? startPoint.dx
-            : endPoint.dx;
-    final double longY =
-        (y - startPoint.dy).abs() > (y - endPoint.dy).abs()
-            ? startPoint.dy
-            : endPoint.dy;
+    final double longX = (x - startPoint.dx).abs() > (x - endPoint.dx).abs()
+        ? startPoint.dx
+        : endPoint.dx;
+    final double longY = (y - startPoint.dy).abs() > (y - endPoint.dy).abs()
+        ? startPoint.dy
+        : endPoint.dy;
     final Offset midPoint = Offset(
       (x + longX).abs() / 2,
       (y + longY).abs() / 2,
@@ -1724,42 +1667,36 @@ class RenderRadialAxisWidget extends RenderBox {
     switch (axisLineCornerStyle) {
       case CornerStyle.startCurve:
         {
-          _startCornerRadian =
-              isInversed
-                  ? getDegreeToRadian(-_cornerAngle)
-                  : getDegreeToRadian(_cornerAngle);
-          _sweepCornerRadian =
-              isInversed
-                  ? getDegreeToRadian((-_sweepAngle) + _cornerAngle)
-                  : getDegreeToRadian(_sweepAngle - _cornerAngle);
+          _startCornerRadian = isInversed
+              ? getDegreeToRadian(-_cornerAngle)
+              : getDegreeToRadian(_cornerAngle);
+          _sweepCornerRadian = isInversed
+              ? getDegreeToRadian((-_sweepAngle) + _cornerAngle)
+              : getDegreeToRadian(_sweepAngle - _cornerAngle);
         }
         break;
       case CornerStyle.endCurve:
         {
           _startCornerRadian = getDegreeToRadian(0);
-          _sweepCornerRadian =
-              isInversed
-                  ? getDegreeToRadian((-_sweepAngle) + _cornerAngle)
-                  : getDegreeToRadian(_sweepAngle - _cornerAngle);
+          _sweepCornerRadian = isInversed
+              ? getDegreeToRadian((-_sweepAngle) + _cornerAngle)
+              : getDegreeToRadian(_sweepAngle - _cornerAngle);
         }
         break;
       case CornerStyle.bothCurve:
         {
-          _startCornerRadian =
-              isInversed
-                  ? getDegreeToRadian(-_cornerAngle)
-                  : getDegreeToRadian(_cornerAngle);
-          _sweepCornerRadian =
-              isInversed
-                  ? getDegreeToRadian((-_sweepAngle) + (2 * _cornerAngle))
-                  : getDegreeToRadian(_sweepAngle - (2 * _cornerAngle));
+          _startCornerRadian = isInversed
+              ? getDegreeToRadian(-_cornerAngle)
+              : getDegreeToRadian(_cornerAngle);
+          _sweepCornerRadian = isInversed
+              ? getDegreeToRadian((-_sweepAngle) + (2 * _cornerAngle))
+              : getDegreeToRadian(_sweepAngle - (2 * _cornerAngle));
         }
         break;
       case CornerStyle.bothFlat:
-        _startCornerRadian =
-            !isInversed
-                ? getDegreeToRadian(0)
-                : getDegreeToRadian(startAngle + _sweepAngle);
+        _startCornerRadian = !isInversed
+            ? getDegreeToRadian(0)
+            : getDegreeToRadian(startAngle + _sweepAngle);
         _sweepCornerRadian = getDegreeToRadian(
           _sweepAngle * (isInversed ? -1 : 1),
         );
@@ -1787,10 +1724,12 @@ class RenderRadialAxisWidget extends RenderBox {
 
   /// Method to calculate the angle from the tapped point.
   void calculateAngleFromOffset(Offset offset) {
-    final double actualCenterX =
-        canScaleToFit ? _axisCenter.dx : size.width * centerX;
-    final double actualCenterY =
-        canScaleToFit ? _axisCenter.dy : size.height * centerY;
+    final double actualCenterX = canScaleToFit
+        ? _axisCenter.dx
+        : size.width * centerX;
+    final double actualCenterY = canScaleToFit
+        ? _axisCenter.dy
+        : size.height * centerY;
     double angle =
         math.atan2(offset.dy - actualCenterY, offset.dx - actualCenterX) *
             (180 / math.pi) +
@@ -1809,9 +1748,8 @@ class RenderRadialAxisWidget extends RenderBox {
 
       final double value =
           (renderer != null && renderer!.factorToValue(angleFactor) != null)
-              ? renderer!.factorToValue(angleFactor) ??
-                  factorToValue(angleFactor)
-              : factorToValue(angleFactor);
+          ? renderer!.factorToValue(angleFactor) ?? factorToValue(angleFactor)
+          : factorToValue(angleFactor);
       if (value >= minimum && value <= maximum) {
         final double tappedValue = _angleToValue(angle);
         onAxisTapped!(tappedValue);
@@ -1822,20 +1760,18 @@ class RenderRadialAxisWidget extends RenderBox {
   /// Calculate the offset for axis line based on ticks and labels
   double getAxisOffset() {
     double offset = 0;
-    offset =
-        _isTicksOutside
-            ? showTicks
-                ? (_maximumTickLength + _actualTickOffset)
-                : 0
-            : 0;
-    offset +=
-        _isLabelsOutside
-            ? showLabels
-                ? (math.max(_maximumLabelSize.height, _maximumLabelSize.width) /
+    offset = _isTicksOutside
+        ? showTicks
+              ? (_maximumTickLength + _actualTickOffset)
+              : 0
+        : 0;
+    offset += _isLabelsOutside
+        ? showLabels
+              ? (math.max(_maximumLabelSize.height, _maximumLabelSize.width) /
                         2 +
                     _actualLabelOffset)
-                : 0
-            : 0;
+              : 0
+        : 0;
     return offset;
   }
 
@@ -1892,21 +1828,16 @@ class RenderRadialAxisWidget extends RenderBox {
       double tickStartOffset = 0;
       double tickEndOffset = 0;
       _majorTickOffsets = <TickOffset>[];
-      angleForTicks =
-          isInversed
-              ? getDegreeToRadian(startAngle + _sweepAngle - 90)
-              : getDegreeToRadian(startAngle - 90);
-      final double offset =
-          _isLabelsOutside
-              ? showLabels
-                  ? (math.max(
-                            _maximumLabelSize.height,
-                            _maximumLabelSize.width,
-                          ) /
+      angleForTicks = isInversed
+          ? getDegreeToRadian(startAngle + _sweepAngle - 90)
+          : getDegreeToRadian(startAngle - 90);
+      final double offset = _isLabelsOutside
+          ? showLabels
+                ? (math.max(_maximumLabelSize.height, _maximumLabelSize.width) /
                           2 +
                       _actualLabelOffset)
-                  : 0
-              : 0;
+                : 0
+          : 0;
       if (!_isTicksOutside) {
         tickStartOffset =
             _radius - (axisLineWidth + _actualTickOffset + offset);
@@ -1925,11 +1856,10 @@ class RenderRadialAxisWidget extends RenderBox {
           tickStartOffset = _radius + _actualTickOffset;
           tickEndOffset = _radius + _actualMajorTickLength + _actualTickOffset;
         } else {
-          tickStartOffset =
-              isGreater
-                  ? _radius - offset
-                  : _radius -
-                      (_maximumTickLength - _actualMajorTickLength + offset);
+          tickStartOffset = isGreater
+              ? _radius - offset
+              : _radius -
+                    (_maximumTickLength - _actualMajorTickLength + offset);
           tickEndOffset = _radius - (offset + _maximumTickLength);
         }
       }
@@ -1950,12 +1880,14 @@ class RenderRadialAxisWidget extends RenderBox {
     double angularSpaceForTicks,
     double angleForTicks,
   ) {
-    final num length =
-        _actualInterval != null ? _majorTicksCount : _majorTicksCount - 1;
+    final num length = _actualInterval != null
+        ? _majorTicksCount
+        : _majorTicksCount - 1;
     for (num i = 0; i <= length; i++) {
       double tickAngle = 0;
-      final num count =
-          _actualInterval != null ? _majorTicksCount : _majorTicksCount - 1;
+      final num count = _actualInterval != null
+          ? _majorTicksCount
+          : _majorTicksCount - 1;
       if (i == 0 || i == count) {
         tickAngle = _getTickPositionInCorner(
           i,
@@ -1981,10 +1913,11 @@ class RenderRadialAxisWidget extends RenderBox {
           _sweepAngle;
       tickOffset.value =
           (renderer != null && renderer!.factorToValue(degree) != null)
-              ? renderer!.factorToValue(degree) ?? factorToValue(degree)
-              : factorToValue(degree);
-      final Offset centerPoint =
-          !canScaleToFit ? Offset(_centerXPoint, _centerYPoint) : Offset.zero;
+          ? renderer!.factorToValue(degree) ?? factorToValue(degree)
+          : factorToValue(degree);
+      final Offset centerPoint = !canScaleToFit
+          ? Offset(_centerXPoint, _centerYPoint)
+          : Offset.zero;
       tickOffset.startPoint = Offset(
         tickOffset.startPoint.dx - centerPoint.dx,
         tickOffset.startPoint.dy - centerPoint.dy,
@@ -2015,16 +1948,14 @@ class RenderRadialAxisWidget extends RenderBox {
       thickness / 2,
     );
     if (num == 0) {
-      final double ticksAngle =
-          !isInversed
-              ? getRadianToDegree(angleForTicks) + angle
-              : getRadianToDegree(angleForTicks) - angle;
+      final double ticksAngle = !isInversed
+          ? getRadianToDegree(angleForTicks) + angle
+          : getRadianToDegree(angleForTicks) - angle;
       return getDegreeToRadian(ticksAngle);
     } else {
-      final double ticksAngle =
-          !isInversed
-              ? getRadianToDegree(angleForTicks) - angle
-              : getRadianToDegree(angleForTicks) + angle;
+      final double ticksAngle = !isInversed
+          ? getRadianToDegree(angleForTicks) - angle
+          : getRadianToDegree(angleForTicks) + angle;
       return getDegreeToRadian(ticksAngle);
     }
   }
@@ -2035,17 +1966,16 @@ class RenderRadialAxisWidget extends RenderBox {
       final double axisLineWidth = showAxisLine ? _actualAxisWidth : 0;
       double tickStartOffset = 0;
       double tickEndOffset = 0;
-      final double offset =
-          _isLabelsOutside
-              ? showLabels
-                  ? (_actualLabelOffset +
+      final double offset = _isLabelsOutside
+          ? showLabels
+                ? (_actualLabelOffset +
                       math.max(
                             _maximumLabelSize.height,
                             _maximumLabelSize.width,
                           ) /
                           2)
-                  : 0
-              : 0;
+                : 0
+          : 0;
       if (!_isTicksOutside) {
         tickStartOffset =
             _radius - (axisLineWidth + _actualTickOffset + offset);
@@ -2061,11 +1991,10 @@ class RenderRadialAxisWidget extends RenderBox {
           tickStartOffset = _radius + _actualTickOffset;
           tickEndOffset = _radius + _actualMinorTickLength + _actualTickOffset;
         } else {
-          tickStartOffset =
-              isGreater
-                  ? _radius - offset
-                  : _radius -
-                      (_maximumTickLength - _actualMinorTickLength + offset);
+          tickStartOffset = isGreater
+              ? _radius - offset
+              : _radius -
+                    (_maximumTickLength - _actualMinorTickLength + offset);
           tickEndOffset = _radius - (_maximumTickLength + offset);
         }
       }
@@ -2091,8 +2020,9 @@ class RenderRadialAxisWidget extends RenderBox {
       angularSpaceForTicks = getDegreeToRadian(
         _sweepAngle / majorTicksInterval,
       );
-      final double maximumLabelValue =
-          _axisLabels![_axisLabels!.length - 2].value.toDouble();
+      final double maximumLabelValue = _axisLabels![_axisLabels!.length - 2]
+          .value
+          .toDouble();
       int remainingTicks;
       final double difference = maximum - maximumLabelValue;
       if (difference == _actualInterval) {
@@ -2103,10 +2033,9 @@ class RenderRadialAxisWidget extends RenderBox {
         remainingTicks = difference ~/ minorTickInterval;
       }
 
-      final int labelLength =
-          difference == _actualInterval
-              ? _axisLabels!.length - 1
-              : _axisLabels!.length - 2;
+      final int labelLength = difference == _actualInterval
+          ? _axisLabels!.length - 1
+          : _axisLabels!.length - 2;
       totalMinorTicks = (labelLength * minorTicksPerInterval) + remainingTicks;
     } else {
       angularSpaceForTicks = getDegreeToRadian(
@@ -2115,10 +2044,9 @@ class RenderRadialAxisWidget extends RenderBox {
       totalMinorTicks = (_axisLabels!.length - 1) * minorTicksPerInterval;
     }
 
-    double angleForTicks =
-        isInversed
-            ? getDegreeToRadian(startAngle + _sweepAngle - 90)
-            : getDegreeToRadian(startAngle - 90);
+    double angleForTicks = isInversed
+        ? getDegreeToRadian(startAngle + _sweepAngle - 90)
+        : getDegreeToRadian(startAngle - 90);
 
     const num minorTickIndex = 1; // Since the minor tick rendering
     // needs to be start in the index one
@@ -2135,15 +2063,14 @@ class RenderRadialAxisWidget extends RenderBox {
       final double factor =
           (isInversed
               ? getRadianToDegree(angleForTicks) +
-                  90 -
-                  (startAngle + _sweepAngle)
+                    90 -
+                    (startAngle + _sweepAngle)
               : (getRadianToDegree(angleForTicks) + 90 - startAngle)) /
           _sweepAngle;
 
-      final double tickFactor =
-          (renderer != null)
-              ? renderer!.factorToValue(factor) ?? factorToValue(factor)
-              : factorToValue(factor);
+      final double tickFactor = (renderer != null)
+          ? renderer!.factorToValue(factor) ?? factorToValue(factor)
+          : factorToValue(factor);
       final double tickValue = double.parse(tickFactor.toStringAsFixed(5));
       if (tickValue <= maximum && tickValue >= minimum) {
         if (tickValue == maximum) {
@@ -2164,8 +2091,9 @@ class RenderRadialAxisWidget extends RenderBox {
         tickOffset.endPoint = tickPosition[1];
         tickOffset.value = tickValue;
 
-        final Offset centerPoint =
-            !canScaleToFit ? Offset(_centerXPoint, _centerYPoint) : Offset.zero;
+        final Offset centerPoint = !canScaleToFit
+            ? Offset(_centerXPoint, _centerYPoint)
+            : Offset.zero;
         tickOffset.startPoint = Offset(
           tickOffset.startPoint.dx - centerPoint.dx,
           tickOffset.startPoint.dy - centerPoint.dy,
@@ -2198,10 +2126,9 @@ class RenderRadialAxisWidget extends RenderBox {
       }
       final double labelSpaceInAngle = _sweepAngle / labelsInterval;
       final double labelSpaceInRadian = getDegreeToRadian(labelSpaceInAngle);
-      final double tickLength =
-          _actualMajorTickLength > _actualMinorTickLength
-              ? _actualMajorTickLength
-              : _actualMinorTickLength;
+      final double tickLength = _actualMajorTickLength > _actualMinorTickLength
+          ? _actualMajorTickLength
+          : _actualMinorTickLength;
       final double tickPadding = showTicks ? tickLength + _actualTickOffset : 0;
       double labelRadian = 0;
       double labelAngle = 0;
@@ -2218,10 +2145,9 @@ class RenderRadialAxisWidget extends RenderBox {
           math.max(_maximumLabelSize.height, _maximumLabelSize.width) / 2;
       if (_isLabelsOutside) {
         final double featureOffset = labelSize;
-        labelPosition =
-            _useAxisElementsInsideRadius
-                ? _radius - featureOffset
-                : _radius + tickPadding + _actualLabelOffset;
+        labelPosition = _useAxisElementsInsideRadius
+            ? _radius - featureOffset
+            : _radius + tickPadding + _actualLabelOffset;
       } else {
         labelPosition =
             _radius - (_actualAxisWidth + tickPadding + _actualLabelOffset);
@@ -2249,8 +2175,9 @@ class RenderRadialAxisWidget extends RenderBox {
       final CircularAxisLabel label = _axisLabels![i];
       label.angle = labelAngle;
       if (_isMaxiumValueIncluded && i == _axisLabels!.length - 1) {
-        labelAngle =
-            isInversed ? startAngle - 90 : startAngle + _sweepAngle - 90;
+        labelAngle = isInversed
+            ? startAngle - 90
+            : startAngle + _sweepAngle - 90;
         label.value = maximum;
         label.angle = labelAngle;
         labelRadian = getDegreeToRadian(labelAngle);
@@ -2262,10 +2189,10 @@ class RenderRadialAxisWidget extends RenderBox {
             _sweepAngle;
         label.value =
             (renderer != null &&
-                    renderer!.factorToValue(coordinateValue) != null)
-                ? renderer!.factorToValue(coordinateValue) ??
-                    factorToValue(coordinateValue)
-                : factorToValue(coordinateValue);
+                renderer!.factorToValue(coordinateValue) != null)
+            ? renderer!.factorToValue(coordinateValue) ??
+                  factorToValue(coordinateValue)
+            : factorToValue(coordinateValue);
       }
 
       if (!canScaleToFit) {
@@ -2300,16 +2227,14 @@ class RenderRadialAxisWidget extends RenderBox {
     for (int i = 0; i < _axisLabels!.length; i++) {
       final CircularAxisLabel label = _axisLabels![i];
       label.labelSize = getTextSize(label.text, label.labelStyle);
-      final double maxWidth =
-          _maximumLabelSize.width < label.labelSize.width
-              ? label.needsRotateLabel
-                  ? label.labelSize.height
-                  : label.labelSize.width
-              : _maximumLabelSize.width;
-      final double maxHeight =
-          _maximumLabelSize.height < label.labelSize.height
-              ? label.labelSize.height
-              : _maximumLabelSize.height;
+      final double maxWidth = _maximumLabelSize.width < label.labelSize.width
+          ? label.needsRotateLabel
+                ? label.labelSize.height
+                : label.labelSize.width
+          : _maximumLabelSize.width;
+      final double maxHeight = _maximumLabelSize.height < label.labelSize.height
+          ? label.labelSize.height
+          : _maximumLabelSize.height;
 
       _maximumLabelSize = Size(maxWidth, maxHeight);
     }
@@ -2321,8 +2246,9 @@ class RenderRadialAxisWidget extends RenderBox {
     double tickEndOffset,
     double angleForTicks,
   ) {
-    final Offset centerPoint =
-        !canScaleToFit ? Offset(size.width / 2, size.height / 2) : _axisCenter;
+    final Offset centerPoint = !canScaleToFit
+        ? Offset(size.width / 2, size.height / 2)
+        : _axisCenter;
     final double tickStartX =
         centerPoint.dx - tickStartOffset * math.sin(angleForTicks);
     final double tickStartY =
@@ -2339,8 +2265,9 @@ class RenderRadialAxisWidget extends RenderBox {
   ///Method to calculate teh sweep angle of axis
   double getAxisSweepAngle() {
     final double actualEndAngle = endAngle > 360 ? endAngle % 360 : endAngle;
-    final double actualStartAngle =
-        startAngle > 360 ? startAngle % 360 : startAngle;
+    final double actualStartAngle = startAngle > 360
+        ? startAngle % 360
+        : startAngle;
     double totalAngle = actualEndAngle - actualStartAngle;
     totalAngle = totalAngle <= 0 ? (totalAngle + 360) : totalAngle;
     _sweepAngle = totalAngle;
@@ -2502,10 +2429,9 @@ class RenderRadialAxisWidget extends RenderBox {
 
   /// Converts the factor value to axis value.
   double factorToValue(double factor) {
-    final double angle =
-        isInversed
-            ? (factor * _sweepAngle) + startAngle + _sweepAngle
-            : (factor * _sweepAngle) + startAngle;
+    final double angle = isInversed
+        ? (factor * _sweepAngle) + startAngle + _sweepAngle
+        : (factor * _sweepAngle) + startAngle;
 
     return _angleToValue(angle);
   }
@@ -2522,10 +2448,9 @@ class RenderRadialAxisWidget extends RenderBox {
           isInversed,
           _sweepAngle,
         ),
-        colors:
-            isInversed
-                ? axisLineGradient!.colors.reversed.toList()
-                : axisLineGradient!.colors,
+        colors: isInversed
+            ? axisLineGradient!.colors.reversed.toList()
+            : axisLineGradient!.colors,
       );
     }
     if (axisLineCornerStyle == CornerStyle.bothFlat || isDashedAxisLine) {
@@ -2668,14 +2593,13 @@ class RenderRadialAxisWidget extends RenderBox {
   }
 
   Paint _getPaint(SweepGradient? gradient, bool isFill) {
-    final Paint paint =
-        Paint()
-          ..color =
-              axisLineColor ??
-              _gaugeThemeData.axisLineColor ??
-              colorScheme.onSurface[35]!
-          ..style = !isFill ? PaintingStyle.stroke : PaintingStyle.fill
-          ..strokeWidth = _actualAxisWidth;
+    final Paint paint = Paint()
+      ..color =
+          axisLineColor ??
+          _gaugeThemeData.axisLineColor ??
+          colorScheme.onSurface[35]!
+      ..style = !isFill ? PaintingStyle.stroke : PaintingStyle.fill
+      ..strokeWidth = _actualAxisWidth;
     if (gradient != null) {
       paint.shader = gradient.createShader(_axisRect);
     }
@@ -2716,12 +2640,12 @@ class RenderRadialAxisWidget extends RenderBox {
     double innerRadius,
     double outerRadius,
   ) {
-    final double curveCornerAngle =
-        axisLineCornerStyle == CornerStyle.bothCurve ? _cornerAngle : 0;
-    final double angle =
-        isInversed
-            ? getRadianToDegree(sweepRadian) - curveCornerAngle
-            : getRadianToDegree(sweepRadian) + curveCornerAngle;
+    final double curveCornerAngle = axisLineCornerStyle == CornerStyle.bothCurve
+        ? _cornerAngle
+        : 0;
+    final double angle = isInversed
+        ? getRadianToDegree(sweepRadian) - curveCornerAngle
+        : getRadianToDegree(sweepRadian) + curveCornerAngle;
     final Offset midPoint = getDegreeToPoint(
       angle,
       (innerRadius + outerRadius) / 2,
@@ -2730,10 +2654,9 @@ class RenderRadialAxisWidget extends RenderBox {
 
     final double midStartAngle = sweepRadian / 2;
 
-    final double midEndAngle =
-        isInversed
-            ? midStartAngle - getDegreeToRadian(180)
-            : midStartAngle + getDegreeToRadian(180);
+    final double midEndAngle = isInversed
+        ? midStartAngle - getDegreeToRadian(180)
+        : midStartAngle + getDegreeToRadian(180);
 
     path.arcTo(
       Rect.fromCircle(
@@ -2782,28 +2705,25 @@ class RenderRadialAxisWidget extends RenderBox {
     }
 
     if (_actualMajorTickLength > 0 && majorTickThickness > 0) {
-      final Paint tickPaint =
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = majorTickThickness;
+      final Paint tickPaint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = majorTickThickness;
       for (int i = 0; i < length; i++) {
         final TickOffset tickOffset = _majorTickOffsets[i];
         if (!(i == 0 && _sweepAngle == 360)) {
-          tickPaint.color =
-              useRangeColorForAxis
-                  ? _getRangeColor(tickOffset.value, _gaugeThemeData) ??
-                      majorTickColor ??
-                      _gaugeThemeData.majorTickColor ??
-                      colorSchemeMajorTickColor
-                  : majorTickColor ??
-                      _gaugeThemeData.majorTickColor ??
-                      colorSchemeMajorTickColor;
+          tickPaint.color = useRangeColorForAxis
+              ? _getRangeColor(tickOffset.value, _gaugeThemeData) ??
+                    majorTickColor ??
+                    _gaugeThemeData.majorTickColor ??
+                    colorSchemeMajorTickColor
+              : majorTickColor ??
+                    _gaugeThemeData.majorTickColor ??
+                    colorSchemeMajorTickColor;
 
           if (majorTickDashArray != null && majorTickDashArray!.isNotEmpty) {
-            final Path path =
-                Path()
-                  ..moveTo(tickOffset.startPoint.dx, tickOffset.startPoint.dy)
-                  ..lineTo(tickOffset.endPoint.dx, tickOffset.endPoint.dy);
+            final Path path = Path()
+              ..moveTo(tickOffset.startPoint.dx, tickOffset.startPoint.dy)
+              ..lineTo(tickOffset.endPoint.dx, tickOffset.endPoint.dy);
             canvas.drawPath(
               dashPath(
                 path,
@@ -2852,26 +2772,23 @@ class RenderRadialAxisWidget extends RenderBox {
       length = _minorTickOffsets.length * _axisElementsAnimation!.value;
     }
     if (_actualMinorTickLength > 0 && minorTickThickness > 0) {
-      final Paint tickPaint =
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = minorTickThickness;
+      final Paint tickPaint = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = minorTickThickness;
       for (int i = 0; i < length; i++) {
         final TickOffset tickOffset = _minorTickOffsets[i];
-        tickPaint.color =
-            useRangeColorForAxis
-                ? _getRangeColor(tickOffset.value, _gaugeThemeData) ??
-                    minorTickColor ??
-                    _gaugeThemeData.minorTickColor ??
-                    colorSchemeMinorTickColor
-                : minorTickColor ??
-                    _gaugeThemeData.minorTickColor ??
-                    colorSchemeMinorTickColor;
+        tickPaint.color = useRangeColorForAxis
+            ? _getRangeColor(tickOffset.value, _gaugeThemeData) ??
+                  minorTickColor ??
+                  _gaugeThemeData.minorTickColor ??
+                  colorSchemeMinorTickColor
+            : minorTickColor ??
+                  _gaugeThemeData.minorTickColor ??
+                  colorSchemeMinorTickColor;
         if (minorTickDashArray != null && minorTickDashArray!.isNotEmpty) {
-          final Path path =
-              Path()
-                ..moveTo(tickOffset.startPoint.dx, tickOffset.startPoint.dy)
-                ..lineTo(tickOffset.endPoint.dx, tickOffset.endPoint.dy);
+          final Path path = Path()
+            ..moveTo(tickOffset.startPoint.dx, tickOffset.startPoint.dy)
+            ..lineTo(tickOffset.endPoint.dx, tickOffset.endPoint.dy);
           canvas.drawPath(
             dashPath(
               path,
@@ -2909,9 +2826,8 @@ class RenderRadialAxisWidget extends RenderBox {
             .copyWith(
               color:
                   ranges != null && ranges!.isNotEmpty && useRangeColorForAxis
-                      ? _getRangeColor(label.value, _gaugeThemeData) ??
-                          labelColor
-                      : labelColor,
+                  ? _getRangeColor(label.value, _gaugeThemeData) ?? labelColor
+                  : labelColor,
               fontSize:
                   label.labelStyle.fontSize ??
                   _gaugeThemeData.axisLabelTextStyle?.fontSize,

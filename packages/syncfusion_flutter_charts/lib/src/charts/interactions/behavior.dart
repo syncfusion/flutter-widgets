@@ -1,8 +1,8 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart' hide Image;
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart' hide Image;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../axis/axis.dart';
@@ -257,10 +257,10 @@ class RenderBehaviorArea extends RenderBox
     if (zoomPanBehavior != null) {
       zoomMode =
           zoomPanBehavior!.enableDirectionalZooming &&
-                  zoomPanBehavior!.enablePinching &&
-                  zoomPanBehavior!.zoomMode == ZoomMode.xy
-              ? directionalZoomMode
-              : zoomPanBehavior!.zoomMode;
+              zoomPanBehavior!.enablePinching &&
+              zoomPanBehavior!.zoomMode == ZoomMode.xy
+          ? directionalZoomMode
+          : zoomPanBehavior!.zoomMode;
     }
     return zoomMode;
   }

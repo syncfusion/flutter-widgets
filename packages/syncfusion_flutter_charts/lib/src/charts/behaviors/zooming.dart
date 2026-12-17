@@ -1,13 +1,12 @@
 import 'dart:math';
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
 import '../axis/axis.dart';
-
 import '../base.dart';
 import '../common/callbacks.dart';
 import '../interactions/behavior.dart';
@@ -471,8 +470,8 @@ class ZoomPanBehavior extends ChartBehavior {
     // [enablePinching] are true.
     parent.directionalZoomMode =
         enableDirectionalZooming && zoomMode == ZoomMode.xy
-            ? _computeDirectionalZoomMode(details)
-            : zoomMode;
+        ? _computeDirectionalZoomMode(details)
+        : zoomMode;
 
     if (details.pointerCount == 2) {
       parent.hideInteractiveTooltip();
@@ -637,12 +636,11 @@ class ZoomPanBehavior extends ChartBehavior {
             child.paintBounds,
             location,
           );
-          final double currentScale =
-              effectiveZoomMode == ZoomMode.xy
-                  ? details.scale
-                  : child.isVertical
-                  ? details.verticalScale
-                  : details.horizontalScale;
+          final double currentScale = effectiveZoomMode == ZoomMode.xy
+              ? details.scale
+              : child.isVertical
+              ? details.verticalScale
+              : details.horizontalScale;
           _previousScale ??= _toScaleValue(child.controller.zoomFactor);
           _currentZoomLevel = _previousScale! * currentScale;
           if (_currentZoomLevel > maxZoomLevel) {
@@ -731,15 +729,13 @@ class ZoomPanBehavior extends ChartBehavior {
     }
 
     if (axis.isVertical) {
-      origin =
-          axis.isInversed
-              ? ((manipulation.dy - plotOffsetEnd) / bounds.height)
-              : 1 - ((manipulation.dy - plotOffsetStart) / bounds.height);
+      origin = axis.isInversed
+          ? ((manipulation.dy - plotOffsetEnd) / bounds.height)
+          : 1 - ((manipulation.dy - plotOffsetStart) / bounds.height);
     } else {
-      origin =
-          axis.isInversed
-              ? 1.0 - ((manipulation.dx - plotOffsetStart) / bounds.width)
-              : (manipulation.dx - plotOffsetEnd) / bounds.width;
+      origin = axis.isInversed
+          ? 1.0 - ((manipulation.dx - plotOffsetStart) / bounds.width)
+          : (manipulation.dx - plotOffsetEnd) / bounds.width;
     }
 
     return origin;
@@ -932,10 +928,9 @@ class ZoomPanBehavior extends ChartBehavior {
     }
 
     parent.hideInteractiveTooltip();
-    final RenderChartAxis? axisDetails =
-        axis.name != null
-            ? parent.axisFromName(axis.name)
-            : parent.axisFromObject(axis);
+    final RenderChartAxis? axisDetails = axis.name != null
+        ? parent.axisFromName(axis.name)
+        : parent.axisFromObject(axis);
 
     if (axisDetails != null) {
       axisDetails.controller.zoomFactor = max(zoomFactor, maximumZoomLevel);
@@ -1161,16 +1156,14 @@ class ZoomPanBehavior extends ChartBehavior {
     Rect startLabelRect, endLabelRect;
     TextStyle textStyle =
         parent!.chartThemeData!.selectionZoomingTooltipTextStyle!;
-    final Paint labelFillPaint =
-        Paint()
-          ..color = axes.chartThemeData.crosshairBackgroundColor!
-          ..isAntiAlias = true;
+    final Paint labelFillPaint = Paint()
+      ..color = axes.chartThemeData.crosshairBackgroundColor!
+      ..isAntiAlias = true;
 
-    final Paint labelStrokePaint =
-        Paint()
-          ..color = axes.chartThemeData.crosshairBackgroundColor!
-          ..isAntiAlias = true
-          ..style = PaintingStyle.stroke;
+    final Paint labelStrokePaint = Paint()
+      ..color = axes.chartThemeData.crosshairBackgroundColor!
+      ..isAntiAlias = true
+      ..style = PaintingStyle.stroke;
 
     axes.visitChildren((RenderObject child) {
       if (child is RenderChartAxis) {
@@ -1178,18 +1171,17 @@ class ZoomPanBehavior extends ChartBehavior {
           textStyle = textStyle.merge(child.interactiveTooltip.textStyle);
           labelFillPaint.color =
               (child.interactiveTooltip.color ??
-                  axes.chartThemeData.crosshairBackgroundColor)!;
+              axes.chartThemeData.crosshairBackgroundColor)!;
           labelStrokePaint.color =
               (child.interactiveTooltip.borderColor ??
-                  axes.chartThemeData.crosshairBackgroundColor)!;
+              axes.chartThemeData.crosshairBackgroundColor)!;
           labelStrokePaint.strokeWidth = child.interactiveTooltip.borderWidth;
-          final Paint connectorLinePaint =
-              Paint()
-                ..color =
-                    (child.interactiveTooltip.connectorLineColor ??
-                        axes.chartThemeData.selectionTooltipConnectorLineColor)!
-                ..strokeWidth = child.interactiveTooltip.connectorLineWidth
-                ..style = PaintingStyle.stroke;
+          final Paint connectorLinePaint = Paint()
+            ..color =
+                (child.interactiveTooltip.connectorLineColor ??
+                axes.chartThemeData.selectionTooltipConnectorLineColor)!
+            ..strokeWidth = child.interactiveTooltip.connectorLineWidth
+            ..style = PaintingStyle.stroke;
 
           final Path startLabelPath = Path();
           final Path endLabelPath = Path();
@@ -1207,19 +1199,20 @@ class ZoomPanBehavior extends ChartBehavior {
             endLabelRect = calculateRect(child, endPosition, endLabelSize);
             if (child.isVertical &&
                 startLabelRect.width != endLabelRect.width) {
-              final String axisPosition =
-                  child.opposedPosition ? 'right' : 'left';
+              final String axisPosition = child.opposedPosition
+                  ? 'right'
+                  : 'left';
               (startLabelRect.width > endLabelRect.width)
                   ? endLabelRect = validateRect(
-                    startLabelRect,
-                    endLabelRect,
-                    axisPosition,
-                  )
+                      startLabelRect,
+                      endLabelRect,
+                      axisPosition,
+                    )
                   : startLabelRect = validateRect(
-                    endLabelRect,
-                    startLabelRect,
-                    axisPosition,
-                  );
+                      endLabelRect,
+                      startLabelRect,
+                      axisPosition,
+                    );
             }
             startTooltipRect = calculateTooltipRect(
               canvas,
@@ -1288,20 +1281,18 @@ class ZoomPanBehavior extends ChartBehavior {
           fillColor.a == 1) {
         fillColor = fillColor.withValues(alpha: 0.3);
       }
-      final Paint fillPaint =
-          Paint()
-            ..color =
-                (fillColor ?? cartesianAxes.chartThemeData.selectionRectColor)!
-            ..style = PaintingStyle.fill;
+      final Paint fillPaint = Paint()
+        ..color =
+            (fillColor ?? cartesianAxes.chartThemeData.selectionRectColor)!
+        ..style = PaintingStyle.fill;
       context.canvas.drawRect(_zoomingRect, fillPaint);
-      final Paint strokePaint =
-          Paint()
-            ..isAntiAlias = true
-            ..color =
-                (selectionRectBorderColor ??
-                    cartesianAxes.chartThemeData.selectionRectBorderColor)!
-            ..strokeWidth = selectionRectBorderWidth
-            ..style = PaintingStyle.stroke;
+      final Paint strokePaint = Paint()
+        ..isAntiAlias = true
+        ..color =
+            (selectionRectBorderColor ??
+            cartesianAxes.chartThemeData.selectionRectBorderColor)!
+        ..strokeWidth = selectionRectBorderWidth
+        ..style = PaintingStyle.stroke;
 
       if (strokePaint.color != Colors.transparent &&
           strokePaint.strokeWidth > 0) {

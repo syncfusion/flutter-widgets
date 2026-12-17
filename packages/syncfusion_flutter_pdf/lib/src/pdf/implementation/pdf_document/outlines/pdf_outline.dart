@@ -907,22 +907,19 @@ class PdfBookmark extends PdfBookmarkBase {
                 zoom = array[4];
               }
               if (page != null) {
-                final double topValue =
-                    (top != null && top is PdfNumber)
-                        ? page.size.height - top.value!
-                        : 0;
-                final double leftValue =
-                    (left != null && left is PdfNumber)
-                        ? left.value! as double
-                        : 0;
+                final double topValue = (top != null && top is PdfNumber)
+                    ? page.size.height - top.value!
+                    : 0;
+                final double leftValue = (left != null && left is PdfNumber)
+                    ? left.value! as double
+                    : 0;
                 _destination = PdfDestination(
                   page,
                   Offset(leftValue, topValue),
                 );
-                _destination!.zoom =
-                    (zoom != null && zoom is PdfNumber)
-                        ? zoom.value!.toDouble()
-                        : 0;
+                _destination!.zoom = (zoom != null && zoom is PdfNumber)
+                    ? zoom.value!.toDouble()
+                    : 0;
               }
             } else {
               if (mode.name == PdfDictionaryProperties.fitR) {
@@ -969,10 +966,9 @@ class PdfBookmark extends PdfBookmarkBase {
                   top = array[2];
                 }
                 if (page != null) {
-                  final double topValue =
-                      (top != null && top is PdfNumber)
-                          ? page.size.height - top.value!
-                          : 0;
+                  final double topValue = (top != null && top is PdfNumber)
+                      ? page.size.height - top.value!
+                      : 0;
                   _destination = PdfDestination(page, Offset(0, topValue));
                   _destination!.mode = PdfDestinationMode.fitH;
                 }
@@ -1035,10 +1031,9 @@ class PdfBookmark extends PdfBookmarkBase {
               top = array[2];
             }
             if (page != null) {
-              final double topValue =
-                  (top != null && top is PdfNumber)
-                      ? page.size.height - top.value!
-                      : 0;
+              final double topValue = (top != null && top is PdfNumber)
+                  ? page.size.height - top.value!
+                  : 0;
               _destination = PdfDestination(page, Offset(0, topValue));
               _destination!.mode = PdfDestinationMode.fitH;
             }
@@ -1056,19 +1051,16 @@ class PdfBookmark extends PdfBookmarkBase {
               zoom = array[4];
             }
             if (page != null) {
-              final double topValue =
-                  (top != null && top is PdfNumber)
-                      ? page.size.height - top.value!
-                      : 0;
-              final double leftValue =
-                  (left != null && left is PdfNumber)
-                      ? left.value! as double
-                      : 0;
+              final double topValue = (top != null && top is PdfNumber)
+                  ? page.size.height - top.value!
+                  : 0;
+              final double leftValue = (left != null && left is PdfNumber)
+                  ? left.value! as double
+                  : 0;
               _destination = PdfDestination(page, Offset(leftValue, topValue));
-              _destination!.zoom =
-                  (zoom != null && zoom is PdfNumber)
-                      ? zoom.value!.toDouble()
-                      : 0;
+              _destination!.zoom = (zoom != null && zoom is PdfNumber)
+                  ? zoom.value!.toDouble()
+                  : 0;
             }
           } else {
             if (page != null && mode.name == PdfDictionaryProperties.fit) {
@@ -1545,8 +1537,9 @@ class PdfBookmarkBaseHelper {
 
   PdfBookmark? _getFirstBookMark(PdfBookmarkBase bookmark) {
     PdfBookmark? firstBookmark;
-    final PdfDictionary dictionary =
-        PdfBookmarkBaseHelper.getHelper(bookmark).dictionary!;
+    final PdfDictionary dictionary = PdfBookmarkBaseHelper.getHelper(
+      bookmark,
+    ).dictionary!;
     if (dictionary.containsKey(PdfDictionaryProperties.first)) {
       final PdfDictionary? first =
           _crossTable.getObject(dictionary[PdfDictionaryProperties.first])

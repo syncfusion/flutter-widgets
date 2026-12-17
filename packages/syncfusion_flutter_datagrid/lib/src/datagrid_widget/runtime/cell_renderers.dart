@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' hide DataCell, DataRow;
+import 'package:material_ui/material_ui.dart' hide DataCell, DataRow;
 
 import '../../../datagrid.dart';
 import '../grouping/grouping.dart';
@@ -80,20 +80,20 @@ class GridCellTextFieldRenderer
       return dataRow.isHoveredRow
           ? dataGridConfiguration.dataGridThemeHelper!.rowHoverTextStyle!
           : TextStyle(
-            fontFamily: 'Roboto',
-            fontWeight: FontWeight.w400,
-            fontSize: 14,
-            color: dataGridConfiguration.colorScheme!.onSurface[222],
-          );
+              fontFamily: 'Roboto',
+              fontWeight: FontWeight.w400,
+              fontSize: 14,
+              color: dataGridConfiguration.colorScheme!.onSurface[222],
+            );
     } else {
       return dataRow!.isHoveredRow
           ? dataGridConfiguration.dataGridThemeHelper!.rowHoverTextStyle!
           : TextStyle(
-            fontFamily: 'Roboto',
-            fontWeight: FontWeight.w400,
-            fontSize: 14,
-            color: dataGridConfiguration.colorScheme!.onSurface[222],
-          );
+              fontFamily: 'Roboto',
+              fontWeight: FontWeight.w400,
+              fontSize: 14,
+              color: dataGridConfiguration.colorScheme!.onSurface[222],
+            );
     }
   }
 }
@@ -178,10 +178,9 @@ class GridHeaderCellRenderer
         mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
           Visibility(
-            visible:
-                dataGridConfiguration
-                    .checkboxColumnSettings
-                    .showCheckboxOnHeader,
+            visible: dataGridConfiguration
+                .checkboxColumnSettings
+                .showCheckboxOnHeader,
             child: Checkbox(
               shape: dataGridConfiguration.checkboxShape,
               tristate: true,
@@ -491,24 +490,23 @@ class GridIndentCellRenderer
 
         if (groupItem is Group) {
           final int iconIndex = groupItem.level - 1;
-          newIcon =
-              (iconIndex == dataCell.columnIndex)
-                  ? Center(
-                    child: GroupExpanderIcon(
-                      // Issue:
-                      // When sorting or navigating through pages with grouping, the group icon's state (expanded/collapsed) was incorrect.
-                      //
-                      // Fix:
-                      // The issue occurred because the widget’s state persisted due to unchanged rowIndex during actions like sorting.
-                      // To resolve this, the key is updated to combine both the rowIndex and isExpanded state,
-                      // ensuring uniqueness and preventing old state from being reused.
-                      key: ObjectKey('${rowIndex}_${groupItem.isExpanded}'),
-                      isExpanded: groupItem.isExpanded,
-                      dataGridConfiguration: dataGridConfiguration,
-                      rowIndex: dataCell.rowIndex,
-                    ),
-                  )
-                  : const SizedBox();
+          newIcon = (iconIndex == dataCell.columnIndex)
+              ? Center(
+                  child: GroupExpanderIcon(
+                    // Issue:
+                    // When sorting or navigating through pages with grouping, the group icon's state (expanded/collapsed) was incorrect.
+                    //
+                    // Fix:
+                    // The issue occurred because the widget’s state persisted due to unchanged rowIndex during actions like sorting.
+                    // To resolve this, the key is updated to combine both the rowIndex and isExpanded state,
+                    // ensuring uniqueness and preventing old state from being reused.
+                    key: ObjectKey('${rowIndex}_${groupItem.isExpanded}'),
+                    isExpanded: groupItem.isExpanded,
+                    dataGridConfiguration: dataGridConfiguration,
+                    rowIndex: dataCell.rowIndex,
+                  ),
+                )
+              : const SizedBox();
         }
       }
     }
@@ -518,11 +516,11 @@ class GridIndentCellRenderer
       dataCell: dataCell,
       backgroundColor:
           dataCell.rowIndex >=
-                  grid_helper.resolveStartIndexBasedOnPosition(
-                    dataGridConfiguration,
-                  )
-              ? dataGridConfiguration.dataGridThemeHelper!.indentColumnColor!
-              : dataGridConfiguration.colorScheme!.transparent,
+              grid_helper.resolveStartIndexBasedOnPosition(
+                dataGridConfiguration,
+              )
+          ? dataGridConfiguration.dataGridThemeHelper!.indentColumnColor!
+          : dataGridConfiguration.colorScheme!.transparent,
       dataGridStateDetails: _dataGridStateDetails,
       isDirty: dataGridConfiguration.container.isDirty || dataCell.isDirty,
       child: newIcon,

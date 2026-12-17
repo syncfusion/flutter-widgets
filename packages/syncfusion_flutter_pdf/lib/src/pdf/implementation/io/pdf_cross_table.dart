@@ -241,8 +241,9 @@ class PdfCrossTable {
     }
     _registerObject(PdfReference(0, -1), position: 0, isFreeType: true);
     final int? referencePosition = writer.position;
-    final int prevXRef =
-        crossTable == null ? 0 : crossTable!.startCrossReference;
+    final int prevXRef = crossTable == null
+        ? 0
+        : crossTable!.startCrossReference;
     if (_isCrossReferenceStream(writer.document)) {
       PdfReference? xRefReference;
       final Map<String, IPdfPrimitive> returnedValue = _prepareXRefStream(
@@ -291,8 +292,9 @@ class PdfCrossTable {
       isFreeType: true,
     );
     final int? referencePosition = writer.position;
-    final int prevXRef =
-        crossTable == null ? 0 : crossTable!.startCrossReference;
+    final int prevXRef = crossTable == null
+        ? 0
+        : crossTable!.startCrossReference;
     if (await _isCrossReferenceStreamAsync(writer.document)) {
       PdfReference? xRefReference;
       PdfStream? xRefStream;
@@ -433,8 +435,9 @@ class PdfCrossTable {
       securityDictionary = PdfSecurityHelper.getHelper(
         security,
       ).encryptor.saveToDictionary(securityDictionary);
-      trailer![PdfDictionaryProperties.id] =
-          PdfSecurityHelper.getHelper(security).encryptor.fileID;
+      trailer![PdfDictionaryProperties.id] = PdfSecurityHelper.getHelper(
+        security,
+      ).encryptor.fileID;
       trailer![PdfDictionaryProperties.encrypt] = PdfReferenceHolder(
         securityDictionary,
       );
@@ -465,8 +468,9 @@ class PdfCrossTable {
       securityDictionary = await PdfSecurityHelper.getHelper(
         security,
       ).encryptor.saveToDictionaryAsync(securityDictionary);
-      trailer![PdfDictionaryProperties.id] =
-          PdfSecurityHelper.getHelper(security).encryptor.fileID;
+      trailer![PdfDictionaryProperties.id] = PdfSecurityHelper.getHelper(
+        security,
+      ).encryptor.fileID;
       trailer![PdfDictionaryProperties.encrypt] = PdfReferenceHolder(
         securityDictionary,
       );
@@ -491,8 +495,9 @@ class PdfCrossTable {
       if (document != null &&
           PdfDocumentHelper.getHelper(document!).conformanceLevel !=
               PdfConformanceLevel.none) {
-        trailer![PdfDictionaryProperties.id] =
-            PdfSecurityHelper.getHelper(document!.security).encryptor.fileID;
+        trailer![PdfDictionaryProperties.id] = PdfSecurityHelper.getHelper(
+          document!.security,
+        ).encryptor.fileID;
       }
     }
     PdfDocumentHelper.getHelper(document!).currentSavingObject = reference;
@@ -538,8 +543,9 @@ class PdfCrossTable {
         if (document != null &&
             PdfDocumentHelper.getHelper(document!).conformanceLevel !=
                 PdfConformanceLevel.none) {
-          trailer![PdfDictionaryProperties.id] =
-              PdfSecurityHelper.getHelper(document!.security).encryptor.fileID;
+          trailer![PdfDictionaryProperties.id] = PdfSecurityHelper.getHelper(
+            document!.security,
+          ).encryptor.fileID;
         }
       }
       PdfDocumentHelper.getHelper(document!).currentSavingObject = reference;
@@ -625,10 +631,9 @@ class PdfCrossTable {
     }
     if (_bForceNew) {
       if (reference == null) {
-        int maxObj =
-            (_storedCount > 0)
-                ? _storedCount++
-                : PdfDocumentHelper.getHelper(document!).objects.count;
+        int maxObj = (_storedCount > 0)
+            ? _storedCount++
+            : PdfDocumentHelper.getHelper(document!).objects.count;
         if (maxObj <= 0) {
           maxObj = -1;
           _storedCount = 2;
@@ -678,10 +683,9 @@ class PdfCrossTable {
         ).objects.trySetReference(object, reference);
         final int tempIndex =
             PdfDocumentHelper.getHelper(document!).objects.count - 1;
-        final int? tempkey =
-            PdfDocumentHelper.getHelper(
-              document!,
-            ).objects.objectCollection![tempIndex].reference!.objNum;
+        final int? tempkey = PdfDocumentHelper.getHelper(
+          document!,
+        ).objects.objectCollection![tempIndex].reference!.objNum;
         final PdfObjectInfo tempvalue =
             PdfDocumentHelper.getHelper(
               document!,
@@ -690,9 +694,8 @@ class PdfCrossTable {
                 ).objects.count -
                 1];
         PdfDocumentHelper.getHelper(
-              document!,
-            ).objects.mainObjectCollection![tempkey] =
-            tempvalue;
+          document!,
+        ).objects.mainObjectCollection![tempkey] = tempvalue;
         object.position = -1;
       } else {
         PdfDocumentHelper.getHelper(
@@ -754,10 +757,9 @@ class PdfCrossTable {
     }
     if (_bForceNew) {
       if (reference == null) {
-        int maxObj =
-            (_storedCount > 0)
-                ? _storedCount++
-                : PdfDocumentHelper.getHelper(document!).objects.count;
+        int maxObj = (_storedCount > 0)
+            ? _storedCount++
+            : PdfDocumentHelper.getHelper(document!).objects.count;
         if (maxObj <= 0) {
           maxObj = -1;
           _storedCount = 2;
@@ -807,10 +809,9 @@ class PdfCrossTable {
         ).objects.trySetReferenceAsync(object, reference);
         final int tempIndex =
             PdfDocumentHelper.getHelper(document!).objects.count - 1;
-        final int? tempkey =
-            PdfDocumentHelper.getHelper(
-              document!,
-            ).objects.objectCollection![tempIndex].reference!.objNum;
+        final int? tempkey = PdfDocumentHelper.getHelper(
+          document!,
+        ).objects.objectCollection![tempIndex].reference!.objNum;
         final PdfObjectInfo tempvalue =
             PdfDocumentHelper.getHelper(
               document!,
@@ -819,9 +820,8 @@ class PdfCrossTable {
                 ).objects.count -
                 1];
         PdfDocumentHelper.getHelper(
-              document!,
-            ).objects.mainObjectCollection![tempkey] =
-            tempvalue;
+          document!,
+        ).objects.mainObjectCollection![tempkey] = tempvalue;
         object.position = -1;
       } else {
         await PdfDocumentHelper.getHelper(
@@ -837,10 +837,9 @@ class PdfCrossTable {
   /// internal method
   PdfReference getMappedReference(PdfReference reference) {
     _mappedReferences ??= <PdfReference, PdfReference>{};
-    PdfReference? mref =
-        _mappedReferences!.containsKey(reference)
-            ? _mappedReferences![reference]
-            : null;
+    PdfReference? mref = _mappedReferences!.containsKey(reference)
+        ? _mappedReferences![reference]
+        : null;
     if (mref == null) {
       mref = PdfReference(nextObjectNumber, 0);
       _mappedReferences![reference] = mref;
@@ -851,10 +850,9 @@ class PdfCrossTable {
   /// internal method
   Future<PdfReference> getMappedReferenceAsync(PdfReference reference) async {
     _mappedReferences ??= <PdfReference, PdfReference>{};
-    PdfReference? mref =
-        _mappedReferences!.containsKey(reference)
-            ? _mappedReferences![reference]
-            : null;
+    PdfReference? mref = _mappedReferences!.containsKey(reference)
+        ? _mappedReferences![reference]
+        : null;
     if (mref == null) {
       mref = PdfReference(nextObjectNumber, 0);
       _mappedReferences![reference] = mref;
@@ -1004,10 +1002,9 @@ class PdfCrossTable {
         PdfDocumentHelper.getHelper(
           document!,
         ).objects.maximumReferenceObjectNumber!) {
-      total =
-          PdfDocumentHelper.getHelper(
-            document!,
-          ).objects.maximumReferenceObjectNumber!;
+      total = PdfDocumentHelper.getHelper(
+        document!,
+      ).objects.maximumReferenceObjectNumber!;
       _isIndexOutOfRange = true;
     }
     if (objectNumber >= total) {
@@ -1039,10 +1036,9 @@ class PdfCrossTable {
         PdfDocumentHelper.getHelper(
           document!,
         ).objects.maximumReferenceObjectNumber!) {
-      total =
-          PdfDocumentHelper.getHelper(
-            document!,
-          ).objects.maximumReferenceObjectNumber!;
+      total = PdfDocumentHelper.getHelper(
+        document!,
+      ).objects.maximumReferenceObjectNumber!;
       _isIndexOutOfRange = true;
     }
     if (objectNumber >= total) {
@@ -1111,8 +1107,8 @@ class PdfCrossTable {
     }
     final int generationNumberLength =
         (5 - generationNumber.toString().length) <= 0
-            ? 0
-            : (5 - generationNumber.toString().length);
+        ? 0
+        : (5 - generationNumber.toString().length);
     for (int index = 0; index < offsetLength; index++) {
       result = '${result}0';
     }
@@ -1140,8 +1136,8 @@ class PdfCrossTable {
     }
     final int generationNumberLength =
         (5 - generationNumber.toString().length) <= 0
-            ? 0
-            : (5 - generationNumber.toString().length);
+        ? 0
+        : (5 - generationNumber.toString().length);
     for (int index = 0; index < offsetLength; index++) {
       result = '${result}0';
     }

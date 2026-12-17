@@ -2,8 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 import 'package:syncfusion_flutter_core/theme.dart';
 
@@ -329,12 +329,12 @@ class FunnelSeries<T, D> extends ChartSeries<T, D> {
       case SeriesSlot.dataLabel:
         return dataLabelSettings.isVisible
             ? FunnelDataLabelContainer<T, D>(
-              series: this,
-              dataSource: dataSource!,
-              mapper: dataLabelMapper,
-              builder: dataLabelSettings.builder,
-              settings: dataLabelSettings,
-            )
+                series: this,
+                dataSource: dataSource!,
+                mapper: dataLabelMapper,
+                builder: dataLabelSettings.builder,
+                settings: dataLabelSettings,
+              )
             : null;
 
       case SeriesSlot.marker:
@@ -567,14 +567,14 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
 
     final Offset insideLabelOffset =
         dataLabelSettings.labelPosition == ChartDataLabelPosition.inside
-            ? Offset(
-              region.left + region.width / 2 - size.width / 2,
-              region.top + region.height / 2 - size.height / 2,
-            )
-            : Offset(
-              (points[0].dx + points[1].dx) / 2 - size.width / 2,
-              (points[0].dy + points[2].dy) / 2 - size.height / 2,
-            );
+        ? Offset(
+            region.left + region.width / 2 - size.width / 2,
+            region.top + region.height / 2 - size.height / 2,
+          )
+        : Offset(
+            (points[0].dx + points[1].dx) / 2 - size.width / 2,
+            (points[0].dy + points[2].dy) / 2 - size.height / 2,
+          );
     final double connectorLengthWithXValue =
         insideLabelOffset.dx + connectorLength + size.width / 2;
     final Offset outsideLabelOffset = Offset(
@@ -584,14 +584,14 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
                   dataLabelSettings.margin.right >
               paintBounds.right)
           ? connectorLengthWithXValue -
-              (percentToValue(explodeOffset, paintBounds.width)!)
+                (percentToValue(explodeOffset, paintBounds.width)!)
           : connectorLengthWithXValue,
       insideLabelOffset.dy,
     );
     final Offset finalOffset =
         dataLabelSettings.labelPosition == ChartDataLabelPosition.inside
-            ? insideLabelOffset
-            : outsideLabelOffset;
+        ? insideLabelOffset
+        : outsideLabelOffset;
 
     return finalOffset;
   }
@@ -661,8 +661,9 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
 
   Rect _calculateSegmentRect(List<Offset> points, int index) {
     final List<Offset> points = segments[index].points;
-    final int bottom =
-        points.length > 4 ? points.length - 2 : points.length - 1;
+    final int bottom = points.length > 4
+        ? points.length - 2
+        : points.length - 1;
     final double x = (points[0].dx + points[bottom].dx) / 2;
     final double right = (points[1].dx + points[bottom - 1].dx) / 2;
     final Rect region = Rect.fromLTWH(
@@ -678,13 +679,12 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
     List<Offset> points,
     DataLabelSettings settings,
   ) {
-    final Path segmentPath =
-        Path()
-          ..moveTo(points[0].dx, points[0].dy)
-          ..lineTo(points[1].dx, points[1].dy)
-          ..lineTo(points[2].dx, points[2].dy)
-          ..lineTo(points[3].dx, points[3].dy)
-          ..close();
+    final Path segmentPath = Path()
+      ..moveTo(points[0].dx, points[0].dy)
+      ..lineTo(points[1].dx, points[1].dy)
+      ..lineTo(points[2].dx, points[2].dy)
+      ..lineTo(points[3].dx, points[3].dy)
+      ..close();
     final Rect segmentBounds = segmentPath.getBounds();
     final double connectorLength =
         percentToValue(
@@ -831,13 +831,12 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
       connectorPoints,
       dataLabelSettings,
     );
-    final Paint connectorPaint =
-        Paint()
-          ..color =
-              dataLabelSettings.connectorLineSettings.color ??
-              segments[segmentsLastIndex - index].fillPaint.color
-          ..strokeWidth = dataLabelSettings.connectorLineSettings.width
-          ..style = PaintingStyle.stroke;
+    final Paint connectorPaint = Paint()
+      ..color =
+          dataLabelSettings.connectorLineSettings.color ??
+          segments[segmentsLastIndex - index].fillPaint.color
+      ..strokeWidth = dataLabelSettings.connectorLineSettings.width
+      ..style = PaintingStyle.stroke;
 
     if ((yValues[index] == 0 && !dataLabelSettings.showZeroValue) ||
         yValues[index].isNaN ||
@@ -953,16 +952,16 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
             labelPosition = ChartDataLabelPosition.outside;
             offset =
                 dataLabelSettings.labelPosition == ChartDataLabelPosition.inside
-                    ? Offset(
-                      (points[0].dx + points[1].dx) / 2 - size.width / 2,
-                      (points[0].dy + points[2].dy) / 2 - size.height / 2,
-                    )
-                    : offset;
+                ? Offset(
+                    (points[0].dx + points[1].dx) / 2 - size.width / 2,
+                    (points[0].dy + points[2].dy) / 2 - size.height / 2,
+                  )
+                : offset;
             finalOffset =
                 dataLabelSettings.labelPosition ==
-                        ChartDataLabelPosition.outside
-                    ? offset
-                    : offset + Offset(connectorLength + size.width / 2, 0);
+                    ChartDataLabelPosition.outside
+                ? offset
+                : offset + Offset(connectorLength + size.width / 2, 0);
             labelRect = _calculateRect(
               finalOffset,
               labelPadding,
@@ -983,10 +982,9 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
                 radius,
               );
             }
-            final RRect previous =
-                previousRect.isEmpty
-                    ? labelRect
-                    : previousRect[previousRect.length - 1];
+            final RRect previous = previousRect.isEmpty
+                ? labelRect
+                : previousRect[previousRect.length - 1];
             final bool isIntersectOutside = _isFunnelLabelIntersectOutside(
               labelRect,
               previous,
@@ -1015,17 +1013,13 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
                 radius,
               );
 
-              connectorPath =
-                  Path()
-                    ..moveTo(startPoint, finalOffset.dy + size.height / 2)
-                    ..lineTo(
-                      labelRect.left - connectorPadding,
-                      finalOffset.dy + size.height / 2,
-                    )
-                    ..lineTo(
-                      labelRect.left,
-                      labelRect.top + labelRect.height / 2,
-                    );
+              connectorPath = Path()
+                ..moveTo(startPoint, finalOffset.dy + size.height / 2)
+                ..lineTo(
+                  labelRect.left - connectorPadding,
+                  finalOffset.dy + size.height / 2,
+                )
+                ..lineTo(labelRect.left, labelRect.top + labelRect.height / 2);
             }
             finalOffset = Offset(
               labelRect.left + margin.left,
@@ -1291,10 +1285,9 @@ class FunnelSeriesRenderer<T, D> extends ChartSeriesRenderer<T, D>
         series: this,
         seriesIndex: index,
         pointIndex: legendIndex,
-        imageProvider:
-            legendIconType == LegendIconType.image
-                ? parent?.legend?.image
-                : null,
+        imageProvider: legendIconType == LegendIconType.image
+            ? parent?.legend?.image
+            : null,
         isToggled: i < segmentsCount && !segmentAt(i).isVisible,
         onTap: handleLegendItemTapped,
         onRender: _handleLegendItemCreated,
@@ -1503,12 +1496,11 @@ class FunnelSegment<T, D> extends ChartSegment {
     double topX1 = (triangleWidth / 2) - funnelWidth / 2;
     double topX2 = topX1 + funnelWidth;
 
-    funnelWidth =
-        (bottomY > funnelHeight || triangleHeight == neckSizeHeight)
-            ? neckSizeWidth
-            : neckSizeWidth +
-                (triangleWidth - neckSizeWidth) *
-                    ((funnelHeight - bottomY) / funnelHeight);
+    funnelWidth = (bottomY > funnelHeight || triangleHeight == neckSizeHeight)
+        ? neckSizeWidth
+        : neckSizeWidth +
+              (triangleWidth - neckSizeWidth) *
+                  ((funnelHeight - bottomY) / funnelHeight);
     double bottomX1 = triangleWidth / 2 - funnelWidth / 2;
     double bottomX2 = bottomX1 + funnelWidth;
 
@@ -1587,10 +1579,9 @@ class FunnelSegment<T, D> extends ChartSegment {
     final Offset location = path.getBounds().center;
     final TooltipPosition? tooltipPosition =
         series.parent?.tooltipBehavior?.tooltipPosition;
-    final Offset preferredPos =
-        tooltipPosition == TooltipPosition.pointer
-            ? series.localToGlobal(position ?? location)
-            : series.localToGlobal(location);
+    final Offset preferredPos = tooltipPosition == TooltipPosition.pointer
+        ? series.localToGlobal(position ?? location)
+        : series.localToGlobal(location);
     return ChartTooltipInfo<T, D>(
       primaryPosition: preferredPos,
       secondaryPosition: preferredPos,

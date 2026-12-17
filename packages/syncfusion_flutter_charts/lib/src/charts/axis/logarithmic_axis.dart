@@ -1,9 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' show NumberFormat;
+import 'package:material_ui/material_ui.dart';
 import 'package:syncfusion_flutter_core/core.dart';
 
 import '../common/callbacks.dart';
@@ -605,8 +605,9 @@ class RenderLogarithmicAxis extends RenderChartAxis {
     niceInterval = desiredNiceInterval(delta, intervalsCount);
 
     final List<num> divisions = <num>[10, 5, 2, 1];
-    final num minimumInterval =
-        niceInterval == 0 ? 0 : pow(10, (log(niceInterval) / log(10)).floor());
+    final num minimumInterval = niceInterval == 0
+        ? 0
+        : pow(10, (log(niceInterval) / log(10)).floor());
     for (int i = 0; i < divisions.length; i++) {
       final num interval = divisions[i];
       final num currentInterval = minimumInterval * interval;
@@ -639,10 +640,9 @@ class RenderLogarithmicAxis extends RenderChartAxis {
       }
 
       final num currentValue = toPow(current);
-      String text =
-          currentValue < 1
-              ? currentValue.toString()
-              : currentValue.floor().toString();
+      String text = currentValue < 1
+          ? currentValue.toString()
+          : currentValue.floor().toString();
       if (numberFormat != null) {
         text = numberFormat!.format(toPow(current));
       }
@@ -768,14 +768,12 @@ class RenderLogarithmicAxis extends RenderChartAxis {
       for (int i = 0; i < length; i++) {
         final PlotBand plotBand = plotBands[i];
         if (plotBand.isVisible) {
-          final num min =
-              plotBand.start != null
-                  ? actualValue(plotBand.start)
-                  : toPow(visibleRange!.minimum);
-          num max =
-              plotBand.end != null
-                  ? actualValue(plotBand.end)
-                  : toPow(visibleRange!.maximum);
+          final num min = plotBand.start != null
+              ? actualValue(plotBand.start)
+              : toPow(visibleRange!.minimum);
+          num max = plotBand.end != null
+              ? actualValue(plotBand.end)
+              : toPow(visibleRange!.maximum);
 
           num extent;
           if (plotBand.isRepeatable) {
@@ -836,14 +834,13 @@ class RenderLogarithmicAxis extends RenderChartAxis {
     if (powRange.lies(current, end)) {
       final Rect frame = bounds(plotBand, current, end);
       addPlotBand(frame, plotBand);
-      current =
-          plotBand.size != null
-              ? plotBandExtent(
-                plotBand,
-                current,
-                plotBand.isRepeatable ? plotBand.repeatEvery : end,
-              )
-              : end;
+      current = plotBand.size != null
+          ? plotBandExtent(
+              plotBand,
+              current,
+              plotBand.isRepeatable ? plotBand.repeatEvery : end,
+            )
+          : end;
     }
     return current;
   }
@@ -876,11 +873,10 @@ class RenderLogarithmicAxis extends RenderChartAxis {
           a.level.compareTo(b.level),
     );
 
-    final void Function(AxisMultilevelLabel label) add =
-        invertElementsOrder
-            ? (AxisMultilevelLabel label) =>
-                visibleMultilevelLabels.insert(0, label)
-            : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
+    final void Function(AxisMultilevelLabel label) add = invertElementsOrder
+        ? (AxisMultilevelLabel label) =>
+              visibleMultilevelLabels.insert(0, label)
+        : (AxisMultilevelLabel label) => visibleMultilevelLabels.add(label);
 
     final int labelsLength = _multilevelLabels.length;
     final TextStyle textStyle = chartThemeData!.axisMultiLevelLabelTextStyle!

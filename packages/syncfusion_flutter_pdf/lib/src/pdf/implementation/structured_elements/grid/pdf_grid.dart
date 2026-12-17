@@ -534,14 +534,14 @@ class PdfGrid extends PdfLayoutElement {
     PdfGraphics? graphics,
     PdfPage? page,
   }) {
-    final PdfRectangle rectangle =
-        bounds != null ? PdfRectangle.fromRect(bounds) : PdfRectangle.empty;
-    _helper.initialWidth =
-        rectangle.width == 0
-            ? page != null
-                ? page.getClientSize().width
-                : graphics!.clientSize.width
-            : rectangle.width;
+    final PdfRectangle rectangle = bounds != null
+        ? PdfRectangle.fromRect(bounds)
+        : PdfRectangle.empty;
+    _helper.initialWidth = rectangle.width == 0
+        ? page != null
+              ? page.getClientSize().width
+              : graphics!.clientSize.width
+        : rectangle.width;
     _helper.isWidthSet = true;
     if (page != null) {
       final PdfLayoutResult? result = super.draw(
@@ -3904,8 +3904,9 @@ class PdfGridHelper {
   /// internal method
   PdfSize _measure() {
     double height = 0;
-    final double width =
-        PdfGridColumnCollectionHelper.getHelper(base.columns).columnWidth;
+    final double width = PdfGridColumnCollectionHelper.getHelper(
+      base.columns,
+    ).columnWidth;
     for (int i = 0; i < base.headers.count; i++) {
       height += base.headers[i].height;
     }
@@ -3946,10 +3947,12 @@ class PdfGridHelper {
             currentRowIndex = i;
             while (colSpan > 1) {
               currentCellIndex++;
-              PdfGridCellHelper.getHelper(row.cells[currentCellIndex])
-                  .isCellMergeContinue = true;
-              PdfGridCellHelper.getHelper(row.cells[currentCellIndex])
-                  .isRowMergeContinue = true;
+              PdfGridCellHelper.getHelper(
+                row.cells[currentCellIndex],
+              ).isCellMergeContinue = true;
+              PdfGridCellHelper.getHelper(
+                row.cells[currentCellIndex],
+              ).isRowMergeContinue = true;
               row.cells[currentCellIndex].rowSpan = rowSpan;
               colSpan--;
             }
@@ -3958,24 +3961,20 @@ class PdfGridHelper {
             while (rowSpan > 1) {
               currentRowIndex++;
               PdfGridCellHelper.getHelper(
-                    base.headers[currentRowIndex].cells[j],
-                  ).isRowMergeContinue =
-                  true;
+                base.headers[currentRowIndex].cells[j],
+              ).isRowMergeContinue = true;
               PdfGridCellHelper.getHelper(
-                    base.headers[currentRowIndex].cells[currentCellIndex],
-                  ).isRowMergeContinue =
-                  true;
+                base.headers[currentRowIndex].cells[currentCellIndex],
+              ).isRowMergeContinue = true;
               rowSpan--;
               while (colSpan > 1) {
                 currentCellIndex++;
                 PdfGridCellHelper.getHelper(
-                      base.headers[currentRowIndex].cells[currentCellIndex],
-                    ).isCellMergeContinue =
-                    true;
+                  base.headers[currentRowIndex].cells[currentCellIndex],
+                ).isCellMergeContinue = true;
                 PdfGridCellHelper.getHelper(
-                      base.headers[currentRowIndex].cells[currentCellIndex],
-                    ).isRowMergeContinue =
-                    true;
+                  base.headers[currentRowIndex].cells[currentCellIndex],
+                ).isRowMergeContinue = true;
                 colSpan--;
               }
               colSpan = cell.columnSpan;
@@ -3986,8 +3985,9 @@ class PdfGridHelper {
             currentCellIndex = j;
             while (colSpan > 1) {
               currentCellIndex++;
-              PdfGridCellHelper.getHelper(row.cells[currentCellIndex])
-                  .isCellMergeContinue = true;
+              PdfGridCellHelper.getHelper(
+                row.cells[currentCellIndex],
+              ).isCellMergeContinue = true;
               colSpan--;
             }
           } else if (cell.columnSpan == 1 && cell.rowSpan > 1) {
@@ -3996,9 +3996,8 @@ class PdfGridHelper {
             while (rowSpan > 1) {
               currentRowIndex++;
               PdfGridCellHelper.getHelper(
-                    base.headers[currentRowIndex].cells[j],
-                  ).isRowMergeContinue =
-                  true;
+                base.headers[currentRowIndex].cells[j],
+              ).isRowMergeContinue = true;
               rowSpan--;
             }
           }
@@ -4035,37 +4034,37 @@ class PdfGridHelper {
               currentRowIndex = i;
               while (colSpan > 1) {
                 currentCellIndex++;
-                PdfGridCellHelper.getHelper(row.cells[currentCellIndex])
-                    .isCellMergeContinue = true;
-                PdfGridCellHelper.getHelper(row.cells[currentCellIndex])
-                    .isRowMergeContinue = true;
+                PdfGridCellHelper.getHelper(
+                  row.cells[currentCellIndex],
+                ).isCellMergeContinue = true;
+                PdfGridCellHelper.getHelper(
+                  row.cells[currentCellIndex],
+                ).isRowMergeContinue = true;
                 colSpan--;
               }
               currentCellIndex = j;
               colSpan = cell.columnSpan;
               while (rowSpan > 1) {
                 currentRowIndex++;
-                PdfGridCellHelper.getHelper(base.rows[currentRowIndex].cells[j])
-                    .isRowMergeContinue = true;
                 PdfGridCellHelper.getHelper(
-                      base.rows[currentRowIndex].cells[currentCellIndex],
-                    ).isRowMergeContinue =
-                    true;
+                  base.rows[currentRowIndex].cells[j],
+                ).isRowMergeContinue = true;
+                PdfGridCellHelper.getHelper(
+                  base.rows[currentRowIndex].cells[currentCellIndex],
+                ).isRowMergeContinue = true;
                 rowSpan--;
                 while (colSpan > 1) {
                   currentCellIndex++;
                   PdfGridCellHelper.getHelper(
-                        PdfGridRowHelper.getHelper(
-                          base.rows[currentRowIndex],
-                        ).cells![currentCellIndex],
-                      ).isCellMergeContinue =
-                      true;
+                    PdfGridRowHelper.getHelper(
+                      base.rows[currentRowIndex],
+                    ).cells![currentCellIndex],
+                  ).isCellMergeContinue = true;
                   PdfGridCellHelper.getHelper(
-                        PdfGridRowHelper.getHelper(
-                          base.rows[currentRowIndex],
-                        ).cells![currentCellIndex],
-                      ).isRowMergeContinue =
-                      true;
+                    PdfGridRowHelper.getHelper(
+                      base.rows[currentRowIndex],
+                    ).cells![currentCellIndex],
+                  ).isRowMergeContinue = true;
                   colSpan--;
                 }
                 colSpan = cell.columnSpan;
@@ -4076,8 +4075,9 @@ class PdfGridHelper {
               currentCellIndex = j;
               while (colSpan > 1) {
                 currentCellIndex++;
-                PdfGridCellHelper.getHelper(row.cells[currentCellIndex])
-                    .isCellMergeContinue = true;
+                PdfGridCellHelper.getHelper(
+                  row.cells[currentCellIndex],
+                ).isCellMergeContinue = true;
                 colSpan--;
               }
             } else if (cell.columnSpan == 1 && cell.rowSpan > 1) {
@@ -4085,8 +4085,9 @@ class PdfGridHelper {
               currentRowIndex = i;
               while (rowSpan > 1) {
                 currentRowIndex++;
-                PdfGridCellHelper.getHelper(base.rows[currentRowIndex].cells[j])
-                    .isRowMergeContinue = true;
+                PdfGridCellHelper.getHelper(
+                  base.rows[currentRowIndex].cells[j],
+                ).isRowMergeContinue = true;
                 rowSpan--;
               }
             }
@@ -4131,8 +4132,9 @@ class PdfGridHelper {
                   base.rows[j],
                 ).grid.style.allowHorizontalOverflow &&
                 initialWidth != 0) {
-              PdfGridHelper.getHelper(base.rows[j].cells[i].value as PdfGrid)
-                  .initialWidth = initialWidth -
+              PdfGridHelper.getHelper(
+                base.rows[j].cells[i].value as PdfGrid,
+              ).initialWidth = initialWidth -
                   (PdfGridRowHelper.getHelper(
                         base.rows[j],
                       ).grid.style.cellPadding.right +
@@ -4226,10 +4228,9 @@ class PdfGridHelper {
               ).grid.style.cellPadding.right;
         }
         for (int i = 0; i < parentCell!.columnSpan; i++) {
-          columnWidth +=
-              PdfGridRowHelper.getHelper(
-                PdfGridCellHelper.getHelper(parentCell!).row!,
-              ).grid.columns[parentCellIndex + i].width;
+          columnWidth += PdfGridRowHelper.getHelper(
+            PdfGridCellHelper.getHelper(parentCell!).row!,
+          ).grid.columns[parentCellIndex + i].width;
         }
         for (int i = 0; i < base.columns.count; i++) {
           if (base.columns[i].width > 0 &&

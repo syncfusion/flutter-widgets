@@ -2,7 +2,7 @@
 
 **General**
 
-* The compatible version of our Flutter OfficeCore widget has been updated to Flutter SDK 3.32.0.
+* The compatible version of our Flutter OfficeCore widget has been updated to Flutter SDK 3.50.0.
 
 ## [29.1.39] - 22/04/2025
 
